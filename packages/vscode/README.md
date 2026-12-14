@@ -20,5 +20,5 @@ SheetForge keeps spreadsheet cleaning, profiling, joining, and BI charting 100% 
 ## Privacy & Pricing
 
 - 100% local tabular computation; raw PII rows are never sent off-machine.
-- 7-day full free trial, then one-time Pro purchase (¥49.9 / $24.9, no subscription).
+- Pro subscription: ¥3.9 / month in mainland China (WeChat Pay) or $19.9 / year elsewhere (card). New subscribers get a 7-day free trial (nothing is charged until day 7); cancel any time.
 - Documentation: https://zhiyuanv.com/sheetforge.html · Privacy Policy: https://zhiyuanv.com/software.html#sheetforge-privacy

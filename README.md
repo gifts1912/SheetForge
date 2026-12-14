@@ -1,5 +1,7 @@
 # Excel Data Cleaning & Pivot · SheetForge
 
+[![zhiyuanvision-lang/SheetForge MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/SheetForge/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/SheetForge)
+
 > **100% local tabular data wrangler, privacy-safe `<800-token` profiler, N:M join invariant audit ledger, real OpenXML `.xlsx` formula engine, and deterministic SVG BI studio — zero cloud calls, zero native addons.**
 
 ![SheetForge Demo](assets/demo-sheetforge-en.gif)
@@ -81,7 +83,9 @@ Optional environment variables:
 ## Pricing & Privacy
 
 - **100% Local**: Zero spreadsheet rows leave your machine; PII columns are masked inside `<800-token` LLM summaries.
-- **7-Day Free Trial**: Full functionality for 7 days, then one-time Pro purchase (¥49.9 / $24.9, no subscription).
+- **Try before you subscribe**: the built-in example in the Studio runs without Pro and without signing in, so you see the full profile, join audit, recipe ledger and chart first. Running it on your own tables, and every export, needs Pro.
+- **Pro subscription with a 7-day free trial**: SheetForge's tools need Pro. Pro is a subscription: ¥3.9 / month in mainland China (WeChat Pay) or $19.9 / year elsewhere (card), renewing automatically. First-time subscribers get a 7-day free trial: you sign the WeChat auto-renewal contract or enter a card, nothing is charged that day, and the first charge comes 7 days later. Cancel during the trial and you pay nothing; cancel any time later and access lasts to the end of the paid period.
+- There is no trial without an account: sign in from the Studio (`sheetforge serve --open`) to subscribe. Earlier one-time purchases remain valid forever.
 
 ## Links
 

@@ -3,7 +3,7 @@
   "name": "io.github.zhiyuanvision-lang/sheetforge",
   "title": "Excel Data Cleaning & Pivot · SheetForge",
   "description": "Excel data cleaning and pivot tables: dedupe, join with sum checks, .xlsx formulas, SVG charts.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://zhiyuanv.com/sheetforge.html",
   "icons": [
     {
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "sheetforge-mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       },
