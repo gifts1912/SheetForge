@@ -1,7 +1,7 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "maintainers": [
-    "zhiyuanvision-lang"
+    "gifts1912"
   ],
   "name": "sheetforge-mcp",
   "description": "100% local tabular data wrangler, privacy-safe <800-token statistical profiler, Invariant Audit Ledger catching N:M join fan-out & sum conservation drift, pure-TS OpenXML .xlsx formula engine, and deterministic SVG BI chart generator."

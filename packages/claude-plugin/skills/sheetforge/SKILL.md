@@ -27,4 +27,4 @@ Before committing any multi-table merge or aggregation recipe:
 
 ## Documentation & Local Studio
 
-Full documentation, interactive Data Wrangler Studio, and local OpenXML `.xlsx` guides: https://zhiyuanv.com/sheetforge.html and https://github.com/zhiyuanvision-lang/SheetForge.
+Full documentation, interactive Data Wrangler Studio, and local OpenXML `.xlsx` guides: https://zhiyuanv.com/sheetforge.html and https://github.com/gifts1912/SheetForge.

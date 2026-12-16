@@ -4,4 +4,4 @@ Local tabular data wrangler, privacy-safe `<800-token` statistical profiler, det
 
 ## Documentation & Host Integrations
 
-This directory package provides the declarative SheetForge agent skill. For full documentation, interactive Studio workflows, and IDE integrations, visit https://zhiyuanv.com/sheetforge.html and https://github.com/zhiyuanvision-lang/SheetForge.
+This directory package provides the declarative SheetForge agent skill. For full documentation, interactive Studio workflows, and IDE integrations, visit https://zhiyuanv.com/sheetforge.html and https://github.com/gifts1912/SheetForge.

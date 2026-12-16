@@ -5,7 +5,7 @@
   "homepage": "https://zhiyuanv.com/sheetforge.html",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zhiyuanvision-lang/SheetForge.git",
+    "url": "git+https://github.com/gifts1912/SheetForge.git",
     "directory": "packages/harness"
   },
   "author": "Zhiyuan Vision (北京智元视界科技有限公司)",
