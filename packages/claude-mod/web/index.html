@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SheetForge — Data Wrangler, Excel &amp; BI Studio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 顶栏 id 必须是 bar：付费墙打开时共享包只让它保持可用 -->
+  <header id="bar">
+    <div class="brand-group">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <strong id="app-name">SheetForge</strong>
+      <span id="app-version"></span>
+      <span id="dataset-badge" class="pill pill-muted">CSV / XLSX</span>
+      <span id="ledger-badge" class="pill pill-muted">-</span>
+    </div>
+    <div class="bar-actions">
+      <button id="try-example" type="button" class="btn btn-secondary" data-sf-text="tryExample"></button>
+      <button id="copy-agent-brief" type="button" class="btn btn-secondary" data-sf-text="copyBrief"></button>
+      <div id="account-slot"></div>
+    </div>
+  </header>
+
+  <main id="content" class="studio-layout">
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2 data-sf-text="workspaceHeading">Data Wrangler &amp; Pipeline Workspace</h2>
+        <div class="btn-row">
+          <button id="btn-profile" type="button" class="btn btn-primary" data-sf-text="profileBtn"></button>
+          <button id="btn-audit-join" type="button" class="btn btn-secondary" data-sf-text="auditJoinBtn"></button>
+          <button id="btn-run-recipe" type="button" class="btn btn-primary" data-sf-text="runRecipeBtn"></button>
+          <button id="btn-export-xlsx" type="button" class="btn btn-secondary" data-sf-text="exportXlsxBtn"></button>
+          <button id="btn-export-md" type="button" class="btn btn-secondary" data-sf-text="exportMdBtn"></button>
+        </div>
+      </div>
+
+      <div class="editors-grid">
+        <div class="editor-box">
+          <label for="left-input" data-sf-text="leftTableLabel"></label>
+          <textarea id="left-input" rows="8" spellcheck="false" data-sf-placeholder="leftPlaceholder"></textarea>
+          <div class="file-row">
+            <label for="left-file" data-sf-text="openLeftLabel"></label>
+            <input id="left-file" type="file" accept=".csv,.tsv,.txt,.json,.jsonl,.ndjson,.md,.markdown,.xlsx" />
+            <select id="left-sheet" data-sf-aria="sheetLabel" hidden></select>
+          </div>
+        </div>
+        <div class="editor-box">
+          <label for="right-input" data-sf-text="rightTableLabel"></label>
+          <textarea id="right-input" rows="8" spellcheck="false" data-sf-placeholder="rightPlaceholder"></textarea>
+          <div class="file-row">
+            <label for="right-file" data-sf-text="openRightLabel"></label>
+            <input id="right-file" type="file" accept=".csv,.tsv,.txt,.json,.jsonl,.ndjson,.md,.markdown,.xlsx" />
+          </div>
+        </div>
+        <div class="editor-box">
+          <label for="recipe-input" data-sf-text="recipeLabel"></label>
+          <textarea id="recipe-input" rows="8" spellcheck="false" data-sf-placeholder="recipePlaceholder"></textarea>
+        </div>
+      </div>
+
+      <div class="join-bar">
+        <label for="left-key-input" data-sf-text="leftKeyLabel"></label>
+        <input id="left-key-input" type="text" data-sf-placeholder="keyPlaceholder" />
+        <label for="right-key-input" data-sf-text="rightKeyLabel"></label>
+        <input id="right-key-input" type="text" data-sf-placeholder="keyPlaceholder" />
+        <label for="chart-type-select" data-sf-text="chartTypeLabel"></label>
+        <select id="chart-type-select">
+          <option value="pareto">Pareto</option>
+          <option value="bar">Bar</option>
+          <option value="line">Line</option>
+          <option value="scatter">Scatter</option>
+        </select>
+        <label for="chart-x-input" data-sf-text="chartXLabel"></label>
+        <input id="chart-x-input" type="text" data-sf-placeholder="xPlaceholder" />
+        <label for="chart-y-input" data-sf-text="chartYLabel"></label>
+        <input id="chart-y-input" type="text" data-sf-placeholder="yPlaceholder" />
+      </div>
+      <p id="run-status" class="muted" role="status" hidden></p>
+      <div id="demo-note"></div>
+    </section>
+
+    <section class="studio-grid">
+      <article class="panel profiler-panel">
+        <div class="panel-head">
+          <h2 data-sf-text="profilerHeading">Statistical Profiler (&lt;800 Tokens)</h2>
+          <span id="profile-tokens-badge" class="pill pill-muted" hidden></span>
+        </div>
+        <pre id="profile-summary" class="compact-pre"></pre>
+        <div id="profiler-cards" class="profiler-cards"></div>
+      </article>
+
+      <article class="panel ledger-panel">
+        <div class="panel-head">
+          <h2 data-sf-text="ledgerHeading">Invariant Audit Ledger</h2>
+          <span id="ledger-status-badge" class="pill pill-muted">-</span>
+        </div>
+        <p id="ledger-summary" class="muted"></p>
+        <div id="join-audit-box" class="audit-box muted"></div>
+        <ul id="ledger-alerts" class="mono-list"></ul>
+        <ul id="ledger-steps" class="mono-list"></ul>
+      </article>
+
+      <article class="panel grid-panel">
+        <div class="panel-head">
+          <h2 data-sf-text="gridHeading">Transformed Data Grid Preview</h2>
+          <span id="grid-shape-badge" class="muted"></span>
+        </div>
+        <div id="data-grid-wrap" class="grid-wrap">
+          <table id="data-grid" class="data-grid"></table>
+        </div>
+        <h3 data-sf-text="exportPreviewHeading">Export &amp; Formula Status</h3>
+        <pre id="export-output" class="compact-pre"></pre>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <h2 data-sf-text="chartHeading">Deterministic BI SVG Chart</h2>
+          <span id="chart-meta-badge" class="muted"></span>
+          <button id="btn-download-svg" type="button" class="btn btn-secondary" data-sf-text="downloadSvgBtn" hidden></button>
+        </div>
+        <div id="chart-container" class="chart-container"></div>
+        <h3 id="brief-heading" data-sf-text="briefHeading">Agent Brief (&lt;sheetforge_brief&gt;)</h3>
+        <textarea id="agent-brief-output" rows="6" readonly spellcheck="false" aria-labelledby="brief-heading"></textarea>
+      </article>
+    </section>
+
+    <div id="promo-slot"></div>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

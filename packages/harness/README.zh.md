@@ -4,6 +4,6 @@
 
 - 100% 本机确定性执行（纯 TypeScript + Node.js >= 24，零云端外传与零原生编译依赖）
 - Invariant Audit Ledger 自动捕获静默丢行、Join 扇出倍增与数值总和守恒漂移
-- Pro 为连续包月 ¥3.9 / 月（海外 $19.9 / 年），新用户首次订阅免费试用 7 天，可随时取消
+- 前 5 次免费，无需登录；用完后 Pro 为国内 ¥19.9 终身买断，海外 $5 终身买断（7 天无理由全额退款）
 
 官网：https://zhiyuanv.com/sheetforge.html

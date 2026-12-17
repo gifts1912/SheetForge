@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+## 0.1.4 (2026-12-17)
+
+- Update public repository and issue tracker links to `https://github.com/gifts1912`.
+
+- Free for your first 5 tables, without sign-in. Profiling, join audits, recipes and exports of the same table within two hours are one use; the built-in example never counts.
+- Buying shows the WeChat Pay code at once, also inside Claude and Antigravity. Pro unlocks on payment; linking an email comes afterwards.
+
 ## 0.1.3 (2026-12-15)
 
 - Domestic edition detection now selects Domestic (¥3.9 / month, WeChat Pay) whenever Chinese appears anywhere in the OS preferred language list (macOS `AppleLanguages`, Windows `User Profile\Languages` / `LocaleName`, Linux `LANGUAGE`), even when not the primary language, with `navigator.languages` fallback in client scripts.

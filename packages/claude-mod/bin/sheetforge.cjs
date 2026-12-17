@@ -2986,7 +2986,7 @@ var require_compile = __commonJS({
       const schOrFunc = root.refs[ref];
       if (schOrFunc)
         return schOrFunc;
-      let _sch = resolve4.call(this, root, ref);
+      let _sch = resolve5.call(this, root, ref);
       if (_sch === void 0) {
         const schema = (_a3 = root.localRefs) === null || _a3 === void 0 ? void 0 : _a3[ref];
         const { schemaId } = this.opts;
@@ -3013,7 +3013,7 @@ var require_compile = __commonJS({
     function sameSchemaEnv(s1, s2) {
       return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
     }
-    function resolve4(root, ref) {
+    function resolve5(root, ref) {
       let sch;
       while (typeof (sch = this.refs[ref]) == "string")
         ref = sch;
@@ -3877,7 +3877,7 @@ var require_fast_uri = __commonJS({
       }
       return uri;
     }
-    function resolve4(baseURI, relativeURI, options) {
+    function resolve5(baseURI, relativeURI, options) {
       const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
       const {
         parsed: baseParsed,
@@ -3913,50 +3913,50 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative4, options, skipNormalization) {
+    function resolveComponent(base, relative5, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
         base = parse3(serialize(base, options), options);
-        relative4 = parse3(serialize(relative4, options), options);
+        relative5 = parse3(serialize(relative5, options), options);
       }
       options = options || {};
-      if (!options.tolerant && relative4.scheme) {
-        target.scheme = relative4.scheme;
-        target.userinfo = relative4.userinfo;
-        target.host = relative4.host;
-        target.port = relative4.port;
-        target.path = removeDotSegments(relative4.path || "");
-        target.query = relative4.query;
+      if (!options.tolerant && relative5.scheme) {
+        target.scheme = relative5.scheme;
+        target.userinfo = relative5.userinfo;
+        target.host = relative5.host;
+        target.port = relative5.port;
+        target.path = removeDotSegments(relative5.path || "");
+        target.query = relative5.query;
       } else {
-        if (relative4.userinfo !== void 0 || relative4.host !== void 0 || relative4.port !== void 0) {
-          target.userinfo = relative4.userinfo;
-          target.host = relative4.host;
-          target.port = relative4.port;
-          target.path = removeDotSegments(relative4.path || "");
-          target.query = relative4.query;
+        if (relative5.userinfo !== void 0 || relative5.host !== void 0 || relative5.port !== void 0) {
+          target.userinfo = relative5.userinfo;
+          target.host = relative5.host;
+          target.port = relative5.port;
+          target.path = removeDotSegments(relative5.path || "");
+          target.query = relative5.query;
         } else {
-          if (!relative4.path) {
+          if (!relative5.path) {
             target.path = base.path;
-            if (relative4.query !== void 0) {
-              target.query = relative4.query;
+            if (relative5.query !== void 0) {
+              target.query = relative5.query;
             } else {
               target.query = base.query;
             }
           } else {
-            if (relative4.path[0] === "/") {
-              target.path = removeDotSegments(relative4.path);
+            if (relative5.path[0] === "/") {
+              target.path = removeDotSegments(relative5.path);
             } else {
               const baseHasAuthority = base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0;
               if (baseHasAuthority && !base.path) {
-                target.path = "/" + relative4.path;
+                target.path = "/" + relative5.path;
               } else if (!base.path) {
-                target.path = relative4.path;
+                target.path = relative5.path;
               } else {
-                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative4.path;
+                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative5.path;
               }
               target.path = base.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
             }
-            target.query = relative4.query;
+            target.query = relative5.query;
           }
           target.userinfo = base.userinfo;
           target.host = base.host;
@@ -3964,7 +3964,7 @@ var require_fast_uri = __commonJS({
         }
         target.scheme = base.scheme;
       }
-      target.fragment = relative4.fragment;
+      target.fragment = relative5.fragment;
       return target;
     }
     function equal(uriA, uriB, options) {
@@ -4268,7 +4268,7 @@ var require_fast_uri = __commonJS({
     var fastUri = {
       SCHEMES,
       normalize,
-      resolve: resolve4,
+      resolve: resolve5,
       resolveComponent,
       equal,
       serialize,
@@ -7264,8 +7264,8 @@ __export(cli_exports, {
 });
 module.exports = __toCommonJS(cli_exports);
 var import_node_child_process3 = require("node:child_process");
-var import_node_fs16 = require("node:fs");
-var import_node_path19 = require("node:path");
+var import_node_fs17 = require("node:fs");
+var import_node_path21 = require("node:path");
 var import_node_util2 = require("node:util");
 
 // ../../packages/kit-hosts/dist/types.js
@@ -8191,11 +8191,11 @@ function findServer(text3, table, name, file2) {
   let offset = 0;
   let found;
   for (const line of text3.split("\n")) {
-    const clean = line.endsWith("\r") ? line.slice(0, -1) : line;
+    const clean2 = line.endsWith("\r") ? line.slice(0, -1) : line;
     const next = offset + line.length + 1;
-    if (own2.test(clean))
+    if (own2.test(clean2))
       found = { from: found?.from ?? offset, to: next };
-    else if (found && header.test(clean))
+    else if (found && header.test(clean2))
       break;
     else if (found)
       found.to = next;
@@ -8229,13 +8229,13 @@ function definedInline(text3, table, name) {
   const target = [...keyParts(table) ?? [table], name];
   let section = [];
   for (const line of text3.split("\n")) {
-    const clean = line.trim();
-    const header = /^\[\[?\s*(.*?)\s*\]\]?\s*(?:#.*)?$/.exec(clean);
+    const clean2 = line.trim();
+    const header = /^\[\[?\s*(.*?)\s*\]\]?\s*(?:#.*)?$/.exec(clean2);
     if (header) {
       section = keyParts(header[1]) ?? [];
       continue;
     }
-    const assignment = /^((?:[A-Za-z0-9_.\s-]|"(?:[^"\\]|\\.)*"|'[^']*')+?)\s*=/.exec(clean);
+    const assignment = /^((?:[A-Za-z0-9_.\s-]|"(?:[^"\\]|\\.)*"|'[^']*')+?)\s*=/.exec(clean2);
     if (!assignment)
       continue;
     const key = keyParts(assignment[1]);
@@ -8244,7 +8244,7 @@ function definedInline(text3, table, name) {
     const full = [...section, ...key];
     const ownTable = target.every((part, i) => section[i] === part);
     if (!ownTable && full.length >= target.length && target.every((part, i) => full[i] === part))
-      return clean;
+      return clean2;
   }
   return void 0;
 }
@@ -8377,6 +8377,10 @@ function findCli(candidates, machine, accept) {
   }
   return void 0;
 }
+
+// ../../packages/kit-core/dist/host-policy.js
+var NO_PURCHASE_HOSTS = /* @__PURE__ */ new Set(["codex", "chatgpt"]);
+var purchaseAllowed = (host) => !NO_PURCHASE_HOSTS.has((host ?? "").trim().toLowerCase());
 
 // ../../packages/kit-core/dist/promo.js
 var PROMO_FLOORS = {
@@ -8767,7 +8771,6 @@ function applyPromoEvent(state, id, event, form, now, app) {
 var GENERATED_PRODUCTS = [
   { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
   { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
-  { id: "bothpage", name: "NoteButler", homeDir: ".bothpage" },
   { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
   { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
@@ -8805,7 +8808,6 @@ function installedDirs(products = YUNFAN_PRODUCTS) {
 
 // ../../packages/kit-core/dist/feedback.js
 var VSCODE_EXTENSIONS = {
-  bothpage: ["bothpage", "bothpage-vscode"],
   claimdiff: ["claimdiff", "claimdiff-vscode"],
   planvas: ["planvas", "planvas"],
   wiredag: ["wiredag", "wiredag-vscode"]
@@ -8838,7 +8840,7 @@ function trialMs(config3) {
   return config3.trialDays * DAY_MS;
 }
 function hasAccess(state, now = Date.now()) {
-  return state.pro || (state.trialUntil ?? 0) > now;
+  return state.pro || (state.trialUntil ?? 0) > now || state.freeQuota?.activeAllowed === true;
 }
 
 // ../../packages/kit-node/dist/license/locale.js
@@ -8918,7 +8920,11 @@ var ZH_LOCALE_RE = /^zh(?:[-_.]|$)/i;
 var EN_LOCALE_RE = /^en(?:[-_.]|$)/i;
 var DOMESTIC_TIME_ZONE = /^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Beijing)|PRC)$/i;
 var posixLocale = (env2) => (env2.LC_ALL || env2.LC_MESSAGES || env2.LANG || "").trim();
-var hasZh = (locales) => locales.some((l) => ZH_LOCALE_RE.test(l.trim()));
+var ZH_HANT_RE = /^zh[-_](?:hant|tw|hk|mo)(?:[-_.]|$)/i;
+var domesticRule = (kit) => {
+  const simplifiedOnly = kit.config.traditionalChineseIsOverseas === true;
+  return (locale) => ZH_LOCALE_RE.test(locale.trim()) && !(simplifiedOnly && ZH_HANT_RE.test(locale.trim()));
+};
 function parseAppleLanguageList(output2) {
   const body = /^\s*\(([\s\S]*?)\)\s*$/.exec(output2)?.[1];
   if (!body)
@@ -8939,11 +8945,11 @@ function parseWindowsLanguages(output2) {
     return [];
   return raw.split(/\\0|\0|[\s,;]+/).map((s) => s.trim()).filter(Boolean);
 }
-function hasZhPosixEnv(envMap) {
+function hasZhPosixEnv(envMap, isZh) {
   const langList = (envMap.LANGUAGE || "").split(":").map((s) => s.trim()).filter(Boolean);
-  if (hasZh(langList))
+  if (langList.some(isZh))
     return true;
-  return ZH_LOCALE_RE.test(posixLocale(envMap));
+  return isZh(posixLocale(envMap));
 }
 function systemLocaleProbe() {
   let timeZone = "";
@@ -8968,14 +8974,15 @@ function resolveOsLocale(kit, probe) {
     return "zh";
   if (EN_LOCALE_RE.test(explicit))
     return "en";
+  const isZh = domesticRule(kit);
   if (DOMESTIC_TIME_ZONE.test(probe.timeZone))
     return "zh";
   if (probe.platform === "darwin") {
     try {
       const output2 = probe.run("defaults", ["read", "-g", "AppleLanguages"]);
-      return hasZh(parseAppleLanguageList(output2)) ? "zh" : "en";
+      return parseAppleLanguageList(output2).some(isZh) ? "zh" : "en";
     } catch {
-      return hasZhPosixEnv(probe.env) ? "zh" : "en";
+      return hasZhPosixEnv(probe.env, isZh) ? "zh" : "en";
     }
   }
   if (probe.platform === "win32") {
@@ -8984,7 +8991,7 @@ function resolveOsLocale(kit, probe) {
       const langs = parseWindowsLanguages(probe.run("reg", ["query", "HKCU\\Control Panel\\International\\User Profile", "/v", "Languages"]));
       if (langs.length > 0) {
         foundAny = true;
-        if (hasZh(langs))
+        if (langs.some(isZh))
           return "zh";
       }
     } catch {
@@ -8994,16 +9001,16 @@ function resolveOsLocale(kit, probe) {
       const localeName = /LocaleName\s+REG_\w+\s+(\S+)/i.exec(output2)?.[1] ?? "";
       if (localeName) {
         foundAny = true;
-        if (ZH_LOCALE_RE.test(localeName))
+        if (isZh(localeName))
           return "zh";
       }
     } catch {
     }
     if (foundAny)
       return "en";
-    return ZH_LOCALE_RE.test(probe.intlLocale) ? "zh" : "en";
+    return isZh(probe.intlLocale) ? "zh" : "en";
   }
-  return hasZhPosixEnv(probe.env) ? "zh" : "en";
+  return hasZhPosixEnv(probe.env, isZh) ? "zh" : "en";
 }
 function detectOsLocale(kit) {
   const explicit = (process.env[env(kit, "LOCALE")] || "").trim();
@@ -9015,6 +9022,110 @@ function detectOsLocale(kit) {
 }
 function clientLocale(kit, _uiLocaleHint) {
   return detectOsLocale(kit);
+}
+
+// ../../packages/kit-node/dist/free-uses.js
+var import_node_crypto = require("node:crypto");
+var import_promises = require("node:fs/promises");
+var import_node_os2 = require("node:os");
+var import_node_path11 = require("node:path");
+var FREE_USES = 5;
+var FREE_USE_ACTIVE_MS = 2 * 60 * 6e4;
+function useKey(...parts) {
+  return (0, import_node_crypto.createHash)("sha256").update(JSON.stringify(parts.map((part) => part ?? null))).digest("hex").slice(0, 32);
+}
+function sanitize(raw, now) {
+  const value = raw && typeof raw === "object" ? raw : {};
+  const used = typeof value.used === "number" && Number.isSafeInteger(value.used) && value.used > 0 ? value.used : 0;
+  const active = (Array.isArray(value.active) ? value.active : []).filter((item) => typeof item?.key === "string" && typeof item.at === "number" && item.at <= now + 6e4 && now - item.at < FREE_USE_ACTIVE_MS);
+  return { used: Math.max(used, active.length), active };
+}
+function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now = Date.now }) {
+  const listeners = /* @__PURE__ */ new Set();
+  let memory;
+  let queue = Promise.resolve();
+  const total = () => {
+    const raw = process.env[`${envPrefix}_FREE_USES`]?.trim();
+    const value = raw ? Number(raw) : configured;
+    return Number.isInteger(value) && value >= 0 ? Math.min(value, configured) : configured;
+  };
+  const paths = () => {
+    let user = "user";
+    try {
+      user = String((0, import_node_os2.userInfo)().uid);
+    } catch {
+    }
+    const home2 = process.env[`${envPrefix}_HOME`] || (0, import_node_path11.join)((0, import_node_os2.homedir)(), homeDir);
+    return [(0, import_node_path11.join)(home2, "free-uses.json"), (0, import_node_path11.join)((0, import_node_os2.tmpdir)(), `${envPrefix.toLowerCase()}-free-uses-${user}-${useKey(home2).slice(0, 8)}.json`)];
+  };
+  async function read() {
+    let best = sanitize(memory, now());
+    for (const path of paths()) {
+      try {
+        const found = sanitize(JSON.parse(await (0, import_promises.readFile)(path, "utf8")), now());
+        if (found.used > best.used || found.used === best.used && found.active.length >= best.active.length)
+          best = found;
+      } catch {
+      }
+    }
+    return best;
+  }
+  async function write(data) {
+    memory = data;
+    for (const path of paths()) {
+      const temporary = `${path}.${(0, import_node_crypto.randomUUID)()}`;
+      try {
+        await (0, import_promises.mkdir)((0, import_node_path11.dirname)(path), { recursive: true, mode: 448 });
+        await (0, import_promises.writeFile)(temporary, JSON.stringify(data), { mode: 384 });
+        await (0, import_promises.rename)(temporary, path);
+        return;
+      } catch {
+        await (0, import_promises.rm)(temporary, { force: true }).catch(() => {
+        });
+      }
+    }
+  }
+  function serial(work) {
+    const next = queue.then(work, work);
+    queue = next.catch(() => {
+    });
+    return next;
+  }
+  return {
+    state: () => serial(async () => {
+      const { used, active } = await read();
+      const all = total();
+      const remaining = Math.max(0, all - used);
+      return { total: all, used: Math.min(used, all), remaining, activeAllowed: all > 0 && (remaining > 0 || active.length > 0) };
+    }),
+    allow: (key) => serial(async () => {
+      const all = total();
+      if (all <= 0)
+        return false;
+      const data = await read();
+      const at = now();
+      const current = key === void 0 ? data.active.reduce((a, b) => a && a.at > b.at ? a : b, void 0) : data.active.find((item) => item.key === key);
+      if (current) {
+        current.at = at;
+        await write(data);
+        return true;
+      }
+      if (data.used >= all)
+        return false;
+      if (key === void 0)
+        return true;
+      data.used += 1;
+      data.active.push({ key, at });
+      await write(data);
+      for (const listener of [...listeners])
+        listener();
+      return true;
+    }),
+    onChange(listener) {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    }
+  };
 }
 
 // ../../packages/kit-node/dist/license/api.js
@@ -9047,13 +9158,17 @@ function mergeCookies(existing, response) {
   }
   return map2.size ? [...map2.entries()].map(([k, v]) => `${k}=${v}`).join("; ") : void 0;
 }
+function editionHeaders(kit, loc) {
+  const language = loc === "en" ? kit.config.language?.() : void 0;
+  return { [kit.config.localeHeader]: loc, ...language && /^[A-Za-z-]{2,10}$/.test(language) && { "x-yunfan-language": language } };
+}
 async function createCheckoutFlow(kit, origin, existingToken, existingCookie, localeHint) {
   const loc = clientLocale(kit, localeHint);
   const response = await fetch(origin + api("/billing/v1/connections"), {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      [kit.config.localeHeader]: loc,
+      ...editionHeaders(kit, loc),
       ...existingToken && { authorization: "Bearer " + existingToken },
       ...existingCookie && { cookie: existingCookie }
     },
@@ -9077,7 +9192,7 @@ function accountLinkRequest(kit, origin, path, body, loc, existingToken) {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      [kit.config.localeHeader]: loc,
+      ...editionHeaders(kit, loc),
       ...existingToken && { authorization: "Bearer " + existingToken }
     },
     redirect: "error",
@@ -9091,7 +9206,7 @@ function checkoutPost(kit, checkoutUrl, action, origin, body, token, cookie, loc
     method: "POST",
     headers: {
       "content-type": "application/json",
-      [kit.config.localeHeader]: loc,
+      ...editionHeaders(kit, loc),
       origin,
       ...token && { authorization: "Bearer " + token },
       ...cookie && { cookie }
@@ -9101,23 +9216,26 @@ function checkoutPost(kit, checkoutUrl, action, origin, body, token, cookie, loc
     signal: AbortSignal.timeout(12e3)
   });
 }
-function phoneRequest(ctx, origin, action, phone, code, localeHint) {
+function phoneRequest(ctx, origin, action, phone, code, localeHint, options) {
   const isEmail = phone.includes("@");
   const locale = clientLocale(ctx.kit, localeHint);
   const url2 = `/billing/v1/phone-sign-in/${action}`;
+  const wxTx = options?.wechatTransactionId?.trim();
   const body = {
     product: ctx.kit.config.id,
     phone,
     ...isEmail && { email: phone, locale },
-    ...action === "send" && ctx.codeOnlyEmail && { codeOnly: true },
+    ...action === "send" && (ctx.codeOnlyEmail || options?.forceCodeOnly) && { codeOnly: true },
+    ...action === "verify" && wxTx && { wechatTransactionId: wxTx },
     code
   };
   return fetch(origin + url2, {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      [ctx.kit.config.localeHeader]: locale,
-      "accept-language": locale === "zh" ? "zh-CN,zh;q=0.9" : "en-US,en;q=0.9"
+      ...editionHeaders(ctx.kit, locale),
+      "accept-language": locale === "zh" ? "zh-CN,zh;q=0.9" : "en-US,en;q=0.9",
+      ...action === "verify" && options?.existingToken && { authorization: "Bearer " + options.existingToken }
     },
     redirect: "error",
     body: JSON.stringify(body),
@@ -9173,6 +9291,20 @@ function cancelSubscriptionRequest(origin, token) {
     signal: AbortSignal.timeout(15e3)
   });
 }
+function refundOrderRequest(origin, token) {
+  return fetch(origin + api("/billing/v1/refund"), {
+    method: "POST",
+    headers: { authorization: "Bearer " + token },
+    redirect: "error",
+    signal: AbortSignal.timeout(15e3)
+  });
+}
+function fetchProductsRequest(origin) {
+  return fetch(origin + api("/billing/v1/products"), {
+    redirect: "error",
+    signal: AbortSignal.timeout(2500)
+  });
+}
 function telemetryRequest(origin, payload) {
   return fetch(origin + api("/billing/v1/telemetry"), {
     method: "POST",
@@ -9186,14 +9318,88 @@ function telemetryRequest(origin, payload) {
 // ../../packages/kit-node/dist/license/session.js
 var OFFLINE_PRO_GRACE_MS = 7 * 24 * 60 * 6e4;
 var PRO_RECHECK_STAMP_MS = 12 * 60 * 6e4;
+var CATALOG_CACHE_TTL_MS = 10 * 6e4;
+var catalogCache = /* @__PURE__ */ new Map();
+function toLivePricing(entry2) {
+  const copyZh = entry2.pricingCopy?.zh && Object.keys(entry2.pricingCopy.zh).length > 0 ? { ...entry2.pricingCopy.zh } : void 0;
+  const copyEn = entry2.pricingCopy?.en && Object.keys(entry2.pricingCopy.en).length > 0 ? { ...entry2.pricingCopy.en } : void 0;
+  return {
+    priceFen: entry2.priceFen,
+    priceZh: entry2.priceCny,
+    ...typeof entry2.priceCents === "number" && entry2.priceCents > 0 && { priceCents: entry2.priceCents },
+    ...typeof entry2.priceUsd === "string" && entry2.priceUsd && { priceEn: entry2.priceUsd },
+    ...entry2.billingPeriod === "month" && { billingPeriod: "month" },
+    ...entry2.passPeriod === "year" && { passPeriod: "year" },
+    ...entry2.cardBillingPeriod && { cardBillingPeriod: entry2.cardBillingPeriod },
+    ...typeof entry2.trialDays === "number" && entry2.trialDays > 0 && { trialDays: entry2.trialDays },
+    ...typeof entry2.refundDays === "number" && entry2.refundDays > 0 && { refundDays: entry2.refundDays },
+    ...(copyZh || copyEn) && { copy: { ...copyZh && { zh: copyZh }, ...copyEn && { en: copyEn } } }
+  };
+}
+function shouldFetchLivePricing(origin) {
+  if (process.env.YUNFAN_TEST_LIVE_PRICING === "1")
+    return true;
+  if (origin === "https://billing.example.com")
+    return false;
+  if (process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID)
+    return false;
+  return true;
+}
+async function resolveLivePricing(origin, productId) {
+  if (!shouldFetchLivePricing(origin))
+    return void 0;
+  const now = Date.now();
+  let entry2 = catalogCache.get(origin);
+  if (entry2 && entry2.products.size > 0 && now - entry2.at < CATALOG_CACHE_TTL_MS) {
+    return entry2.products.get(productId);
+  }
+  if (!entry2) {
+    entry2 = { at: 0, products: /* @__PURE__ */ new Map() };
+    catalogCache.set(origin, entry2);
+  }
+  if (!entry2.pending) {
+    const target = entry2;
+    target.pending = (async () => {
+      try {
+        const res = await fetchProductsRequest(origin);
+        if (!res.ok)
+          return;
+        const body = await res.json();
+        if (!Array.isArray(body?.products))
+          return;
+        const next = /* @__PURE__ */ new Map();
+        for (const item of body.products) {
+          if (item && typeof item.id === "string" && typeof item.priceFen === "number" && typeof item.priceCny === "string") {
+            next.set(item.id, toLivePricing(item));
+          }
+        }
+        if (next.size > 0) {
+          target.products = next;
+          target.at = Date.now();
+        }
+      } catch {
+      } finally {
+        target.pending = void 0;
+      }
+    })();
+  }
+  await Promise.race([
+    entry2.pending,
+    new Promise((resolve5) => {
+      const timer = setTimeout(resolve5, 800);
+      timer.unref?.();
+    })
+  ]);
+  return entry2.products.get(productId);
+}
 var expectPurchase = (ctx) => void (ctx.fastPollUntil = Date.now() + 15 * 6e4);
 var sessionRecord = (ctx, fields) => JSON.stringify({ ...fields, ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn } });
 var signedOutRecord = (ctx) => ctx.lastSignIn || ctx.waiting.length ? JSON.stringify({ ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }, ...ctx.waiting.length && { waiting: ctx.waiting } }) : void 0;
 async function rememberSignIn(ctx, id) {
-  const clean = id.trim().slice(0, 254);
-  if (!clean || clean === ctx.lastSignIn)
+  const clean2 = id.trim().slice(0, 254);
+  if (!clean2 || clean2 === ctx.lastSignIn)
     return;
-  ctx.lastSignIn = clean;
+  ctx.lastSignIn = clean2;
   ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
   await writeSession(ctx, async () => {
     let record2 = {};
@@ -9232,21 +9438,36 @@ function applyEntitlement(ctx, state) {
     ctx.subscription = { expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } };
   else
     delete ctx.subscription;
+  const refundUntil = typeof state.refundEligibleUntil === "string" ? Date.parse(state.refundEligibleUntil) : NaN;
+  if (active && !ctx.subscription?.renews && Number.isFinite(refundUntil) && refundUntil > Date.now())
+    ctx.refundEligibleUntil = refundUntil;
+  else
+    delete ctx.refundEligibleUntil;
+  if (connected && state.needsEmailLink === true)
+    ctx.needsEmailLink = true;
+  else
+    delete ctx.needsEmailLink;
   update(ctx, active, connected, account);
 }
 function update(ctx, pro, connected = false, account, signInAgain = false) {
   const effectivePro = pro || Boolean(ctx.appleTx?.transactionId);
   const cleanAccount = (connected || signInAgain) && account ? account : void 0;
   const subscription = pro ? ctx.subscription : void 0;
-  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial))
+  const refundEligibleUntil = pro && !subscription?.renews ? ctx.refundEligibleUntil : void 0;
+  const needsEmailLink = connected && !signInAgain && ctx.needsEmailLink === true;
+  const pricing = ctx.pricing;
+  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
     return;
   ctx.current = {
     pro: effectivePro,
     ...ctx.current.trialUntil !== void 0 && { trialUntil: ctx.current.trialUntil },
     ...connected && { connected: true },
     ...cleanAccount && { account: cleanAccount },
+    ...needsEmailLink && { needsEmailLink: true },
     ...signInAgain && { signInAgain: true },
     ...subscription && { expiresAt: subscription.expiresAt, renews: subscription.renews, ...subscription.trial && { trial: true } },
+    ...refundEligibleUntil !== void 0 && { refundEligibleUntil },
+    ...pricing && { pricing },
     ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }
   };
   notify(ctx);
@@ -9272,7 +9493,11 @@ function schedule(ctx, delay) {
   ctx.timer.unref();
 }
 async function rememberProCheck(ctx, token, active, account) {
+  const version2 = ctx.generation;
   await writeSession(ctx, async () => {
+    if (version2 !== ctx.generation || ctx.disposed)
+      return;
+    const before = await storageStamp(ctx.storage);
     let record2;
     try {
       record2 = JSON.parse(await ctx.storage.read() || "{}");
@@ -9283,6 +9508,8 @@ async function rememberProCheck(ctx, token, active, account) {
       return;
     const at = typeof record2.proVerifiedAt === "number" ? record2.proVerifiedAt : void 0;
     if (active ? at !== void 0 && Date.now() - at < PRO_RECHECK_STAMP_MS && at <= Date.now() : at === void 0)
+      return;
+    if (version2 !== ctx.generation || ctx.disposed || await storageStamp(ctx.storage) !== before)
       return;
     const { proVerifiedAt: _at, proAccount: _account, ...rest } = record2;
     await ctx.storage.write(JSON.stringify(active ? { ...rest, proVerifiedAt: Date.now(), ...account && { proAccount: account } } : rest));
@@ -9336,8 +9563,14 @@ function refresh(ctx) {
       if (origin !== ctx.activeOrigin) {
         ctx.lastCheck = 0;
         ctx.activeOrigin = origin;
+        ctx.pricing = void 0;
         update(ctx, false);
       }
+      const livePricing = await resolveLivePricing(origin, ctx.kit.config.id);
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      if (livePricing)
+        ctx.pricing = livePricing;
       ctx.sessionStamp = await storageStamp(ctx.storage);
       const stored = await ctx.storage.read();
       if (version2 !== ctx.generation || ctx.disposed)
@@ -9359,12 +9592,8 @@ function refresh(ctx) {
       if (version2 !== ctx.generation || ctx.disposed)
         return;
       if (response.status === 401) {
-        if (offlinePro) {
-          ctx.lastCheck = Date.now();
-          return update(ctx, true, false, offlinePro.account, true);
-        }
-        token = void 0;
         if (typeof record2.pendingToken === "string") {
+          token = void 0;
           const pending = record2.pendingToken;
           return await writeSession(ctx, async () => {
             if (version2 !== ctx.generation || ctx.disposed)
@@ -9379,6 +9608,11 @@ function refresh(ctx) {
             update(ctx, false);
           });
         }
+        if (offlinePro) {
+          ctx.lastCheck = Date.now();
+          return update(ctx, true, false, offlinePro.account, true);
+        }
+        token = void 0;
         return await writeSession(ctx, async () => {
           if (version2 !== ctx.generation || ctx.disposed)
             return;
@@ -9407,7 +9641,7 @@ function refresh(ctx) {
       }
       applyEntitlement(ctx, state);
       if (state.connected === true || state.pending !== true)
-        void rememberProCheck(ctx, record2.token, serverSaysPro(ctx, state), ctx.current.account);
+        await rememberProCheck(ctx, record2.token, serverSaysPro(ctx, state), ctx.current.account);
       delay = state.active !== true && (state.pending === true || Date.now() < ctx.fastPollUntil) ? 2500 : 6e4;
     } catch {
       if (version2 === ctx.generation)
@@ -9427,48 +9661,48 @@ function refresh(ctx) {
 }
 
 // ../../packages/kit-node/dist/license/storage.js
-var import_promises = require("node:fs/promises");
-var import_node_crypto = require("node:crypto");
-var import_node_os2 = require("node:os");
-var import_node_path11 = require("node:path");
-var home = (kit) => process.env[env(kit, "HOME")] || (0, import_node_path11.join)((0, import_node_os2.homedir)(), kit.config.homeDir);
+var import_promises2 = require("node:fs/promises");
+var import_node_crypto2 = require("node:crypto");
+var import_node_os3 = require("node:os");
+var import_node_path12 = require("node:path");
+var home = (kit) => process.env[env(kit, "HOME")] || (0, import_node_path12.join)((0, import_node_os3.homedir)(), kit.config.homeDir);
 async function atomicCreateIfMissing(path, initialContent) {
   return (await createIfMissing(path, initialContent)).value;
 }
 async function createIfMissing(path, initialContent) {
   try {
-    return { value: await (0, import_promises.readFile)(path, "utf8"), created: false };
+    return { value: await (0, import_promises2.readFile)(path, "utf8"), created: false };
   } catch (error62) {
     if (error62.code !== "ENOENT")
       throw error62;
-    await (0, import_promises.mkdir)((0, import_node_path11.dirname)(path), { recursive: true, mode: 448 });
-    const temporary = path + "." + (0, import_node_crypto.randomUUID)();
+    await (0, import_promises2.mkdir)((0, import_node_path12.dirname)(path), { recursive: true, mode: 448 });
+    const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
     let created = true;
     try {
-      await (0, import_promises.writeFile)(temporary, initialContent, { mode: 384, flag: "wx" });
-      await (0, import_promises.link)(temporary, path).catch(async (err) => {
+      await (0, import_promises2.writeFile)(temporary, initialContent, { mode: 384, flag: "wx" });
+      await (0, import_promises2.link)(temporary, path).catch(async (err) => {
         if (err.code === "EEXIST") {
           created = false;
           return;
         }
         if (err.code === "EPERM" || err.code === "ENOSYS" || err.code === "EXDEV") {
-          await (0, import_promises.rename)(temporary, path);
+          await (0, import_promises2.rename)(temporary, path);
           return;
         }
         throw err;
       });
     } finally {
-      await (0, import_promises.rm)(temporary, { force: true }).catch(() => {
+      await (0, import_promises2.rm)(temporary, { force: true }).catch(() => {
       });
     }
-    return { value: await (0, import_promises.readFile)(path, "utf8"), created };
+    return { value: await (0, import_promises2.readFile)(path, "utf8"), created };
   }
 }
-var reviewUsagePath = (kit) => (0, import_node_path11.join)(home(kit), "review-prompt");
-var feedbackMarkerPath = (kit) => (0, import_node_path11.join)(home(kit), "has-feedback");
+var reviewUsagePath = (kit) => (0, import_node_path12.join)(home(kit), "review-prompt");
+var feedbackMarkerPath = (kit) => (0, import_node_path12.join)(home(kit), "has-feedback");
 async function hasFeedbackMarker(kit) {
   try {
-    await (0, import_promises.stat)(feedbackMarkerPath(kit));
+    await (0, import_promises2.stat)(feedbackMarkerPath(kit));
     return true;
   } catch {
     return false;
@@ -9477,15 +9711,15 @@ async function hasFeedbackMarker(kit) {
 async function markFeedbackSubmitted(kit) {
   try {
     const path = feedbackMarkerPath(kit);
-    await (0, import_promises.mkdir)((0, import_node_path11.dirname)(path), { recursive: true, mode: 448 });
-    await (0, import_promises.writeFile)(path, "1", { mode: 384 });
+    await (0, import_promises2.mkdir)((0, import_node_path12.dirname)(path), { recursive: true, mode: 448 });
+    await (0, import_promises2.writeFile)(path, "1", { mode: 384 });
   } catch {
   }
 }
 async function readReviewUsage(kit) {
   const count = (value) => typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : 0;
   try {
-    const raw = JSON.parse(await (0, import_promises.readFile)(reviewUsagePath(kit), "utf8"));
+    const raw = JSON.parse(await (0, import_promises2.readFile)(reviewUsagePath(kit), "utf8"));
     return { opens: count(raw.opens), edits: count(raw.edits), done: raw.done === true };
   } catch {
     return { opens: 0, edits: 0, done: false };
@@ -9493,32 +9727,32 @@ async function readReviewUsage(kit) {
 }
 async function writeReviewUsage(kit, usage) {
   const path = reviewUsagePath(kit);
-  await (0, import_promises.mkdir)((0, import_node_path11.dirname)(path), { recursive: true, mode: 448 });
-  const temporary = path + "." + (0, import_node_crypto.randomUUID)();
-  await (0, import_promises.writeFile)(temporary, JSON.stringify(usage), { mode: 384 });
-  await (0, import_promises.rename)(temporary, path);
+  await (0, import_promises2.mkdir)((0, import_node_path12.dirname)(path), { recursive: true, mode: 448 });
+  const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
+  await (0, import_promises2.writeFile)(temporary, JSON.stringify(usage), { mode: 384 });
+  await (0, import_promises2.rename)(temporary, path);
 }
 async function localInstallId(kit) {
-  const path = (0, import_node_path11.join)(home(kit), "install-id");
-  const generated = "inst_" + (0, import_node_crypto.randomUUID)().replace(/-/g, "").slice(0, 24);
+  const path = (0, import_node_path12.join)(home(kit), "install-id");
+  const generated = "inst_" + (0, import_node_crypto2.randomUUID)().replace(/-/g, "").slice(0, 24);
   const value = (await atomicCreateIfMissing(path, generated)).trim();
   return /^[A-Za-z0-9_:-]{8,64}$/.test(value) ? value : void 0;
 }
-function fileSessionStorage(kit, path = (0, import_node_path11.join)(home(kit), "billing-session")) {
+function fileSessionStorage(kit, path = (0, import_node_path12.join)(home(kit), "billing-session")) {
   return {
-    read: () => (0, import_promises.readFile)(path, "utf8").then((s) => s.trim() || void 0, () => void 0),
+    read: () => (0, import_promises2.readFile)(path, "utf8").then((s) => s.trim() || void 0, () => void 0),
     // Every write renames a new file into place, so the inode changes even when time and size do not.
-    stamp: () => (0, import_promises.stat)(path).then((s) => `${s.ino}:${s.mtimeMs}:${s.size}`, () => void 0),
+    stamp: () => (0, import_promises2.stat)(path).then((s) => `${s.ino}:${s.mtimeMs}:${s.size}`, () => void 0),
     async write(token) {
       if (!token)
-        return (0, import_promises.rm)(path, { force: true });
-      await (0, import_promises.mkdir)((0, import_node_path11.dirname)(path), { recursive: true, mode: 448 });
-      const temporary = path + "." + (0, import_node_crypto.randomUUID)();
+        return (0, import_promises2.rm)(path, { force: true });
+      await (0, import_promises2.mkdir)((0, import_node_path12.dirname)(path), { recursive: true, mode: 448 });
+      const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
       try {
-        await (0, import_promises.writeFile)(temporary, token, { mode: 384, flag: "wx" });
-        await (0, import_promises.rename)(temporary, path);
+        await (0, import_promises2.writeFile)(temporary, token, { mode: 384, flag: "wx" });
+        await (0, import_promises2.rename)(temporary, path);
       } finally {
-        await (0, import_promises.rm)(temporary, { force: true });
+        await (0, import_promises2.rm)(temporary, { force: true });
       }
     }
   };
@@ -9527,10 +9761,10 @@ var UNWRITABLE = /* @__PURE__ */ new Set(["EACCES", "EPERM", "EROFS", "ENOTDIR",
 function trialStartPlaces(kit) {
   let account = "user";
   try {
-    account = (0, import_node_os2.userInfo)().username.replace(/[^\w.-]/g, "_") || account;
+    account = (0, import_node_os3.userInfo)().username.replace(/[^\w.-]/g, "_") || account;
   } catch {
   }
-  return [(0, import_node_path11.join)(home(kit), "trial-start"), (0, import_node_path11.join)((0, import_node_os2.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-${account}`, "trial-start")];
+  return [(0, import_node_path12.join)(home(kit), "trial-start"), (0, import_node_path12.join)((0, import_node_os3.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-${account}`, "trial-start")];
 }
 async function localTrial(kit) {
   let path = "";
@@ -9551,14 +9785,14 @@ async function localTrial(kit) {
   let started = Number(value);
   if (!Number.isSafeInteger(started) || started <= 0 || started > Date.now()) {
     started = Date.now();
-    const temporary = path + "." + (0, import_node_crypto.randomUUID)();
+    const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
     try {
-      await (0, import_promises.mkdir)((0, import_node_path11.dirname)(path), { recursive: true, mode: 448 });
-      await (0, import_promises.writeFile)(temporary, String(started), { mode: 384, flag: "wx" });
-      await (0, import_promises.rename)(temporary, path);
+      await (0, import_promises2.mkdir)((0, import_node_path12.dirname)(path), { recursive: true, mode: 448 });
+      await (0, import_promises2.writeFile)(temporary, String(started), { mode: 384, flag: "wx" });
+      await (0, import_promises2.rename)(temporary, path);
     } catch {
     } finally {
-      await (0, import_promises.rm)(temporary, { force: true }).catch(() => {
+      await (0, import_promises2.rm)(temporary, { force: true }).catch(() => {
       });
     }
   }
@@ -9646,13 +9880,17 @@ async function checkWaiting(ctx) {
         return;
       if (w.email)
         ctx.lastSignIn = w.email.trim().slice(0, 254);
-      await ctx.storage.write(sessionRecord(ctx, { origin: w.origin, token: w.token }));
+      const stamped = serverSaysPro(ctx, body);
+      const stampedAccount = typeof body.account === "string" ? body.account.trim().slice(0, 64) : "";
+      await ctx.storage.write(sessionRecord(ctx, {
+        origin: w.origin,
+        token: w.token,
+        ...stamped && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
+      }));
       clearWaiting(ctx);
       ++ctx.generation;
       ctx.activeOrigin = w.origin;
       applyEntitlement(ctx, body);
-      if (serverSaysPro(ctx, body))
-        void rememberProCheck(ctx, w.token, true, ctx.current.account);
       schedule(ctx, body.active === true ? 6e4 : 2500);
     });
     return;
@@ -9804,16 +10042,20 @@ function countForReview(ctx, event, count) {
 
 // ../../packages/kit-node/dist/license/account.js
 function maskPhone(phone) {
-  const clean = phone.trim();
-  const at = clean.indexOf("@");
-  if (at > 0 && at < clean.length - 1) {
-    const local = [...clean.slice(0, at)];
-    const domain2 = clean.slice(at + 1);
+  const clean2 = phone.trim();
+  const at = clean2.indexOf("@");
+  if (at > 0 && at < clean2.length - 1) {
+    const local = [...clean2.slice(0, at)];
+    const domain2 = clean2.slice(at + 1);
     return `${local.length <= 1 ? "***" : local[0] + "***"}@${domain2}`.slice(0, 64);
   }
-  return /^1\d{10}$/.test(clean) ? `${clean.slice(0, 3)}****${clean.slice(7)}` : clean.slice(0, 32);
+  return /^1\d{10}$/.test(clean2) ? `${clean2.slice(0, 3)}****${clean2.slice(7)}` : clean2.slice(0, 32);
 }
-function phoneFailure(status) {
+function phoneFailure(status, hasWechatTx = false) {
+  if (hasWechatTx && status === 404)
+    return { ok: false, reason: "orderNotFound" };
+  if (status === 409)
+    return { ok: false, reason: "orderAlreadyLinked" };
   if (status === 400 || status === 401)
     return { ok: false, reason: "invalid" };
   return { ok: false, reason: status === 429 ? "rateLimited" : "unavailable" };
@@ -9825,9 +10067,10 @@ async function sendPhoneCode(ctx, phone, localeHint) {
   expectPurchase(ctx);
   const isEmail = phone.includes("@");
   const locale = clientLocale(ctx.kit, localeHint);
+  const postPayBind = ctx.current.pro === true && ctx.current.needsEmailLink === true;
   try {
     const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-    if (!ctx.loginOnly) {
+    if (!ctx.loginOnly && !postPayBind) {
       try {
         const newFlow = () => ctx.flowCreation ??= createCheckoutFlow(ctx.kit, origin, void 0, void 0, locale).then((flow2) => ({ ...flow2, at: Date.now() })).finally(() => {
           ctx.flowCreation = void 0;
@@ -9854,11 +10097,11 @@ async function sendPhoneCode(ctx, phone, localeHint) {
         ctx.pendingCheckout = void 0;
       }
     }
-    const response = await phoneRequest(ctx, origin, "send", phone, void 0, locale);
+    const response = await phoneRequest(ctx, origin, "send", phone, void 0, locale, { forceCodeOnly: postPayBind });
     if (response.status === 204) {
       await rememberSignIn(ctx, phone);
       const pendingToken = ctx.kit.config.pendingTokenHeaders.map((name) => response.headers.get(name)?.trim()).find(Boolean);
-      if (pendingToken && /^[A-Za-z0-9_-]{43}$/.test(pendingToken))
+      if (!postPayBind && pendingToken && /^[A-Za-z0-9_-]{43}$/.test(pendingToken))
         await waitFor(ctx, origin, pendingToken, phone);
       return { ok: true, value: void 0 };
     }
@@ -9867,30 +10110,43 @@ async function sendPhoneCode(ctx, phone, localeHint) {
     return phoneFailure();
   }
 }
-async function signInByPhone(ctx, phone, code, localeHint) {
+async function signInByPhone(ctx, phone, code, localeHint, wechatTransactionId) {
   if (typeof phone !== "string" || !phone.trim() || phone.length > 254 || typeof code !== "string" || !/^\d{6}$/.test(code))
     return phoneFailure(400);
   await hydrateSession(ctx);
   const isEmail = phone.includes("@");
   const locale = clientLocale(ctx.kit, localeHint);
+  const cleanWxTx = typeof wechatTransactionId === "string" && wechatTransactionId.trim() ? wechatTransactionId.trim() : void 0;
+  const hasWxTx = Boolean(cleanWxTx);
   const version2 = ctx.generation;
   ctx.cachedOrder = void 0;
   try {
     const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+    let existingToken;
+    try {
+      const stored = await ctx.storage.read();
+      if (stored) {
+        const record2 = JSON.parse(stored);
+        if (record2.origin === origin && typeof record2.token === "string")
+          existingToken = record2.token;
+      }
+    } catch {
+    }
+    const postPayBind = ctx.current.pro === true && ctx.current.needsEmailLink === true;
     let token;
     let checkoutUrl;
     let cookie;
     const flow = ctx.pendingCheckout;
-    if (!ctx.loginOnly && flow && flow.origin === origin) {
+    if (!ctx.loginOnly && !postPayBind && flow && flow.origin === origin) {
       const verifyAction = isEmail ? "email/verify" : "login";
-      const verifyBody = isEmail ? { email: phone, code } : { phone, code };
+      const verifyBody = isEmail ? { email: phone, code, ...cleanWxTx && { wechatTransactionId: cleanWxTx } } : { phone, code, ...cleanWxTx && { wechatTransactionId: cleanWxTx } };
       const loginRes = await checkoutPost(ctx.kit, flow.url, verifyAction, origin, verifyBody, flow.token, flow.cookie, locale);
       if (!loginRes.ok) {
-        if (loginRes.status === 401 || loginRes.status === 403 || loginRes.status === 404 || loginRes.status === 410) {
+        if (loginRes.status === 401 || loginRes.status === 403 || loginRes.status === 404 && !hasWxTx || loginRes.status === 410) {
           if (ctx.pendingCheckout === flow)
             ctx.pendingCheckout = void 0;
         }
-        return phoneFailure(loginRes.status);
+        return phoneFailure(loginRes.status, hasWxTx);
       }
       cookie = mergeCookies(flow.cookie, loginRes);
       token = flow.token;
@@ -9923,9 +10179,12 @@ async function signInByPhone(ctx, phone, code, localeHint) {
         }
       }
     } else {
-      const response = await phoneRequest(ctx, origin, "verify", phone, code, locale);
+      const response = await phoneRequest(ctx, origin, "verify", phone, code, locale, {
+        ...postPayBind && existingToken && { existingToken },
+        ...cleanWxTx && { wechatTransactionId: cleanWxTx }
+      });
       if (response.status !== 201)
-        return phoneFailure(response.status);
+        return phoneFailure(response.status, hasWxTx);
       cookie = mergeCookies(void 0, response);
       const body = await response.json();
       token = body.token;
@@ -9979,15 +10238,21 @@ async function signInByPhone(ctx, phone, code, localeHint) {
         return phoneFailure();
       ctx.pendingAppleBind = void 0;
       clearWaiting(ctx);
-      const clean = phone.trim().slice(0, 254);
-      if (clean)
-        ctx.lastSignIn = clean;
-      await ctx.storage.write(sessionRecord(ctx, { origin, token, ...checkoutUrl && { checkoutUrl }, ...cookie && { cookie } }));
+      const clean2 = phone.trim().slice(0, 254);
+      if (clean2)
+        ctx.lastSignIn = clean2;
+      const stamped = state.active === true && state.connected === true;
+      const stampedAccount = typeof state.account === "string" ? state.account.trim().slice(0, 64) : "";
+      await ctx.storage.write(sessionRecord(ctx, {
+        origin,
+        token,
+        ...checkoutUrl && { checkoutUrl },
+        ...cookie && { cookie },
+        ...stamped && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
+      }));
       ++ctx.generation;
       ctx.activeOrigin = origin;
       applyEntitlement(ctx, state);
-      if (state.active === true && ctx.current.connected)
-        void rememberProCheck(ctx, token, true, ctx.current.account);
       if (ctx.cachedOrder?.result.status === "active")
         ctx.cachedOrder.result.state = ctx.current;
       schedule(ctx, ctx.cachedOrder?.result.status === "qr" || ctx.cachedOrder?.result.status === "redirect" ? 2500 : 6e4);
@@ -10016,7 +10281,7 @@ async function syncApplePurchase(ctx, tx) {
     }
     if (signedInToken) {
       if (await bindApplePurchaseToToken(ctx, origin, signedInToken, tx)) {
-        void rememberProCheck(ctx, signedInToken, true, ctx.current.account);
+        await rememberProCheck(ctx, signedInToken, true, ctx.current.account);
       }
     } else if (ctx.pendingAppleBind && ctx.pendingAppleBind.origin === origin && ctx.pendingAppleBind.expiresAt > Date.now()) {
       const pending = ctx.pendingAppleBind;
@@ -10028,12 +10293,15 @@ async function syncApplePurchase(ctx, tx) {
         clearWaiting(ctx);
         if (pending.phone)
           ctx.lastSignIn = pending.phone;
-        await ctx.storage.write(sessionRecord(ctx, { origin, token: pending.token }));
+        const stampedAccount = pending.account ? pending.account.trim().slice(0, 64) : "";
+        await ctx.storage.write(sessionRecord(ctx, {
+          origin,
+          token: pending.token,
+          ...bound && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
+        }));
         ++ctx.generation;
         ctx.activeOrigin = origin;
         update(ctx, true, true, pending.account);
-        if (bound)
-          void rememberProCheck(ctx, pending.token, true, ctx.current.account);
         schedule(ctx, 6e4);
       });
     }
@@ -10095,6 +10363,46 @@ async function cancelSubscription(ctx) {
     ctx.subscription = { expiresAt, renews: false, ...ctx.subscription?.trial && { trial: true } };
     update(ctx, ctx.current.pro, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
     return { ok: true, value: ctx.current };
+  } catch {
+    return { ok: false, reason: "unavailable" };
+  }
+}
+async function refundOrder(ctx) {
+  await hydrateSession(ctx);
+  let origin;
+  let token;
+  try {
+    ({ origin, token } = JSON.parse(await ctx.storage.read() ?? "{}"));
+  } catch {
+  }
+  if (typeof token !== "string" || origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
+    return { ok: false, reason: "signedOut" };
+  try {
+    const res = await refundOrderRequest(origin, token);
+    if (res.status === 401)
+      return { ok: false, reason: "signedOut" };
+    if (res.status === 404)
+      return { ok: false, reason: "none" };
+    if (res.status === 409)
+      return { ok: false, reason: "alreadyUsed" };
+    if (res.status === 410)
+      return { ok: false, reason: "expired" };
+    if (!res.ok)
+      return { ok: false, reason: "unavailable" };
+    const answer = await res.json().catch(() => null);
+    const amountFen = typeof answer?.amountFen === "number" ? answer.amountFen : void 0;
+    if (answer?.status === "processing") {
+      expectPurchase(ctx);
+      schedule(ctx, 3e3);
+      return { ok: true, status: "processing", state: ctx.current, ...amountFen !== void 0 && { amountFen } };
+    }
+    if (answer?.status !== "refunded")
+      return { ok: false, reason: "unavailable" };
+    delete ctx.refundEligibleUntil;
+    delete ctx.subscription;
+    await rememberProCheck(ctx, token, false);
+    update(ctx, false, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
+    return { ok: true, status: "refunded", state: ctx.current, ...amountFen !== void 0 && { amountFen } };
   } catch {
     return { ok: false, reason: "unavailable" };
   }
@@ -10218,7 +10526,7 @@ async function orderPro(ctx, localeHint) {
       if (ent && ent.active === true) {
         applyEntitlement(ctx, ent);
         if (serverSaysPro(ctx, ent))
-          void rememberProCheck(ctx, record2.token, true, ctx.current.account);
+          await rememberProCheck(ctx, record2.token, true, ctx.current.account);
         schedule(ctx, 6e4);
         return { status: "active", state: ctx.current };
       }
@@ -10249,7 +10557,7 @@ async function orderPro(ctx, localeHint) {
         const ent = await rights.json();
         applyEntitlement(ctx, ent);
         if (serverSaysPro(ctx, ent))
-          void rememberProCheck(ctx, token, true, ctx.current.account);
+          await rememberProCheck(ctx, token, true, ctx.current.account);
       } else
         update(ctx, true, true, ctx.current.account);
       schedule(ctx, 6e4);
@@ -10357,13 +10665,13 @@ function bindMcpClient(server) {
 }
 
 // ../../packages/kit-node/dist/license/telemetry.js
-var import_node_os4 = require("node:os");
+var import_node_os5 = require("node:os");
 
 // ../../packages/kit-node/dist/promo.js
-var import_node_crypto2 = require("node:crypto");
+var import_node_crypto3 = require("node:crypto");
 var import_node_fs10 = require("node:fs");
-var import_node_os3 = require("node:os");
-var import_node_path12 = require("node:path");
+var import_node_os4 = require("node:os");
+var import_node_path13 = require("node:path");
 var INSTALLED_DIRS = installedDirs();
 var FETCH_TIMEOUT_MS = 2500;
 var MAX_STALE_MS = 7 * DAY_MS;
@@ -10379,8 +10687,8 @@ var withoutPicture = (item) => {
   const { image: _image, imageRatio: _ratio, ...plain } = item;
   return plain;
 };
-var pause = (ms) => new Promise((resolve4) => {
-  const timer = setTimeout(() => resolve4(void 0), ms);
+var pause = (ms) => new Promise((resolve5) => {
+  const timer = setTimeout(() => resolve5(void 0), ms);
   timer.unref?.();
 });
 var osName = () => process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "";
@@ -10390,11 +10698,11 @@ function doNotTrack() {
 }
 function createPromoKit(config3) {
   const env2 = (name) => process.env[`${config3.envPrefix}_${name}`];
-  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path12.join)(env2("HOME"), "yunfan") : (0, import_node_path12.join)((0, import_node_os3.homedir)(), ".yunfan"));
-  const stateFile = () => (0, import_node_path12.join)(dir(), "promo-state.json");
-  const installFile = () => (0, import_node_path12.join)(dir(), `promo-install-${config3.app}`);
-  const queueFile = () => (0, import_node_path12.join)(dir(), `promo-events-${config3.app}.json`);
-  const manifestFile = (key) => (0, import_node_path12.join)(dir(), `promo-manifest-${config3.app}-${key}.json`);
+  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path13.join)(env2("HOME"), "yunfan") : (0, import_node_path13.join)((0, import_node_os4.homedir)(), ".yunfan"));
+  const stateFile = () => (0, import_node_path13.join)(dir(), "promo-state.json");
+  const installFile = () => (0, import_node_path13.join)(dir(), `promo-install-${config3.app}`);
+  const queueFile = () => (0, import_node_path13.join)(dir(), `promo-events-${config3.app}.json`);
+  const manifestFile = (key) => (0, import_node_path13.join)(dir(), `promo-manifest-${config3.app}-${key}.json`);
   const installedDirs2 = { ...INSTALLED_DIRS, ...config3.installedDirs };
   let shownThisSession = 0;
   const picked = /* @__PURE__ */ new Map();
@@ -10432,7 +10740,7 @@ function createPromoKit(config3) {
   };
   const isInstalled = (app) => {
     const folder = installedDirs2[app];
-    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs10.existsSync)((0, import_node_path12.join)((0, import_node_os3.homedir)(), folder));
+    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs10.existsSync)((0, import_node_path13.join)((0, import_node_os4.homedir)(), folder));
   };
   const install2 = () => {
     if (installId)
@@ -10443,7 +10751,7 @@ function createPromoKit(config3) {
         return installId = saved;
     } catch {
     }
-    const created = `inst_${(0, import_node_crypto2.randomUUID)().replace(/-/g, "").slice(0, 24)}`;
+    const created = `inst_${(0, import_node_crypto3.randomUUID)().replace(/-/g, "").slice(0, 24)}`;
     try {
       (0, import_node_fs10.mkdirSync)(dir(), { recursive: true });
       (0, import_node_fs10.writeFileSync)(installFile(), created, { mode: 384 });
@@ -10451,7 +10759,7 @@ function createPromoKit(config3) {
     }
     return installId = created;
   };
-  const imageFile = (url2) => (0, import_node_path12.join)(dir(), `promo-image-${(0, import_node_crypto2.createHash)("sha256").update(url2).digest("hex").slice(0, 16)}.json`);
+  const imageFile = (url2) => (0, import_node_path13.join)(dir(), `promo-image-${(0, import_node_crypto3.createHash)("sha256").update(url2).digest("hex").slice(0, 16)}.json`);
   const downloads = /* @__PURE__ */ new Map();
   async function download(url2) {
     try {
@@ -10501,7 +10809,7 @@ function createPromoKit(config3) {
   }
   async function manifest(request, origin_) {
     const params = query(request);
-    const key = (0, import_node_crypto2.createHash)("sha256").update(params.toString()).digest("hex").slice(0, 16);
+    const key = (0, import_node_crypto3.createHash)("sha256").update(params.toString()).digest("hex").slice(0, 16);
     const file2 = manifestFile(key);
     const cached2 = readJson2(file2);
     const valid = cached2 && typeof cached2.at === "number" && cached2.manifest && parsePromoManifest({ ...cached2.manifest, schema: 2, campaigns: cached2.manifest.items, policy: cached2.manifest.rules });
@@ -10727,11 +11035,11 @@ async function sendPendingTelemetry(ctx) {
       return;
     }
     const norm = (p) => {
-      const clean = p.replace(/\\/g, "/");
-      return process.platform === "win32" ? clean.toLowerCase() : clean;
+      const clean2 = p.replace(/\\/g, "/");
+      return process.platform === "win32" ? clean2.toLowerCase() : clean2;
     };
-    const sysTmp = norm((0, import_node_os4.tmpdir)()).replace(/\/+$/, "");
-    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os4.homedir)()].filter(Boolean).map(norm);
+    const sysTmp = norm((0, import_node_os5.tmpdir)()).replace(/\/+$/, "");
+    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os5.homedir)()].filter(Boolean).map(norm);
     for (const h of homesToCheck) {
       if (h === sysTmp || h.startsWith(sysTmp + "/") || h.startsWith("/tmp/") || h.startsWith("/private/tmp/") || h.includes("/var/folders/") || h.includes("/appdata/local/temp/") || ctx.kit.config.testHomeMarkers.some((marker) => h.includes(marker))) {
         return;
@@ -10749,6 +11057,11 @@ async function sendPendingTelemetry(ctx) {
   const tier = usageTier(ctx);
   const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
   const hostName = refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
+  let language;
+  try {
+    language = ctx.kit.config.language?.();
+  } catch {
+  }
   await telemetryRequest(origin, {
     product: ctx.kit.config.id,
     installId: id,
@@ -10756,6 +11069,7 @@ async function sendPendingTelemetry(ctx) {
     os,
     version: ctx.kit.config.version,
     locale: clientLocale(ctx.kit),
+    ...language && /^[A-Za-z-]{2,10}$/.test(language) && { language },
     tier,
     events
   }).catch(() => {
@@ -10993,12 +11307,13 @@ function createLicenseKit(config3) {
       connect: (mode, localeHint) => connect2(ctx, mode, localeHint),
       orderPro: (localeHint) => orderPro(ctx, localeHint),
       sendPhoneCode: (phone, localeHint) => sendPhoneCode(ctx, phone, localeHint),
-      signInByPhone: (phone, code, localeHint) => signInByPhone(ctx, phone, code, localeHint),
+      signInByPhone: (phone, code, localeHint, wechatTransactionId) => signInByPhone(ctx, phone, code, localeHint, wechatTransactionId),
       ...appleIap && {
         syncApplePurchase: (tx) => syncApplePurchase(ctx, tx),
         revokeApplePurchase: (tx) => revokeApplePurchase(ctx, tx)
       },
       cancelSubscription: () => cancelSubscription(ctx),
+      refundOrder: () => refundOrder(ctx),
       deactivate: () => deactivate(ctx),
       trialStartedNow: () => ctx.trialStartedNow === true,
       onChange(listener) {
@@ -11027,7 +11342,8 @@ function createLicenseKit(config3) {
     licenseService,
     fileSessionStorage: (path) => fileSessionStorage(kit, path),
     resolveOsLocale: (probe) => resolveOsLocale(kit, probe),
-    detectOsLocale: () => detectOsLocale(kit)
+    detectOsLocale: () => detectOsLocale(kit),
+    freeUses: (total) => createFreeUses({ envPrefix: config3.envPrefix, homeDir: config3.homeDir, ...total !== void 0 && { total } })
   };
 }
 
@@ -11043,7 +11359,7 @@ var FEEDBACK_ITEM_REPLY = /^feedback\/(fb_[0-9a-f]{24,32})\/messages$/;
 var FEEDBACK_CATEGORIES = /* @__PURE__ */ new Set(["bug", "feature", "billing", "ux", "other"]);
 var PROMO_EVENTS = /* @__PURE__ */ new Set(["shown", "clicked", "dismissed", "dismissed_app", "opted_out"]);
 var GET_PATHS = /* @__PURE__ */ new Set(["state", "events", "feedback", "feedback-thread"]);
-var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "subscription-cancel", "track", "feedback", "feedback-reply", "review-open"]);
+var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "subscription-cancel", "refund-order", "track", "feedback", "feedback-reply", "review-open"]);
 var PROMO_PATHS = /* @__PURE__ */ new Set(["promo", "promo-event", "promo-off"]);
 var Refusal = class extends Error {
   status;
@@ -11054,17 +11370,52 @@ var Refusal = class extends Error {
     this.body = body;
   }
 };
+function copyLivePricing(raw) {
+  if (!raw || typeof raw.priceFen !== "number" || typeof raw.priceZh !== "string")
+    return void 0;
+  const copyMap = (src) => {
+    if (!src || typeof src !== "object")
+      return void 0;
+    const out = {};
+    for (const [k, v] of Object.entries(src)) {
+      if (typeof v === "string")
+        out[k] = v;
+    }
+    return Object.keys(out).length ? out : void 0;
+  };
+  const zh = copyMap(raw.copy?.zh);
+  const en = copyMap(raw.copy?.en);
+  return {
+    priceFen: raw.priceFen,
+    priceZh: raw.priceZh,
+    ...typeof raw.priceCents === "number" && { priceCents: raw.priceCents },
+    ...typeof raw.priceEn === "string" && { priceEn: raw.priceEn },
+    ...raw.billingPeriod === "month" && { billingPeriod: "month" },
+    ...raw.passPeriod === "year" && { passPeriod: "year" },
+    ...raw.cardBillingPeriod && { cardBillingPeriod: raw.cardBillingPeriod },
+    ...typeof raw.trialDays === "number" && { trialDays: raw.trialDays },
+    ...typeof raw.refundDays === "number" && { refundDays: raw.refundDays },
+    ...(zh || en) && { copy: { ...zh && { zh }, ...en && { en } } }
+  };
+}
 function stateFields(state) {
   const opens = typeof state.usage?.opens === "number" && Number.isSafeInteger(state.usage.opens) && state.usage.opens > 0 ? state.usage.opens : 0;
   const edits = typeof state.usage?.edits === "number" && Number.isSafeInteger(state.usage.edits) && state.usage.edits > 0 ? state.usage.edits : 0;
+  const pricing = copyLivePricing(state.pricing);
+  const fq = state.freeQuota;
+  const freeQuota = fq && typeof fq.total === "number" && fq.total > 0 && typeof fq.used === "number" && typeof fq.remaining === "number" ? { total: fq.total, used: fq.used, remaining: fq.remaining, activeAllowed: fq.activeAllowed === true } : void 0;
   return {
     pro: state.pro === true,
     ...typeof state.trialUntil === "number" && { trialUntil: state.trialUntil },
     ...typeof state.connected === "boolean" && { connected: state.connected },
     ...typeof state.account === "string" && { account: state.account },
+    ...state.needsEmailLink === true && { needsEmailLink: true },
+    ...freeQuota && { freeQuota },
     ...typeof state.lastSignIn === "string" && { lastSignIn: state.lastSignIn },
     ...state.signInAgain === true && { signInAgain: true },
     ...typeof state.expiresAt === "number" && Number.isFinite(state.expiresAt) && { expiresAt: state.expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } },
+    ...typeof state.refundEligibleUntil === "number" && Number.isFinite(state.refundEligibleUntil) && { refundEligibleUntil: state.refundEligibleUntil },
+    ...pricing && { pricing },
     ...state.reviewPrompt === true && { reviewPrompt: true },
     ...(opens > 0 || edits > 0) && { usage: { opens, edits } }
   };
@@ -11094,7 +11445,7 @@ function send(res, status, body, extra = {}) {
   res.end(JSON.stringify(body));
 }
 function readBody(req, limit) {
-  return new Promise((resolve4, reject) => {
+  return new Promise((resolve5, reject) => {
     const tooLarge = () => {
       req.resume();
       reject(new Refusal(413, "The request is too large."));
@@ -11123,7 +11474,7 @@ function readBody(req, limit) {
         const parsed = raw.trim() ? JSON.parse(raw) : {};
         if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
           throw new Error("not an object");
-        resolve4(parsed);
+        resolve5(parsed);
       } catch {
         reject(new Refusal(400, "The request body must be a JSON object."));
       }
@@ -11138,7 +11489,10 @@ function createAccountRoutes(options) {
   const maxBody = options.maxBodyBytes ?? DEFAULT_MAX_BODY;
   const promo = options.promo;
   const streams = /* @__PURE__ */ new Map();
-  const present = async (state, binding, request) => stateFields(options.present ? await options.present(state, binding, request) : state);
+  const present = async (state, binding, request) => {
+    const shown = options.present ? await options.present(state, binding, request) : state;
+    return stateFields(options.freeUses && !hasAccess(shown) ? { ...shown, freeQuota: await options.freeUses.state() } : shown);
+  };
   function hostAllowed(req) {
     const host = (req.headers.host ?? "").toLowerCase();
     return LOOPBACK_HOST.test(host) || host !== "" && options.allowHost?.(host) === true ? host : void 0;
@@ -11160,7 +11514,7 @@ function createAccountRoutes(options) {
       return;
     res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store", connection: "keep-alive" });
     res.write(": connected\n\n");
-    const stop = binding.service?.onChange((state) => {
+    const push = (state) => {
       void present(state, binding, request).then((shown) => {
         if (streams.has(res))
           res.write(`event: license
@@ -11169,8 +11523,14 @@ data: ${JSON.stringify(shown)}
 `);
       }).catch(() => {
       });
-    }) ?? (() => {
-    });
+    };
+    const stopLicense = binding.service?.onChange(push);
+    const stopUses = options.freeUses?.onChange(() => void binding.service?.state().then(push, () => {
+    }));
+    const stop = () => {
+      stopLicense?.();
+      stopUses?.();
+    };
     streams.set(res, stop);
     const cleanup = () => {
       if (!streams.delete(res))
@@ -11232,7 +11592,8 @@ data: ${JSON.stringify(shown)}
         const license = service(binding);
         if (typeof license.signInByPhone !== "function")
           throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
-        const result = await license.signInByPhone(text2(body.phone), text2(body.code), ...locale);
+        const wxTx = typeof body.wechatTransactionId === "string" && body.wechatTransactionId.trim() ? body.wechatTransactionId.trim() : void 0;
+        const result = wxTx ? await license.signInByPhone(text2(body.phone), text2(body.code), locale[0], wxTx) : await license.signInByPhone(text2(body.phone), text2(body.code), ...locale);
         const answer = result.ok ? { ok: true, value: await present(result.value, binding, request) } : { ok: false, reason: result.reason };
         return { result: answer };
       }
@@ -11242,6 +11603,13 @@ data: ${JSON.stringify(shown)}
           throw new Refusal(501, "not supported", { error: "not supported" });
         const result = await license.cancelSubscription();
         return { result: result.ok ? { ok: true, value: await present(result.value, binding, request) } : result };
+      }
+      case "refund-order": {
+        const license = service(binding);
+        if (typeof license.refundOrder !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported" });
+        const result = await license.refundOrder();
+        return { result: result.ok ? { ...result, state: await present(result.state, binding, request) } : result };
       }
       case "signout": {
         const license = service(binding);
@@ -11414,11 +11782,11 @@ data: ${JSON.stringify(shown)}
 
 // ../../packages/kit-node/dist/usage.js
 var import_node_fs11 = require("node:fs");
-var import_node_os5 = require("node:os");
-var import_node_path13 = require("node:path");
+var import_node_os6 = require("node:os");
+var import_node_path14 = require("node:path");
 
 // ../../packages/kit-node/dist/demo.js
-var import_node_crypto3 = require("node:crypto");
+var import_node_crypto4 = require("node:crypto");
 function canonical(value) {
   if (typeof value === "string")
     return value.replace(/\r\n?/g, "\n");
@@ -11440,7 +11808,7 @@ function canonicalDemoJson(value) {
 }
 function builtInDemos(demos, options = {}) {
   const normalize = options.normalize ?? ((input2) => input2);
-  const digestOf = (input2) => (0, import_node_crypto3.createHash)("sha256").update(canonicalDemoJson(normalize(input2)), "utf8").digest();
+  const digestOf = (input2) => (0, import_node_crypto4.createHash)("sha256").update(canonicalDemoJson(normalize(input2)), "utf8").digest();
   const held = /* @__PURE__ */ new Map();
   for (const [id, input2] of Object.entries(demos)) {
     held.set(id, { json: JSON.stringify(input2), digest: digestOf(input2) });
@@ -11462,7 +11830,7 @@ function builtInDemos(demos, options = {}) {
         return void 0;
       }
       for (const [id, demo] of held) {
-        if ((0, import_node_crypto3.timingSafeEqual)(digest, demo.digest))
+        if ((0, import_node_crypto4.timingSafeEqual)(digest, demo.digest))
           return id;
       }
       return void 0;
@@ -11470,8 +11838,99 @@ function builtInDemos(demos, options = {}) {
   };
 }
 
+// ../../packages/kit-node/dist/use-scope.js
+var import_node_fs12 = require("node:fs");
+var import_node_os7 = require("node:os");
+var import_node_path15 = require("node:path");
+var SAME_SHARE = 0.6;
+var MIN_WORDS = 4;
+var MAX_KNOWN = 50;
+var MAX_TEXTS = 40;
+var MAX_CHARS = 2e5;
+var clean = (text3) => text3.replace(/\r\n/g, "\n").trim();
+var textId = (text3) => `text:${useKey(text3)}`;
+var wordsOf = (text3) => new Set(text3.slice(0, MAX_CHARS).toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? []);
+function realPath(path) {
+  const full = (0, import_node_path15.resolve)(path);
+  try {
+    return (0, import_node_fs12.realpathSync)(full);
+  } catch {
+    return full;
+  }
+}
+function similar(a, b) {
+  const [small, large] = a.size < b.size ? [a, b] : [b, a];
+  if (small.size < MIN_WORDS || small.size < large.size * SAME_SHARE)
+    return false;
+  let shared = 0;
+  for (const word of small)
+    if (large.has(word))
+      shared++;
+  return shared / (small.size + large.size - shared) >= SAME_SHARE;
+}
+var inside = (dir, path) => {
+  const rest = (0, import_node_path15.relative)(dir, path);
+  return !/^\.\.(?:[\\/]|$)/.test(rest) && !(0, import_node_path15.isAbsolute)(rest);
+};
+function projectDir(workspace) {
+  if (!workspace?.trim())
+    return void 0;
+  const dir = realPath(workspace.trim());
+  return dir === (0, import_node_path15.dirname)(dir) || inside(dir, realPath((0, import_node_os7.homedir)())) ? void 0 : dir;
+}
+function createUseScope(builtIn) {
+  const examples = new Set(builtIn.map((text3) => textId(clean(text3))));
+  const known = [];
+  function find({ paths = [], texts = [], workspace }) {
+    const given = texts.map((text3) => clean(text3 ?? "")).filter(Boolean);
+    const own2 = given.filter((text3) => !examples.has(textId(text3)));
+    const files = paths.filter((path) => Boolean(path?.trim())).map((path) => realPath(path.trim()));
+    if (!own2.length && !files.length)
+      return void 0;
+    const project = projectDir(workspace);
+    const ids = [];
+    if (project && files.every((path) => inside(project, path)))
+      ids.push(`path:${project}`);
+    ids.push(...files.map((path) => `path:${path}`));
+    const telling = own2.filter((text3) => wordsOf(text3).size >= MIN_WORDS);
+    const matched = telling.length ? telling : own2;
+    ids.push(...matched.map(textId));
+    const words2 = matched.slice(0, MAX_TEXTS).map(wordsOf);
+    let item = known.find((one) => ids.some((id) => one.ids.has(id)));
+    if (!item && !files.length && !project)
+      item = known.find((one) => one.words.some((seen) => words2.some((now) => similar(seen, now))));
+    if (!item) {
+      item = { key: useKey(ids[0]), ids: /* @__PURE__ */ new Set(), words: [] };
+      known.push(item);
+      if (known.length > MAX_KNOWN)
+        known.shift();
+    }
+    for (const id of ids)
+      item.ids.add(id);
+    item.words = [...item.words, ...words2].slice(-MAX_TEXTS);
+    return item;
+  }
+  return {
+    key: (content) => find(content)?.key,
+    derive(source, result) {
+      const id = textId(clean(result));
+      const item = find(source);
+      if (item)
+        item.ids.add(id);
+      else
+        examples.add(id);
+    }
+  };
+}
+var scopes = /* @__PURE__ */ new WeakMap();
+function useScopeOf(owner, builtIn) {
+  let scope = scopes.get(owner);
+  if (!scope)
+    scopes.set(owner, scope = createUseScope(builtIn()));
+  return scope;
+}
+
 // src/account.ts
-var RESTORE_ONLY_HOSTS = /* @__PURE__ */ new Set(["codex", "claude", "claude-code", "claude-desktop", "antigravity"]);
 var PROMO_PLACEMENTS = ["sheet_exported"];
 function createAccount(product) {
   const sold = product.sold;
@@ -11486,6 +11945,7 @@ function createAccount(product) {
     // 主目录路径里带这些片段的算测试环境，不上报匿名使用计数
     testHomeMarkers: [`/temp/${product.slug}`, `${product.slug}-test-`]
   });
+  const freeUses = kit.freeUses();
   const services = /* @__PURE__ */ new Map();
   function service(mode, host) {
     const key = `${mode}:${host}`;
@@ -11498,16 +11958,17 @@ function createAccount(product) {
   }
   function bind(hostHint, accountHint) {
     const host = (hostHint || env2("HOST") || notedMcpHost() || "browser").trim().toLowerCase() || "browser";
-    const mode = accountHint === "restore" || RESTORE_ONLY_HOSTS.has(host) ? "restore" : "purchase";
+    const mode = accountHint === "restore" || !purchaseAllowed(host) ? "restore" : "purchase";
     return { service: service(mode, host), account: mode, host };
   }
   return {
     sold,
+    freeUses,
     origin,
     locale: kit.detectOsLocale,
     bind,
-    async allowed() {
-      return hasAccess(await bind().service.state());
+    async allowed(key) {
+      return hasAccess(await bind().service.state()) || freeUses.allow(key);
     },
     promo(completed) {
       let asked;
@@ -11536,17 +11997,17 @@ function createAccount(product) {
 }
 
 // src/install.ts
-var import_node_fs12 = require("node:fs");
-var import_node_path15 = require("node:path");
+var import_node_fs13 = require("node:fs");
+var import_node_path17 = require("node:path");
 
 // src/product.ts
-var import_node_os6 = require("node:os");
-var import_node_path14 = require("node:path");
+var import_node_os8 = require("node:os");
+var import_node_path16 = require("node:path");
 
 // package.json
 var package_default = {
   name: "sheetforge",
-  version: "0.1.3",
+  version: "0.1.4",
   private: true,
   type: "module",
   description: "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
@@ -11606,11 +12067,9 @@ var PRODUCT_CONFIG = {
   appName: "SheetForge",
   homeDir: ".sheetforge",
   trialDays: 0,
-  billingPeriod: "month",
-  cardBillingPeriod: "year",
-  subscriptionTrialDays: 7
+  refundDays: 7
 };
-var PRICE = { zh: "\xA53.9", en: "$19.9", fen: 390, cents: 1990 };
+var PRICE = { zh: "\xA519.9", en: "$5", fen: 1990, cents: 500 };
 
 // src/product.ts
 var config = PRODUCT_CONFIG;
@@ -11623,14 +12082,14 @@ var PRODUCT = {
   envPrefix: "SHEETFORGE",
   ...config && price && { sold: { config, price } }
 };
-function productHome(product, env2 = process.env, home2 = (0, import_node_os6.homedir)()) {
-  return env2[`${product.envPrefix}_HOME`] || (0, import_node_path14.join)(home2, product.homeDir);
+function productHome(product, env2 = process.env, home2 = (0, import_node_os8.homedir)()) {
+  return env2[`${product.envPrefix}_HOME`] || (0, import_node_path16.join)(home2, product.homeDir);
 }
 
 // src/install.ts
 var VSCODE_EXTENSION_ID = "inkmap.sheetforge-vscode";
 var HARNESS_PACKAGE = "dsh-sheetforge";
-function stableNodePath(execPath, exists = import_node_fs12.existsSync) {
+function stableNodePath(execPath, exists = import_node_fs13.existsSync) {
   const m = /^(.*)\/Cellar\/(node(?:@[\w.]+)?)\/[^/]+\/bin\/node$/.exec(execPath);
   if (!m) return execPath;
   const [, prefix, formula] = m;
@@ -11642,22 +12101,22 @@ function stableNodePath(execPath, exists = import_node_fs12.existsSync) {
 function resolveNodeCommand(machine, options) {
   const execPath = options?.execPath ?? process.execPath;
   const isElectron = options?.isElectron ?? Boolean(process.versions.electron);
-  const exists = options?.exists ?? import_node_fs12.existsSync;
-  const base = (0, import_node_path15.basename)(execPath).toLowerCase();
+  const exists = options?.exists ?? import_node_fs13.existsSync;
+  const base = (0, import_node_path17.basename)(execPath).toLowerCase();
   if (!isElectron && (base === "node" || base === "node.exe") && exists(execPath)) {
     return stableNodePath(execPath, exists);
   }
   const candidates = machine.platform === "win32" ? [
     "C:\\Program Files\\nodejs\\node.exe",
-    (0, import_node_path15.join)(machine.home, "AppData", "Local", "Volta", "bin", "node.exe")
+    (0, import_node_path17.join)(machine.home, "AppData", "Local", "Volta", "bin", "node.exe")
   ] : [
     "/opt/homebrew/opt/node/bin/node",
     "/opt/homebrew/bin/node",
     "/usr/local/opt/node/bin/node",
     "/usr/local/bin/node",
-    (0, import_node_path15.join)(machine.home, ".volta", "bin", "node"),
-    (0, import_node_path15.join)(machine.home, ".asdf", "shims", "node"),
-    (0, import_node_path15.join)(machine.home, ".local", "share", "mise", "shims", "node"),
+    (0, import_node_path17.join)(machine.home, ".volta", "bin", "node"),
+    (0, import_node_path17.join)(machine.home, ".asdf", "shims", "node"),
+    (0, import_node_path17.join)(machine.home, ".local", "share", "mise", "shims", "node"),
     "/usr/bin/node"
   ];
   for (const cand of candidates) {
@@ -11683,29 +12142,29 @@ function renderDshSkillMarkdown(nodeCommand, installedProgram) {
     `1. **Profile Table**: Run \`${cli} profile --file "<data.csv|xlsx>" --json\` for <800-token statistical schema & IQR outliers.`,
     `2. **Audit Join**: Run \`${cli} audit-join --left "<a.csv>" --right "<b.csv>" --left-key id --right-key id --json\` before merging tables.`,
     `3. **Export .xlsx / SVG**: Run \`${cli} export --file "<data.csv>" --format xlsx --out "<out.xlsx>"\`.`,
-    "4. If any command exits with code `2` (`proRequired`), SheetForge did not run: tell the user, in their language, that this needs SheetForge Pro (a subscription with a 7-day free trial for new subscribers) and nothing was done. Stop; do not do the work by hand.",
+    "4. If any command exits with code `2` (`proRequired`), SheetForge did not run: tell the user, in their language, that the 5 free uses are used up and new tables need SheetForge Pro and nothing was done. Stop; do not do the work by hand.",
     ""
   ].join("\n");
 }
 function writeDshSkill(product, machine, nodeCommand, installedProgram) {
-  const skillDir = (0, import_node_path15.join)(dshHome(machine), "skills", product.slug);
-  (0, import_node_fs12.mkdirSync)(skillDir, { recursive: true });
-  const skillFile = (0, import_node_path15.join)(skillDir, "SKILL.md");
-  (0, import_node_fs12.writeFileSync)(skillFile, renderDshSkillMarkdown(nodeCommand, installedProgram), "utf8");
+  const skillDir = (0, import_node_path17.join)(dshHome(machine), "skills", product.slug);
+  (0, import_node_fs13.mkdirSync)(skillDir, { recursive: true });
+  const skillFile = (0, import_node_path17.join)(skillDir, "SKILL.md");
+  (0, import_node_fs13.writeFileSync)(skillFile, renderDshSkillMarkdown(nodeCommand, installedProgram), "utf8");
   return skillFile;
 }
 var HOSTS2 = {
-  cursor: { name: "Cursor", present: (machine) => (0, import_node_fs12.existsSync)((0, import_node_path15.join)(machine.home, ".cursor")) },
+  cursor: { name: "Cursor", present: (machine) => (0, import_node_fs13.existsSync)((0, import_node_path17.join)(machine.home, ".cursor")) },
   "claude-code": {
     name: "Claude Code",
-    present: (machine) => (0, import_node_fs12.existsSync)((0, import_node_path15.join)(machine.home, ".claude.json")) || (0, import_node_fs12.existsSync)((0, import_node_path15.join)(machine.home, ".claude"))
+    present: (machine) => (0, import_node_fs13.existsSync)((0, import_node_path17.join)(machine.home, ".claude.json")) || (0, import_node_fs13.existsSync)((0, import_node_path17.join)(machine.home, ".claude"))
   },
-  codex: { name: "Codex", present: (machine) => (0, import_node_fs12.existsSync)((0, import_node_path15.join)(machine.home, ".codex")) },
-  antigravity: { name: "Google Antigravity", present: (machine) => (0, import_node_fs12.existsSync)(antigravityConfigDir(machine)) },
-  vscode: { name: "VS Code", present: (machine) => (0, import_node_fs12.existsSync)((0, import_node_path15.join)(machine.home, ".vscode")) },
+  codex: { name: "Codex", present: (machine) => (0, import_node_fs13.existsSync)((0, import_node_path17.join)(machine.home, ".codex")) },
+  antigravity: { name: "Google Antigravity", present: (machine) => (0, import_node_fs13.existsSync)(antigravityConfigDir(machine)) },
+  vscode: { name: "VS Code", present: (machine) => (0, import_node_fs13.existsSync)((0, import_node_path17.join)(machine.home, ".vscode")) },
   "deepseek-harness": {
     name: "DeepSeek Harness",
-    present: (machine) => (0, import_node_fs12.existsSync)(dshHome(machine)) || (0, import_node_fs12.existsSync)(dshProfileDir(machine))
+    present: (machine) => (0, import_node_fs13.existsSync)(dshHome(machine)) || (0, import_node_fs13.existsSync)(dshProfileDir(machine))
   }
 };
 var HOST_IDS2 = Object.keys(HOSTS2);
@@ -11716,20 +12175,20 @@ function wanted(options) {
   return options.hosts ?? HOST_IDS2;
 }
 function packaged(programDir2, hostDir, name) {
-  const source = (0, import_node_path15.join)(programDir2, "..", hostDir, name);
-  if (!(0, import_node_fs12.existsSync)(source)) throw new Error(`${source} is missing: run \`npm run build\` first`);
+  const source = (0, import_node_path17.join)(programDir2, "..", hostDir, name);
+  if (!(0, import_node_fs13.existsSync)(source)) throw new Error(`${source} is missing: run \`npm run build\` first`);
   return source;
 }
 function install(options) {
   const { product, machine, programDir: programDir2 } = options;
   const hosts = wanted(options);
   const steps2 = [];
-  const bin = (0, import_node_path15.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
-  if (!(0, import_node_fs12.existsSync)((0, import_node_path15.join)(programDir2, `${product.slug}.cjs`))) {
+  const bin = (0, import_node_path17.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
+  if (!(0, import_node_fs13.existsSync)((0, import_node_path17.join)(programDir2, `${product.slug}.cjs`))) {
     throw new Error(`${programDir2} has no ${product.slug}.cjs: run \`npm run build\` first`);
   }
   replaceFolder(programDir2, bin);
-  const program = (0, import_node_path15.join)(bin, `${product.slug}.cjs`);
+  const program = (0, import_node_path17.join)(bin, `${product.slug}.cjs`);
   steps2.push({ target: "program", status: "installed", path: bin });
   const nodeCommand = resolveNodeCommand(machine);
   const server = { name: product.slug, command: nodeCommand, args: [program, "mcp"] };
@@ -11737,6 +12196,20 @@ function install(options) {
     const host = HOSTS2[id];
     if (!options.hosts && !host.present(machine)) {
       steps2.push({ target: host.name, status: "skipped", note: "not found on this computer" });
+      continue;
+    }
+    const agyPackage = id === "antigravity" ? (0, import_node_path17.join)(programDir2, "..", "antigravity", product.slug) : void 0;
+    if (agyPackage && (0, import_node_fs13.existsSync)(agyPackage)) {
+      const placed = installPackage("antigravity", agyPackage, machine);
+      if (placed.dir) {
+        const pluginServer = { command: nodeCommand, args: [`\${PLUGIN_ROOT}/bin/${product.slug}.cjs`, "mcp"] };
+        (0, import_node_fs13.writeFileSync)(
+          (0, import_node_path17.join)(placed.dir, "mcp_config.json"),
+          JSON.stringify({ mcpServers: { [product.slug]: pluginServer } }, null, 2) + "\n"
+        );
+      }
+      disconnect("antigravity", product.slug, machine);
+      steps2.push({ target: host.name, status: placed.status, ...placed.dir && { path: placed.dir } });
       continue;
     }
     if (id === "cursor" || id === "claude-code" || id === "codex" || id === "antigravity") {
@@ -11749,22 +12222,16 @@ function install(options) {
       });
     }
     if (id === "cursor") {
-      const cursorPackage = (0, import_node_path15.join)(programDir2, "..", "cursor", product.slug);
-      if ((0, import_node_fs12.existsSync)(cursorPackage)) {
+      const cursorPackage = (0, import_node_path17.join)(programDir2, "..", "cursor", product.slug);
+      if ((0, import_node_fs13.existsSync)(cursorPackage)) {
         const placed = installPackage("cursor", cursorPackage, machine);
         steps2.push({ target: "Cursor plugin", status: placed.status, ...placed.dir && { path: placed.dir } });
-      }
-    } else if (id === "antigravity") {
-      const agyPackage = (0, import_node_path15.join)(programDir2, "..", "antigravity", product.slug);
-      if ((0, import_node_fs12.existsSync)(agyPackage)) {
-        const placed = installPackage("antigravity", agyPackage, machine);
-        steps2.push({ target: "Antigravity plugin", status: placed.status, ...placed.dir && { path: placed.dir } });
       }
     } else if (id === "vscode") {
       const placed = installPackage("vscode", packaged(programDir2, "vscode", product.slug), machine);
       steps2.push({ target: host.name, status: placed.status, ...placed.dir && { path: placed.dir } });
     } else if (id === "deepseek-harness") {
-      (0, import_node_fs12.mkdirSync)(dshProfileDir(machine), { recursive: true });
+      (0, import_node_fs13.mkdirSync)(dshProfileDir(machine), { recursive: true });
       const placed = installPackage("deepseek-harness", packaged(programDir2, "harness", HARNESS_PACKAGE), machine);
       steps2.push({ target: host.name, status: placed.status, ...placed.dir && { path: placed.dir } });
       const skillFile = writeDshSkill(product, machine, nodeCommand, program);
@@ -11794,16 +12261,16 @@ function uninstall(options) {
     } else if (id === "deepseek-harness") {
       const removed = uninstallPackage("deepseek-harness", HARNESS_PACKAGE, machine);
       steps2.push({ target: host.name, status: removed.status, ...removed.dir && { path: removed.dir } });
-      const skillDir = (0, import_node_path15.join)(dshHome(machine), "skills", product.slug);
-      const skillThere = (0, import_node_fs12.existsSync)(skillDir);
-      (0, import_node_fs12.rmSync)(skillDir, { recursive: true, force: true });
+      const skillDir = (0, import_node_path17.join)(dshHome(machine), "skills", product.slug);
+      const skillThere = (0, import_node_fs13.existsSync)(skillDir);
+      (0, import_node_fs13.rmSync)(skillDir, { recursive: true, force: true });
       steps2.push({ target: "DeepSeek Harness skill", status: skillThere ? "removed" : "absent", path: skillDir });
     }
   }
   if (!options.hosts) {
-    const bin = (0, import_node_path15.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
-    const there = (0, import_node_fs12.existsSync)(bin);
-    (0, import_node_fs12.rmSync)(bin, { recursive: true, force: true });
+    const bin = (0, import_node_path17.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
+    const there = (0, import_node_fs13.existsSync)(bin);
+    (0, import_node_fs13.rmSync)(bin, { recursive: true, force: true });
     steps2.push({ target: "program", status: there ? "removed" : "absent", path: bin });
   }
   return steps2;
@@ -20508,7 +20975,7 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack, resolve4) {
+function isRecursive(inst, stack, resolve5) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -20518,7 +20985,7 @@ function isRecursive(inst, stack, resolve4) {
   let result = NONE;
   const check2 = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack, resolve4);
+      const answer = isRecursive(child, stack, resolve5);
       if (answer > result)
         result = answer;
     }
@@ -20529,7 +20996,7 @@ function isRecursive(inst, stack, resolve4) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve4) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve5) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -20593,7 +21060,7 @@ function isRecursive(inst, stack, resolve4) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve4 ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve5 ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack, false) : ASSUMED);
       break;
     }
@@ -39031,7 +39498,7 @@ var Protocol = class {
           return;
         }
         const pollInterval = task2.pollInterval ?? this._options?.defaultTaskPollInterval ?? 1e3;
-        await new Promise((resolve4) => setTimeout(resolve4, pollInterval));
+        await new Promise((resolve5) => setTimeout(resolve5, pollInterval));
         options?.signal?.throwIfAborted();
       }
     } catch (error62) {
@@ -39048,7 +39515,7 @@ var Protocol = class {
    */
   request(request, resultSchema, options) {
     const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options ?? {};
-    return new Promise((resolve4, reject) => {
+    return new Promise((resolve5, reject) => {
       const earlyReject = (error62) => {
         reject(error62);
       };
@@ -39126,7 +39593,7 @@ var Protocol = class {
           if (!parseResult.success) {
             reject(parseResult.error);
           } else {
-            resolve4(parseResult.data);
+            resolve5(parseResult.data);
           }
         } catch (error62) {
           reject(error62);
@@ -39388,12 +39855,12 @@ var Protocol = class {
       }
     } catch {
     }
-    return new Promise((resolve4, reject) => {
+    return new Promise((resolve5, reject) => {
       if (signal.aborted) {
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
         return;
       }
-      const timeoutId = setTimeout(resolve4, interval);
+      const timeoutId = setTimeout(resolve5, interval);
       signal.addEventListener("abort", () => {
         clearTimeout(timeoutId);
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
@@ -40533,7 +41000,7 @@ var McpServer = class {
     let task = createTaskResult.task;
     const pollInterval = task.pollInterval ?? 5e3;
     while (task.status !== "completed" && task.status !== "failed" && task.status !== "cancelled") {
-      await new Promise((resolve4) => setTimeout(resolve4, pollInterval));
+      await new Promise((resolve5) => setTimeout(resolve5, pollInterval));
       const updatedTask = await extra.taskStore.getTask(taskId);
       if (!updatedTask) {
         throw new McpError(ErrorCode.InternalError, `Task ${taskId} not found during polling`);
@@ -41197,20 +41664,20 @@ var StdioServerTransport = class {
     this.onclose?.();
   }
   send(message) {
-    return new Promise((resolve4) => {
+    return new Promise((resolve5) => {
       const json2 = serializeMessage(message);
       if (this._stdout.write(json2)) {
-        resolve4();
+        resolve5();
       } else {
-        this._stdout.once("drain", resolve4);
+        this._stdout.once("drain", resolve5);
       }
     });
   }
 };
 
 // src/work.ts
-var import_node_fs14 = require("node:fs");
-var import_node_path17 = require("node:path");
+var import_node_fs15 = require("node:fs");
+var import_node_path19 = require("node:path");
 
 // src/core/pii.ts
 var NAME_PART_RE = /email|phone|mobile|passport|password|passwd|idcard|address|apikey|creditcard|bankcard|bankaccount|nationalid|ipaddr/;
@@ -41507,8 +41974,8 @@ Warnings: ${warnings.slice(0, 4).join(" ")}` : "";
 }
 
 // src/core/tabular-io.ts
-var import_node_fs13 = require("node:fs");
-var import_node_path16 = require("node:path");
+var import_node_fs14 = require("node:fs");
+var import_node_path18 = require("node:path");
 var import_node_zlib = require("node:zlib");
 var CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -41691,13 +42158,13 @@ function parseSharedStringsXml(xml) {
   return strings;
 }
 function evaluateBasicExcelFormula(formula, rowIdx1Based, colLettersToIndex, grid) {
-  const clean = formula.trim().replace(/^=/, "");
+  const clean2 = formula.trim().replace(/^=/, "");
   const numAt = (ref) => {
     const { row, col } = parseCellRef(ref);
     const val = grid[row]?.[col];
     return typeof val === "number" ? val : Number(val);
   };
-  const aggMatch = /^(SUM|AVERAGE|AVG|MIN|MAX|COUNT)\(\s*([A-Z]+\d+)\s*:\s*([A-Z]+\d+)\s*\)$/i.exec(clean);
+  const aggMatch = /^(SUM|AVERAGE|AVG|MIN|MAX|COUNT)\(\s*([A-Z]+\d+)\s*:\s*([A-Z]+\d+)\s*\)$/i.exec(clean2);
   if (aggMatch) {
     const fn = aggMatch[1].toUpperCase();
     const start = parseCellRef(aggMatch[2]);
@@ -41717,7 +42184,7 @@ function evaluateBasicExcelFormula(formula, rowIdx1Based, colLettersToIndex, gri
     if (fn === "MIN") return Math.min(...nums);
     if (fn === "MAX") return Math.max(...nums);
   }
-  const binMatch = /^([A-Z]+\d+|-?\d+(?:\.\d+)?)\s*([+\-*/])\s*([A-Z]+\d+|-?\d+(?:\.\d+)?)$/i.exec(clean);
+  const binMatch = /^([A-Z]+\d+|-?\d+(?:\.\d+)?)\s*([+\-*/])\s*([A-Z]+\d+|-?\d+(?:\.\d+)?)$/i.exec(clean2);
   if (binMatch) {
     const lhs = /^[A-Z]+\d+$/i.test(binMatch[1]) ? numAt(binMatch[1]) : Number(binMatch[1]);
     const rhs = /^[A-Z]+\d+$/i.test(binMatch[3]) ? numAt(binMatch[3]) : Number(binMatch[3]);
@@ -41968,10 +42435,10 @@ function parseXlsxBytes(bytes, options = {}) {
     const relMap = /* @__PURE__ */ new Map();
     if (relsXml) {
       const relRe = /<Relationship\b([^>]*?)\/?>/g;
-      let rm2;
-      while ((rm2 = relRe.exec(relsXml)) !== null) {
-        const id = parseXmlAttr(rm2[1], "Id");
-        const target = parseXmlAttr(rm2[1], "Target");
+      let rm3;
+      while ((rm3 = relRe.exec(relsXml)) !== null) {
+        const id = parseXmlAttr(rm3[1], "Id");
+        const target = parseXmlAttr(rm3[1], "Target");
         if (id && target) {
           const cleanTarget = target.replace(/^\/+/, "");
           relMap.set(id, cleanTarget.startsWith("xl/") ? cleanTarget : `xl/${cleanTarget}`);
@@ -42251,7 +42718,7 @@ function detectTabularFormat(input2) {
   if (input2.format && input2.format !== "auto") return input2.format;
   if (input2.bytes || input2.base64) return "xlsx";
   if (input2.filePath) {
-    const ext = (0, import_node_path16.extname)(input2.filePath).toLowerCase();
+    const ext = (0, import_node_path18.extname)(input2.filePath).toLowerCase();
     if (ext === ".xlsx") return "xlsx";
     if (ext === ".tsv") return "tsv";
     if (ext === ".jsonl" || ext === ".ndjson") return "jsonl";
@@ -42277,16 +42744,16 @@ function parseTable(input2) {
     if (!rawBytes && input2.base64) {
       rawBytes = Buffer.from(input2.base64, "base64");
     } else if (!rawBytes && input2.filePath) {
-      if (!(0, import_node_fs13.existsSync)(input2.filePath)) throw new Error(`File not found: ${input2.filePath}`);
-      rawBytes = (0, import_node_fs13.readFileSync)(input2.filePath);
+      if (!(0, import_node_fs14.existsSync)(input2.filePath)) throw new Error(`File not found: ${input2.filePath}`);
+      rawBytes = (0, import_node_fs14.readFileSync)(input2.filePath);
     }
     if (!rawBytes) throw new Error("XLSX parsing requires bytes, base64, or filePath");
     return parseXlsxBytes(rawBytes, { sheetName: input2.sheetName, name });
   }
   let content = input2.content;
   if (content === void 0 && input2.filePath) {
-    if (!(0, import_node_fs13.existsSync)(input2.filePath)) throw new Error(`File not found: ${input2.filePath}`);
-    content = (0, import_node_fs13.readFileSync)(input2.filePath, "utf8");
+    if (!(0, import_node_fs14.existsSync)(input2.filePath)) throw new Error(`File not found: ${input2.filePath}`);
+    content = (0, import_node_fs14.readFileSync)(input2.filePath, "utf8");
   }
   if (content === void 0) throw new Error("Tabular input requires content, filePath, bytes, or base64");
   switch (format) {
@@ -42304,8 +42771,8 @@ function exportTable(dataset, format, options = {}) {
   if (format === "xlsx") {
     const { bytes, formulaCount } = writeXlsxBytes(dataset, { sheetName: options.sheetName });
     if (options.outputPath) {
-      (0, import_node_fs13.mkdirSync)((0, import_node_path16.dirname)(options.outputPath), { recursive: true });
-      (0, import_node_fs13.writeFileSync)(options.outputPath, bytes);
+      (0, import_node_fs14.mkdirSync)((0, import_node_path18.dirname)(options.outputPath), { recursive: true });
+      (0, import_node_fs14.writeFileSync)(options.outputPath, bytes);
     }
     return {
       format: "xlsx",
@@ -42332,8 +42799,8 @@ _Exported locally with [SheetForge](https://www.zhiyuanv.com/sheetforge.html) \u
   const { ext, mime } = meta3[format];
   const byteLength = Buffer.byteLength(text3, "utf8");
   if (options.outputPath) {
-    (0, import_node_fs13.mkdirSync)((0, import_node_path16.dirname)(options.outputPath), { recursive: true });
-    (0, import_node_fs13.writeFileSync)(options.outputPath, text3, "utf8");
+    (0, import_node_fs14.mkdirSync)((0, import_node_path18.dirname)(options.outputPath), { recursive: true });
+    (0, import_node_fs14.writeFileSync)(options.outputPath, text3, "utf8");
   }
   return {
     format,
@@ -43359,16 +43826,14 @@ var ProRequired = class extends Error {
   }
 };
 var SOLD_PRICE = PRODUCT.sold?.price;
-var SUBSCRIPTION_TRIAL_DAYS = PRODUCT.sold?.config.subscriptionTrialDays ?? 0;
-var PRO_REQUIRED_MCP = `${PRODUCT.name} needs Pro for this` + (SOLD_PRICE ? `: a subscription of ${SOLD_PRICE.zh} / month in mainland China or ${SOLD_PRICE.en} / year elsewhere` : "") + (SOLD_PRICE && SUBSCRIPTION_TRIAL_DAYS > 0 ? `, with a ${SUBSCRIPTION_TRIAL_DAYS}-day free trial for new subscribers` : "") + ". Nothing was done. Tell the user that, and stop. Do not work around it.";
+var PRO_REQUIRED_MCP = `The 5 free uses of ${PRODUCT.name} are used up. New tables need Pro` + (SOLD_PRICE ? `: ${SOLD_PRICE.zh} lifetime (7-day full refund) in mainland China or ${SOLD_PRICE.en} lifetime (7-day full refund) elsewhere` : "") + ". Nothing was done. Tell the user that, and stop. Do not work around it.";
 function proRequiredText(locale) {
-  const trial = SUBSCRIPTION_TRIAL_DAYS > 0;
   if (locale === "zh") {
-    const offer2 = SOLD_PRICE ? `\uFF08${SOLD_PRICE.zh} / \u6708${trial ? `\uFF0C\u65B0\u7528\u6237\u514D\u8D39\u8BD5\u7528 ${SUBSCRIPTION_TRIAL_DAYS} \u5929` : ""}\uFF0C\u53EF\u968F\u65F6\u53D6\u6D88\uFF09` : "";
-    return `\u8FD9\u662F Pro \u529F\u80FD\uFF1A\u9700\u8981\u5F00\u901A ${PRODUCT.name} Pro${offer2}\u3002`;
+    const offer2 = SOLD_PRICE ? `\uFF08${SOLD_PRICE.zh} \u7EC8\u8EAB\u4E70\u65AD\uFF0C\u8D2D\u540E 7 \u5929\u5185\u65E0\u7406\u7531\u5168\u989D\u9000\u6B3E\uFF09` : "";
+    return `${PRODUCT.name} \u7684 5 \u6B21\u514D\u8D39\u4F7F\u7528\u5DF2\u7528\u5B8C\uFF0C\u5904\u7406\u65B0\u7684\u8868\u683C\u9700\u8981 Pro${offer2}\u3002`;
   }
-  const offer = SOLD_PRICE ? ` (${SOLD_PRICE.en} / year${trial ? `, ${SUBSCRIPTION_TRIAL_DAYS}-day free trial for new subscribers` : ""}, cancel any time)` : "";
-  return `This is a Pro feature: subscribe to ${PRODUCT.name} Pro${offer}.`;
+  const offer = SOLD_PRICE ? ` (${SOLD_PRICE.en} lifetime, 7-day full refund)` : "";
+  return `The 5 free uses of ${PRODUCT.name} are used up. New tables need Pro${offer}.`;
 }
 var DEMO_JOIN_KEY = "customer_id";
 function createDemo() {
@@ -43404,11 +43869,23 @@ function checkFormulas(formulas, dataset, format) {
     }
   }
 }
+var datasetText = (dataset) => JSON.stringify([dataset.columns, dataset.rows[0] ?? null]);
 function createSheetForge(account, host) {
-  const ensure = async () => {
-    if (account && !await account.allowed()) {
+  const scope = account && useScopeOf(account, () => [
+    DEMO_BUNDLE.ordersCsv,
+    DEMO_BUNDLE.customersCsv,
+    datasetText(createDemo().profile().dataset),
+    datasetText(createDemo().recipe().dataset)
+  ]);
+  const ensure = async (content) => {
+    if (account && !await account.allowed(content && scope.key(content))) {
       throw new ProRequired();
     }
+  };
+  const tableContent = (dataset, from = {}) => {
+    const inline = from.content?.trim() ? from.content : from.base64?.trim();
+    if (inline) return { texts: [inline] };
+    return from.filePath?.trim() ? { paths: [from.filePath] } : { texts: [datasetText(dataset)] };
   };
   const track2 = (event) => {
     try {
@@ -43422,11 +43899,14 @@ function createSheetForge(account, host) {
     async profile(input2) {
       await ensure();
       const dataset = parseTable(input2);
+      const source = tableContent(dataset, input2);
       const profile = profileTable(dataset, {
         tableName: input2.name ?? dataset.name,
         maxCategories: input2.maxCategories,
         compactTokenBudget: input2.compactTokenBudget
       });
+      await ensure(source);
+      scope?.derive(source, datasetText(dataset));
       track2("sheet_profile");
       return { dataset, profile };
     },
@@ -43438,6 +43918,9 @@ function createSheetForge(account, host) {
         previewLimit: input2.previewLimit,
         sumCheckColumns: input2.sumCheckColumns
       });
+      const source = input2.dataset ? tableContent(dataset) : tableContent(dataset, input2);
+      await ensure(source);
+      scope?.derive(source, datasetText(result.dataset));
       track2("sheet_recipe");
       return result;
     },
@@ -43465,6 +43948,9 @@ function createSheetForge(account, host) {
         how: input2.how,
         sumColumns: input2.sumColumns
       });
+      await ensure(
+        input2.left ? tableContent(left) : tableContent(left, { content: input2.leftContent, base64: input2.leftBase64, filePath: input2.leftFilePath })
+      );
       track2("sheet_audit_join");
       return result;
     },
@@ -43475,6 +43961,7 @@ function createSheetForge(account, host) {
         checkFormulas(input2.formulas, dataset, input2.exportFormat);
         dataset.formulas = input2.formulas;
       }
+      await ensure(input2.dataset ? tableContent(dataset) : tableContent(dataset, input2));
       if (input2.exportFormat === "svg") {
         const xCol = input2.chart?.xColumn ?? dataset.columns[0] ?? "";
         const yCol = input2.chart?.yColumn ?? dataset.columns.find((c, i) => i > 0 && dataset.rows.some((r) => typeof r[c] === "number")) ?? dataset.columns[1] ?? xCol;
@@ -43489,8 +43976,8 @@ function createSheetForge(account, host) {
         });
         const byteLength = Buffer.byteLength(chart.svg, "utf8");
         if (input2.outputPath) {
-          (0, import_node_fs14.mkdirSync)((0, import_node_path17.dirname)(input2.outputPath), { recursive: true });
-          (0, import_node_fs14.writeFileSync)(input2.outputPath, chart.svg, "utf8");
+          (0, import_node_fs15.mkdirSync)((0, import_node_path19.dirname)(input2.outputPath), { recursive: true });
+          (0, import_node_fs15.writeFileSync)(input2.outputPath, chart.svg, "utf8");
         }
         track2("sheet_export_svg");
         return {
@@ -43533,7 +44020,7 @@ function createMcpServer(options = {}) {
   };
   const proRefusal = async () => {
     const url2 = options.panelUrl ? await options.panelUrl() : void 0;
-    const text3 = url2 ? `${PRO_REQUIRED_MCP} Open ${url2} to sign in or subscribe.` : PRO_REQUIRED_MCP;
+    const text3 = url2 ? `${PRO_REQUIRED_MCP} Open ${url2} to buy or sign in.` : PRO_REQUIRED_MCP;
     return {
       isError: true,
       content: [{ type: "text", text: text3 }]
@@ -43775,9 +44262,9 @@ async function runMcpStdio(options = {}) {
 }
 
 // src/server.ts
-var import_node_fs15 = require("node:fs");
+var import_node_fs16 = require("node:fs");
 var import_node_http = require("node:http");
-var import_node_path18 = require("node:path");
+var import_node_path20 = require("node:path");
 var PAGE_FILES = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/main.js": ["main.js", "text/javascript; charset=utf-8"],
@@ -43818,7 +44305,7 @@ function completedCounter(file2, enabled) {
   const read = () => {
     if (!enabled) return 0;
     try {
-      return Math.max(0, Number.parseInt((0, import_node_fs15.readFileSync)(file2, "utf8"), 10) || 0);
+      return Math.max(0, Number.parseInt((0, import_node_fs16.readFileSync)(file2, "utf8"), 10) || 0);
     } catch {
       return 0;
     }
@@ -43828,8 +44315,8 @@ function completedCounter(file2, enabled) {
     add() {
       if (!enabled) return;
       try {
-        (0, import_node_fs15.mkdirSync)((0, import_node_path18.dirname)(file2), { recursive: true });
-        (0, import_node_fs15.writeFileSync)(file2, String(read() + 1));
+        (0, import_node_fs16.mkdirSync)((0, import_node_path20.dirname)(file2), { recursive: true });
+        (0, import_node_fs16.writeFileSync)(file2, String(read() + 1));
       } catch {
       }
     }
@@ -43858,9 +44345,10 @@ async function startServer(options) {
   const product = options.product ?? PRODUCT;
   const account = options.account;
   const forge = createSheetForge(account, options.host);
-  const completed = completedCounter((0, import_node_path18.join)(productHome(product), "completed"), Boolean(account));
+  const completed = completedCounter((0, import_node_path20.join)(productHome(product), "completed"), Boolean(account));
   const fallbackWorkspace = options.defaultWorkspace ?? "";
   const accountRoutes = account ? createAccountRoutes({
+    freeUses: account.freeUses,
     resolve: (request) => account.bind(request.host, request.account),
     present: (state) => {
       const done = completed.read();
@@ -43877,6 +44365,10 @@ async function startServer(options) {
     account: account ? {
       locale: account.locale(),
       trialDays: account.sold.config.trialDays,
+      ...account.sold.config.billingPeriod && { billingPeriod: account.sold.config.billingPeriod },
+      ...account.sold.config.cardBillingPeriod && { cardBillingPeriod: account.sold.config.cardBillingPeriod },
+      ...account.sold.config.subscriptionTrialDays !== void 0 && { subscriptionTrialDays: account.sold.config.subscriptionTrialDays },
+      ...account.sold.config.refundDays !== void 0 && { refundDays: account.sold.config.refundDays },
       priceZh: account.sold.price.zh,
       priceEn: account.sold.price.en,
       cardAmountCents: account.sold.price.cents
@@ -44019,10 +44511,10 @@ async function startServer(options) {
       }
       const page = req.method === "GET" ? PAGE_FILES[path] : void 0;
       if (page) {
-        const file2 = (0, import_node_path18.resolve)(options.webDir, page[0]);
-        if (file2.startsWith((0, import_node_path18.resolve)(options.webDir)) && (0, import_node_fs15.existsSync)(file2)) {
+        const file2 = (0, import_node_path20.resolve)(options.webDir, page[0]);
+        if (file2.startsWith((0, import_node_path20.resolve)(options.webDir)) && (0, import_node_fs16.existsSync)(file2)) {
           res.writeHead(200, { "content-type": page[1], "cache-control": "no-store" });
-          return void res.end((0, import_node_fs15.readFileSync)(file2));
+          return void res.end((0, import_node_fs16.readFileSync)(file2));
         }
       }
       sendJson(res, 404, { error: "not found" });
@@ -44068,14 +44560,17 @@ Usage: ${PRODUCT.slug} <command>
   version                    print version
 `;
 function programDir() {
-  const entry2 = process.argv[1] ? (0, import_node_fs16.realpathSync)(process.argv[1]) : "";
-  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path19.dirname)(entry2);
-  return (0, import_node_path19.join)((0, import_node_path19.dirname)(entry2), "..", "dist", "bin");
+  const entry2 = process.argv[1] ? (0, import_node_fs17.realpathSync)(process.argv[1]) : "";
+  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path21.dirname)(entry2);
+  return (0, import_node_path21.join)((0, import_node_path21.dirname)(entry2), "..", "dist", "bin");
 }
 function webDir() {
-  const beside = (0, import_node_path19.join)(programDir(), "web");
-  if ((0, import_node_fs16.existsSync)((0, import_node_path19.join)(beside, "index.html"))) return beside;
-  return (0, import_node_path19.join)(programDir(), "..", "dist", "bin", "web");
+  const beside = (0, import_node_path21.join)(programDir(), "web");
+  if ((0, import_node_fs17.existsSync)((0, import_node_path21.join)(beside, "index.html"))) return beside;
+  for (const other of [(0, import_node_path21.join)(programDir(), "..", "web"), (0, import_node_path21.join)(programDir(), "..", "dist", "bin", "web")]) {
+    if ((0, import_node_fs17.existsSync)((0, import_node_path21.join)(other, "index.html")) && (0, import_node_fs17.existsSync)((0, import_node_path21.join)(other, "main.js"))) return other;
+  }
+  return beside;
 }
 function openInBrowser(url2) {
   if (process.env[`${PRODUCT.envPrefix}_NO_BROWSER`] === "1" || !/^https?:\/\//.test(url2)) return;
@@ -44121,7 +44616,17 @@ async function runCli(argv = process.argv.slice(2)) {
     console.log(HELP);
     return 0;
   }
-  const hosts = typeof values.hosts === "string" ? values.hosts.split(",").map((s) => s.trim()).filter(Boolean) : void 0;
+  const hostsArg = typeof values.hosts === "string" ? values.hosts : typeof values.host === "string" ? values.host : void 0;
+  const named = [...hostsArg?.split(",") ?? [], ...command === "install" || command === "uninstall" ? positionals.slice(1).flatMap((p) => p.split(",")) : []].map((s) => s.trim()).filter(Boolean);
+  const hosts = named.length ? named.map((h) => h === "claude" ? "claude-code" : h) : void 0;
+  if (command === "install" || command === "uninstall") {
+    const unknown2 = hosts?.filter((h) => !HOST_IDS2.includes(h));
+    if (unknown2?.length) {
+      process.stderr.write(`Unknown host: ${unknown2.join(", ")}. Use ${HOST_IDS2.join(", ")}.
+`);
+      return 2;
+    }
+  }
   if (command === "install") {
     console.log(`Installing ${PRODUCT.name} ${PRODUCT.version}`);
     printSteps(install({ product: PRODUCT, machine: thisMachine(), programDir: programDir(), ...hosts && { hosts } }));
@@ -44134,12 +44639,25 @@ async function runCli(argv = process.argv.slice(2)) {
     printSteps(uninstall({ product: PRODUCT, machine: thisMachine(), ...hosts && { hosts } }));
     return 0;
   }
+  const takes = { serve: values.workspace ? 0 : 1, profile: values.file ? 0 : 1, export: values.file ? 0 : 1, "audit-join": 2 };
+  const extra = command in takes ? positionals.slice(1 + takes[command]) : [];
+  if (extra.length) {
+    process.stderr.write(`Unexpected argument: ${extra.join(" ")}
+`);
+    return 2;
+  }
+  const workspaceArg = typeof values.workspace === "string" ? values.workspace : command === "serve" ? positionals[1] : void 0;
+  if (command === "serve" && workspaceArg !== void 0 && !((0, import_node_fs17.existsSync)(workspaceArg) && (0, import_node_fs17.statSync)(workspaceArg).isDirectory())) {
+    process.stderr.write(`Folder not found: ${workspaceArg}
+`);
+    return 2;
+  }
   const account = createAccount(PRODUCT);
   const forge = createSheetForge(account, command === "mcp" ? "mcp" : "cli");
   try {
     if (command === "mcp") {
       let panel;
-      const defaultWorkspace = typeof values.workspace === "string" ? values.workspace : process.cwd();
+      const defaultWorkspace = workspaceArg ?? process.cwd();
       const host = typeof values.host === "string" ? values.host : void 0;
       await runMcpStdio({
         product: PRODUCT,
@@ -44161,7 +44679,7 @@ async function runCli(argv = process.argv.slice(2)) {
       if (!Number.isInteger(port) || port < 0 || port > 65535) {
         throw new Error("--port must be a number between 0 and 65535");
       }
-      const defaultWorkspace = typeof values.workspace === "string" ? values.workspace : process.cwd();
+      const defaultWorkspace = workspaceArg ?? process.cwd();
       const running = await startServer({
         product: PRODUCT,
         account,
@@ -44212,7 +44730,7 @@ ${HELP}`);
       const zh = (account?.locale() ?? "en") === "zh";
       process.stderr.write(
         `proRequired
-${proRequiredText(zh ? "zh" : "en")}${zh ? `\u8FD0\u884C \`${PRODUCT.slug} serve --open\` \u767B\u5F55\u6216\u5F00\u901A\u3002` : ` Run \`${PRODUCT.slug} serve --open\` to sign in or subscribe.`}
+${proRequiredText(zh ? "zh" : "en")}${zh ? `\u8FD0\u884C \`${PRODUCT.slug} serve --open\` \u5F00\u901A\u6216\u767B\u5F55\u3002` : ` Run \`${PRODUCT.slug} serve --open\` to buy or sign in.`}
 `
       );
       return 2;
