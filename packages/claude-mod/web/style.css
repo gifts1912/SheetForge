@@ -716,8 +716,8 @@ textarea, input[type="text"], select {
   cursor: pointer;
   opacity: 0.6;
 }
-.yf-promo-more { padding: 2px 8px; border-radius: 6px; font-size: 16px; line-height: 1; letter-spacing: 1px; }
-.yf-promo-close { position: absolute; top: 6px; right: 8px; padding: 2px 6px; font-size: 18px; line-height: 1; }
+.yf-promo-more { min-height: 24px; padding: 2px 8px; border-radius: 6px; font-size: 16px; line-height: 1; letter-spacing: 1px; }
+.yf-promo-close { position: absolute; top: 5px; right: 7px; min-width: 24px; min-height: 24px; padding: 2px 6px; font-size: 18px; line-height: 1; }
 .yf-promo-banner .yf-promo-close { background: var(--yf-promo-bg, rgba(127, 127, 127, 0.2)); border-radius: 6px; }
 .yf-promo-more:hover, .yf-promo-close:hover, .yf-promo-more[aria-expanded="true"] { opacity: 1; }
 .yf-promo-more:hover, .yf-promo-more[aria-expanded="true"] { background: rgba(127, 127, 127, 0.18); }
@@ -750,3 +750,12 @@ textarea, input[type="text"], select {
 }
 .yf-promo-menu-item:hover, .yf-promo-menu-item:focus-visible { background: rgba(127, 127, 127, 0.18); outline: none; }
 .yf-promo-cta:focus-visible, .yf-promo-more:focus-visible, .yf-promo-close:focus-visible { outline: 2px solid var(--yf-promo-accent, #2563eb); outline-offset: 2px; }
+
+/* The "more tools" entries in the account panel (src/more-tools.ts). */
+#account-panel .account-tools { padding: 8px 10px 10px; border-top: 1px solid var(--ui-border); display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+#account-panel .account-tools p { margin: 0 8px 2px; font-size: 11px; color: var(--ui-muted); }
+#account-panel .account-tools button { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: 2px; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: var(--ui-text); font: inherit; text-align: left; cursor: pointer; }
+#account-panel .account-tools button:hover, #account-panel .account-tools button:focus-visible { background: var(--ui-hover); }
+#account-panel .account-tools strong { font-size: 12.5px; font-weight: 600; }
+#account-panel .account-tools span { font-size: 11.5px; line-height: 1.45; color: var(--ui-muted); }
+#account-panel:has(.phone-sign-in, .wechat-pay) > .account-tools { display: none; }

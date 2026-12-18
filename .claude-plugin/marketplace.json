@@ -9,7 +9,7 @@
       "name": "sheetforge",
       "source": "./packages/claude-plugin",
       "description": "Excel data cleaning and pivot table: dedupe, fill blanks and filter CSV, JSONL and .xlsx files, join tables with fan-out and sum checks, export Excel with live formulas or SVG charts. Local data wrangler for Cursor, Claude Code, VS Code.",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "author": {
         "name": "Zhiyuan Vision",
         "email": "contact@zhiyuanv.com",
@@ -54,7 +54,7 @@
     }
   ],
   "metadata": {
-    "version": "0.1.5",
+    "version": "0.1.6",
     "description": "Excel data cleaning and pivot table: dedupe, fill blanks and filter CSV, JSONL and .xlsx files, join tables with fan-out and sum checks, export Excel with live formulas or SVG charts. Local data wrangler for Cursor, Claude Code, VS Code."
   }
 }
