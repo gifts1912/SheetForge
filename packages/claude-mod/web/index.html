@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
   <title>SheetForge — Data Wrangler, Excel &amp; BI Studio</title>
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -13,116 +14,137 @@
       <span class="brand-mark" aria-hidden="true"></span>
       <strong id="app-name">SheetForge</strong>
       <span id="app-version"></span>
-      <span id="dataset-badge" class="pill pill-muted">CSV / XLSX</span>
-      <span id="ledger-badge" class="pill pill-muted">-</span>
+      <span id="ledger-badge" class="pill pill-muted" hidden></span>
     </div>
     <div class="bar-actions">
-      <button id="try-example" type="button" class="btn btn-secondary" data-sf-text="tryExample"></button>
-      <button id="copy-agent-brief" type="button" class="btn btn-secondary" data-sf-text="copyBrief"></button>
+      <button id="try-example" type="button" class="btn" data-sf-text="tryExample"></button>
+      <button id="copy-agent-brief" type="button" class="btn" data-sf-text="copyBrief"></button>
       <div id="account-slot"></div>
     </div>
   </header>
 
   <main id="content" class="studio-layout">
     <section class="panel input-panel">
-      <div class="panel-head">
-        <h2 data-sf-text="workspaceHeading">Data Wrangler &amp; Pipeline Workspace</h2>
-        <div class="btn-row">
-          <button id="btn-profile" type="button" class="btn btn-primary" data-sf-text="profileBtn"></button>
-          <button id="btn-audit-join" type="button" class="btn btn-secondary" data-sf-text="auditJoinBtn"></button>
-          <button id="btn-run-recipe" type="button" class="btn btn-primary" data-sf-text="runRecipeBtn"></button>
-          <button id="btn-export-xlsx" type="button" class="btn btn-secondary" data-sf-text="exportXlsxBtn"></button>
-          <button id="btn-export-md" type="button" class="btn btn-secondary" data-sf-text="exportMdBtn"></button>
-        </div>
-      </div>
-
+      <h2 data-sf-text="workspaceHeading"></h2>
       <div class="editors-grid">
         <div class="editor-box">
           <label for="left-input" data-sf-text="leftTableLabel"></label>
           <textarea id="left-input" rows="8" spellcheck="false" data-sf-placeholder="leftPlaceholder"></textarea>
           <div class="file-row">
-            <label for="left-file" data-sf-text="openLeftLabel"></label>
-            <input id="left-file" type="file" accept=".csv,.tsv,.txt,.json,.jsonl,.ndjson,.md,.markdown,.xlsx" />
-            <select id="left-sheet" data-sf-aria="sheetLabel" hidden></select>
+            <label for="left-file" class="btn btn-small file-btn"><span data-sf-text="openFileBtn"></span><input id="left-file" type="file" data-sf-aria="openLeftLabel" /></label>
+            <span id="left-name" class="file-name" data-sf-text="dropHint"></span>
+            <label class="field" hidden><span data-sf-text="sheetLabel"></span><select id="left-sheet"></select></label>
+            <label class="field"><span data-sf-text="headerRowLabel"></span><input id="left-header-row" type="number" min="0" step="1" data-sf-placeholder="headerRowAuto" data-sf-title="headerRowHint" /></label>
+            <button id="btn-profile" type="button" class="btn btn-small push" data-sf-text="profileBtn"></button>
           </div>
         </div>
         <div class="editor-box">
           <label for="right-input" data-sf-text="rightTableLabel"></label>
           <textarea id="right-input" rows="8" spellcheck="false" data-sf-placeholder="rightPlaceholder"></textarea>
           <div class="file-row">
-            <label for="right-file" data-sf-text="openRightLabel"></label>
-            <input id="right-file" type="file" accept=".csv,.tsv,.txt,.json,.jsonl,.ndjson,.md,.markdown,.xlsx" />
+            <label for="right-file" class="btn btn-small file-btn"><span data-sf-text="openFileBtn"></span><input id="right-file" type="file" data-sf-aria="openRightLabel" /></label>
+            <span id="right-name" class="file-name" data-sf-text="dropHint"></span>
+          </div>
+          <div class="file-row">
+            <label class="field"><span data-sf-text="leftKeyLabel"></span><input id="left-key-input" type="text" list="left-columns" data-sf-placeholder="keyPlaceholder" /></label>
+            <span class="join-eq" aria-hidden="true">=</span>
+            <label class="field"><span data-sf-text="rightKeyLabel"></span><input id="right-key-input" type="text" list="right-columns" data-sf-placeholder="keyPlaceholder" /></label>
+            <button id="btn-audit-join" type="button" class="btn btn-small push" data-sf-text="auditJoinBtn"></button>
           </div>
         </div>
-        <div class="editor-box">
-          <label for="recipe-input" data-sf-text="recipeLabel"></label>
-          <textarea id="recipe-input" rows="8" spellcheck="false" data-sf-placeholder="recipePlaceholder"></textarea>
-        </div>
       </div>
 
-      <div class="join-bar">
-        <label for="left-key-input" data-sf-text="leftKeyLabel"></label>
-        <input id="left-key-input" type="text" data-sf-placeholder="keyPlaceholder" />
-        <label for="right-key-input" data-sf-text="rightKeyLabel"></label>
-        <input id="right-key-input" type="text" data-sf-placeholder="keyPlaceholder" />
-        <label for="chart-type-select" data-sf-text="chartTypeLabel"></label>
-        <select id="chart-type-select">
-          <option value="pareto">Pareto</option>
-          <option value="bar">Bar</option>
-          <option value="line">Line</option>
-          <option value="scatter">Scatter</option>
-        </select>
-        <label for="chart-x-input" data-sf-text="chartXLabel"></label>
-        <input id="chart-x-input" type="text" data-sf-placeholder="xPlaceholder" />
-        <label for="chart-y-input" data-sf-text="chartYLabel"></label>
-        <input id="chart-y-input" type="text" data-sf-placeholder="yPlaceholder" />
+      <div class="recipe-box">
+        <h3 data-sf-text="recipeHeading"></h3>
+        <ol id="step-list" class="step-list"></ol>
+        <p id="step-empty" class="muted" data-sf-text="stepEmpty"></p>
+        <div id="step-builder" class="file-row">
+          <select id="step-op" data-sf-aria="stepOpLabel"></select>
+          <span id="step-fields" class="step-fields"></span>
+          <button id="btn-add-step" type="button" class="btn btn-small" data-sf-text="addStepBtn"></button>
+        </div>
+        <details id="recipe-details">
+          <summary data-sf-text="recipeLabel"></summary>
+          <textarea id="recipe-input" rows="8" spellcheck="false" data-sf-placeholder="recipePlaceholder" data-sf-aria="recipeLabel"></textarea>
+        </details>
       </div>
-      <p id="run-status" class="muted" role="status" hidden></p>
+
+      <div class="file-row">
+        <label class="field"><span data-sf-text="chartTypeLabel"></span><select id="chart-type-select">
+          <option value="bar" data-sf-text="chartBar"></option>
+          <option value="line" data-sf-text="chartLine"></option>
+          <option value="pareto" data-sf-text="chartPareto"></option>
+          <option value="scatter" data-sf-text="chartScatter"></option>
+        </select></label>
+        <label class="field"><span data-sf-text="chartXLabel"></span><input id="chart-x-input" type="text" list="result-columns" data-sf-placeholder="xPlaceholder" /></label>
+        <label class="field"><span data-sf-text="chartYLabel"></span><input id="chart-y-input" type="text" list="result-columns" data-sf-placeholder="yPlaceholder" /></label>
+      </div>
+
+      <div class="action-bar">
+        <button id="btn-run-recipe" type="button" class="btn btn-primary" data-sf-text="runRecipeBtn"></button>
+        <button id="btn-export-xlsx" type="button" class="btn" data-sf-text="exportXlsxBtn"></button>
+        <button id="btn-export-csv" type="button" class="btn" data-sf-text="exportCsvBtn"></button>
+        <button id="btn-export-md" type="button" class="btn" data-sf-text="exportMdBtn"></button>
+        <label class="check"><input id="opt-total" type="checkbox" checked /><span data-sf-text="totalOption"></span></label>
+      </div>
+      <p id="run-status" role="status" hidden></p>
       <div id="demo-note"></div>
+      <datalist id="left-columns"></datalist>
+      <datalist id="right-columns"></datalist>
+      <datalist id="result-columns"></datalist>
     </section>
 
-    <section class="studio-grid">
-      <article class="panel profiler-panel">
-        <div class="panel-head">
-          <h2 data-sf-text="profilerHeading">Statistical Profiler (&lt;800 Tokens)</h2>
-          <span id="profile-tokens-badge" class="pill pill-muted" hidden></span>
-        </div>
-        <pre id="profile-summary" class="compact-pre"></pre>
+    <p id="results-empty" class="muted results-empty" data-sf-text="resultsEmpty"></p>
+    <section id="results" class="studio-grid" hidden>
+      <article id="profile-panel" class="panel">
+        <h2 data-sf-text="profilerHeading"></h2>
+        <ul id="profile-issues" class="findings"></ul>
         <div id="profiler-cards" class="profiler-cards"></div>
+        <details>
+          <summary><span data-sf-text="summaryLabel"></span> <span id="profile-tokens-badge" class="muted" hidden></span></summary>
+          <pre id="profile-summary" class="compact-pre"></pre>
+        </details>
       </article>
 
-      <article class="panel ledger-panel">
+      <article id="join-panel" class="panel" hidden>
         <div class="panel-head">
-          <h2 data-sf-text="ledgerHeading">Invariant Audit Ledger</h2>
-          <span id="ledger-status-badge" class="pill pill-muted">-</span>
+          <h2 data-sf-text="joinHeading"></h2>
+        </div>
+        <div id="join-audit-box" class="audit-box"></div>
+      </article>
+
+      <article id="ledger-panel" class="panel" hidden>
+        <div class="panel-head">
+          <h2 data-sf-text="ledgerHeading"></h2>
+          <span id="ledger-status-badge" class="pill pill-muted" hidden></span>
         </div>
         <p id="ledger-summary" class="muted"></p>
-        <div id="join-audit-box" class="audit-box muted"></div>
-        <ul id="ledger-alerts" class="mono-list"></ul>
-        <ul id="ledger-steps" class="mono-list"></ul>
+        <ul id="ledger-alerts" class="findings"></ul>
+        <ol id="ledger-steps" class="ledger-steps"></ol>
       </article>
 
-      <article class="panel grid-panel">
+      <article id="grid-panel" class="panel">
         <div class="panel-head">
-          <h2 data-sf-text="gridHeading">Transformed Data Grid Preview</h2>
+          <h2 id="grid-heading" data-sf-text="gridHeading"></h2>
           <span id="grid-shape-badge" class="muted"></span>
         </div>
-        <div id="data-grid-wrap" class="grid-wrap">
+        <div id="data-grid-wrap" class="grid-wrap" tabindex="0" role="region" aria-labelledby="grid-heading">
           <table id="data-grid" class="data-grid"></table>
         </div>
-        <h3 data-sf-text="exportPreviewHeading">Export &amp; Formula Status</h3>
-        <pre id="export-output" class="compact-pre"></pre>
+        <pre id="export-output" class="compact-pre" hidden></pre>
       </article>
 
-      <article class="panel chart-panel">
+      <article id="chart-panel" class="panel">
         <div class="panel-head">
-          <h2 data-sf-text="chartHeading">Deterministic BI SVG Chart</h2>
+          <h2 data-sf-text="chartHeading"></h2>
           <span id="chart-meta-badge" class="muted"></span>
-          <button id="btn-download-svg" type="button" class="btn btn-secondary" data-sf-text="downloadSvgBtn" hidden></button>
+          <button id="btn-download-svg" type="button" class="btn btn-small" data-sf-text="downloadSvgBtn" hidden></button>
         </div>
         <div id="chart-container" class="chart-container"></div>
-        <h3 id="brief-heading" data-sf-text="briefHeading">Agent Brief (&lt;sheetforge_brief&gt;)</h3>
-        <textarea id="agent-brief-output" rows="6" readonly spellcheck="false" aria-labelledby="brief-heading"></textarea>
+        <details>
+          <summary id="brief-heading" data-sf-text="briefHeading"></summary>
+          <textarea id="agent-brief-output" rows="8" readonly spellcheck="false" aria-labelledby="brief-heading"></textarea>
+        </details>
       </article>
     </section>
 

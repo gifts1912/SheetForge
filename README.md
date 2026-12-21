@@ -12,10 +12,10 @@ When AI coding agents clean CSVs or merge spreadsheets, three costly failures ha
 
 SheetForge runs deterministically on Node.js >= 24 with zero external cloud or Python dependencies:
 
-- **Privacy-Safe `<800-Token` Profiler (`sheetforge_profile`)**: Parses RFC 4180 CSV/TSV, JSONL, Markdown tables, and `.xlsx` workbooks locally into inferred types, `nullRate`, `cardinality`, `min`/`p25`/`median`/`mean`/`p75`/`max`, Tukey IQR outlier counts, and PII-masked top-5 histograms.
-- **Deterministic Recipe & Invariant Audit Ledger (`sheetforge_run_recipe`)**: Runs 9 deterministic ops (`trim`, `castNumber`, `fillNull`, `filter`, `dedupe`, `derive`, `join`, `groupPivot`, `sort`) with a per-step ledger catching silent row drops, `N:M` join fan-out, null-key loss, and sum conservation drift.
+- **Privacy-Safe `<800-Token` Profiler (`sheetforge_profile`)**: Parses CSV/TSV (UTF-8, GBK, Big5, Shift_JIS), JSONL, Markdown tables, and `.xlsx` workbooks locally — title rows, merged headers and real Excel dates included — into inferred types, `nullRate`, `cardinality`, `min`/`p25`/`median`/`mean`/`p75`/`max`, Tukey IQR outlier counts, and PII-masked top-5 histograms.
+- **Deterministic Recipe & Invariant Audit Ledger (`sheetforge_run_recipe`)**: Runs 12 deterministic ops (`trim`, `castNumber`, `castDate`, `fillNull`, `filter`, `dedupe`, `derive`, `select`, `rename`, `join`, `groupPivot`, `sort`) with a per-step ledger catching silent row drops, `N:M` join fan-out, null-key loss, and sum conservation drift.
 - **Join Cardinality Pre-Flight (`sheetforge_audit_join`)**: Checks left vs. right join keys (`1:1`, `1:N`, `N:1`, `N:M`), duplicate key offenders, unmatched/null keys, and projected sum drift before merging.
-- **Real `.xlsx` Formula & SVG BI Export (`sheetforge_export`)**: Reads and writes authentic OpenXML `.xlsx` workbooks via pure-TypeScript ZIP + `node:zlib` preserving live Excel formulas (`<f>SUM(B2:B10)</f>`) alongside cached values, plus CSV, TSV, JSONL, Markdown, and deterministic SVG charts (`bar`, `line`, `scatter`, `pareto`).
+- **Real `.xlsx` Formula & SVG BI Export (`sheetforge_export`)**: Reads and writes authentic OpenXML `.xlsx` workbooks preserving live Excel formulas (`<f>SUM(B2:B10)</f>`) alongside cached values, plus CSV, TSV, JSONL, Markdown, and deterministic SVG charts (`bar`, `line`, `scatter`, `pareto`).
 - **Local Visual Studio (`sheetforge_open`)**: Opens a `127.0.0.1` bilingual Studio with a live data grid, column profiler cards, invariant ledger alerts, SVG chart panel, 1-click demo (`?demo=1`), and `<sheetforge_brief>` export.
 
 ## Install
@@ -55,6 +55,7 @@ Profile a CSV/Excel file in `<800` PII-masked tokens, audit a multi-table join f
 ```bash
 npx -y sheetforge-mcp@latest profile --file orders.csv
 npx -y sheetforge-mcp@latest audit-join --left orders.csv --right customers.csv --left-key customer_id --right-key customer_id
+npx -y sheetforge-mcp@latest recipe orders.csv --steps steps.json --out clean.xlsx
 npx -y sheetforge-mcp@latest export --file summary.csv --format xlsx --out summary.xlsx
 npx -y sheetforge-mcp@latest serve --open
 ```

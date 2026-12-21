@@ -1,3 +1,6502 @@
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __commonJS = (cb, mod) => function __require() {
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e) {
+    throw mod = 0, e;
+  }
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+
+// node_modules/papaparse/papaparse.min.js
+var require_papaparse_min = __commonJS({
+  "node_modules/papaparse/papaparse.min.js"(exports, module) {
+    ((e, t) => {
+      "function" == typeof define && define.amd ? define([], t) : "object" == typeof module && "undefined" != typeof exports ? module.exports = t() : e.Papa = t();
+    })(exports, function r() {
+      var n = "undefined" != typeof self ? self : "undefined" != typeof window ? window : void 0 !== n ? n : {};
+      var s = !n.document && !!n.postMessage, a = n.IS_PAPA_WORKER || false, o = {}, h = 0, w = {};
+      function q(e) {
+        return 65279 === e.charCodeAt(0) ? e.slice(1) : e;
+      }
+      function u(e) {
+        this._handle = null, this._finished = false, this._completed = false, this._halted = false, this._input = null, this._baseIndex = 0, this._partialLine = "", this._rowCount = 0, this._start = 0, this._nextChunk = null, this.isFirstChunk = true, this._completeResults = { data: [], errors: [], meta: {} }, function(e2) {
+          var t = E(e2);
+          t.chunkSize = parseInt(t.chunkSize), e2.step || e2.chunk || (t.chunkSize = null);
+          this._handle = new i(t), (this._handle.streamer = this)._config = t;
+        }.call(this, e), this.parseChunk = function(t, e2) {
+          var i2 = parseInt(this._config.skipFirstNLines) || 0;
+          if (this.isFirstChunk && 0 < i2) {
+            let e3 = this._config.newline;
+            e3 || (r2 = this._config.quoteChar || '"', e3 = this._handle.guessLineEndings(t, r2)), t = [...t.split(e3).slice(i2)].join(e3);
+          }
+          this.isFirstChunk && U(this._config.beforeFirstChunk) && void 0 !== (r2 = this._config.beforeFirstChunk(t)) && (t = r2), this.isFirstChunk = false, this._halted = false;
+          var i2 = this._partialLine + t, r2 = (this._partialLine = "", this._handle.parse(i2, this._baseIndex, !this._finished));
+          if (!this._handle.paused() && !this._handle.aborted()) {
+            t = r2.meta.cursor, i2 = (this._finished || (this._partialLine = i2.substring(t - this._baseIndex), this._baseIndex = t), r2 && r2.data && (this._rowCount += r2.data.length), this._finished || this._config.preview && this._rowCount >= this._config.preview);
+            if (a) n.postMessage({ results: r2, workerId: w.WORKER_ID, finished: i2 });
+            else if (U(this._config.chunk) && !e2) {
+              if (this._config.chunk(r2, this._handle), this._handle.paused() || this._handle.aborted()) return void (this._halted = true);
+              this._completeResults = r2 = void 0;
+            }
+            return this._config.step || this._config.chunk || (this._completeResults.data = this._completeResults.data.concat(r2.data), this._completeResults.errors = this._completeResults.errors.concat(r2.errors), this._completeResults.meta = r2.meta), this._completed || !i2 || !U(this._config.complete) || r2 && r2.meta.aborted || (this._config.complete(this._completeResults, this._input), this._completed = true), i2 || r2 && r2.meta.paused || this._nextChunk(), r2;
+          }
+          this._halted = true;
+        }, this._sendError = function(e2) {
+          U(this._config.error) ? this._config.error(e2) : a && this._config.error && n.postMessage({ workerId: w.WORKER_ID, error: e2, finished: false });
+        };
+      }
+      function d(e) {
+        var r2;
+        (e = e || {}).chunkSize || (e.chunkSize = w.RemoteChunkSize), u.call(this, e), this._nextChunk = s ? function() {
+          this._readChunk(), this._chunkLoaded();
+        } : function() {
+          this._readChunk();
+        }, this.stream = function(e2) {
+          this._input = e2, this._nextChunk();
+        }, this._readChunk = function() {
+          if (this._finished) this._chunkLoaded();
+          else {
+            if (r2 = new XMLHttpRequest(), this._config.withCredentials && (r2.withCredentials = this._config.withCredentials), s || (r2.onload = m(this._chunkLoaded, this), r2.onerror = m(this._chunkError, this)), r2.ontimeout = m(this._chunkTimeout, this), r2.open(this._config.downloadRequestBody ? "POST" : "GET", this._input, !s), this._config.downloadTimeout && !s && (r2.timeout = this._config.downloadTimeout), this._config.downloadRequestHeaders) {
+              var e2, t = this._config.downloadRequestHeaders;
+              for (e2 in t) r2.setRequestHeader(e2, t[e2]);
+            }
+            var i2;
+            this._config.chunkSize && (i2 = this._start + this._config.chunkSize - 1, r2.setRequestHeader("Range", "bytes=" + this._start + "-" + i2));
+            try {
+              r2.send(this._config.downloadRequestBody);
+            } catch (e3) {
+              this._chunkError(e3.message);
+            }
+            s && 0 === r2.status && this._chunkError();
+          }
+        }, this._chunkLoaded = function() {
+          4 === r2.readyState && (r2.status < 200 || 400 <= r2.status ? this._chunkError() : (this._start += this._config.chunkSize || r2.responseText.length, this._finished = !this._config.chunkSize || this._start >= ((e2) => null !== (e2 = e2.getResponseHeader("Content-Range")) ? parseInt(e2.substring(e2.lastIndexOf("/") + 1)) : -1)(r2), this.parseChunk(r2.responseText)));
+        }, this._chunkError = function(e2) {
+          e2 = r2.statusText || e2;
+          this._sendError(new Error(e2));
+        }, this._chunkTimeout = function() {
+          this._chunkError("Request timed out after " + this._config.downloadTimeout + "ms");
+        };
+      }
+      function l(e) {
+        (e = e || {}).chunkSize || (e.chunkSize = w.LocalChunkSize), u.call(this, e);
+        var i2, r2, n2 = "undefined" != typeof FileReader;
+        this.stream = function(e2) {
+          this._input = e2, r2 = e2.slice || e2.webkitSlice || e2.mozSlice, n2 ? ((i2 = new FileReader()).onload = m(this._chunkLoaded, this), i2.onerror = m(this._chunkError, this)) : i2 = new FileReaderSync(), this._nextChunk();
+        }, this._nextChunk = function() {
+          this._finished || this._config.preview && !(this._rowCount < this._config.preview) || this._readChunk();
+        }, this._readChunk = function() {
+          var e2 = this._input, t = (this._config.chunkSize && (t = Math.min(this._start + this._config.chunkSize, this._input.size), e2 = r2.call(e2, this._start, t)), i2.readAsText(e2, this._config.encoding));
+          n2 || this._chunkLoaded({ target: { result: t } });
+        }, this._chunkLoaded = function(e2) {
+          this._start += this._config.chunkSize, this._finished = !this._config.chunkSize || this._start >= this._input.size, this.parseChunk(e2.target.result);
+        }, this._chunkError = function() {
+          this._sendError(i2.error);
+        };
+      }
+      function f(e) {
+        var i2;
+        u.call(this, e = e || {}), this.stream = function(e2) {
+          return i2 = e2, this._nextChunk();
+        }, this._nextChunk = function() {
+          var e2, t;
+          if (!this._finished) return e2 = this._config.chunkSize, i2 = e2 ? (t = i2.substring(0, e2), i2.substring(e2)) : (t = i2, ""), this._finished = !i2, this.parseChunk(t);
+        };
+      }
+      function c(e) {
+        u.call(this, e = e || {});
+        var t = [], i2 = true, r2 = false;
+        this.pause = function() {
+          u.prototype.pause.apply(this, arguments), this._input.pause();
+        }, this.resume = function() {
+          u.prototype.resume.apply(this, arguments), this._input.resume();
+        }, this.stream = function(e2) {
+          this._input = e2, this._input.on("data", this._streamData), this._input.on("end", this._streamEnd), this._input.on("error", this._streamError);
+        }, this._checkIsFinished = function() {
+          r2 && 1 === t.length && (this._finished = true);
+        }, this._nextChunk = function() {
+          this._checkIsFinished(), t.length ? this.parseChunk(t.shift()) : i2 = true;
+        }, this._streamData = m(function(e2) {
+          try {
+            t.push("string" == typeof e2 ? e2 : e2.toString(this._config.encoding)), i2 && (i2 = false, this._checkIsFinished(), this.parseChunk(t.shift()));
+          } catch (e3) {
+            this._streamError(e3);
+          }
+        }, this), this._streamError = m(function(e2) {
+          this._streamCleanUp(), this._sendError(e2);
+        }, this), this._streamEnd = m(function() {
+          this._streamCleanUp(), r2 = true, this._streamData("");
+        }, this), this._streamCleanUp = m(function() {
+          this._input.removeListener("data", this._streamData), this._input.removeListener("end", this._streamEnd), this._input.removeListener("error", this._streamError);
+        }, this);
+      }
+      function i(m2) {
+        var n2, s2, a2, t, o2 = Math.pow(2, 53), h2 = -o2, u2 = /^\s*-?(\d+\.?|\.\d+|\d+\.\d+)([eE][-+]?\d+)?\s*$/, d2 = /^((\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z)))$/, i2 = this, r2 = 0, l2 = 0, f2 = false, e = false, c2 = [], p2 = { data: [], errors: [], meta: {} };
+        function y(e2) {
+          return "greedy" === m2.skipEmptyLines ? "" === e2.join("").trim() : 1 === e2.length && 0 === e2[0].length;
+        }
+        function _2() {
+          if (p2 && a2 && (k("Delimiter", "UndetectableDelimiter", "Unable to auto-detect delimiting character; defaulted to '" + w.DefaultDelimiter + "'"), a2 = false), m2.skipEmptyLines && (p2.data = p2.data.filter(function(e3) {
+            return !y(e3);
+          })), g2()) {
+            let t3 = function(e3) {
+              c2.push(e3);
+            };
+            var t2 = t3;
+            if (p2) if (Array.isArray(p2.data[0])) {
+              for (var e2 = 0; g2() && e2 < p2.data.length; e2++) p2.data[e2].forEach(t3);
+              p2.data.splice(0, 1);
+            } else p2.data.forEach(t3);
+          }
+          function i3(e3, t3) {
+            for (var i4 = m2.header ? {} : [], r4 = 0; r4 < e3.length; r4++) {
+              var n3 = r4, s3 = e3[r4], s3 = ((e4, t4) => ((e5) => (m2.dynamicTypingFunction && void 0 === m2.dynamicTyping[e5] && (m2.dynamicTyping[e5] = m2.dynamicTypingFunction(e5)), true === (m2.dynamicTyping[e5] || m2.dynamicTyping)))(e4) ? "true" === t4 || "TRUE" === t4 || "false" !== t4 && "FALSE" !== t4 && (((e5) => {
+                if (u2.test(e5)) {
+                  e5 = parseFloat(e5);
+                  if (h2 < e5 && e5 < o2) return 1;
+                }
+              })(t4) ? parseFloat(t4) : d2.test(t4) ? new Date(t4) : "" === t4 ? null : t4) : t4)(n3 = m2.header ? r4 >= c2.length ? "__parsed_extra" : c2[r4] : n3, s3 = m2.transform ? m2.transform(s3, n3) : s3);
+              "__parsed_extra" === n3 ? (i4[n3] = i4[n3] || [], i4[n3].push(s3)) : i4[n3] = s3;
+            }
+            return m2.header && (r4 > c2.length ? k("FieldMismatch", "TooManyFields", "Too many fields: expected " + c2.length + " fields but parsed " + r4, l2 + t3) : r4 < c2.length && k("FieldMismatch", "TooFewFields", "Too few fields: expected " + c2.length + " fields but parsed " + r4, l2 + t3)), i4;
+          }
+          var r3;
+          p2 && (m2.header || m2.dynamicTyping || m2.transform) && (r3 = 1, !p2.data.length || Array.isArray(p2.data[0]) ? (p2.data = p2.data.map(i3), r3 = p2.data.length) : p2.data = i3(p2.data, 0), m2.header && p2.meta && (p2.meta.fields = c2), l2 += r3);
+        }
+        function g2() {
+          return m2.header && 0 === c2.length;
+        }
+        function k(e2, t2, i3, r3) {
+          e2 = { type: e2, code: t2, message: i3 };
+          void 0 !== r3 && (e2.row = r3), p2.errors.push(e2);
+        }
+        U(m2.step) && (t = m2.step, m2.step = function(e2) {
+          p2 = e2, g2() ? _2() : (_2(), 0 !== p2.data.length && (r2 += e2.data.length, m2.preview && r2 > m2.preview ? s2.abort() : (p2.data = p2.data[0], t(p2, i2))));
+        }), this.parse = function(e2, t2, i3) {
+          var r3 = m2.quoteChar || '"', r3 = (m2.newline || (m2.newline = this.guessLineEndings(e2, r3)), a2 = false, m2.delimiter ? U(m2.delimiter) && (m2.delimiter = m2.delimiter(e2), p2.meta.delimiter = m2.delimiter) : ((r3 = ((e3, t3, i4, r4, n3) => {
+            var s3, a3, o3, h3;
+            n3 = n3 || [",", "	", "|", ";", w.RECORD_SEP, w.UNIT_SEP];
+            for (var u3 = 0; u3 < n3.length; u3++) {
+              for (var d3, l3 = n3[u3], f3 = 0, c3 = 0, p3 = 0, _3 = (o3 = void 0, new b({ comments: r4, delimiter: l3, newline: t3, preview: 10 }).parse(e3)), g3 = 0; g3 < _3.data.length; g3++) i4 && y(_3.data[g3]) ? p3++ : (d3 = _3.data[g3].length, c3 += d3, void 0 === o3 ? o3 = d3 : 0 < d3 && (f3 += Math.abs(d3 - o3), o3 = d3));
+              0 < _3.data.length && (c3 /= _3.data.length - p3), 1.99 < c3 && (void 0 === a3 || f3 < a3 || f3 === a3 && h3 < c3) && (a3 = f3, s3 = l3, h3 = c3);
+            }
+            return { successful: !!(m2.delimiter = s3), bestDelimiter: s3 };
+          })(e2, m2.newline, m2.skipEmptyLines, m2.comments, m2.delimitersToGuess)).successful ? m2.delimiter = r3.bestDelimiter : (a2 = true, m2.delimiter = w.DefaultDelimiter), p2.meta.delimiter = m2.delimiter), E(m2));
+          return r3.header = g2(), m2.preview && m2.header && r3.preview++, n2 = e2, s2 = new b(r3), p2 = s2.parse(n2, t2, i3), _2(), f2 ? { meta: { paused: true } } : p2 || { meta: { paused: false } };
+        }, this.paused = function() {
+          return f2;
+        }, this.pause = function() {
+          f2 = true, s2.abort(), n2 = U(m2.chunk) ? "" : n2.substring(s2.getCharIndex());
+        }, this.resume = function() {
+          i2.streamer._halted ? (f2 = false, i2.streamer.parseChunk(n2, true)) : setTimeout(i2.resume, 3);
+        }, this.aborted = function() {
+          return e;
+        }, this.abort = function() {
+          e = true, s2.abort(), p2.meta.aborted = true, U(m2.complete) && m2.complete(p2), n2 = "";
+        }, this.guessLineEndings = function(e2, t2) {
+          e2 = e2.substring(0, 1048576);
+          var t2 = new RegExp(P(t2) + "([^]*?)" + P(t2), "gm"), i3 = (e2 = e2.replace(t2, "")).split("\r"), t2 = e2.split("\n"), e2 = 1 < t2.length && t2[0].length < i3[0].length;
+          if (1 === i3.length || e2) return "\n";
+          for (var r3 = 0, n3 = 0; n3 < i3.length; n3++) "\n" === i3[n3][0] && r3++;
+          return r3 >= i3.length / 2 ? "\r\n" : "\r";
+        };
+      }
+      function P(e) {
+        return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+      function b(C) {
+        var S = (C = C || {}).delimiter, O = C.newline, x = C.comments, T = C.step, I = C.preview, A = C.fastMode, D = null, L = false, F = null == C.quoteChar ? '"' : C.quoteChar, z = F;
+        if (void 0 !== C.escapeChar && (z = C.escapeChar), ("string" != typeof S || "" === S || -1 < w.BAD_DELIMITERS.indexOf(S)) && (S = ","), x === S) throw new Error("Comment character same as delimiter");
+        true === x ? x = "#" : ("string" != typeof x || -1 < w.BAD_DELIMITERS.indexOf(x)) && (x = false), "\n" !== O && "\r" !== O && "\r\n" !== O && (O = "\n");
+        var M = 0, j = false;
+        this.parse = function(i2, t, r2) {
+          if ("string" != typeof i2) throw new Error("Input must be a string");
+          var n2 = i2.length, e = S.length, s2 = O.length, a2 = x.length, o2 = U(T), h2 = [], u2 = [], d2 = [], l2 = M = 0;
+          if (!i2) return v();
+          if (A || false !== A && -1 === i2.indexOf(F)) {
+            for (var f2 = i2.split(O), c2 = 0; c2 < f2.length; c2++) {
+              if (d2 = f2[c2], M += d2.length, c2 !== f2.length - 1) M += O.length;
+              else if (r2) return v();
+              if (!x || d2.substring(0, a2) !== x) {
+                if (o2) {
+                  if (h2 = [], k(d2.split(S)), R(), j) return v();
+                } else k(d2.split(S));
+                if (I && I <= c2) return h2 = h2.slice(0, I), v(true);
+              }
+            }
+            return v();
+          }
+          for (var p2 = i2.indexOf(S, M), _2 = i2.indexOf(O, M), g2 = new RegExp(P(z) + P(F), "g"), m2 = i2.indexOf(F, M); ; ) if (i2[M] === F) for (m2 = M, M++; ; ) {
+            if (-1 === (m2 = i2.indexOf(F, m2 + 1))) return r2 || u2.push({ type: "Quotes", code: "MissingQuotes", message: "Quoted field unterminated", row: h2.length, index: M }), b2();
+            if (m2 === n2 - 1) return b2(i2.substring(M, m2).replace(g2, F));
+            if (F === z && i2[m2 + 1] === z) m2++;
+            else if (F === z || 0 === m2 || i2[m2 - 1] !== z) {
+              -1 !== p2 && p2 < m2 + 1 && (p2 = i2.indexOf(S, m2 + 1));
+              var y = w2(-1 === (_2 = -1 !== _2 && _2 < m2 + 1 ? i2.indexOf(O, m2 + 1) : _2) ? p2 : Math.min(p2, _2));
+              if (i2.substr(m2 + 1 + y, e) === S) {
+                d2.push(i2.substring(M, m2).replace(g2, F)), i2[M = m2 + 1 + y + e] !== F && (m2 = i2.indexOf(F, M)), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M)), -1 !== _2 && _2 < M && (_2 = i2.indexOf(O, M));
+                break;
+              }
+              y = w2(_2);
+              if (i2.substring(m2 + 1 + y, m2 + 1 + y + s2) === O) {
+                if (d2.push(i2.substring(M, m2).replace(g2, F)), E2(m2 + 1 + y + s2), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M)), m2 = i2.indexOf(F, M), o2 && (R(), j)) return v();
+                if (I && h2.length >= I) return v(true);
+                break;
+              }
+              u2.push({ type: "Quotes", code: "InvalidQuotes", message: "Trailing quote on quoted field is malformed", row: h2.length, index: M }), m2++;
+            }
+          }
+          else if (x && 0 === d2.length && i2.substring(M, M + a2) === x) {
+            if (-1 === _2) return v();
+            M = _2 + s2, _2 = i2.indexOf(O, M), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M));
+          } else if (-1 !== p2 && (p2 < _2 || -1 === _2)) d2.push(i2.substring(M, p2)), M = p2 + e, p2 = i2.indexOf(S, M);
+          else {
+            if (-1 === _2) break;
+            if (d2.push(i2.substring(M, _2)), E2(_2 + s2), o2 && (R(), j)) return v();
+            if (I && h2.length >= I) return v(true);
+          }
+          return b2();
+          function k(e2) {
+            h2.push(e2), l2 = M;
+          }
+          function w2(e2) {
+            var t2 = 0;
+            return t2 = -1 !== e2 && (e2 = i2.substring(m2 + 1, e2)) && "" === e2.trimStart() ? e2.length : t2;
+          }
+          function b2(e2) {
+            return r2 || (void 0 === e2 && (e2 = i2.substring(M)), d2.push(e2), M = n2, k(d2), o2 && R()), v();
+          }
+          function E2(e2) {
+            M = e2, k(d2), d2 = [], _2 = i2.indexOf(O, M);
+          }
+          function v(e2) {
+            if (C.header && !t && h2.length && !L) {
+              var s3 = h2[0], a3 = /* @__PURE__ */ Object.create(null), o3 = new Set(s3);
+              let n3 = false;
+              for (let r3 = 0; r3 < s3.length; r3++) {
+                let i3 = q(s3[r3]);
+                if (a3[i3 = U(C.transformHeader) ? C.transformHeader(i3, r3) : i3]) {
+                  let e3, t2 = a3[i3];
+                  for (; e3 = i3 + "_" + t2, t2++, o3.has(e3); ) ;
+                  o3.add(e3), s3[r3] = e3, a3[i3] = t2, n3 = true, (D = null === D ? {} : D)[e3] = i3;
+                } else a3[i3] = 1, s3[r3] = i3;
+                o3.add(i3);
+              }
+              n3 && console.warn("Duplicate headers found and renamed."), L = true;
+            }
+            return { data: h2, errors: u2, meta: { delimiter: S, linebreak: O, aborted: j, truncated: !!e2, cursor: l2 + (t || 0), renamedHeaders: D } };
+          }
+          function R() {
+            T(v()), h2 = [], u2 = [];
+          }
+        }, this.abort = function() {
+          j = true;
+        }, this.getCharIndex = function() {
+          return M;
+        };
+      }
+      function p(e) {
+        var t = e.data, i2 = o[t.workerId], r2 = false;
+        if (t.error) i2.userError(t.error, t.file);
+        else if (t.results && t.results.data) {
+          var n2 = { abort: function() {
+            r2 = true, _(t.workerId, { data: [], errors: [], meta: { aborted: true } });
+          }, pause: g, resume: g };
+          if (U(i2.userStep)) {
+            for (var s2 = 0; s2 < t.results.data.length && (i2.userStep({ data: t.results.data[s2], errors: t.results.errors, meta: t.results.meta }, n2), !r2); s2++) ;
+            delete t.results;
+          } else U(i2.userChunk) && (i2.userChunk(t.results, n2, t.file), delete t.results);
+        }
+        t.finished && !r2 && _(t.workerId, t.results);
+      }
+      function _(e, t) {
+        var i2 = o[e];
+        U(i2.userComplete) && i2.userComplete(t), i2.terminate(), delete o[e];
+      }
+      function g() {
+        throw new Error("Not implemented.");
+      }
+      function E(e) {
+        if ("object" != typeof e || null === e) return e;
+        var t, i2 = Array.isArray(e) ? [] : {};
+        for (t in e) i2[t] = E(e[t]);
+        return i2;
+      }
+      function m(e, t) {
+        return function() {
+          e.apply(t, arguments);
+        };
+      }
+      function U(e) {
+        return "function" == typeof e;
+      }
+      return w.parse = function(e, t) {
+        var i2 = (t = t || {}).dynamicTyping || false;
+        U(i2) && (t.dynamicTypingFunction = i2, i2 = {});
+        if (t.dynamicTyping = i2, t.transform = !!U(t.transform) && t.transform, void 0 !== t.downloadTimeout) {
+          var i2 = parseInt(t.downloadTimeout);
+          if (isNaN(i2)) throw new Error("Config downloadTimeout value (" + t.downloadTimeout + ") not parsable by parseInt(val).");
+          t.downloadTimeout = i2;
+        }
+        if (!t.worker || !w.WORKERS_SUPPORTED) return i2 = null, w.NODE_STREAM_INPUT, "string" == typeof e ? (e = q(e), i2 = new (t.download ? d : f)(t)) : true === e.readable && U(e.read) && U(e.on) ? i2 = new c(t) : (n.File && e instanceof File || e instanceof Object) && (i2 = new l(t)), i2.stream(e);
+        (i2 = (() => {
+          var e2;
+          return !!w.WORKERS_SUPPORTED && (e2 = (() => {
+            var e3 = n.URL || n.webkitURL || null, t2 = r.toString();
+            return w.BLOB_URL || (w.BLOB_URL = e3.createObjectURL(new Blob(["var global = (function() { if (typeof self !== 'undefined') { return self; } if (typeof window !== 'undefined') { return window; } if (typeof global !== 'undefined') { return global; } return {}; })(); global.IS_PAPA_WORKER=true; ", "(", t2, ")();"], { type: "text/javascript" })));
+          })(), (e2 = new n.Worker(e2)).onmessage = p, e2.id = h++, o[e2.id] = e2);
+        })()).userStep = t.step, i2.userChunk = t.chunk, i2.userComplete = t.complete, i2.userError = t.error, t.step = U(t.step), t.chunk = U(t.chunk), t.complete = U(t.complete), t.error = U(t.error), delete t.worker, i2.postMessage({ input: e, config: t, workerId: i2.id });
+      }, w.unparse = function(e, t) {
+        var s2 = false, g2 = true, m2 = ",", y = "\r\n", a2 = '"', o2 = a2 + a2, i2 = false, r2 = null, h2 = false, u2 = ((() => {
+          if ("object" == typeof t) {
+            if ("string" != typeof t.delimiter || w.BAD_DELIMITERS.filter(function(e2) {
+              return -1 !== t.delimiter.indexOf(e2);
+            }).length || (m2 = t.delimiter), "boolean" != typeof t.quotes && "function" != typeof t.quotes && !Array.isArray(t.quotes) || (s2 = t.quotes), "boolean" != typeof t.skipEmptyLines && "string" != typeof t.skipEmptyLines || (i2 = t.skipEmptyLines), "string" == typeof t.newline && (y = t.newline), "string" == typeof t.quoteChar && (a2 = t.quoteChar, o2 = a2 + a2), "boolean" == typeof t.header && (g2 = t.header), Array.isArray(t.columns)) {
+              if (0 === t.columns.length) throw new Error("Option columns is empty");
+              r2 = t.columns;
+            }
+            void 0 !== t.escapeChar && (o2 = t.escapeChar + a2), t.escapeFormulae instanceof RegExp ? h2 = t.escapeFormulae : "boolean" == typeof t.escapeFormulae && t.escapeFormulae && (h2 = /^[=+\-@\t\r].*$/);
+          }
+        })(), new RegExp(P(a2), "g"));
+        "string" == typeof e && (e = JSON.parse(e));
+        if (Array.isArray(e)) {
+          if (!e.length) return n2(r2, e, i2);
+          if (Array.isArray(e[0])) return n2(null, e, i2);
+          if ("object" == typeof e[0]) return n2(r2 || Object.keys(e[0]), e, i2);
+        } else if ("object" == typeof e) return "string" == typeof e.data && (e.data = JSON.parse(e.data)), Array.isArray(e.data) && (e.fields || (e.fields = e.meta && e.meta.fields || r2), e.fields || (e.fields = Array.isArray(e.data[0]) ? e.fields : "object" == typeof e.data[0] ? Object.keys(e.data[0]) : []), Array.isArray(e.data[0]) || "object" == typeof e.data[0] || (e.data = [e.data])), n2(e.fields || [], e.data || [], i2);
+        throw new Error("Unable to serialize unrecognized input");
+        function n2(e2, t2, i3) {
+          var r3 = "", n3 = ("string" == typeof e2 && (e2 = JSON.parse(e2)), "string" == typeof t2 && (t2 = JSON.parse(t2)), Array.isArray(e2) && 0 < e2.length), s3 = !Array.isArray(t2[0]);
+          if (n3 && g2) {
+            for (var a3 = 0; a3 < e2.length; a3++) 0 < a3 && (r3 += m2), r3 += k(e2[a3], a3);
+            0 < t2.length && (r3 += y);
+          }
+          for (var o3 = 0; o3 < t2.length; o3++) {
+            var h3 = (n3 ? e2 : t2[o3]).length, u3 = false, d2 = n3 ? 0 === Object.keys(t2[o3]).length : 0 === t2[o3].length;
+            if (i3 && !n3 && (u3 = "greedy" === i3 ? "" === t2[o3].join("").trim() : 1 === t2[o3].length && (null == t2[o3][0] || 0 === t2[o3][0].length)), "greedy" === i3 && n3) {
+              for (var l2 = [], f2 = 0; f2 < h3; f2++) {
+                var c2 = s3 ? e2[f2] : f2;
+                l2.push(t2[o3][c2]);
+              }
+              u3 = "" === l2.join("").trim();
+            }
+            if (!u3) {
+              for (var p2 = 0; p2 < h3; p2++) {
+                0 < p2 && !d2 && (r3 += m2);
+                var _2 = n3 && s3 ? e2[p2] : p2;
+                r3 += k(t2[o3][_2], p2);
+              }
+              o3 < t2.length - 1 && (!i3 || 0 < h3 && !d2) && (r3 += y);
+            }
+          }
+          return r3;
+        }
+        function k(e2, t2) {
+          var i3, r3, n3;
+          return null == e2 ? "" : e2.constructor === Date ? isNaN(e2.getTime()) ? "" : e2.toISOString() : (n3 = false, i3 = e2.toString(), h2 && "number" != typeof e2 && "bigint" != typeof e2 && "boolean" != typeof e2 && h2.test(i3) && (e2 = i3 = "'" + i3, n3 = true), r3 = i3.replace(u2, o2), (n3 = n3 || true === s2 || "function" == typeof s2 && s2(e2, t2) || Array.isArray(s2) && s2[t2] || ((e3, t3) => {
+            for (var i4 = 0; i4 < t3.length; i4++) if (-1 < e3.indexOf(t3[i4])) return true;
+            return false;
+          })(r3, w.BAD_DELIMITERS) || -1 < r3.indexOf(m2) || -1 < i3.indexOf(a2) || " " === r3.charAt(0) || " " === r3.charAt(r3.length - 1)) ? a2 + r3 + a2 : r3);
+        }
+      }, w.RECORD_SEP = String.fromCharCode(30), w.UNIT_SEP = String.fromCharCode(31), w.BYTE_ORDER_MARK = "\uFEFF", w.BAD_DELIMITERS = ["\r", "\n", '"', w.BYTE_ORDER_MARK], w.WORKERS_SUPPORTED = !s && !!n.Worker, w.NODE_STREAM_INPUT = 1, w.LocalChunkSize = 10485760, w.RemoteChunkSize = 5242880, w.DefaultDelimiter = ",", w.Parser = b, w.ParserHandle = i, w.NetworkStreamer = d, w.FileStreamer = l, w.StringStreamer = f, w.ReadableStreamStreamer = c, a && (n.onmessage = function(e) {
+        e = e.data;
+        void 0 === w.WORKER_ID && e && (w.WORKER_ID = e.workerId);
+        "string" == typeof e.input ? n.postMessage({ workerId: w.WORKER_ID, results: w.parse(e.input, e.config), finished: true }) : (n.File && e.input instanceof File || e.input instanceof Object) && (e = w.parse(e.input, e.config)) && n.postMessage({ workerId: w.WORKER_ID, results: e, finished: true });
+      }), (d.prototype = Object.create(u.prototype)).constructor = d, (l.prototype = Object.create(u.prototype)).constructor = l, (f.prototype = Object.create(f.prototype)).constructor = f, (c.prototype = Object.create(u.prototype)).constructor = c, w;
+    });
+  }
+});
+
+// node_modules/chardet/lib/fs/browser.js
+var require_browser = __commonJS({
+  "node_modules/chardet/lib/fs/browser.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => {
+      throw new Error("File system is not available");
+    };
+  }
+});
+
+// node_modules/chardet/lib/match.js
+var require_match = __commonJS({
+  "node_modules/chardet/lib/match.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = (ctx, rec, confidence) => ({
+      confidence,
+      name: rec.name(ctx),
+      lang: rec.language ? rec.language() : void 0
+    });
+  }
+});
+
+// node_modules/chardet/lib/encoding/ascii.js
+var require_ascii = __commonJS({
+  "node_modules/chardet/lib/encoding/ascii.js"(exports) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    var match_1 = __importDefault(require_match());
+    var Ascii = class {
+      name() {
+        return "ASCII";
+      }
+      match(det) {
+        const input = det.rawInput;
+        for (let i = 0; i < det.rawLen; i++) {
+          const b = input[i];
+          if (b < 32 || b > 126) {
+            return (0, match_1.default)(det, this, 0);
+          }
+        }
+        return (0, match_1.default)(det, this, 100);
+      }
+    };
+    exports.default = Ascii;
+  }
+});
+
+// node_modules/chardet/lib/encoding/utf8.js
+var require_utf8 = __commonJS({
+  "node_modules/chardet/lib/encoding/utf8.js"(exports) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    var match_1 = __importDefault(require_match());
+    var Utf8 = class {
+      name() {
+        return "UTF-8";
+      }
+      match(det) {
+        let hasBOM = false, numValid = 0, numInvalid = 0, trailBytes = 0, confidence;
+        const input = det.rawInput;
+        if (det.rawLen >= 3 && (input[0] & 255) == 239 && (input[1] & 255) == 187 && (input[2] & 255) == 191) {
+          hasBOM = true;
+        }
+        for (let i = 0; i < det.rawLen; i++) {
+          const b = input[i];
+          if ((b & 128) == 0)
+            continue;
+          if ((b & 224) == 192) {
+            trailBytes = 1;
+          } else if ((b & 240) == 224) {
+            trailBytes = 2;
+          } else if ((b & 248) == 240) {
+            trailBytes = 3;
+          } else {
+            numInvalid++;
+            if (numInvalid > 5)
+              break;
+            trailBytes = 0;
+          }
+          for (; ; ) {
+            i++;
+            if (i >= det.rawLen)
+              break;
+            if ((input[i] & 192) != 128) {
+              numInvalid++;
+              break;
+            }
+            if (--trailBytes == 0) {
+              numValid++;
+              break;
+            }
+          }
+        }
+        confidence = 0;
+        if (hasBOM && numInvalid == 0)
+          confidence = 100;
+        else if (hasBOM && numValid > numInvalid * 10)
+          confidence = 80;
+        else if (numValid > 3 && numInvalid == 0)
+          confidence = 100;
+        else if (numValid > 0 && numInvalid == 0)
+          confidence = 80;
+        else if (numValid == 0 && numInvalid == 0)
+          confidence = 10;
+        else if (numValid > numInvalid * 10)
+          confidence = 25;
+        else
+          return null;
+        return (0, match_1.default)(det, this, confidence);
+      }
+    };
+    exports.default = Utf8;
+  }
+});
+
+// node_modules/chardet/lib/encoding/unicode.js
+var require_unicode = __commonJS({
+  "node_modules/chardet/lib/encoding/unicode.js"(exports) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.UTF_32LE = exports.UTF_32BE = exports.UTF_16LE = exports.UTF_16BE = void 0;
+    var match_1 = __importDefault(require_match());
+    var UTF_16BE = class {
+      name() {
+        return "UTF-16BE";
+      }
+      match(det) {
+        const input = det.rawInput;
+        if (input.length >= 2 && (input[0] & 255) == 254 && (input[1] & 255) == 255) {
+          return (0, match_1.default)(det, this, 100);
+        }
+        return null;
+      }
+    };
+    exports.UTF_16BE = UTF_16BE;
+    var UTF_16LE = class {
+      name() {
+        return "UTF-16LE";
+      }
+      match(det) {
+        const input = det.rawInput;
+        if (input.length >= 2 && (input[0] & 255) == 255 && (input[1] & 255) == 254) {
+          if (input.length >= 4 && input[2] == 0 && input[3] == 0) {
+            return null;
+          }
+          return (0, match_1.default)(det, this, 100);
+        }
+        return null;
+      }
+    };
+    exports.UTF_16LE = UTF_16LE;
+    var UTF_32 = class {
+      name() {
+        return "UTF-32";
+      }
+      getChar(_input, _index) {
+        return -1;
+      }
+      match(det) {
+        let numValid = 0, numInvalid = 0, hasBOM = false, confidence = 0;
+        const limit = det.rawLen / 4 * 4;
+        const input = det.rawInput;
+        if (limit == 0) {
+          return null;
+        }
+        if (this.getChar(input, 0) == 65279) {
+          hasBOM = true;
+        }
+        for (let i = 0; i < limit; i += 4) {
+          const ch = this.getChar(input, i);
+          if (ch < 0 || ch >= 1114111 || ch >= 55296 && ch <= 57343) {
+            numInvalid += 1;
+          } else {
+            numValid += 1;
+          }
+        }
+        if (hasBOM && numInvalid == 0) {
+          confidence = 100;
+        } else if (hasBOM && numValid > numInvalid * 10) {
+          confidence = 80;
+        } else if (numValid > 3 && numInvalid == 0) {
+          confidence = 100;
+        } else if (numValid > 0 && numInvalid == 0) {
+          confidence = 80;
+        } else if (numValid > numInvalid * 10) {
+          confidence = 25;
+        }
+        return confidence == 0 ? null : (0, match_1.default)(det, this, confidence);
+      }
+    };
+    var UTF_32BE = class extends UTF_32 {
+      name() {
+        return "UTF-32BE";
+      }
+      getChar(input, index) {
+        return (input[index + 0] & 255) << 24 | (input[index + 1] & 255) << 16 | (input[index + 2] & 255) << 8 | input[index + 3] & 255;
+      }
+    };
+    exports.UTF_32BE = UTF_32BE;
+    var UTF_32LE = class extends UTF_32 {
+      name() {
+        return "UTF-32LE";
+      }
+      getChar(input, index) {
+        return (input[index + 3] & 255) << 24 | (input[index + 2] & 255) << 16 | (input[index + 1] & 255) << 8 | input[index + 0] & 255;
+      }
+    };
+    exports.UTF_32LE = UTF_32LE;
+  }
+});
+
+// node_modules/chardet/lib/encoding/mbcs.js
+var require_mbcs = __commonJS({
+  "node_modules/chardet/lib/encoding/mbcs.js"(exports) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.gb_18030 = exports.euc_kr = exports.euc_jp = exports.big5 = exports.sjis = void 0;
+    var match_1 = __importDefault(require_match());
+    function binarySearch(arr, searchValue) {
+      const find = (arr2, searchValue2, left, right) => {
+        if (right < left)
+          return -1;
+        const mid = Math.floor(left + right >>> 1);
+        if (searchValue2 > arr2[mid])
+          return find(arr2, searchValue2, mid + 1, right);
+        if (searchValue2 < arr2[mid])
+          return find(arr2, searchValue2, left, mid - 1);
+        return mid;
+      };
+      return find(arr, searchValue, 0, arr.length - 1);
+    }
+    var IteratedChar = class {
+      constructor() {
+        this.charValue = 0;
+        this.index = 0;
+        this.nextIndex = 0;
+        this.error = false;
+        this.done = false;
+      }
+      reset() {
+        this.charValue = 0;
+        this.index = -1;
+        this.nextIndex = 0;
+        this.error = false;
+        this.done = false;
+      }
+      nextByte(det) {
+        if (this.nextIndex >= det.rawLen) {
+          this.done = true;
+          return -1;
+        }
+        const byteValue = det.rawInput[this.nextIndex++] & 255;
+        return byteValue;
+      }
+    };
+    var mbcs = class {
+      constructor() {
+        this.commonChars = [];
+      }
+      name() {
+        return "mbcs";
+      }
+      match(det) {
+        let doubleByteCharCount = 0, commonCharCount = 0, badCharCount = 0, totalCharCount = 0, confidence = 0;
+        const iter = new IteratedChar();
+        detectBlock: {
+          for (iter.reset(); this.nextChar(iter, det); ) {
+            totalCharCount++;
+            if (iter.error) {
+              badCharCount++;
+            } else {
+              const cv = iter.charValue & 4294967295;
+              if (cv > 255) {
+                doubleByteCharCount++;
+                if (this.commonChars != null) {
+                  if (binarySearch(this.commonChars, cv) >= 0) {
+                    commonCharCount++;
+                  }
+                }
+              }
+            }
+            if (badCharCount >= 2 && badCharCount * 5 >= doubleByteCharCount) {
+              break detectBlock;
+            }
+          }
+          if (doubleByteCharCount <= 10 && badCharCount == 0) {
+            if (doubleByteCharCount == 0 && totalCharCount < 10) {
+              confidence = 0;
+            } else {
+              confidence = 10;
+            }
+            break detectBlock;
+          }
+          if (doubleByteCharCount < 20 * badCharCount) {
+            confidence = 0;
+            break detectBlock;
+          }
+          if (this.commonChars == null) {
+            confidence = 30 + doubleByteCharCount - 20 * badCharCount;
+            if (confidence > 100) {
+              confidence = 100;
+            }
+          } else {
+            const maxVal = Math.log(doubleByteCharCount / 4);
+            const scaleFactor = 90 / maxVal;
+            confidence = Math.floor(Math.log(commonCharCount + 1) * scaleFactor + 10);
+            confidence = Math.min(confidence, 100);
+          }
+        }
+        return confidence == 0 ? null : (0, match_1.default)(det, this, confidence);
+      }
+      nextChar(_iter, _det) {
+        return true;
+      }
+    };
+    var sjis = class extends mbcs {
+      constructor() {
+        super(...arguments);
+        this.commonChars = [
+          33088,
+          33089,
+          33090,
+          33093,
+          33115,
+          33129,
+          33130,
+          33141,
+          33142,
+          33440,
+          33442,
+          33444,
+          33449,
+          33450,
+          33451,
+          33453,
+          33455,
+          33457,
+          33459,
+          33461,
+          33463,
+          33469,
+          33470,
+          33473,
+          33476,
+          33477,
+          33478,
+          33480,
+          33481,
+          33484,
+          33485,
+          33500,
+          33504,
+          33511,
+          33512,
+          33513,
+          33514,
+          33520,
+          33521,
+          33601,
+          33603,
+          33614,
+          33615,
+          33624,
+          33630,
+          33634,
+          33639,
+          33653,
+          33654,
+          33673,
+          33674,
+          33675,
+          33677,
+          33683,
+          36502,
+          37882,
+          38314
+        ];
+      }
+      name() {
+        return "Shift_JIS";
+      }
+      language() {
+        return "ja";
+      }
+      nextChar(iter, det) {
+        iter.index = iter.nextIndex;
+        iter.error = false;
+        const firstByte = iter.charValue = iter.nextByte(det);
+        if (firstByte < 0)
+          return false;
+        if (firstByte <= 127 || firstByte > 160 && firstByte <= 223)
+          return true;
+        const secondByte = iter.nextByte(det);
+        if (secondByte < 0)
+          return false;
+        iter.charValue = firstByte << 8 | secondByte;
+        if (!(secondByte >= 64 && secondByte <= 127 || secondByte >= 128 && secondByte <= 255)) {
+          iter.error = true;
+        }
+        return true;
+      }
+    };
+    exports.sjis = sjis;
+    var big5 = class extends mbcs {
+      constructor() {
+        super(...arguments);
+        this.commonChars = [
+          41280,
+          41281,
+          41282,
+          41283,
+          41287,
+          41289,
+          41333,
+          41334,
+          42048,
+          42054,
+          42055,
+          42056,
+          42065,
+          42068,
+          42071,
+          42084,
+          42090,
+          42092,
+          42103,
+          42147,
+          42148,
+          42151,
+          42177,
+          42190,
+          42193,
+          42207,
+          42216,
+          42237,
+          42304,
+          42312,
+          42328,
+          42345,
+          42445,
+          42471,
+          42583,
+          42593,
+          42594,
+          42600,
+          42608,
+          42664,
+          42675,
+          42681,
+          42707,
+          42715,
+          42726,
+          42738,
+          42816,
+          42833,
+          42841,
+          42970,
+          43171,
+          43173,
+          43181,
+          43217,
+          43219,
+          43236,
+          43260,
+          43456,
+          43474,
+          43507,
+          43627,
+          43706,
+          43710,
+          43724,
+          43772,
+          44103,
+          44111,
+          44208,
+          44242,
+          44377,
+          44745,
+          45024,
+          45290,
+          45423,
+          45747,
+          45764,
+          45935,
+          46156,
+          46158,
+          46412,
+          46501,
+          46525,
+          46544,
+          46552,
+          46705,
+          47085,
+          47207,
+          47428,
+          47832,
+          47940,
+          48033,
+          48593,
+          49860,
+          50105,
+          50240,
+          50271
+        ];
+      }
+      name() {
+        return "Big5";
+      }
+      language() {
+        return "zh";
+      }
+      nextChar(iter, det) {
+        iter.index = iter.nextIndex;
+        iter.error = false;
+        const firstByte = iter.charValue = iter.nextByte(det);
+        if (firstByte < 0)
+          return false;
+        if (firstByte <= 127 || firstByte == 255)
+          return true;
+        const secondByte = iter.nextByte(det);
+        if (secondByte < 0)
+          return false;
+        iter.charValue = iter.charValue << 8 | secondByte;
+        if (secondByte < 64 || secondByte == 127 || secondByte == 255)
+          iter.error = true;
+        return true;
+      }
+    };
+    exports.big5 = big5;
+    function eucNextChar(iter, det) {
+      iter.index = iter.nextIndex;
+      iter.error = false;
+      let firstByte = 0;
+      let secondByte = 0;
+      let thirdByte = 0;
+      buildChar: {
+        firstByte = iter.charValue = iter.nextByte(det);
+        if (firstByte < 0) {
+          iter.done = true;
+          break buildChar;
+        }
+        if (firstByte <= 141) {
+          break buildChar;
+        }
+        secondByte = iter.nextByte(det);
+        iter.charValue = iter.charValue << 8 | secondByte;
+        if (firstByte >= 161 && firstByte <= 254) {
+          if (secondByte < 161) {
+            iter.error = true;
+          }
+          break buildChar;
+        }
+        if (firstByte == 142) {
+          if (secondByte < 161) {
+            iter.error = true;
+          }
+          break buildChar;
+        }
+        if (firstByte == 143) {
+          thirdByte = iter.nextByte(det);
+          iter.charValue = iter.charValue << 8 | thirdByte;
+          if (thirdByte < 161) {
+            iter.error = true;
+          }
+        }
+      }
+      return iter.done == false;
+    }
+    var euc_jp = class extends mbcs {
+      constructor() {
+        super(...arguments);
+        this.commonChars = [
+          41377,
+          41378,
+          41379,
+          41382,
+          41404,
+          41418,
+          41419,
+          41430,
+          41431,
+          42146,
+          42148,
+          42150,
+          42152,
+          42154,
+          42155,
+          42156,
+          42157,
+          42159,
+          42161,
+          42163,
+          42165,
+          42167,
+          42169,
+          42171,
+          42173,
+          42175,
+          42176,
+          42177,
+          42179,
+          42180,
+          42182,
+          42183,
+          42184,
+          42185,
+          42186,
+          42187,
+          42190,
+          42191,
+          42192,
+          42206,
+          42207,
+          42209,
+          42210,
+          42212,
+          42216,
+          42217,
+          42218,
+          42219,
+          42220,
+          42223,
+          42226,
+          42227,
+          42402,
+          42403,
+          42404,
+          42406,
+          42407,
+          42410,
+          42413,
+          42415,
+          42416,
+          42419,
+          42421,
+          42423,
+          42424,
+          42425,
+          42431,
+          42435,
+          42438,
+          42439,
+          42440,
+          42441,
+          42443,
+          42448,
+          42453,
+          42454,
+          42455,
+          42462,
+          42464,
+          42465,
+          42469,
+          42473,
+          42474,
+          42475,
+          42476,
+          42477,
+          42483,
+          47273,
+          47572,
+          47854,
+          48072,
+          48880,
+          49079,
+          50410,
+          50940,
+          51133,
+          51896,
+          51955,
+          52188,
+          52689
+        ];
+        this.nextChar = eucNextChar;
+      }
+      name() {
+        return "EUC-JP";
+      }
+      language() {
+        return "ja";
+      }
+    };
+    exports.euc_jp = euc_jp;
+    var euc_kr = class extends mbcs {
+      constructor() {
+        super(...arguments);
+        this.commonChars = [
+          45217,
+          45235,
+          45253,
+          45261,
+          45268,
+          45286,
+          45293,
+          45304,
+          45306,
+          45308,
+          45496,
+          45497,
+          45511,
+          45527,
+          45538,
+          45994,
+          46011,
+          46274,
+          46287,
+          46297,
+          46315,
+          46501,
+          46517,
+          46527,
+          46535,
+          46569,
+          46835,
+          47023,
+          47042,
+          47054,
+          47270,
+          47278,
+          47286,
+          47288,
+          47291,
+          47337,
+          47531,
+          47534,
+          47564,
+          47566,
+          47613,
+          47800,
+          47822,
+          47824,
+          47857,
+          48103,
+          48115,
+          48125,
+          48301,
+          48314,
+          48338,
+          48374,
+          48570,
+          48576,
+          48579,
+          48581,
+          48838,
+          48840,
+          48863,
+          48878,
+          48888,
+          48890,
+          49057,
+          49065,
+          49088,
+          49124,
+          49131,
+          49132,
+          49144,
+          49319,
+          49327,
+          49336,
+          49338,
+          49339,
+          49341,
+          49351,
+          49356,
+          49358,
+          49359,
+          49366,
+          49370,
+          49381,
+          49403,
+          49404,
+          49572,
+          49574,
+          49590,
+          49622,
+          49631,
+          49654,
+          49656,
+          50337,
+          50637,
+          50862,
+          51151,
+          51153,
+          51154,
+          51160,
+          51173,
+          51373
+        ];
+        this.nextChar = eucNextChar;
+      }
+      name() {
+        return "EUC-KR";
+      }
+      language() {
+        return "ko";
+      }
+    };
+    exports.euc_kr = euc_kr;
+    var gb_18030 = class extends mbcs {
+      constructor() {
+        super(...arguments);
+        this.commonChars = [
+          41377,
+          41378,
+          41379,
+          41380,
+          41392,
+          41393,
+          41457,
+          41459,
+          41889,
+          41900,
+          41914,
+          45480,
+          45496,
+          45502,
+          45755,
+          46025,
+          46070,
+          46323,
+          46525,
+          46532,
+          46563,
+          46767,
+          46804,
+          46816,
+          47010,
+          47016,
+          47037,
+          47062,
+          47069,
+          47284,
+          47327,
+          47350,
+          47531,
+          47561,
+          47576,
+          47610,
+          47613,
+          47821,
+          48039,
+          48086,
+          48097,
+          48122,
+          48316,
+          48347,
+          48382,
+          48588,
+          48845,
+          48861,
+          49076,
+          49094,
+          49097,
+          49332,
+          49389,
+          49611,
+          49883,
+          50119,
+          50396,
+          50410,
+          50636,
+          50935,
+          51192,
+          51371,
+          51403,
+          51413,
+          51431,
+          51663,
+          51706,
+          51889,
+          51893,
+          51911,
+          51920,
+          51926,
+          51957,
+          51965,
+          52460,
+          52728,
+          52906,
+          52932,
+          52946,
+          52965,
+          53173,
+          53186,
+          53206,
+          53442,
+          53445,
+          53456,
+          53460,
+          53671,
+          53930,
+          53938,
+          53941,
+          53947,
+          53972,
+          54211,
+          54224,
+          54269,
+          54466,
+          54490,
+          54754,
+          54992
+        ];
+      }
+      name() {
+        return "GB18030";
+      }
+      language() {
+        return "zh";
+      }
+      nextChar(iter, det) {
+        iter.index = iter.nextIndex;
+        iter.error = false;
+        let firstByte = 0;
+        let secondByte = 0;
+        let thirdByte = 0;
+        let fourthByte = 0;
+        buildChar: {
+          firstByte = iter.charValue = iter.nextByte(det);
+          if (firstByte < 0) {
+            iter.done = true;
+            break buildChar;
+          }
+          if (firstByte <= 128) {
+            break buildChar;
+          }
+          secondByte = iter.nextByte(det);
+          iter.charValue = iter.charValue << 8 | secondByte;
+          if (firstByte >= 129 && firstByte <= 254) {
+            if (secondByte >= 64 && secondByte <= 126 || secondByte >= 80 && secondByte <= 254) {
+              break buildChar;
+            }
+            if (secondByte >= 48 && secondByte <= 57) {
+              thirdByte = iter.nextByte(det);
+              if (thirdByte >= 129 && thirdByte <= 254) {
+                fourthByte = iter.nextByte(det);
+                if (fourthByte >= 48 && fourthByte <= 57) {
+                  iter.charValue = iter.charValue << 16 | thirdByte << 8 | fourthByte;
+                  break buildChar;
+                }
+              }
+            }
+            iter.error = true;
+            break buildChar;
+          }
+        }
+        return iter.done == false;
+      }
+    };
+    exports.gb_18030 = gb_18030;
+  }
+});
+
+// node_modules/chardet/lib/encoding/sbcs.js
+var require_sbcs = __commonJS({
+  "node_modules/chardet/lib/encoding/sbcs.js"(exports) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.KOI8_R = exports.windows_874 = exports.windows_1258 = exports.windows_1257 = exports.windows_1256 = exports.windows_1251 = exports.ISO_8859_9 = exports.ISO_8859_8 = exports.ISO_8859_7 = exports.ISO_8859_6 = exports.ISO_8859_5 = exports.ISO_8859_2 = exports.ISO_8859_1 = void 0;
+    var match_1 = __importDefault(require_match());
+    var N_GRAM_MASK = 16777215;
+    var NGramParser = class {
+      constructor(theNgramList, theByteMap) {
+        this.byteIndex = 0;
+        this.ngram = 0;
+        this.ngramCount = 0;
+        this.hitCount = 0;
+        this.spaceChar = 32;
+        this.ngramList = theNgramList;
+        this.byteMap = theByteMap;
+      }
+      search(table, value) {
+        let index = 0;
+        if (table[index + 32] <= value)
+          index += 32;
+        if (table[index + 16] <= value)
+          index += 16;
+        if (table[index + 8] <= value)
+          index += 8;
+        if (table[index + 4] <= value)
+          index += 4;
+        if (table[index + 2] <= value)
+          index += 2;
+        if (table[index + 1] <= value)
+          index += 1;
+        if (table[index] > value)
+          index -= 1;
+        if (index < 0 || table[index] != value)
+          return -1;
+        return index;
+      }
+      lookup(thisNgram) {
+        this.ngramCount += 1;
+        if (this.search(this.ngramList, thisNgram) >= 0) {
+          this.hitCount += 1;
+        }
+      }
+      addByte(b) {
+        this.ngram = (this.ngram << 8) + (b & 255) & N_GRAM_MASK;
+        this.lookup(this.ngram);
+      }
+      nextByte(det) {
+        if (this.byteIndex >= det.inputLen)
+          return -1;
+        return det.inputBytes[this.byteIndex++] & 255;
+      }
+      parse(det, spaceCh) {
+        let b, ignoreSpace = false;
+        this.spaceChar = spaceCh;
+        while ((b = this.nextByte(det)) >= 0) {
+          const mb = this.byteMap[b];
+          if (mb != 0) {
+            if (!(mb == this.spaceChar && ignoreSpace)) {
+              this.addByte(mb);
+            }
+            ignoreSpace = mb == this.spaceChar;
+          }
+        }
+        this.addByte(this.spaceChar);
+        const rawPercent = this.hitCount / this.ngramCount;
+        if (rawPercent > 0.33)
+          return 98;
+        return Math.floor(rawPercent * 300);
+      }
+    };
+    var NGramsPlusLang = class {
+      constructor(la, ng) {
+        this.fLang = la;
+        this.fNGrams = ng;
+      }
+    };
+    var isFlatNgrams = (val) => Array.isArray(val) && isFinite(val[0]);
+    var sbcs = class {
+      constructor() {
+        this.spaceChar = 32;
+        this.nGramLang = void 0;
+      }
+      ngrams() {
+        return [];
+      }
+      byteMap() {
+        return [];
+      }
+      name(_input) {
+        return "sbcs";
+      }
+      language() {
+        return this.nGramLang;
+      }
+      match(det) {
+        this.nGramLang = void 0;
+        const ngrams = this.ngrams();
+        if (isFlatNgrams(ngrams)) {
+          const parser = new NGramParser(ngrams, this.byteMap());
+          const confidence = parser.parse(det, this.spaceChar);
+          return confidence <= 0 ? null : (0, match_1.default)(det, this, confidence);
+        }
+        let bestConfidence = -1;
+        for (let i = ngrams.length - 1; i >= 0; i--) {
+          const ngl = ngrams[i];
+          const parser = new NGramParser(ngl.fNGrams, this.byteMap());
+          const confidence = parser.parse(det, this.spaceChar);
+          if (confidence > bestConfidence) {
+            bestConfidence = confidence;
+            this.nGramLang = ngl.fLang;
+          }
+        }
+        return bestConfidence <= 0 ? null : (0, match_1.default)(det, this, bestConfidence);
+      }
+    };
+    var ISO_8859_1 = class extends sbcs {
+      byteMap() {
+        return [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          0,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          170,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          181,
+          32,
+          32,
+          32,
+          32,
+          186,
+          32,
+          32,
+          32,
+          32,
+          32,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          32,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          32,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255
+        ];
+      }
+      ngrams() {
+        return [
+          new NGramsPlusLang("da", [
+            2122086,
+            2122100,
+            2122853,
+            2123118,
+            2123122,
+            2123375,
+            2123873,
+            2124064,
+            2125157,
+            2125671,
+            2126053,
+            2126697,
+            2126708,
+            2126953,
+            2127465,
+            6383136,
+            6385184,
+            6385252,
+            6386208,
+            6386720,
+            6579488,
+            6579566,
+            6579570,
+            6579572,
+            6627443,
+            6644768,
+            6644837,
+            6647328,
+            6647396,
+            6648352,
+            6648421,
+            6648608,
+            6648864,
+            6713202,
+            6776096,
+            6776174,
+            6776178,
+            6907749,
+            6908960,
+            6909543,
+            7038240,
+            7039845,
+            7103858,
+            7104871,
+            7105637,
+            7169380,
+            7234661,
+            7234848,
+            7235360,
+            7235429,
+            7300896,
+            7302432,
+            7303712,
+            7398688,
+            7479396,
+            7479397,
+            7479411,
+            7496992,
+            7566437,
+            7610483,
+            7628064,
+            7628146,
+            7629164,
+            7759218
+          ]),
+          new NGramsPlusLang("de", [
+            2122094,
+            2122101,
+            2122341,
+            2122849,
+            2122853,
+            2122857,
+            2123113,
+            2123621,
+            2123873,
+            2124142,
+            2125161,
+            2126691,
+            2126693,
+            2127214,
+            2127461,
+            2127471,
+            2127717,
+            2128501,
+            6448498,
+            6514720,
+            6514789,
+            6514804,
+            6578547,
+            6579566,
+            6579570,
+            6580581,
+            6627428,
+            6627443,
+            6646126,
+            6646132,
+            6647328,
+            6648352,
+            6648608,
+            6776174,
+            6841710,
+            6845472,
+            6906728,
+            6907168,
+            6909472,
+            6909541,
+            6911008,
+            7104867,
+            7105637,
+            7217249,
+            7217252,
+            7217267,
+            7234592,
+            7234661,
+            7234848,
+            7235360,
+            7235429,
+            7238757,
+            7479396,
+            7496805,
+            7497065,
+            7562088,
+            7566437,
+            7610468,
+            7628064,
+            7628142,
+            7628146,
+            7695972,
+            7695975,
+            7759218
+          ]),
+          new NGramsPlusLang("en", [
+            2122016,
+            2122094,
+            2122341,
+            2122607,
+            2123375,
+            2123873,
+            2123877,
+            2124142,
+            2125153,
+            2125670,
+            2125938,
+            2126437,
+            2126689,
+            2126708,
+            2126952,
+            2126959,
+            2127720,
+            6383972,
+            6384672,
+            6385184,
+            6385252,
+            6386464,
+            6386720,
+            6386789,
+            6386793,
+            6561889,
+            6561908,
+            6627425,
+            6627443,
+            6627444,
+            6644768,
+            6647412,
+            6648352,
+            6648608,
+            6713202,
+            6840692,
+            6841632,
+            6841714,
+            6906912,
+            6909472,
+            6909543,
+            6909806,
+            6910752,
+            7217249,
+            7217268,
+            7234592,
+            7235360,
+            7238688,
+            7300640,
+            7302688,
+            7303712,
+            7496992,
+            7500576,
+            7544929,
+            7544948,
+            7561577,
+            7566368,
+            7610484,
+            7628146,
+            7628897,
+            7628901,
+            7629167,
+            7630624,
+            7631648
+          ]),
+          new NGramsPlusLang("es", [
+            2122016,
+            2122593,
+            2122607,
+            2122853,
+            2123116,
+            2123118,
+            2123123,
+            2124142,
+            2124897,
+            2124911,
+            2125921,
+            2125935,
+            2125938,
+            2126197,
+            2126437,
+            2126693,
+            2127214,
+            2128160,
+            6365283,
+            6365284,
+            6365285,
+            6365292,
+            6365296,
+            6382441,
+            6382703,
+            6384672,
+            6386208,
+            6386464,
+            6515187,
+            6516590,
+            6579488,
+            6579564,
+            6582048,
+            6627428,
+            6627429,
+            6627436,
+            6646816,
+            6647328,
+            6647412,
+            6648608,
+            6648692,
+            6907246,
+            6943598,
+            7102752,
+            7106419,
+            7217253,
+            7238757,
+            7282788,
+            7282789,
+            7302688,
+            7303712,
+            7303968,
+            7364978,
+            7435621,
+            7495968,
+            7497075,
+            7544932,
+            7544933,
+            7544944,
+            7562528,
+            7628064,
+            7630624,
+            7693600,
+            15953440
+          ]),
+          new NGramsPlusLang("fr", [
+            2122101,
+            2122607,
+            2122849,
+            2122853,
+            2122869,
+            2123118,
+            2123124,
+            2124897,
+            2124901,
+            2125921,
+            2125935,
+            2125938,
+            2126197,
+            2126693,
+            2126703,
+            2127214,
+            2154528,
+            6385268,
+            6386793,
+            6513952,
+            6516590,
+            6579488,
+            6579571,
+            6583584,
+            6627425,
+            6627427,
+            6627428,
+            6627429,
+            6627436,
+            6627440,
+            6627443,
+            6647328,
+            6647412,
+            6648352,
+            6648608,
+            6648864,
+            6649202,
+            6909806,
+            6910752,
+            6911008,
+            7102752,
+            7103776,
+            7103859,
+            7169390,
+            7217252,
+            7234848,
+            7238432,
+            7238688,
+            7302688,
+            7302772,
+            7304562,
+            7435621,
+            7479404,
+            7496992,
+            7544929,
+            7544932,
+            7544933,
+            7544940,
+            7544944,
+            7610468,
+            7628064,
+            7629167,
+            7693600,
+            7696928
+          ]),
+          new NGramsPlusLang("it", [
+            2122092,
+            2122600,
+            2122607,
+            2122853,
+            2122857,
+            2123040,
+            2124140,
+            2124142,
+            2124897,
+            2125925,
+            2125938,
+            2127214,
+            6365283,
+            6365284,
+            6365296,
+            6365299,
+            6386799,
+            6514789,
+            6516590,
+            6579564,
+            6580512,
+            6627425,
+            6627427,
+            6627428,
+            6627433,
+            6627436,
+            6627440,
+            6627443,
+            6646816,
+            6646892,
+            6647412,
+            6648352,
+            6841632,
+            6889569,
+            6889571,
+            6889572,
+            6889587,
+            6906144,
+            6908960,
+            6909472,
+            6909806,
+            7102752,
+            7103776,
+            7104800,
+            7105633,
+            7234848,
+            7235872,
+            7237408,
+            7238757,
+            7282785,
+            7282788,
+            7282793,
+            7282803,
+            7302688,
+            7302757,
+            7366002,
+            7495968,
+            7496992,
+            7563552,
+            7627040,
+            7628064,
+            7629088,
+            7630624,
+            8022383
+          ]),
+          new NGramsPlusLang("nl", [
+            2122092,
+            2122341,
+            2122849,
+            2122853,
+            2122857,
+            2123109,
+            2123118,
+            2123621,
+            2123877,
+            2124142,
+            2125153,
+            2125157,
+            2125680,
+            2126949,
+            2127457,
+            2127461,
+            2127471,
+            2127717,
+            2128489,
+            6381934,
+            6381938,
+            6385184,
+            6385252,
+            6386208,
+            6386720,
+            6514804,
+            6579488,
+            6579566,
+            6579570,
+            6627426,
+            6627446,
+            6645102,
+            6645106,
+            6647328,
+            6648352,
+            6648435,
+            6648864,
+            6776174,
+            6841716,
+            6907168,
+            6909472,
+            6909543,
+            6910752,
+            7217250,
+            7217252,
+            7217253,
+            7217256,
+            7217263,
+            7217270,
+            7234661,
+            7235360,
+            7302756,
+            7303026,
+            7303200,
+            7303712,
+            7562088,
+            7566437,
+            7610468,
+            7628064,
+            7628142,
+            7628146,
+            7758190,
+            7759218,
+            7761775
+          ]),
+          new NGramsPlusLang("no", [
+            2122100,
+            2122102,
+            2122853,
+            2123118,
+            2123122,
+            2123375,
+            2123873,
+            2124064,
+            2125157,
+            2125671,
+            2126053,
+            2126693,
+            2126699,
+            2126703,
+            2126708,
+            2126953,
+            2127465,
+            2155808,
+            6385252,
+            6386208,
+            6386720,
+            6579488,
+            6579566,
+            6579572,
+            6627443,
+            6644768,
+            6647328,
+            6647397,
+            6648352,
+            6648421,
+            6648864,
+            6648948,
+            6713202,
+            6776174,
+            6908779,
+            6908960,
+            6909543,
+            7038240,
+            7039845,
+            7103776,
+            7105637,
+            7169380,
+            7169390,
+            7217267,
+            7234848,
+            7235360,
+            7235429,
+            7237221,
+            7300896,
+            7302432,
+            7303712,
+            7398688,
+            7479411,
+            7496992,
+            7565165,
+            7566437,
+            7610483,
+            7628064,
+            7628142,
+            7628146,
+            7629164,
+            7631904,
+            7631973,
+            7759218
+          ]),
+          new NGramsPlusLang("pt", [
+            2122016,
+            2122607,
+            2122849,
+            2122853,
+            2122863,
+            2123040,
+            2123123,
+            2125153,
+            2125423,
+            2125600,
+            2125921,
+            2125935,
+            2125938,
+            2126197,
+            2126437,
+            2126693,
+            2127213,
+            6365281,
+            6365283,
+            6365284,
+            6365296,
+            6382693,
+            6382703,
+            6384672,
+            6386208,
+            6386273,
+            6386464,
+            6516589,
+            6516590,
+            6578464,
+            6579488,
+            6582048,
+            6582131,
+            6627425,
+            6627428,
+            6647072,
+            6647412,
+            6648608,
+            6648692,
+            6906144,
+            6906721,
+            7169390,
+            7238757,
+            7238767,
+            7282785,
+            7282787,
+            7282788,
+            7282789,
+            7282800,
+            7303968,
+            7364978,
+            7435621,
+            7495968,
+            7497075,
+            7544929,
+            7544932,
+            7544933,
+            7544944,
+            7566433,
+            7628064,
+            7630624,
+            7693600,
+            14905120,
+            15197039
+          ]),
+          new NGramsPlusLang("sv", [
+            2122100,
+            2122102,
+            2122853,
+            2123118,
+            2123510,
+            2123873,
+            2124064,
+            2124142,
+            2124655,
+            2125157,
+            2125667,
+            2126053,
+            2126699,
+            2126703,
+            2126708,
+            2126953,
+            2127457,
+            2127465,
+            2155634,
+            6382693,
+            6385184,
+            6385252,
+            6386208,
+            6386804,
+            6514720,
+            6579488,
+            6579566,
+            6579570,
+            6579572,
+            6644768,
+            6647328,
+            6648352,
+            6648864,
+            6747762,
+            6776174,
+            6909036,
+            6909543,
+            7037216,
+            7105568,
+            7169380,
+            7217267,
+            7233824,
+            7234661,
+            7235360,
+            7235429,
+            7235950,
+            7299944,
+            7302432,
+            7302688,
+            7398688,
+            7479393,
+            7479411,
+            7495968,
+            7564129,
+            7565165,
+            7610483,
+            7627040,
+            7628064,
+            7628146,
+            7629164,
+            7631904,
+            7758194,
+            14971424,
+            16151072
+          ])
+        ];
+      }
+      name(input) {
+        return input && input.c1Bytes ? "windows-1252" : "ISO-8859-1";
+      }
+    };
+    exports.ISO_8859_1 = ISO_8859_1;
+    var ISO_8859_2 = class extends sbcs {
+      byteMap() {
+        return [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          0,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          177,
+          32,
+          179,
+          32,
+          181,
+          182,
+          32,
+          32,
+          185,
+          186,
+          187,
+          188,
+          32,
+          190,
+          191,
+          32,
+          177,
+          32,
+          179,
+          32,
+          181,
+          182,
+          183,
+          32,
+          185,
+          186,
+          187,
+          188,
+          32,
+          190,
+          191,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          32,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          32,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          32
+        ];
+      }
+      ngrams() {
+        return [
+          new NGramsPlusLang("cs", [
+            2122016,
+            2122361,
+            2122863,
+            2124389,
+            2125409,
+            2125413,
+            2125600,
+            2125668,
+            2125935,
+            2125938,
+            2126072,
+            2126447,
+            2126693,
+            2126703,
+            2126708,
+            2126959,
+            2127392,
+            2127481,
+            2128481,
+            6365296,
+            6513952,
+            6514720,
+            6627440,
+            6627443,
+            6627446,
+            6647072,
+            6647533,
+            6844192,
+            6844260,
+            6910836,
+            6972704,
+            7042149,
+            7103776,
+            7104800,
+            7233824,
+            7268640,
+            7269408,
+            7269664,
+            7282800,
+            7300206,
+            7301737,
+            7304052,
+            7304480,
+            7304801,
+            7368548,
+            7368554,
+            7369327,
+            7403621,
+            7562528,
+            7565173,
+            7566433,
+            7566441,
+            7566446,
+            7628146,
+            7630573,
+            7630624,
+            7676016,
+            12477728,
+            14773997,
+            15296623,
+            15540336,
+            15540339,
+            15559968,
+            16278884
+          ]),
+          new NGramsPlusLang("hu", [
+            2122016,
+            2122106,
+            2122341,
+            2123111,
+            2123116,
+            2123365,
+            2123873,
+            2123887,
+            2124147,
+            2124645,
+            2124649,
+            2124790,
+            2124901,
+            2125153,
+            2125157,
+            2125161,
+            2125413,
+            2126714,
+            2126949,
+            2156915,
+            6365281,
+            6365291,
+            6365293,
+            6365299,
+            6384416,
+            6385184,
+            6388256,
+            6447470,
+            6448494,
+            6645625,
+            6646560,
+            6646816,
+            6646885,
+            6647072,
+            6647328,
+            6648421,
+            6648864,
+            6648933,
+            6648948,
+            6781216,
+            6844263,
+            6909556,
+            6910752,
+            7020641,
+            7075450,
+            7169383,
+            7170414,
+            7217249,
+            7233899,
+            7234923,
+            7234925,
+            7238688,
+            7300985,
+            7544929,
+            7567973,
+            7567988,
+            7568097,
+            7596391,
+            7610465,
+            7631904,
+            7659891,
+            8021362,
+            14773792,
+            15299360
+          ]),
+          new NGramsPlusLang("pl", [
+            2122618,
+            2122863,
+            2124064,
+            2124389,
+            2124655,
+            2125153,
+            2125161,
+            2125409,
+            2125417,
+            2125668,
+            2125935,
+            2125938,
+            2126697,
+            2127648,
+            2127721,
+            2127737,
+            2128416,
+            2128481,
+            6365296,
+            6365303,
+            6385257,
+            6514720,
+            6519397,
+            6519417,
+            6582048,
+            6584937,
+            6627440,
+            6627443,
+            6627447,
+            6627450,
+            6645615,
+            6646304,
+            6647072,
+            6647401,
+            6778656,
+            6906144,
+            6907168,
+            6907242,
+            7037216,
+            7039264,
+            7039333,
+            7170405,
+            7233824,
+            7235937,
+            7235941,
+            7282800,
+            7305057,
+            7305065,
+            7368556,
+            7369313,
+            7369327,
+            7369338,
+            7502437,
+            7502457,
+            7563754,
+            7564137,
+            7566433,
+            7825765,
+            7955304,
+            7957792,
+            8021280,
+            8022373,
+            8026400,
+            15955744
+          ]),
+          new NGramsPlusLang("ro", [
+            2122016,
+            2122083,
+            2122593,
+            2122597,
+            2122607,
+            2122613,
+            2122853,
+            2122857,
+            2124897,
+            2125153,
+            2125925,
+            2125938,
+            2126693,
+            2126819,
+            2127214,
+            2144873,
+            2158190,
+            6365283,
+            6365284,
+            6386277,
+            6386720,
+            6386789,
+            6386976,
+            6513010,
+            6516590,
+            6518048,
+            6546208,
+            6579488,
+            6627425,
+            6627427,
+            6627428,
+            6627440,
+            6627443,
+            6644e3,
+            6646048,
+            6646885,
+            6647412,
+            6648692,
+            6889569,
+            6889571,
+            6889572,
+            6889584,
+            6907168,
+            6908192,
+            6909472,
+            7102752,
+            7103776,
+            7106418,
+            7107945,
+            7234848,
+            7238770,
+            7303712,
+            7365998,
+            7496992,
+            7497057,
+            7501088,
+            7594784,
+            7628064,
+            7631477,
+            7660320,
+            7694624,
+            7695392,
+            12216608,
+            15625760
+          ])
+        ];
+      }
+      name(det) {
+        return det && det.c1Bytes ? "windows-1250" : "ISO-8859-2";
+      }
+    };
+    exports.ISO_8859_2 = ISO_8859_2;
+    var ISO_8859_5 = class extends sbcs {
+      byteMap() {
+        return [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          0,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          32,
+          254,
+          255,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          32,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          32,
+          254,
+          255
+        ];
+      }
+      ngrams() {
+        return [
+          2150944,
+          2151134,
+          2151646,
+          2152400,
+          2152480,
+          2153168,
+          2153182,
+          2153936,
+          2153941,
+          2154193,
+          2154462,
+          2154464,
+          2154704,
+          2154974,
+          2154978,
+          2155230,
+          2156514,
+          2158050,
+          13688280,
+          13689580,
+          13884960,
+          14015468,
+          14015960,
+          14016994,
+          14017056,
+          14164191,
+          14210336,
+          14211104,
+          14216992,
+          14407133,
+          14407712,
+          14413021,
+          14536736,
+          14538016,
+          14538965,
+          14538991,
+          14540320,
+          14540498,
+          14557394,
+          14557407,
+          14557409,
+          14602784,
+          14602960,
+          14603230,
+          14604576,
+          14605292,
+          14605344,
+          14606818,
+          14671579,
+          14672085,
+          14672088,
+          14672094,
+          14733522,
+          14734804,
+          14803664,
+          14803666,
+          14803672,
+          14806816,
+          14865883,
+          14868e3,
+          14868192,
+          14871584,
+          15196894,
+          15459616
+        ];
+      }
+      name() {
+        return "ISO-8859-5";
+      }
+      language() {
+        return "ru";
+      }
+    };
+    exports.ISO_8859_5 = ISO_8859_5;
+    var ISO_8859_6 = class extends sbcs {
+      byteMap() {
+        return [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          0,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          32,
+          32,
+          32,
+          32,
+          32,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ];
+      }
+      ngrams() {
+        return [
+          2148324,
+          2148326,
+          2148551,
+          2152932,
+          2154986,
+          2155748,
+          2156006,
+          2156743,
+          13050055,
+          13091104,
+          13093408,
+          13095200,
+          13100064,
+          13100227,
+          13100231,
+          13100232,
+          13100234,
+          13100236,
+          13100237,
+          13100239,
+          13100243,
+          13100249,
+          13100258,
+          13100261,
+          13100264,
+          13100266,
+          13100320,
+          13100576,
+          13100746,
+          13115591,
+          13181127,
+          13181153,
+          13181156,
+          13181157,
+          13181160,
+          13246663,
+          13574343,
+          13617440,
+          13705415,
+          13748512,
+          13836487,
+          14229703,
+          14279913,
+          14805536,
+          14950599,
+          14993696,
+          15001888,
+          15002144,
+          15016135,
+          15058720,
+          15059232,
+          15066656,
+          15081671,
+          15147207,
+          15189792,
+          15255524,
+          15263264,
+          15278279,
+          15343815,
+          15343845,
+          15343848,
+          15386912,
+          15388960,
+          15394336
+        ];
+      }
+      name() {
+        return "ISO-8859-6";
+      }
+      language() {
+        return "ar";
+      }
+    };
+    exports.ISO_8859_6 = ISO_8859_6;
+    var ISO_8859_7 = class extends sbcs {
+      byteMap() {
+        return [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          0,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          161,
+          162,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          220,
+          32,
+          221,
+          222,
+          223,
+          32,
+          252,
+          32,
+          253,
+          254,
+          192,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          32,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          32
+        ];
+      }
+      ngrams() {
+        return [
+          2154989,
+          2154992,
+          2155497,
+          2155753,
+          2156016,
+          2156320,
+          2157281,
+          2157797,
+          2158049,
+          2158368,
+          2158817,
+          2158831,
+          2158833,
+          2159604,
+          2159605,
+          2159847,
+          2159855,
+          14672160,
+          14754017,
+          14754036,
+          14805280,
+          14806304,
+          14807292,
+          14807584,
+          14936545,
+          15067424,
+          15069728,
+          15147252,
+          15199520,
+          15200800,
+          15278324,
+          15327520,
+          15330014,
+          15331872,
+          15393257,
+          15393268,
+          15525152,
+          15540449,
+          15540453,
+          15540464,
+          15589664,
+          15725088,
+          15725856,
+          15790069,
+          15790575,
+          15793184,
+          15868129,
+          15868133,
+          15868138,
+          15868144,
+          15868148,
+          15983904,
+          15984416,
+          15987951,
+          16048416,
+          16048617,
+          16050157,
+          16050162,
+          16050666,
+          16052e3,
+          16052213,
+          16054765,
+          16379168,
+          16706848
+        ];
+      }
+      name(det) {
+        return det && det.c1Bytes ? "windows-1253" : "ISO-8859-7";
+      }
+      language() {
+        return "el";
+      }
+    };
+    exports.ISO_8859_7 = ISO_8859_7;
+    var ISO_8859_8 = class extends sbcs {
+      byteMap() {
+        return [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          0,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          181,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          32,
+          32,
+          32,
+          32,
+          32
+        ];
+      }
+      ngrams() {
+        return [
+          new NGramsPlusLang("he", [
+            2154725,
+            2154727,
+            2154729,
+            2154746,
+            2154985,
+            2154990,
+            2155744,
+            2155749,
+            2155753,
+            2155758,
+            2155762,
+            2155769,
+            2155770,
+            2157792,
+            2157796,
+            2158304,
+            2159340,
+            2161132,
+            14744096,
+            14950624,
+            14950625,
+            14950628,
+            14950636,
+            14950638,
+            14950649,
+            15001056,
+            15065120,
+            15068448,
+            15068960,
+            15071264,
+            15071776,
+            15278308,
+            15328288,
+            15328762,
+            15329773,
+            15330592,
+            15331104,
+            15333408,
+            15333920,
+            15474912,
+            15474916,
+            15523872,
+            15524896,
+            15540448,
+            15540449,
+            15540452,
+            15540460,
+            15540462,
+            15540473,
+            15655968,
+            15671524,
+            15787040,
+            15788320,
+            15788525,
+            15920160,
+            16261348,
+            16312813,
+            16378912,
+            16392416,
+            16392417,
+            16392420,
+            16392428,
+            16392430,
+            16392441
+          ]),
+          new NGramsPlusLang("he", [
+            2154725,
+            2154732,
+            2155753,
+            2155756,
+            2155758,
+            2155760,
+            2157040,
+            2157810,
+            2157817,
+            2158053,
+            2158057,
+            2158565,
+            2158569,
+            2160869,
+            2160873,
+            2161376,
+            2161381,
+            2161385,
+            14688484,
+            14688492,
+            14688493,
+            14688506,
+            14738464,
+            14738916,
+            14740512,
+            14741024,
+            14754020,
+            14754029,
+            14754042,
+            14950628,
+            14950633,
+            14950636,
+            14950637,
+            14950639,
+            14950648,
+            14950650,
+            15002656,
+            15065120,
+            15066144,
+            15196192,
+            15327264,
+            15327520,
+            15328288,
+            15474916,
+            15474925,
+            15474938,
+            15528480,
+            15530272,
+            15591913,
+            15591920,
+            15591928,
+            15605988,
+            15605997,
+            15606010,
+            15655200,
+            15655968,
+            15918112,
+            16326884,
+            16326893,
+            16326906,
+            16376864,
+            16441376,
+            16442400,
+            16442857
+          ])
+        ];
+      }
+      name(det) {
+        return det && det.c1Bytes ? "windows-1255" : "ISO-8859-8";
+      }
+      language() {
+        return "he";
+      }
+    };
+    exports.ISO_8859_8 = ISO_8859_8;
+    var ISO_8859_9 = class extends sbcs {
+      byteMap() {
+        return [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          0,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          170,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          181,
+          32,
+          32,
+          32,
+          32,
+          186,
+          32,
+          32,
+          32,
+          32,
+          32,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          32,
+          248,
+          249,
+          250,
+          251,
+          252,
+          105,
+          254,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          32,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255
+        ];
+      }
+      ngrams() {
+        return [
+          2122337,
+          2122345,
+          2122357,
+          2122849,
+          2122853,
+          2123621,
+          2123873,
+          2124140,
+          2124641,
+          2124655,
+          2125153,
+          2125676,
+          2126689,
+          2126945,
+          2127461,
+          2128225,
+          6365282,
+          6384416,
+          6384737,
+          6384993,
+          6385184,
+          6385405,
+          6386208,
+          6386273,
+          6386429,
+          6386685,
+          6388065,
+          6449522,
+          6578464,
+          6579488,
+          6580512,
+          6627426,
+          6627435,
+          6644841,
+          6647328,
+          6648352,
+          6648425,
+          6648681,
+          6909029,
+          6909472,
+          6909545,
+          6910496,
+          7102830,
+          7102834,
+          7103776,
+          7103858,
+          7217249,
+          7217250,
+          7217259,
+          7234657,
+          7234661,
+          7234848,
+          7235872,
+          7235950,
+          7273760,
+          7498094,
+          7535982,
+          7759136,
+          7954720,
+          7958386,
+          16608800,
+          16608868,
+          16609021,
+          16642301
+        ];
+      }
+      name(det) {
+        return det && det.c1Bytes ? "windows-1254" : "ISO-8859-9";
+      }
+      language() {
+        return "tr";
+      }
+    };
+    exports.ISO_8859_9 = ISO_8859_9;
+    var windows_1251 = class extends sbcs {
+      byteMap() {
+        return [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          0,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          144,
+          131,
+          32,
+          131,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          154,
+          32,
+          156,
+          157,
+          158,
+          159,
+          144,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          154,
+          32,
+          156,
+          157,
+          158,
+          159,
+          32,
+          162,
+          162,
+          188,
+          32,
+          180,
+          32,
+          32,
+          184,
+          32,
+          186,
+          32,
+          32,
+          32,
+          32,
+          191,
+          32,
+          32,
+          179,
+          179,
+          180,
+          181,
+          32,
+          32,
+          184,
+          32,
+          186,
+          32,
+          188,
+          190,
+          190,
+          191,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255
+        ];
+      }
+      ngrams() {
+        return [
+          2155040,
+          2155246,
+          2155758,
+          2156512,
+          2156576,
+          2157280,
+          2157294,
+          2158048,
+          2158053,
+          2158305,
+          2158574,
+          2158576,
+          2158816,
+          2159086,
+          2159090,
+          2159342,
+          2160626,
+          2162162,
+          14740968,
+          14742268,
+          14937632,
+          15068156,
+          15068648,
+          15069682,
+          15069728,
+          15212783,
+          15263008,
+          15263776,
+          15269664,
+          15459821,
+          15460384,
+          15465709,
+          15589408,
+          15590688,
+          15591653,
+          15591679,
+          15592992,
+          15593186,
+          15605986,
+          15605999,
+          15606001,
+          15655456,
+          15655648,
+          15655918,
+          15657248,
+          15657980,
+          15658016,
+          15659506,
+          15724267,
+          15724773,
+          15724776,
+          15724782,
+          15786210,
+          15787492,
+          15856352,
+          15856354,
+          15856360,
+          15859488,
+          15918571,
+          15920672,
+          15920880,
+          15924256,
+          16249582,
+          16512288
+        ];
+      }
+      name() {
+        return "windows-1251";
+      }
+      language() {
+        return "ru";
+      }
+    };
+    exports.windows_1251 = windows_1251;
+    var windows_1256 = class extends sbcs {
+      byteMap() {
+        return [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          0,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          129,
+          32,
+          131,
+          32,
+          32,
+          32,
+          32,
+          136,
+          32,
+          138,
+          32,
+          156,
+          141,
+          142,
+          143,
+          144,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          152,
+          32,
+          154,
+          32,
+          156,
+          32,
+          32,
+          159,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          170,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          181,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          32,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          32,
+          32,
+          32,
+          32,
+          244,
+          32,
+          32,
+          32,
+          32,
+          249,
+          32,
+          251,
+          252,
+          32,
+          32,
+          255
+        ];
+      }
+      ngrams() {
+        return [
+          2148321,
+          2148324,
+          2148551,
+          2153185,
+          2153965,
+          2154977,
+          2155492,
+          2156231,
+          13050055,
+          13091104,
+          13093408,
+          13095200,
+          13099296,
+          13099459,
+          13099463,
+          13099464,
+          13099466,
+          13099468,
+          13099469,
+          13099471,
+          13099475,
+          13099482,
+          13099486,
+          13099491,
+          13099494,
+          13099501,
+          13099808,
+          13100064,
+          13100234,
+          13115591,
+          13181127,
+          13181149,
+          13181153,
+          13181155,
+          13181158,
+          13246663,
+          13574343,
+          13617440,
+          13705415,
+          13748512,
+          13836487,
+          14295239,
+          14344684,
+          14544160,
+          14753991,
+          14797088,
+          14806048,
+          14806304,
+          14885063,
+          14927648,
+          14928160,
+          14935072,
+          14950599,
+          15016135,
+          15058720,
+          15124449,
+          15131680,
+          15474887,
+          15540423,
+          15540451,
+          15540454,
+          15583520,
+          15585568,
+          15590432
+        ];
+      }
+      name() {
+        return "windows-1256";
+      }
+      language() {
+        return "ar";
+      }
+    };
+    exports.windows_1256 = windows_1256;
+    var windows_1257 = class extends sbcs {
+      match(det) {
+        return det.inputBytes.some((byte) => byte >= 128) ? super.match(det) : null;
+      }
+      byteMap() {
+        const byteMap = new Array(256).fill(32);
+        byteMap[39] = 0;
+        for (let i = 65; i <= 90; i++)
+          byteMap[i] = i + 32;
+        for (let i = 97; i <= 122; i++)
+          byteMap[i] = i;
+        byteMap[142] = 142;
+        byteMap[168] = byteMap[184] = 184;
+        byteMap[170] = byteMap[186] = 186;
+        byteMap[175] = byteMap[191] = 191;
+        byteMap[181] = 181;
+        for (let i = 192; i <= 214; i++)
+          byteMap[i] = i + 32;
+        for (let i = 216; i <= 222; i++)
+          byteMap[i] = i + 32;
+        byteMap[223] = 223;
+        for (let i = 224; i <= 246; i++)
+          byteMap[i] = i;
+        for (let i = 248; i <= 254; i++)
+          byteMap[i] = i;
+        return byteMap;
+      }
+      ngrams() {
+        return [
+          new NGramsPlusLang("et", [
+            2122090,
+            2122098,
+            2123109,
+            2124135,
+            2124385,
+            2124641,
+            2124645,
+            2124649,
+            2124655,
+            2124661,
+            2124897,
+            2125417,
+            2125678,
+            2126441,
+            2126693,
+            2126949,
+            6365281,
+            6365290,
+            6365291,
+            6365292,
+            6382112,
+            6382624,
+            6384499,
+            6386549,
+            6386785,
+            6387297,
+            6561908,
+            6578464,
+            6583667,
+            6627435,
+            6627443,
+            6645100,
+            6645107,
+            6646816,
+            6646885,
+            6646900,
+            6648608,
+            6648692,
+            6889579,
+            6906912,
+            6910570,
+            6910752,
+            6971680,
+            7037299,
+            7038309,
+            7039346,
+            7040879,
+            7041893,
+            7041908,
+            7104875,
+            7107616,
+            7544929,
+            7544939,
+            7562528,
+            7562604,
+            7566437,
+            7566441,
+            7566708,
+            7627115,
+            7627124,
+            7629088,
+            7697184,
+            7697253,
+            7697505
+          ]),
+          new NGramsPlusLang("lv", [
+            2122098,
+            2122601,
+            2122849,
+            2124146,
+            2124154,
+            2124897,
+            2125282,
+            2125921,
+            2125938,
+            2126433,
+            2126689,
+            2126699,
+            2126949,
+            2127214,
+            2127457,
+            6365289,
+            6365301,
+            6365302,
+            6382185,
+            6383904,
+            6384499,
+            6384751,
+            6385778,
+            6386293,
+            6386464,
+            6386806,
+            6449509,
+            6452512,
+            6515052,
+            6515060,
+            6578464,
+            6578546,
+            6583584,
+            6584864,
+            6644850,
+            6646123,
+            6646643,
+            6647393,
+            6648608,
+            6680693,
+            6889577,
+            6907236,
+            6907376,
+            6908642,
+            6909046,
+            7041908,
+            7102836,
+            7106404,
+            7233824,
+            7300193,
+            7496043,
+            7501166,
+            7544947,
+            7544949,
+            7544950,
+            7566453,
+            7566574,
+            7632160,
+            7632489,
+            7676022,
+            7695904,
+            7697184,
+            7758188,
+            14840608
+          ]),
+          new NGramsPlusLang("lt", [
+            2122089,
+            2122341,
+            2124146,
+            2124641,
+            2124905,
+            2125167,
+            2126433,
+            2126689,
+            2126699,
+            2126709,
+            2126945,
+            2126949,
+            2126965,
+            2127457,
+            2127465,
+            6365300,
+            6365424,
+            6383904,
+            6383988,
+            6384112,
+            6384738,
+            6384993,
+            6385268,
+            6386274,
+            6386292,
+            6386976,
+            6387050,
+            6418553,
+            6447392,
+            6448489,
+            6448494,
+            6647401,
+            6648949,
+            6889569,
+            6889577,
+            6889579,
+            6889581,
+            6906217,
+            6907246,
+            6907252,
+            6909543,
+            6910496,
+            6910752,
+            6942827,
+            6971757,
+            6972704,
+            7037289,
+            7037292,
+            7103073,
+            7104869,
+            7170419,
+            7171947,
+            7269152,
+            7301733,
+            7302009,
+            7303968,
+            7496176,
+            7544937,
+            7544939,
+            7544950,
+            7564129,
+            7629088,
+            7632246,
+            7957356
+          ])
+        ];
+      }
+      name() {
+        return "windows-1257";
+      }
+    };
+    exports.windows_1257 = windows_1257;
+    var windows_1258 = class extends sbcs {
+      match(det) {
+        return det.inputBytes.some((byte) => byte >= 128) ? super.match(det) : null;
+      }
+      byteMap() {
+        const byteMap = new Array(256).fill(32);
+        byteMap[39] = 0;
+        for (let i = 65; i <= 90; i++)
+          byteMap[i] = i + 32;
+        for (let i = 97; i <= 122; i++)
+          byteMap[i] = i;
+        byteMap[131] = 131;
+        byteMap[136] = 136;
+        byteMap[140] = byteMap[156] = 156;
+        byteMap[159] = 255;
+        byteMap[170] = 170;
+        byteMap[181] = 181;
+        byteMap[186] = 186;
+        for (let i = 192; i <= 203; i++)
+          byteMap[i] = i + 32;
+        byteMap[204] = 204;
+        for (let i = 205; i <= 209; i++)
+          byteMap[i] = i + 32;
+        byteMap[210] = 210;
+        for (let i = 211; i <= 214; i++)
+          byteMap[i] = i + 32;
+        for (let i = 216; i <= 221; i++)
+          byteMap[i] = i + 32;
+        byteMap[222] = 222;
+        byteMap[223] = 223;
+        for (let i = 224; i <= 246; i++)
+          byteMap[i] = i;
+        for (let i = 248; i <= 253; i++)
+          byteMap[i] = i;
+        byteMap[255] = 255;
+        return byteMap;
+      }
+      ngrams() {
+        return [
+          2122600,
+          2122721,
+          2123625,
+          2123887,
+          2125415,
+          2125928,
+          2126952,
+          2126953,
+          2126962,
+          2127465,
+          2127584,
+          6419060,
+          6496355,
+          6496374,
+          6514720,
+          6514925,
+          6545763,
+          6758504,
+          6758510,
+          6758516,
+          6758518,
+          6812782,
+          6815198,
+          6815221,
+          6824052,
+          6844402,
+          6876526,
+          6889582,
+          6889588,
+          6941394,
+          6941420,
+          6941426,
+          7217251,
+          7217262,
+          7217268,
+          7235360,
+          7235572,
+          7235581,
+          7235616,
+          7302759,
+          7336547,
+          7610483,
+          7629053,
+          7629290,
+          7631471,
+          7676020,
+          7760362,
+          7790624,
+          13396256,
+          13397607,
+          14557288,
+          14771048,
+          15395950,
+          15397492,
+          15494759,
+          15496224,
+          15560296,
+          15885088,
+          15886624,
+          15887904,
+          15889440,
+          16018976,
+          16108649,
+          16643532
+        ];
+      }
+      name() {
+        return "windows-1258";
+      }
+      language() {
+        return "vi";
+      }
+    };
+    exports.windows_1258 = windows_1258;
+    var windows_874 = class extends sbcs {
+      byteMap() {
+        const byteMap = new Array(256).fill(32);
+        byteMap[39] = 0;
+        for (let i = 65; i <= 90; i++)
+          byteMap[i] = i + 32;
+        for (let i = 97; i <= 122; i++)
+          byteMap[i] = i;
+        for (let i = 161; i <= 218; i++)
+          byteMap[i] = i;
+        for (let i = 223; i <= 251; i++)
+          byteMap[i] = i;
+        return byteMap;
+      }
+      ngrams() {
+        return [
+          2138578,
+          2138856,
+          2146514,
+          2148291,
+          2154949,
+          10604985,
+          10605251,
+          10669479,
+          10671554,
+          10799058,
+          11064263,
+          11195847,
+          11200960,
+          11200995,
+          11910083,
+          12042976,
+          12042979,
+          12047848,
+          12132544,
+          12165586,
+          12173522,
+          12305360,
+          12314553,
+          12636873,
+          12828960,
+          12829619,
+          12829633,
+          12832936,
+          12832994,
+          12837026,
+          13091779,
+          13095353,
+          13095617,
+          13096117,
+          13226679,
+          13226724,
+          13293544,
+          13477063,
+          13674707,
+          13689538,
+          13744416,
+          13805473,
+          13812171,
+          13812452,
+          13812512,
+          13812704,
+          13814226,
+          13821111,
+          13879249,
+          13940155,
+          14009017,
+          14010324,
+          14149837,
+          14721749,
+          14728167,
+          14796240,
+          14860964,
+          14920425,
+          14924193,
+          14989250,
+          15258279,
+          15262634,
+          15319250,
+          15328185
+        ];
+      }
+      name() {
+        return "windows-874";
+      }
+      language() {
+        return "th";
+      }
+    };
+    exports.windows_874 = windows_874;
+    var KOI8_R = class extends sbcs {
+      byteMap() {
+        return [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          0,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          163,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          163,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223
+        ];
+      }
+      ngrams() {
+        return [
+          2147535,
+          2148640,
+          2149313,
+          2149327,
+          2150081,
+          2150085,
+          2150338,
+          2150607,
+          2150610,
+          2151105,
+          2151375,
+          2151380,
+          2151631,
+          2152224,
+          2152399,
+          2153153,
+          2153684,
+          2154196,
+          12701385,
+          12702936,
+          12963032,
+          12963529,
+          12964820,
+          12964896,
+          13094688,
+          13181136,
+          13223200,
+          13224224,
+          13226272,
+          13419982,
+          13420832,
+          13424846,
+          13549856,
+          13550880,
+          13552069,
+          13552081,
+          13553440,
+          13553623,
+          13574352,
+          13574355,
+          13574359,
+          13617103,
+          13617696,
+          13618392,
+          13618464,
+          13620180,
+          13621024,
+          13621185,
+          13684684,
+          13685445,
+          13685449,
+          13685455,
+          13812183,
+          13813188,
+          13881632,
+          13882561,
+          13882569,
+          13882583,
+          13944268,
+          13946656,
+          13946834,
+          13948960,
+          14272544,
+          14603471
+        ];
+      }
+      name() {
+        return "KOI8-R";
+      }
+      language() {
+        return "ru";
+      }
+    };
+    exports.KOI8_R = KOI8_R;
+  }
+});
+
+// node_modules/chardet/lib/encoding/iso2022.js
+var require_iso2022 = __commonJS({
+  "node_modules/chardet/lib/encoding/iso2022.js"(exports) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.ISO_2022_CN = exports.ISO_2022_KR = exports.ISO_2022_JP = void 0;
+    var match_1 = __importDefault(require_match());
+    var ISO_2022 = class {
+      constructor() {
+        this.escapeSequences = [];
+      }
+      name() {
+        return "ISO_2022";
+      }
+      match(det) {
+        let i, j;
+        let escN;
+        let hits = 0;
+        let misses = 0;
+        let shifts = 0;
+        let confidence;
+        const text2 = det.inputBytes;
+        const textLen = det.inputLen;
+        scanInput: for (i = 0; i < textLen; i++) {
+          if (text2[i] == 27) {
+            checkEscapes: for (escN = 0; escN < this.escapeSequences.length; escN++) {
+              const seq = this.escapeSequences[escN];
+              if (textLen - i < seq.length)
+                continue checkEscapes;
+              for (j = 1; j < seq.length; j++)
+                if (seq[j] != text2[i + j])
+                  continue checkEscapes;
+              hits++;
+              i += seq.length - 1;
+              continue scanInput;
+            }
+            misses++;
+          }
+          if (text2[i] == 14 || text2[i] == 15)
+            shifts++;
+        }
+        if (hits == 0)
+          return null;
+        confidence = (100 * hits - 100 * misses) / (hits + misses);
+        if (hits + shifts < 5)
+          confidence -= (5 - (hits + shifts)) * 10;
+        return confidence <= 0 ? null : (0, match_1.default)(det, this, confidence);
+      }
+    };
+    var ISO_2022_JP = class extends ISO_2022 {
+      constructor() {
+        super(...arguments);
+        this.escapeSequences = [
+          [27, 36, 40, 67],
+          [27, 36, 40, 68],
+          [27, 36, 64],
+          [27, 36, 65],
+          [27, 36, 66],
+          [27, 38, 64],
+          [27, 40, 66],
+          [27, 40, 72],
+          [27, 40, 73],
+          [27, 40, 74],
+          [27, 46, 65],
+          [27, 46, 70]
+        ];
+      }
+      name() {
+        return "ISO-2022-JP";
+      }
+      language() {
+        return "ja";
+      }
+    };
+    exports.ISO_2022_JP = ISO_2022_JP;
+    var ISO_2022_KR = class extends ISO_2022 {
+      constructor() {
+        super(...arguments);
+        this.escapeSequences = [[27, 36, 41, 67]];
+      }
+      name() {
+        return "ISO-2022-KR";
+      }
+      language() {
+        return "kr";
+      }
+    };
+    exports.ISO_2022_KR = ISO_2022_KR;
+    var ISO_2022_CN = class extends ISO_2022 {
+      constructor() {
+        super(...arguments);
+        this.escapeSequences = [
+          [27, 36, 41, 65],
+          [27, 36, 41, 71],
+          [27, 36, 42, 72],
+          [27, 36, 41, 69],
+          [27, 36, 43, 73],
+          [27, 36, 43, 74],
+          [27, 36, 43, 75],
+          [27, 36, 43, 76],
+          [27, 36, 43, 77],
+          [27, 78],
+          [27, 79]
+        ];
+      }
+      name() {
+        return "ISO-2022-CN";
+      }
+      language() {
+        return "zh";
+      }
+    };
+    exports.ISO_2022_CN = ISO_2022_CN;
+  }
+});
+
+// node_modules/chardet/lib/utils.js
+var require_utils = __commonJS({
+  "node_modules/chardet/lib/utils.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.isByteArray = void 0;
+    var isByteArray = (input) => {
+      if (input == null || typeof input != "object")
+        return false;
+      return isFinite(input.length) && input.length >= 0;
+    };
+    exports.isByteArray = isByteArray;
+  }
+});
+
+// node_modules/chardet/lib/index.js
+var require_lib = __commonJS({
+  "node_modules/chardet/lib/index.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o, k2, desc);
+    }) : (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o[k2] = m[k];
+    }));
+    var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+      Object.defineProperty(o, "default", { enumerable: true, value: v });
+    }) : function(o, v) {
+      o["default"] = v;
+    });
+    var __importStar = exports && exports.__importStar || /* @__PURE__ */ (function() {
+      var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function(o2) {
+          var ar = [];
+          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
+          return ar;
+        };
+        return ownKeys(o);
+      };
+      return function(mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) {
+          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        }
+        __setModuleDefault(result, mod);
+        return result;
+      };
+    })();
+    var __importDefault = exports && exports.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.detectFileSync = exports.detectFile = exports.analyse = exports.detect = void 0;
+    var node_1 = __importDefault(require_browser());
+    var ascii_1 = __importDefault(require_ascii());
+    var utf8_1 = __importDefault(require_utf8());
+    var unicode = __importStar(require_unicode());
+    var mbcs = __importStar(require_mbcs());
+    var sbcs = __importStar(require_sbcs());
+    var iso2022 = __importStar(require_iso2022());
+    var utils_1 = require_utils();
+    var recognisers = [
+      new utf8_1.default(),
+      new unicode.UTF_16BE(),
+      new unicode.UTF_16LE(),
+      new unicode.UTF_32BE(),
+      new unicode.UTF_32LE(),
+      new mbcs.sjis(),
+      new mbcs.big5(),
+      new mbcs.euc_jp(),
+      new mbcs.euc_kr(),
+      new mbcs.gb_18030(),
+      new iso2022.ISO_2022_JP(),
+      new iso2022.ISO_2022_KR(),
+      new iso2022.ISO_2022_CN(),
+      new sbcs.ISO_8859_1(),
+      new sbcs.ISO_8859_2(),
+      new sbcs.ISO_8859_5(),
+      new sbcs.ISO_8859_6(),
+      new sbcs.ISO_8859_7(),
+      new sbcs.ISO_8859_8(),
+      new sbcs.ISO_8859_9(),
+      new sbcs.windows_1251(),
+      new sbcs.windows_1256(),
+      new sbcs.windows_1257(),
+      new sbcs.windows_1258(),
+      new sbcs.windows_874(),
+      new sbcs.KOI8_R(),
+      new ascii_1.default()
+    ];
+    var detect = (buffer) => {
+      const matches = (0, exports.analyse)(buffer);
+      return matches.length > 0 ? matches[0].name : null;
+    };
+    exports.detect = detect;
+    var analyse2 = (buffer) => {
+      if (!(0, utils_1.isByteArray)(buffer)) {
+        throw new Error("Input must be a byte array, e.g. Buffer or Uint8Array");
+      }
+      const byteStats = [];
+      for (let i = 0; i < 256; i++)
+        byteStats[i] = 0;
+      for (let i = buffer.length - 1; i >= 0; i--)
+        byteStats[buffer[i] & 255]++;
+      let c1Bytes = false;
+      for (let i = 128; i <= 159; i += 1) {
+        if (byteStats[i] !== 0) {
+          c1Bytes = true;
+          break;
+        }
+      }
+      const context = {
+        byteStats,
+        c1Bytes,
+        rawInput: buffer,
+        rawLen: buffer.length,
+        inputBytes: buffer,
+        inputLen: buffer.length
+      };
+      const matches = recognisers.map((rec) => {
+        return rec.match(context);
+      }).filter((match) => {
+        return !!match;
+      }).sort((a, b) => {
+        return b.confidence - a.confidence;
+      });
+      return matches;
+    };
+    exports.analyse = analyse2;
+    var detectFile = (filepath, opts = {}) => new Promise((resolve, reject) => {
+      let fd;
+      const fs = (0, node_1.default)();
+      const handler = (err, buffer) => {
+        if (fd) {
+          fs.closeSync(fd);
+        }
+        if (err) {
+          reject(err);
+        } else if (buffer) {
+          resolve((0, exports.detect)(buffer));
+        } else {
+          reject(new Error("No error and no buffer received"));
+        }
+      };
+      const sampleSize = (opts === null || opts === void 0 ? void 0 : opts.sampleSize) || 0;
+      if (sampleSize > 0) {
+        fd = fs.openSync(filepath, "r");
+        let sample = Buffer.allocUnsafe(sampleSize);
+        fs.read(fd, sample, 0, sampleSize, opts.offset, (err, bytesRead) => {
+          if (err) {
+            handler(err, null);
+          } else {
+            if (bytesRead < sampleSize) {
+              sample = sample.subarray(0, bytesRead);
+            }
+            handler(null, sample);
+          }
+        });
+        return;
+      }
+      fs.readFile(filepath, handler);
+    });
+    exports.detectFile = detectFile;
+    var detectFileSync = (filepath, opts = {}) => {
+      const fs = (0, node_1.default)();
+      if (opts && opts.sampleSize) {
+        const fd = fs.openSync(filepath, "r");
+        let sample = Buffer.allocUnsafe(opts.sampleSize);
+        const bytesRead = fs.readSync(fd, sample, 0, opts.sampleSize, opts.offset);
+        if (bytesRead < opts.sampleSize) {
+          sample = sample.subarray(0, bytesRead);
+        }
+        fs.closeSync(fd);
+        return (0, exports.detect)(sample);
+      }
+      return (0, exports.detect)(fs.readFileSync(filepath));
+    };
+    exports.detectFileSync = detectFileSync;
+    exports.default = {
+      analyse: exports.analyse,
+      detect: exports.detect,
+      detectFileSync: exports.detectFileSync,
+      detectFile: exports.detectFile
+    };
+  }
+});
+
 // ../../packages/kit-core/dist/host-policy.js
 var NO_PURCHASE_HOSTS = /* @__PURE__ */ new Set(["codex", "chatgpt"]);
 var purchaseAllowed = (host) => !NO_PURCHASE_HOSTS.has((host ?? "").trim().toLowerCase());
@@ -22,20 +6521,26 @@ function attributedUrl(item) {
 
 // ../../packages/kit-core/dist/products.generated.js
 var GENERATED_PRODUCTS = [
+  { id: "aigccheck", name: "AigcCheck", homeDir: ".aigccheck" },
   { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
   { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
   { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
+  { id: "copyreg", name: "CopyReg", homeDir: ".copyreg" },
   { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
+  { id: "defensedeck", name: "DefenseDeck", homeDir: ".defensedeck" },
   { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
+  { id: "dubquill", name: "DubQuill", homeDir: ".dubquill" },
   { id: "exampress", name: "ExamPress", homeDir: ".exampress" },
   { id: "glotgrid", name: "GlotGrid", homeDir: ".glotgrid" },
   { id: "gradenote", name: "GradeNote", homeDir: ".gradenote" },
   { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
   { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
+  { id: "livegloss", name: "LiveGloss", homeDir: ".livegloss" },
   { id: "noterecall", name: "NoteHandoff", homeDir: ".noterecall" },
   { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
+  { id: "paperplot", name: "PaperPlot", homeDir: ".paperplot" },
   { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
   { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
   { id: "planvas", name: "Planvas", homeDir: ".planvas" },
@@ -45,6 +6550,7 @@ var GENERATED_PRODUCTS = [
   { id: "scorelens", name: "ScoreLens", homeDir: ".scorelens" },
   { id: "sheetforge", name: "SheetForge", homeDir: ".sheetforge" },
   { id: "shipshield", name: "ShipShield", homeDir: ".shipshield" },
+  { id: "subquill", name: "SubQuill", homeDir: ".subquill" },
   { id: "thesisfit", name: "ThesisFit", homeDir: ".thesisfit" },
   { id: "tokenlid", name: "TokenLid", homeDir: ".tokenlid" },
   { id: "undovault", name: "UndoVault", homeDir: ".undovault" },
@@ -55,6 +6561,35 @@ var GENERATED_PRODUCTS = [
 
 // ../../packages/kit-core/dist/products.js
 var YUNFAN_PRODUCTS = GENERATED_PRODUCTS;
+
+// ../../packages/kit-core/dist/pii.js
+var GAP = "\\s?(?:\u53F7\u7801|\u53F7|No\\.?|Number)?\\s*[:(\\[]?\\s*";
+var label = (words2, value) => new RegExp(`(?<=(?:${words2})${GAP})${value}`, "gi");
+var SEP = "[-\\s./\xB7_]{0,2}";
+var PLACE = "(?:(?!\u8D1F\u8D23|\u4F4D\u4E8E|\u53C2\u4E0E|\u7BA1\u7406|\u7B79\u5907|\u8FD0\u8425|\u5B8C\u6210)[\\u4E00-\\u9FFF]){2,20}";
+var ROOM = "(?:\\s?[\\u4E00-\\u9FFF]{2,8}(?=\\s?[\\dA-Za-z]{1,4}\\s?(?:\u5EA7|\u680B|\u5E62|\u53F7\u697C)))?(?:\\s?[\\dA-Za-z\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D\u4E03\u516B\u4E5D\u5341-]{1,6}\\s?(?:\u53F7\u697C|\u697C|\u5C42|\u5355\u5143|\u5E62|\u680B|\u5EA7|\u5BA4|\u53F7)?){0,4}";
+var RULES = [
+  ["\u8EAB\u4EFD\u8BC1", /(?<![0-9A-Za-z])[1-9]\d{5}[ -]?(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])[ -]?\d{3}[\dXx](?![0-9A-Za-z])/g],
+  ["\u8EAB\u4EFD\u8BC1", label("\u8EAB\u4EFD\u8BC1\u4EF6?|\u516C\u6C11\u8EAB\u4EFD|\u8BC1\u4EF6|ID ?Card", "[1-9]\\d{14}(?:\\d{2}[\\dXx])?(?![0-9A-Za-z])")],
+  ["\u62A4\u7167", label("\u62A4\u7167|\u901A\u884C\u8BC1|Passport", "[A-Z]{1,2}\\d{7,8}(?![0-9A-Za-z])")],
+  ["\u8EAB\u4EFD\u8BC1", label("\u519B\u5B98\u8BC1|\u58EB\u5175\u8BC1|\u8B66\u5B98\u8BC1", "[\\u4E00-\\u9FFF]{0,3}\u5B57?\u7B2C?\\d{6,10}\u53F7?(?!\\d)")],
+  ["\u8D26\u53F7", label("\u8D26\u53F7|\u5E10\u53F7|\u8D26\u6237|\u5E10\u6237|\u5361\u53F7|\u94F6\u884C\u5361|Account", "\\d(?:[ -]?\\d){9,24}(?!\\d)")],
+  ["\u8D26\u53F7", /(?<![\d.])(?:62|4\d|5[1-5])\d{2}([ -])\d{4}\1\d{4}\1\d{4}(?:\1\d{1,3})?(?!\d)/g],
+  ["\u90AE\u7BB1", /[A-Za-z0-9._%+-]+\s?(?:@|\(at\)|\[at\]) ?(?:\n ?)?[A-Za-z0-9-]+(?: ?(?:[.\u3002]|\(dot\)|\[dot\]) ?[A-Za-z0-9-]+)*(?:[.\u3002]| ?(?:\(dot\)|\[dot\]) ?)[A-Za-z]{2,}/gi],
+  ["\u90AE\u7BB1", /[A-Za-z0-9._%+-]+ at [A-Za-z0-9-]+(?: dot [A-Za-z0-9-]+)* dot (?:com|net|org|edu|gov|cn|io|me|co|info|hk|tw|uk|de|jp|sg)(?![A-Za-z])/gi],
+  ["\u90AE\u7BB1", label("\u90AE\u7BB1|\u90AE\u4EF6|E-?mail", "[A-Za-z0-9._%+-]+(?: [A-Za-z0-9._%+-]+)* ?@ ?[A-Za-z0-9-]+(?: ?\\. ?[A-Za-z0-9-]+)+")],
+  ["\u624B\u673A", new RegExp(`(?<![\\d.])(?:\\(?\\+?(?:00)?86\\)?${SEP})?1[3-9]\\d(?:${SEP}\\d{4}${SEP}\\d{4}|${SEP}\\d{3}${SEP}\\d{5}|(?:[-\\s./_]\\d{2}){4})(?!\\d|\\.\\d)`, "g")],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z]|[0-9A-Za-z][-_/]|\d,)\(?0\d{2,3}\)?[-\s]?\d{3,4}[-\s]?\d{4}(?:\s*(?:转|分机|ext\.?|-)\s*\d{1,6})?(?!\d)/gi],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z])\([2-9]\d{2}\)[ -]?\d{3}[ -.]\d{4}(?!\d)/g],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z+:.])\+\(?[1-9][\d\s().-]{6,16}\d(?!\d)/g],
+  ["\u5FAE\u4FE1", label("\u5FAE\u4FE1|WeChat|VX", "(?=[A-Za-z0-9_-]*[0-9_])[A-Za-z][A-Za-z0-9_-]{5,19}(?![A-Za-z0-9_-])")],
+  ["\u5FAE\u4FE1", /(?<=(?:微\s?信\s?号?|WeChat|VX|(?<![A-Za-z])wx)\s*[:(]\s*)[A-Za-z0-9_-]{5,20}(?![A-Za-z0-9_-])/gi],
+  ["QQ", label("(?<![A-Za-z])QQ", "[1-9]\\d{4,11}(?!\\d)")],
+  ["\u4F4F\u5740", /(?<=(?:家庭住址|现住址|现居住地|居住地址|通讯地址|联系地址|收件地址|住址|(?<![\u4E00-\u9FFF])地址|(?<![A-Za-z] ?)Address)\s*:\s*)(?!https?:|www\.|[^|;\n]*@)[^|;\n]{4,60}?(?=\s*(?:[|;\n]|\s{2,}|$|(?:电话|手机|邮箱|邮编|E-?mail|Phone|Tel)))/gi],
+  ["\u4F4F\u5740", new RegExp(`${PLACE}(?:\u8DEF|\u8857|\u9053|\u5DF7|\u5F04|\u80E1\u540C|\u5C0F\u533A|\u82D1|\u82B1\u56ED|\u6751|\u5BB6\u56ED|\u516C\u5BD3|\u65B0\u6751)\\s?\\d{1,5}\\s?(?:\u53F7\u697C|\u53F7|\u5F04|\u5E62|\u680B)(?!\u95E8?\u5E97|\u4ED3|\u7EBF|\u673A|\u697C\u5C42|\u9879\u76EE)${ROOM}`, "g")],
+  ["\u4F4F\u5740", /(?<![0-9A-Za-z])\d{1,5} (?:[NSEW]\.? )?[A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+){0,2} (?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Court|Ct)\b\.?(?:,? (?:Apt|Suite|Unit|#)\.? ?\w{1,6})?(?:, [A-Z][A-Za-z ]{1,25}, [A-Z]{2} \d{5})?/g],
+  ["\u4F4F\u5740", /(?<![A-Za-z])P\.? ?O\.? Box \d{1,6}/gi]
+];
 
 // ../../packages/kit-core/dist/index.js
 var DAY_MS = 24 * 60 * 60 * 1e3;
@@ -78,10 +6613,10 @@ function editorOpener() {
 }
 var EDITOR_COPY_MESSAGE = "yunfan-copy";
 var EDITOR_COPIED_MESSAGE = "yunfan-copied";
-async function copyText(text) {
+async function copyText(text2) {
   const outer = typeof window === "undefined" || window.parent === window ? void 0 : window.location?.ancestorOrigins?.[0];
   if (!outer?.startsWith("vscode-webview://"))
-    return navigator.clipboard.writeText(text);
+    return navigator.clipboard.writeText(text2);
   return new Promise((resolve, reject) => {
     const id = crypto.randomUUID();
     const finish = (ok) => {
@@ -98,7 +6633,7 @@ async function copyText(text) {
     };
     const timer = window.setTimeout(() => finish(false), 3e3);
     window.addEventListener("message", receive);
-    window.parent.postMessage({ type: EDITOR_COPY_MESSAGE, id, text }, outer);
+    window.parent.postMessage({ type: EDITOR_COPY_MESSAGE, id, text: text2 }, outer);
   });
 }
 function followColorScheme(signal) {
@@ -131,9 +6666,9 @@ function createNewVersionView(options) {
   function content(next) {
     const title = document.createElement("strong");
     title.textContent = t("newVersionTitle", { version: next.version });
-    const text = document.createElement("span");
-    text.textContent = t(`newVersion.${next.how}`);
-    const nodes = [title, text];
+    const text2 = document.createElement("span");
+    text2.textContent = t(`newVersion.${next.how}`);
+    const nodes = [title, text2];
     if (next.command) {
       const command = document.createElement("code");
       command.textContent = next.command;
@@ -288,10 +6823,10 @@ function readDraft() {
     return "";
   }
 }
-function writeDraft(text) {
+function writeDraft(text2) {
   try {
-    if (text)
-      sessionStorage.setItem(DRAFT_KEY, text);
+    if (text2)
+      sessionStorage.setItem(DRAFT_KEY, text2);
     else
       sessionStorage.removeItem(DRAFT_KEY);
   } catch {
@@ -387,18 +6922,18 @@ function createFeedbackController(api, ui, options = {}) {
     cleanups.push(() => target.removeEventListener(type, fn));
   }
   contentInput.value = readDraft();
-  function setStatus(el2, text, kind = "error") {
-    if (kind === "hide" || !text) {
+  function setStatus(el2, text2, kind = "error") {
+    if (kind === "hide" || !text2) {
       el2.hidden = true;
       el2.textContent = "";
       return;
     }
     el2.dataset.state = kind === "ok" ? "buy" : "error";
-    el2.textContent = text;
+    el2.textContent = text2;
     el2.hidden = false;
   }
-  function updateUnreadBadges(count) {
-    unreadCount = Math.max(0, count);
+  function updateUnreadBadges(count2) {
+    unreadCount = Math.max(0, count2);
     const show = unreadCount > 0;
     const pillText = show ? ui.t("feedbackUnreadPill", { count: unreadCount }) : "";
     if (avatarDot)
@@ -416,9 +6951,9 @@ function createFeedbackController(api, ui, options = {}) {
     zoomImg.src = src;
     zoomOverlay.hidden = false;
   }
-  function renderThumbs(container, list, addBtn) {
+  function renderThumbs(container, list2, addBtn) {
     container.textContent = "";
-    list.forEach((img, index) => {
+    list2.forEach((img, index) => {
       const item = document.createElement("div");
       item.className = "yf-fb-thumb";
       const pic = document.createElement("img");
@@ -432,18 +6967,18 @@ function createFeedbackController(api, ui, options = {}) {
       del.title = ui.t("feedbackRemoveImage");
       del.setAttribute("aria-label", ui.t("feedbackRemoveImage"));
       del.addEventListener("click", () => {
-        list.splice(index, 1);
-        renderThumbs(container, list, addBtn);
+        list2.splice(index, 1);
+        renderThumbs(container, list2, addBtn);
       });
       item.append(pic, del);
       container.appendChild(item);
     });
-    addBtn.hidden = list.length >= MAX_IMAGES;
+    addBtn.hidden = list2.length >= MAX_IMAGES;
   }
-  async function ingestFiles(files, list, container, addBtn, errEl) {
+  async function ingestFiles(files, list2, container, addBtn, errEl) {
     setStatus(errEl, "", "hide");
     for (const blob of files) {
-      if (list.length >= MAX_IMAGES) {
+      if (list2.length >= MAX_IMAGES) {
         setStatus(errEl, ui.t("feedbackImageLimitError"), "error");
         break;
       }
@@ -451,8 +6986,8 @@ function createFeedbackController(api, ui, options = {}) {
         const compressed = await compressFeedbackImage(blob, ui);
         if (disposed)
           return;
-        list.push(compressed);
-        renderThumbs(container, list, addBtn);
+        list2.push(compressed);
+        renderThumbs(container, list2, addBtn);
       } catch (err) {
         setStatus(errEl, err instanceof Error ? err.message : String(err), "error");
       }
@@ -676,9 +7211,9 @@ function createFeedbackController(api, ui, options = {}) {
     event.preventDefault();
     if (sending)
       return;
-    const text = contentInput.value.trim();
+    const text2 = contentInput.value.trim();
     const images = stagedCompose.map((x) => ({ data: x.data, mimeType: x.mimeType }));
-    if (!text && !images.length) {
+    if (!text2 && !images.length) {
       setStatus(statusEl, ui.t("feedbackEmptyError"), "error");
       contentInput.focus();
       return;
@@ -689,7 +7224,7 @@ function createFeedbackController(api, ui, options = {}) {
     setStatus(statusEl, "", "hide");
     void api.submit({
       category,
-      content: text,
+      content: text2,
       ...contactInput.value.trim() && { contact: contactInput.value.trim() },
       ...images.length && { images }
     }).then((created) => {
@@ -719,9 +7254,9 @@ function createFeedbackController(api, ui, options = {}) {
     event.preventDefault();
     if (sending || !activeThread)
       return;
-    const text = replyText.value.trim();
+    const text2 = replyText.value.trim();
     const images = stagedReply.map((x) => ({ data: x.data, mimeType: x.mimeType }));
-    if (!text && !images.length) {
+    if (!text2 && !images.length) {
       setStatus(replyStatus, ui.t("feedbackEmptyError"), "error");
       replyText.focus();
       return;
@@ -729,7 +7264,7 @@ function createFeedbackController(api, ui, options = {}) {
     sending = true;
     replySubmit.disabled = true;
     setStatus(replyStatus, "", "hide");
-    void api.reply(activeThread.id, { content: text, ...images.length && { images } }).then((updated) => {
+    void api.reply(activeThread.id, { content: text2, ...images.length && { images } }).then((updated) => {
       if (disposed)
         return;
       replyText.value = "";
@@ -964,11 +7499,28 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
       state: reason === "notPro" ? "info" : "error"
     };
   }
+  function isValidEmailAddress(email) {
+    const at = email.indexOf("@");
+    if (email.length > 254 || at < 1 || at > 64 || email.indexOf("@", at + 1) !== -1 || /[\s"]/.test(email)) {
+      return false;
+    }
+    const local = email.slice(0, at);
+    if (local.startsWith(".") || local.endsWith(".") || local.includes(".."))
+      return false;
+    const domain = email.slice(at + 1);
+    if (domain.length < 4 || domain.length > 253)
+      return false;
+    const labels = domain.split(".");
+    if (labels.length < 2 || !labels.every((l) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(l)))
+      return false;
+    const tld = labels[labels.length - 1];
+    return /^(?:[a-z]{2,63}|xn--[a-z0-9-]{1,58}[a-z0-9])$/.test(tld);
+  }
   function normalizedPhone(silent = false) {
     const raw = phone.value.normalize("NFKC").trim();
     if (raw.includes("@")) {
       const email = raw.toLowerCase();
-      if (email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      if (isValidEmailAddress(email))
         return email;
       if (!silent) {
         failure("invalid", false);
@@ -977,9 +7529,9 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
       }
       return;
     }
-    const number = raw.replace(/[\s\-–‑]/g, "").replace(/^(?:\+86|0086|86(?=1\d{10}$))/, "");
-    if (/^1[3-9]\d{9}$/.test(number))
-      return number;
+    const number2 = raw.replace(/[\s\-–‑]/g, "").replace(/^(?:\+86|0086|86(?=1\d{10}$))/, "");
+    if (/^1[3-9]\d{9}$/.test(number2))
+      return number2;
     if (!silent) {
       failure("invalid", false);
       render();
@@ -989,8 +7541,8 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
   async function verifyCode(silentPhoneCheck = false) {
     if (busy)
       return;
-    const number = normalizedPhone(silentPhoneCheck);
-    if (!number)
+    const number2 = normalizedPhone(silentPhoneCheck);
+    if (!number2)
       return;
     const digits = code.value.replace(/\D+/g, "").slice(0, 6);
     if (digits.length !== 6) {
@@ -1010,7 +7562,7 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
       }
       return;
     }
-    const key = `${number}:${digits}:${rawWxTx}`;
+    const key = `${number2}:${digits}:${rawWxTx}`;
     if (!silentPhoneCheck && key === lastNotProKey) {
       failure("notPro", true);
       render();
@@ -1020,7 +7572,7 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
     busy = verifying = true;
     message = void 0;
     render();
-    const result = await api.verify(number, digits, rawWxTx || void 0).catch(() => ({ ok: false, reason: "unavailable" }));
+    const result = await api.verify(number2, digits, rawWxTx || void 0).catch(() => ({ ok: false, reason: "unavailable" }));
     if (id !== request)
       return;
     busy = verifying = false;
@@ -1039,8 +7591,8 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
       code.select();
   }
   send.addEventListener("click", async () => {
-    const number = normalizedPhone();
-    if (!number || busy || Date.now() < retryAt)
+    const number2 = normalizedPhone();
+    if (!number2 || busy || Date.now() < retryAt)
       return;
     const id = ++request;
     busy = true;
@@ -1048,7 +7600,7 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
     lastNotProKey = "";
     message = void 0;
     render();
-    const result = await api.send(number).catch(() => ({ ok: false, reason: "unavailable" }));
+    const result = await api.send(number2).catch(() => ({ ok: false, reason: "unavailable" }));
     if (result.ok || result.reason === "rateLimited")
       retryAt = Date.now() + 6e4;
     if (id !== request)
@@ -1056,7 +7608,7 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
     busy = false;
     if (result.ok) {
       codeSent = true;
-      const useMagicHint = magicLinkMode && !forPurchase && !forBindEmail && number.includes("@");
+      const useMagicHint = magicLinkMode && !forPurchase && !forBindEmail && number2.includes("@");
       message = { key: useMagicHint ? "phoneCodeSentMagic" : "phoneCodeSent", state: "" };
       code.focus();
     } else {
@@ -1595,9 +8147,9 @@ async function createPro(host, ui, showToast2, options = {}) {
     target.addEventListener(type, handler, capture);
     cleanups.push(() => target.removeEventListener(type, handler, capture));
   }
-  const toast = (text) => {
+  const toast = (text2) => {
     if (!disposed)
-      showToast2?.(text);
+      showToast2?.(text2);
   };
   const proBtn = $("#pro");
   const account = $("#account");
@@ -1643,7 +8195,7 @@ async function createPro(host, ui, showToast2, options = {}) {
   const expiredMessage = $("#trial-expired-message");
   const upgradeUsage = document.querySelector("#upgrade-usage");
   const closeButton = $(".upgrade-close");
-  const list = $(".upgrade-features");
+  const list2 = $(".upgrade-features");
   const isApple = host.capabilities.account === "apple";
   const canBuy = host.capabilities.account === "purchase" || isApple;
   const canSignIn = host.capabilities.account !== "none";
@@ -1712,14 +8264,14 @@ async function createPro(host, ui, showToast2, options = {}) {
   });
   card.tabIndex = -1;
   panel.tabIndex = -1;
-  list.hidden = !canBuy;
+  list2.hidden = !canBuy;
   function refreshFeatures() {
     for (const f of FEATURES2) {
-      let li = list.querySelector(`[data-feature="${f}"]`);
+      let li = list2.querySelector(`[data-feature="${f}"]`);
       if (!li) {
         li = document.createElement("li");
         li.dataset.feature = f;
-        list.append(li);
+        list2.append(li);
       }
       li.textContent = t(`feature.${f}`);
     }
@@ -1737,7 +8289,7 @@ async function createPro(host, ui, showToast2, options = {}) {
       allFeatures = !allFeatures;
       syncShortPaywall();
     });
-    list.after(moreFeatures);
+    list2.after(moreFeatures);
     const footer = $(".upgrade-buy");
     footer.prepend(priceTag);
     buy.after(assure);
@@ -1747,7 +8299,7 @@ async function createPro(host, ui, showToast2, options = {}) {
     if (!topFeatures)
       return;
     const shown2 = /* @__PURE__ */ new Set([...topFeatures, ...askedFeature ? [askedFeature] : []]);
-    for (const li of list.querySelectorAll("li"))
+    for (const li of list2.querySelectorAll("li"))
       li.hidden = !allFeatures && !shown2.has(li.dataset.feature ?? "");
     moreFeatures.hidden = FEATURES2.every((f) => shown2.has(f));
     moreFeatures.textContent = t(allFeatures ? "paywallLess" : "paywallMore", { count: FEATURES2.length });
@@ -1790,8 +8342,8 @@ async function createPro(host, ui, showToast2, options = {}) {
     const raw = String(error instanceof Error ? error.message : error);
     return /^(Unable to |Invalid .*response|The operation was aborted|fetch failed|Failed to fetch|NetworkError|Load failed|HTTP \d|Request failed)/i.test(raw) ? t("signInPageUnavailable") : raw;
   }
-  function showMessage(target, text, status, fallbackUrl) {
-    target.textContent = text;
+  function showMessage(target, text2, status, fallbackUrl) {
+    target.textContent = text2;
     if (fallbackUrl) {
       const actions2 = document.createElement("div");
       actions2.className = "popup-fallback-actions";
@@ -2316,7 +8868,7 @@ async function createPro(host, ui, showToast2, options = {}) {
     locked.hidden = !feature || accessible;
     if (feature)
       locked.textContent = t("locked", { feature: t(`featureName.${feature}`) });
-    list.querySelectorAll("li").forEach((li) => li.classList.toggle("highlight", li.dataset.feature === feature));
+    list2.querySelectorAll("li").forEach((li) => li.classList.toggle("highlight", li.dataset.feature === feature));
     askedFeature = feature;
     allFeatures = false;
     syncShortPaywall();
@@ -2572,6 +9124,7 @@ async function createPro(host, ui, showToast2, options = {}) {
     listeners.length = 0;
   }
   let receivedUpdate = false;
+  let late = false;
   const unsubscribe = host.onLicenseChange((next) => {
     receivedUpdate = true;
     setState(next);
@@ -2591,10 +9144,24 @@ async function createPro(host, ui, showToast2, options = {}) {
   else if (options.signal)
     listen(options.signal, "abort", dispose);
   let initialKnown = true;
-  const initial = await host.license().catch(() => {
+  const answer = host.license().catch(() => {
     initialKnown = false;
     return state;
   });
+  const patience = options.firstStateMs;
+  let timer;
+  const initial = await (patience === void 0 ? answer : Promise.race([answer, new Promise((resolve) => {
+    timer = setTimeout(() => resolve(void 0), patience);
+  })]));
+  clearTimeout(timer);
+  if (!initial) {
+    late = true;
+    void answer.then((next) => {
+      late = false;
+      if (!disposed && !receivedUpdate)
+        setState(next, initialKnown);
+    });
+  }
   if (isApple && host.appleIap) {
     const prod = await host.appleIap.getProduct().catch(() => void 0);
     if (prod?.formattedPrice)
@@ -2602,7 +9169,7 @@ async function createPro(host, ui, showToast2, options = {}) {
   }
   if (disposed) {
   } else {
-    if (!receivedUpdate)
+    if (initial && !receivedUpdate)
       setState(initial, initialKnown);
     else if (isApple)
       renderState();
@@ -2612,7 +9179,7 @@ async function createPro(host, ui, showToast2, options = {}) {
     isPro: () => hasAccess(state),
     isPaidPro: () => Boolean(state.pro),
     allow(feature) {
-      if (hasAccess(state))
+      if (hasAccess(state) || late && !receivedUpdate)
         return true;
       if (!disposed)
         openUpgrade(feature);
@@ -3280,9 +9847,9 @@ function accountStrings(facts, overrides = {}) {
     const refundSub = refundDays > 0 ? zh ? ` \xB7 \u8D2D\u540E ${refundDays} \u5929\u5185\u65E0\u7406\u7531\u5168\u989D\u9000\u6B3E` : ` \xB7 ${refundDays}-day money-back guarantee` : "";
     const refundNote = refundDays > 0 ? zh ? `\u8D2D\u540E ${refundDays} \u5929\u5185\u53EF\u4E00\u952E\u5168\u989D\u9000\u6B3E` : `${refundDays}-day money-back guarantee` : zh ? "\u6C38\u4E45\u6709\u6548 \xB7 \u65E0\u81EA\u52A8\u7EED\u8D39" : "Lifetime access \xB7 No renewal";
     const effectiveRefundDays = String(refundDays > 0 ? refundDays : 7);
-    return Object.fromEntries(Object.entries(texts).map(([key, text]) => [
+    return Object.fromEntries(Object.entries(texts).map(([key, text2]) => [
       key,
-      text.replaceAll("%APP%", facts.appName).replaceAll("%PRICE%", price).replaceAll("%TRIAL_DAYS%", String(facts.trialDays)).replaceAll("%PER%", per).replaceAll("%TRIAL_OFFER%", offer).replaceAll("%TRIAL_LEAD%", lead).replaceAll("%TRIAL_NOTE%", note).replaceAll("%REFUND_DAYS%", effectiveRefundDays).replaceAll("%REFUND_TAG%", refundTag).replaceAll("%REFUND_SUB%", refundSub).replaceAll("%REFUND_NOTE%", refundNote)
+      text2.replaceAll("%APP%", facts.appName).replaceAll("%PRICE%", price).replaceAll("%TRIAL_DAYS%", String(facts.trialDays)).replaceAll("%PER%", per).replaceAll("%TRIAL_OFFER%", offer).replaceAll("%TRIAL_LEAD%", lead).replaceAll("%TRIAL_NOTE%", note).replaceAll("%REFUND_DAYS%", effectiveRefundDays).replaceAll("%REFUND_TAG%", refundTag).replaceAll("%REFUND_SUB%", refundSub).replaceAll("%REFUND_NOTE%", refundNote)
     ]));
   };
   const out = { zh: table("zh", facts.priceZh), en: table("en", facts.priceEn) };
@@ -3346,11 +9913,11 @@ function promoAnswer(raw) {
   return { ...item && typeof item === "object" && { item }, ...wait && { retryInMs: wait } };
 }
 var dismissAppLabel = () => LABELS[pageLocale()].dismissApp;
-function el(tag, className, text) {
+function el(tag, className, text2) {
   const node = document.createElement(tag);
   node.className = className;
-  if (text !== void 0)
-    node.textContent = text;
+  if (text2 !== void 0)
+    node.textContent = text2;
   return node;
 }
 function promoTemplate(item, form) {
@@ -3388,11 +9955,11 @@ function showPromo(parent, view) {
   const body = el("div", "yf-promo-body");
   const head = el("div", "yf-promo-head");
   const title = el("strong", "yf-promo-title", item.title);
-  const text = el("p", "yf-promo-text", item.body);
+  const text2 = el("p", "yf-promo-text", item.body);
   title.title = item.title;
-  text.title = item.body;
+  text2.title = item.body;
   head.append(el("span", "yf-promo-tag", labels.sponsored), title);
-  body.append(head, text);
+  body.append(head, text2);
   const actions = el("div", "yf-promo-actions");
   const go = el("button", "yf-promo-cta", item.cta || labels.cta);
   go.type = "button";
@@ -3410,8 +9977,8 @@ function showPromo(parent, view) {
   const menu = el("div", "yf-promo-menu");
   menu.setAttribute("role", "menu");
   menu.hidden = true;
-  const entry = (label, choose) => {
-    const button = el("button", "yf-promo-menu-item", label);
+  const entry = (label2, choose) => {
+    const button = el("button", "yf-promo-menu-item", label2);
     button.type = "button";
     button.setAttribute("role", "menuitem");
     button.addEventListener("click", () => {
@@ -3752,7 +10319,7 @@ function mountMoreTools(host, options = {}) {
   const panel = document.querySelector("#account-panel");
   if (!panel)
     return;
-  const label = options.label ?? HEADING[options.locale ?? (/^zh/i.test(document.documentElement.lang || navigator.language || "") ? "zh" : "en")];
+  const label2 = options.label ?? HEADING[options.locale ?? (/^zh/i.test(document.documentElement.lang || navigator.language || "") ? "zh" : "en")];
   const fixed = panel.querySelector("#account-buy-bundle");
   if (fixed)
     fixed.style.display = "none";
@@ -3763,17 +10330,17 @@ function mountMoreTools(host, options = {}) {
       return;
     const turn = ++asked;
     const tools = await host.moreTools().catch(() => void 0);
-    const list = JSON.stringify(tools ?? []);
-    if (!tools || turn !== asked || options.signal?.aborted || list === drawn)
+    const list2 = JSON.stringify(tools ?? []);
+    if (!tools || turn !== asked || options.signal?.aborted || list2 === drawn)
       return;
-    drawn = list;
+    drawn = list2;
     panel.querySelector(".account-tools")?.remove();
     if (!tools.length)
       return;
     const section = document.createElement("div");
     section.className = "account-tools";
     const heading = document.createElement("p");
-    heading.textContent = label;
+    heading.textContent = label2;
     section.append(heading);
     for (const tool of tools) {
       const button = document.createElement("button");
@@ -3957,7 +10524,7 @@ function demoNoteText(options) {
 var NOTE_CLASS = "yunfan-demo-note";
 function showDemoNote(slot, options) {
   clearDemoNote(slot);
-  const text = demoNoteText(options);
+  const text2 = demoNoteText(options);
   const doc = slot.ownerDocument;
   const note = doc.createElement("div");
   note.className = NOTE_CLASS;
@@ -3965,16 +10532,16 @@ function showDemoNote(slot, options) {
   note.dataset.demoNote = options.precomputed ? "precomputed" : "computed";
   const badge = doc.createElement("span");
   badge.className = "yunfan-demo-badge";
-  badge.textContent = text.badge;
+  badge.textContent = text2.badge;
   const hint = doc.createElement("span");
   hint.className = "yunfan-demo-hint";
-  hint.textContent = text.hint;
+  hint.textContent = text2.hint;
   note.append(badge, hint);
-  if (options.onUpgrade && text.action) {
+  if (options.onUpgrade && text2.action) {
     const action = doc.createElement("button");
     action.type = "button";
     action.className = "yunfan-demo-action";
-    action.textContent = text.action;
+    action.textContent = text2.action;
     action.addEventListener("click", () => options.onUpgrade?.());
     note.append(action);
   }
@@ -3986,12 +10553,264 @@ function clearDemoNote(slot) {
     old.remove();
 }
 
+// src/core/errors.ts
+var InputError = class extends Error {
+  code;
+  vars;
+  constructor(code, message, vars = {}) {
+    super(message);
+    this.name = "InputError";
+    this.code = code;
+    this.vars = vars;
+  }
+};
+
+// src/core/values.ts
+var CURRENCY = "HK\\$|NT\\$|US\\$|R\\$|CN\xA5|[\xA5$\u20AC\xA3\u20A9\u20B9\u20BD\u0E3F\u20AB]";
+var CURRENCY_CODE = "USD|CNY|RMB|EUR|GBP|HKD|JPY|TWD|KRW|\u5143|\u5706|\u4EBA\u6C11\u5E01|\u7F8E\u5143";
+var PREFIX_RE = new RegExp(`^(?:${CURRENCY}|USD|CNY|RMB|EUR|GBP|HKD|JPY|TWD|KRW)\\s*`, "i");
+var SUFFIX_RE = new RegExp(`\\s*(?:${CURRENCY}|${CURRENCY_CODE})$`, "i");
+var UNIT = { \u4E07: 1e4, \u4EBF: 1e8 };
+var GROUPED_RE = /^(?:\d+|\d{1,3}(?:,\d{2,3})*,\d{3})(?:\.\d*)?$/;
+var EU_GROUPED_RE = /^\d{1,3}(?:\.\d{3})+,\d+$/;
+var BARE_FRACTION_RE = /^\.\d+$/;
+var EXPONENT_RE = /^\d+(?:\.\d+)?e[+-]?\d+$/i;
+var PLACEHOLDERS = /* @__PURE__ */ new Set([
+  // pandas 默认的 na_values
+  "#n/a",
+  "#n/a n/a",
+  "#na",
+  "-1.#ind",
+  "-1.#qnan",
+  "-nan",
+  "1.#ind",
+  "1.#qnan",
+  "<na>",
+  "n/a",
+  "na",
+  "null",
+  "nan",
+  "none",
+  // Excel 错误值
+  "#value!",
+  "#ref!",
+  "#div/0!",
+  "#name?",
+  "#num!",
+  "#null!",
+  // 手工表和统计表里常见的
+  "-",
+  "--",
+  "\u2014",
+  "\u2014\u2014",
+  "/",
+  "\\n",
+  "\u2026",
+  "\u2026\u2026",
+  "\u65E0",
+  "\u6682\u65E0",
+  "\u7A7A",
+  "\u672A\u77E5",
+  "\u4E0D\u8BE6",
+  "nil",
+  "tbd"
+]);
+function isBlank(value) {
+  return value === null || value === void 0 || typeof value === "string" && value.trim() === "";
+}
+function isPlaceholder(value) {
+  return typeof value === "string" && PLACEHOLDERS.has(value.trim().toLowerCase());
+}
+var toHalfWidth = (s) => s.replace(/[０-９．，％＋－（）￥＄]/g, (ch) => ch === "\uFFE5" ? "\xA5" : ch === "\uFF04" ? "$" : String.fromCharCode(ch.charCodeAt(0) - 65248)).replace(/−/g, "-");
+function parseNumericLike(val, allowCurrency = true) {
+  const none = { num: null, isCurrency: false };
+  if (val === null || val === void 0 || typeof val === "boolean") return none;
+  if (typeof val === "number") return Number.isFinite(val) ? { num: val, isCurrency: false } : none;
+  let s = toHalfWidth(val).trim();
+  if (!s || s.length > 40 || !/\d/.test(s)) return none;
+  let negative = false;
+  const paren = /^\((.*)\)$/.exec(s);
+  if (paren) {
+    negative = true;
+    s = paren[1].trim();
+  }
+  let isCurrency = false;
+  const takeSign = () => {
+    const sign = /^[+-]\s*/.exec(s);
+    if (!sign) return true;
+    if (negative) return false;
+    negative = sign[0][0] === "-";
+    s = s.slice(sign[0].length);
+    return true;
+  };
+  const strip = (re) => {
+    const next = s.replace(re, "");
+    if (next !== s) {
+      isCurrency = true;
+      s = next;
+    }
+  };
+  if (!takeSign()) return none;
+  strip(PREFIX_RE);
+  if (isCurrency && /^[+-]/.test(s) && !takeSign()) return none;
+  strip(SUFFIX_RE);
+  if (!allowCurrency && isCurrency) return { num: null, isCurrency: true };
+  if (/\d-$/.test(s) && !negative) {
+    negative = true;
+    s = s.slice(0, -1);
+  }
+  let scale = 1;
+  const last = s.at(-1);
+  if (last === "%" || last === "\u2030") {
+    scale = last === "%" ? 0.01 : 1e-3;
+    s = s.slice(0, -1).trim();
+  } else if (UNIT[last]) {
+    scale = UNIT[last];
+    s = s.slice(0, -1).trim();
+  }
+  s = s.replace(/[\u00a0\u202f](?=\d{3}(?:\D|$))/g, ",");
+  let digits;
+  if (GROUPED_RE.test(s)) digits = s.replaceAll(",", "");
+  else if (EU_GROUPED_RE.test(s)) digits = s.replaceAll(".", "").replace(",", ".");
+  else if (BARE_FRACTION_RE.test(s) || EXPONENT_RE.test(s)) digits = s;
+  else return { num: null, isCurrency };
+  const n = Number(digits);
+  if (!Number.isFinite(n)) return { num: null, isCurrency };
+  const scaled = scale === 1 ? n : Number((n * scale).toPrecision(15));
+  return { num: negative ? -scaled : scaled, isCurrency };
+}
+var pad = (n, width = 2) => String(n).padStart(width, "0");
+function isoDate(y, m, d, time) {
+  if (y < 1e3 || y > 9999 || m < 1 || m > 12 || d < 1 || d > new Date(Date.UTC(y, m, 0)).getUTCDate()) return null;
+  return `${pad(y, 4)}-${pad(m)}-${pad(d)}${time ? ` ${time}` : ""}`;
+}
+var fullYear = (y) => y.length > 2 ? Number(y) : Number(y) + (Number(y) < 30 ? 2e3 : 1900);
+var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+var TIME = "(?:[T\\s]+(?:(\u4E0A\u5348|\u4E0B\u5348)\\s*)?(\\d{1,2})[:\u65F6](\\d{1,2})(?:[:\u5206](\\d{1,2})(?:\\.\\d+)?\u79D2?)?\\s*(am|pm)?\\s*(?:Z|[+-]\\d{2}:?\\d{2})?)?";
+var YMD_RE = new RegExp(`^(\\d{4})\\s*[-/.\u5E74]\\s*(\\d{1,2})\\s*[-/.\u6708]\\s*(\\d{1,2})\\s*\u65E5?(?:\\s*(?:\u661F\u671F|\u5468)[\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D\u65E5\u5929])?${TIME}$`, "i");
+var NUMERIC_RE = new RegExp(`^(\\d{1,2})([-/.])(\\d{1,2})\\2(\\d{4}|\\d{2})${TIME}$`, "i");
+var DAY_MONTH_RE = new RegExp(`^(\\d{1,2})(?:st|nd|rd|th)?[\\s-]+([a-z]{3,9})\\.?,?[\\s-]+(\\d{4}|\\d{2})${TIME}$`, "i");
+var MONTH_DAY_RE = new RegExp(`^([a-z]{3,9})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})${TIME}$`, "i");
+function clock(parts) {
+  const [half, h, min, sec, ampm] = parts;
+  if (h === void 0) return void 0;
+  let hour = Number(h);
+  const pm = half === "\u4E0B\u5348" || ampm?.toLowerCase() === "pm";
+  if (pm && hour < 12) hour += 12;
+  if ((half === "\u4E0A\u5348" || ampm?.toLowerCase() === "am") && hour === 12) hour = 0;
+  if (hour > 23 || Number(min) > 59 || Number(sec ?? 0) > 59) return null;
+  const text2 = `${pad(hour)}:${pad(Number(min))}:${pad(Number(sec ?? 0))}`;
+  return text2 === "00:00:00" ? void 0 : text2;
+}
+function parseDateLike(value, dayFirst = false) {
+  if (typeof value !== "string") return null;
+  const s = value.trim();
+  if (s.length < 6 || s.length > 40 || !/\d/.test(s)) return null;
+  let m = YMD_RE.exec(s);
+  if (m) {
+    const time = clock(m.slice(4));
+    return time === null ? null : isoDate(Number(m[1]), Number(m[2]), Number(m[3]), time);
+  }
+  m = NUMERIC_RE.exec(s);
+  if (m) {
+    const time = clock(m.slice(5));
+    const [a, b] = [Number(m[1]), Number(m[3])];
+    const [month, day2] = dayFirst || a > 12 ? [b, a] : [a, b];
+    return time === null ? null : isoDate(fullYear(m[4]), month, day2, time);
+  }
+  m = DAY_MONTH_RE.exec(s);
+  if (m) {
+    const time = clock(m.slice(4));
+    return time === null ? null : isoDate(fullYear(m[3]), MONTHS.indexOf(m[2].slice(0, 3).toLowerCase()) + 1, Number(m[1]), time);
+  }
+  m = MONTH_DAY_RE.exec(s);
+  if (m) {
+    const time = clock(m.slice(4));
+    return time === null ? null : isoDate(Number(m[3]), MONTHS.indexOf(m[1].slice(0, 3).toLowerCase()) + 1, Number(m[2]), time);
+  }
+  return null;
+}
+function excelRound(n, digits = 0) {
+  if (!Number.isFinite(n)) return n;
+  const d = Math.max(-15, Math.min(15, Math.trunc(digits)));
+  const [mantissa, exponent = "0"] = String(Math.abs(n)).split("e");
+  const scaled = Math.round(Number(`${mantissa}e${Number(exponent) + d}`));
+  const [m2, e2 = "0"] = String(scaled).split("e");
+  return Math.sign(n) * Number(`${m2}e${Number(e2) - d}`) || 0;
+}
+
+// src/core/expression.ts
+var toNum = (v) => typeof v === "boolean" ? Number(v) : parseNumericLike(v ?? null, true).num;
+var tidy = (n) => Number.isFinite(n) ? Number(n.toPrecision(15)) : null;
+var text = (v) => v === null || v === void 0 ? "" : String(v);
+var truthy = (v) => v === true || typeof v === "number" && v !== 0 || typeof v === "string" && v !== "" && v.toLowerCase() !== "false";
+var onText = (fn) => (args) => isBlank(args[0]) ? null : fn(text(args[0]), args);
+var onNumber = (fn) => (args) => {
+  const n = toNum(args[0]);
+  return n === null ? null : tidy(fn(n, args));
+};
+var onDate = (fn) => (args) => {
+  const iso = parseDateLike(args[0]);
+  return iso === null ? null : fn(iso);
+};
+var onNumbers = (fn) => (args) => {
+  const ns = args.map(toNum).filter((n) => n !== null);
+  return ns.length ? tidy(fn(ns)) : null;
+};
+var count = (v, fallback) => Math.max(0, Math.trunc(toNum(v) ?? fallback));
+var day = (iso) => Date.parse(`${iso.slice(0, 10)}T00:00:00Z`) / 864e5;
+var FUNCTIONS = {
+  round: [1, 2, onNumber((n, a) => excelRound(n, toNum(a[1]) ?? 0))],
+  floor: [1, 1, onNumber(Math.floor)],
+  ceil: [1, 1, onNumber(Math.ceil)],
+  int: [1, 1, onNumber(Math.floor)],
+  abs: [1, 1, onNumber(Math.abs)],
+  min: [1, 99, onNumbers((ns) => Math.min(...ns))],
+  max: [1, 99, onNumbers((ns) => Math.max(...ns))],
+  number: [1, 1, (a) => toNum(a[0])],
+  upper: [1, 1, onText((s) => s.toUpperCase())],
+  lower: [1, 1, onText((s) => s.toLowerCase())],
+  trim: [1, 1, onText((s) => s.trim())],
+  left: [1, 2, onText((s, a) => [...s].slice(0, count(a[1], 1)).join(""))],
+  right: [1, 2, onText((s, a) => {
+    const n = count(a[1], 1);
+    return n ? [...s].slice(-n).join("") : "";
+  })],
+  mid: [3, 3, onText((s, a) => {
+    const from = Math.max(0, count(a[1], 1) - 1);
+    return [...s].slice(from, from + count(a[2], 0)).join("");
+  })],
+  len: [1, 1, (a) => [...text(a[0])].length],
+  replace: [3, 3, onText((s, a) => text(a[1]) ? s.replaceAll(text(a[1]), text(a[2])) : s)],
+  contains: [2, 2, (a) => text(a[0]).toLowerCase().includes(text(a[1]).toLowerCase())],
+  concat: [1, 99, (a) => a.map(text).join("")],
+  coalesce: [1, 99, (a) => a.find((v) => !isBlank(v)) ?? null],
+  isblank: [1, 1, (a) => isBlank(a[0])],
+  not: [1, 1, (a) => !truthy(a[0])],
+  if: [2, 3, (a) => truthy(a[0]) ? a[1] : a[2] ?? null],
+  date: [1, 1, onDate((iso) => iso.slice(0, 10))],
+  year: [1, 1, onDate((iso) => Number(iso.slice(0, 4)))],
+  month: [1, 1, onDate((iso) => Number(iso.slice(5, 7)))],
+  day: [1, 1, onDate((iso) => Number(iso.slice(8, 10)))],
+  quarter: [1, 1, onDate((iso) => Math.ceil(Number(iso.slice(5, 7)) / 3))],
+  yearmonth: [1, 1, onDate((iso) => iso.slice(0, 7))],
+  datediff: [2, 2, (a) => {
+    const [x, y] = [parseDateLike(a[0]), parseDateLike(a[1])];
+    return x && y ? day(x) - day(y) : null;
+  }]
+};
+var FUNCTION_NAMES = Object.keys(FUNCTIONS);
+
 // src/core/pii.ts
 var NAME_PART_RE = /email|phone|mobile|passport|password|passwd|idcard|address|apikey|creditcard|bankcard|bankaccount|nationalid|ipaddr/;
 var NAME_WORD_RE = /(?:^|_)(?:mail|tel|ssn|pwd|secret|token|iban|cvv|sfz|(?:id|card|account|acct|identity)_?(?:no|num|number))(?:_|$)/;
 var NAME_CJK_RE = /手机|电话|联系方式|邮箱|电子邮件|身份证|证件号|护照|银行卡|卡号|银行账|账号|帐号|密码|密钥|令牌|社保号|住址|地址/;
 var MEASURE_WORD_RE = /(?:^|_)(?:count|cnt|qty|quantity|amount|amt|total|revenue|sales|cost|price|rate|ratio|pct|percent|fee|opens|clicks|orders|score|volume|usage|minutes|duration)(?:_|$)/;
 var MEASURE_CJK_RE = /销量|数量|金额|次数|费用|话费|总额|占比|比率|价格|销售额/;
+var PERSON_RE = /^(?:姓名|名字|真实姓名)$|(?:联系人|收件人|收货人|客户|顾客|患者|病人|学生|会员|用户|持卡人|开户人|乘客)姓名|^(?:联系人|收件人|收货人|持卡人|开户人|监护人)$/;
+var PERSON_WORD_RE = /(?:^|_)(?:(?:first|last|full|middle|maiden|patient|passenger|contact|recipient|student|cardholder)_?name|surname)(?:_|$)/;
+var BIRTH_RE = /出生日期|出生年月|生日/;
+var BIRTH_WORD_RE = /(?:^|_)(?:dob|birth_?(?:date|day)|date_of_birth)(?:_|$)/;
 var CREDENTIAL_RE = /password|passwd|pwd|secret|token|api_?key|密码|密钥|令牌/i;
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 var EMBEDDED_EMAIL_RE = /[^\s@,;<>()]+@[^\s@,;<>()]+\.[A-Za-z]{2,}/g;
@@ -3999,6 +10818,8 @@ var FORMATTED_PHONE_RE = /^(?:\+\d{8,15}|(?:\+\d{1,3}[\s.-]?)?(?:\(\d{3}\)\s?|\d
 var CN_MOBILE_RE = /^(?:\+?86[\s-]?)?1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}$/;
 var CN_ID_RE = /^\d{6}(?:19|20)\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx]$/;
 var SSN_RE = /^\d{3}-\d{2}-\d{4}$/;
+var IBAN_RE = /^[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,3})?$/;
+var EMBEDDED_NUMBER_RE = /(?<![\d.])(?:1[3-9]\d[ -]?\d{4}[ -]?\d{4}|\d{6}(?:19|20)\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx]|\d(?:[ -]?\d){12,18})(?![\d.])/g;
 function words(name) {
   return name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase().replace(/[^a-z0-9]+/g, "_");
 }
@@ -4008,7 +10829,15 @@ function isMeasureName(name) {
 function isPiiName(name) {
   if (isMeasureName(name)) return false;
   const w = words(name);
-  return NAME_PART_RE.test(w.replaceAll("_", "")) || NAME_WORD_RE.test(w) || NAME_CJK_RE.test(name);
+  return NAME_PART_RE.test(w.replaceAll("_", "")) || NAME_WORD_RE.test(w) || NAME_CJK_RE.test(name) || isPersonName(name) || BIRTH_RE.test(name) || BIRTH_WORD_RE.test(w);
+}
+var isPersonName = (column) => PERSON_RE.test(column.trim()) || PERSON_WORD_RE.test(words(column));
+function isIban(value) {
+  if (!IBAN_RE.test(value)) return false;
+  const s = value.replaceAll(" ", "");
+  let rest = 0;
+  for (const ch of s.slice(4) + s.slice(0, 4)) rest = Number(`${rest}${parseInt(ch, 36)}`) % 97;
+  return rest === 1;
 }
 function isBankCard(value) {
   if (!/^\d(?:[ -]?\d){12,18}$/.test(value)) return false;
@@ -4023,7 +10852,7 @@ function isBankCard(value) {
   return sum % 10 === 0;
 }
 function looksPersonal(value, measure) {
-  if (EMAIL_RE.test(value) || FORMATTED_PHONE_RE.test(value) || SSN_RE.test(value)) return true;
+  if (EMAIL_RE.test(value) || FORMATTED_PHONE_RE.test(value) || SSN_RE.test(value) || isIban(value)) return true;
   return !measure && (CN_MOBILE_RE.test(value) || CN_ID_RE.test(value) || isBankCard(value));
 }
 function isPiiColumn(name, values) {
@@ -4033,9 +10862,9 @@ function isPiiColumn(name, values) {
   let hits = 0;
   for (const value of values) {
     if (value === null || value === void 0 || typeof value === "boolean") continue;
-    const text = String(value).trim();
-    if (!text) continue;
-    if (looksPersonal(text, measure)) hits++;
+    const text2 = String(value).trim();
+    if (!text2) continue;
+    if (looksPersonal(text2, measure)) hits++;
     if (++seen >= 200) break;
   }
   return seen > 0 && hits * 2 >= seen;
@@ -4049,13 +10878,15 @@ function maskPiiValue(value, column = "") {
     const [local, domain] = value.split("@");
     return `${local.slice(0, 1)}***@${domain}`;
   }
+  if (isPersonName(column)) return `${[...value][0]}**`;
   if (value.length <= 6) return "***";
   return `${value.slice(0, 2)}***${value.slice(-2)}`;
 }
 function maskStrayPii(value, column) {
-  const text = value.trim();
-  if (looksPersonal(text, isMeasureName(column))) return maskPiiValue(text);
-  return value.replace(EMBEDDED_EMAIL_RE, (email) => maskPiiValue(email));
+  const text2 = value.trim();
+  if (looksPersonal(text2, isMeasureName(column))) return maskPiiValue(text2);
+  const masked = value.replace(EMBEDDED_EMAIL_RE, (email) => maskPiiValue(email));
+  return masked.replace(EMBEDDED_NUMBER_RE, (digits) => digits.length === text2.length || !looksPersonal(digits, false) ? digits : maskPiiValue(digits));
 }
 function maskRows(rows, pii) {
   return rows.map(
@@ -4070,30 +10901,704 @@ function maskRows(rows, pii) {
   );
 }
 
+// src/core/chart-svg.ts
+var PALETTE = {
+  light: { bg: "#ffffff", fg: "#1f2328", muted: "#5b6470", grid: "#e6e9ef", accent: "#2563eb", alt: "#b45309" },
+  dark: { bg: "#161b22", fg: "#e6edf3", muted: "#9aa4b0", grid: "#2a313c", accent: "#58a6ff", alt: "#f59e0b" }
+};
+function recolorChart(svg, theme) {
+  if (theme === "light") return svg;
+  const map = new Map(Object.entries(PALETTE.light).map(([k, from]) => [from, PALETTE.dark[k]]));
+  return svg.replace(/(fill|stroke)="(#[0-9a-f]{6})"/g, (all, attr, color) => map.has(color) ? `${attr}="${map.get(color)}"` : all);
+}
+
+// src/core/delimited.ts
+var import_papaparse = __toESM(require_papaparse_min(), 1);
+
+// src/core/grid.ts
+function normalizeColumns(rawHeaders) {
+  const used = /* @__PURE__ */ new Set();
+  const taken = new Set(rawHeaders.map((h) => h.trim()));
+  return rawHeaders.map((h, i) => {
+    const base = h.replace(/\s+/g, " ").trim() || `column_${i + 1}`;
+    let name = base;
+    for (let n = 2; used.has(name) || name !== base && taken.has(name); n++) name = `${base}_${n}`;
+    used.add(name);
+    return name;
+  });
+}
+var isText = (v) => typeof v === "string" && !isBlank(v);
+var filled = (row) => row.cells.reduce((n, v) => n + (isBlank(v) ? 0 : 1), 0);
+var isNumeral = (v) => typeof v === "number" || typeof v === "string" && /^[+-]?[\d,]*\.?\d+%?$/.test(v.trim());
+var isYear = (v) => /^(?:19|20)\d\d$/.test(String(v ?? "").trim());
+var isLabel = (v) => isText(v) && !isNumeral(v) && parseDateLike(v) === null || isYear(v);
+var NOTE_ROW_RE = /^[（(]?\s*(?:注|备注|附注|说明|数据来源|资料来源|来源|制表|单位|notes?|sources?|\*)\s*[)）]?\s*(?:\d+\s*)?[:：.、．]?/i;
+var TOTAL_ROW_RE = /^(?:合\s*计|总\s*计|小\s*计|共\s*计|grand\s+total|sub-?total|total)\s*[:：]?$/i;
+function guessHeader(rows) {
+  const sample = rows.slice(0, 200);
+  const counts = sample.map(filled);
+  const tally = /* @__PURE__ */ new Map();
+  for (const n of counts) tally.set(n, (tally.get(n) ?? 0) + 1);
+  let modal = [...tally.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0] ?? 0;
+  if (modal <= 1) modal = Math.max(1, ...sample.slice(0, 60).filter((r) => r.cells.filter(isLabel).length === filled(r)).map(filled).filter((n) => n >= 3));
+  if (modal <= 1 || counts[0] >= modal - (modal > 3 ? 1 : 0)) return 0;
+  for (let i = 0; i < Math.min(sample.length, 60); i++) {
+    if (counts[i] < 2 || counts[i] <= modal * 0.5) continue;
+    const labels = sample[i].cells.filter(isLabel).length;
+    if (labels >= counts[i] * (modal > 3 ? 0.5 : 1)) return i;
+    const above = sample[i - 1];
+    return above && filled(above) >= 2 && above.cells.filter(isLabel).length === filled(above) ? i - 1 : 0;
+  }
+  return 0;
+}
+function headerDepth(rows, headerIdx, merges) {
+  const top = rows[headerIdx];
+  const own = merges.filter((m) => m.top === top.index);
+  const tall = Math.max(0, ...own.map((m) => m.bottom - m.top));
+  let depth = 1;
+  while (depth < 4) {
+    const next = rows[headerIdx + depth];
+    if (!next || next.index > top.index + tall || next.cells.filter(isLabel).length < filled(next) * 0.5) break;
+    depth++;
+  }
+  const wide = own.some((m) => m.right > m.left);
+  while (wide && depth < 4) {
+    const next = rows[headerIdx + depth];
+    if (!next) break;
+    const labels = next.cells.filter(isLabel).length;
+    const under = own.some((m) => m.right > m.left && next.cells.slice(m.left, m.right + 1).some((v) => !isBlank(v)));
+    if (depth > 1 || !under || labels < filled(next)) break;
+    depth++;
+  }
+  return Math.min(depth, 4, rows.length - headerIdx);
+}
+function headerTop(rows, headerIdx, merges) {
+  const width = Math.max(...rows.slice(headerIdx, headerIdx + 20).map((r) => r.cells.length));
+  let top = headerIdx;
+  while (top > 0 && headerIdx - top < 3) {
+    const above = rows[top - 1];
+    const own = merges.filter((m) => m.top === above.index);
+    const reaches = own.some((m) => m.bottom >= rows[top].index && m.right - m.left + 1 < width);
+    const groups = filled(above) > 1 && own.some((m) => m.right > m.left && m.right - m.left + 1 < width - 1);
+    if (!reaches && !groups) break;
+    top--;
+  }
+  return top;
+}
+var headerText = (v) => isBlank(v) ? "" : String(v).replace(/\s+/g, " ").trim();
+function layOutTable(allRows, options = {}) {
+  const merges = options.merges ?? [];
+  const rows = allRows.filter((r) => filled(r) > 0);
+  const notes = [];
+  const empty = { columns: [], rows: [], headerRow: 0, sourceRows: [], sourceCols: [], notes };
+  if (rows.length === 0) return empty;
+  let headerIdx;
+  let depth = 1;
+  if (options.headerRow === void 0) {
+    headerIdx = guessHeader(rows);
+    depth = headerDepth(rows, headerIdx, merges);
+    const top = headerTop(rows, headerIdx, merges);
+    depth += headerIdx - top;
+    headerIdx = top;
+  } else if (options.headerRow === 0) {
+    headerIdx = -1;
+  } else {
+    headerIdx = rows.findIndex((r) => r.index === options.headerRow - 1);
+    if (headerIdx < 0) throw new InputError("headerRow", `Row ${options.headerRow} is empty or outside the table, so it cannot be the header row.`, { row: String(options.headerRow) });
+  }
+  if (headerIdx > 0) {
+    notes.push({ code: "TITLE_ROWS_SKIPPED", vars: { count: headerIdx, row: rows[headerIdx].index + 1 }, message: `Skipped ${headerIdx} title row(s); the header is row ${rows[headerIdx].index + 1}.` });
+  }
+  const headerRows = headerIdx < 0 ? [] : rows.slice(headerIdx, headerIdx + depth);
+  let body = rows.slice(headerIdx < 0 ? 0 : headerIdx + depth);
+  let end = body.length;
+  while (end > 0 && filled(body[end - 1]) === 1 && NOTE_ROW_RE.test(headerText(body[end - 1].cells.find((v) => !isBlank(v))))) end--;
+  if (end < body.length && end > 0) {
+    notes.push({ code: "FOOTNOTES_SKIPPED", vars: { count: body.length - end }, message: `Skipped ${body.length - end} footnote row(s) below the table.` });
+    body = body.slice(0, end);
+  }
+  if (merges.length && body.length) {
+    const byIndex = new Map(body.map((r) => [r.index, r]));
+    let filledCells = 0;
+    for (const m of merges) {
+      if (m.bottom === m.top || !byIndex.has(m.top)) continue;
+      const value = byIndex.get(m.top).cells[m.left];
+      if (!isText(value)) continue;
+      for (let r = m.top + 1; r <= m.bottom; r++) {
+        const row = byIndex.get(r);
+        if (!row || !isBlank(row.cells[m.left])) continue;
+        row.cells[m.left] = value;
+        filledCells++;
+      }
+    }
+    if (filledCells) notes.push({ code: "MERGED_CELLS_FILLED", vars: { count: filledCells }, message: `Filled ${filledCells} cell(s) from merged labels above them.` });
+  }
+  let width = 0;
+  for (const r of headerRows) width = Math.max(width, r.cells.length);
+  for (const r of body) width = Math.max(width, r.cells.length);
+  const used = new Array(width).fill(false);
+  for (const list2 of [headerRows, body]) for (const r of list2) for (let c = 0; c < r.cells.length; c++) if (!used[c] && !isBlank(r.cells[c])) used[c] = true;
+  const sourceCols = used.flatMap((u, c) => u ? [c] : []);
+  const headers = sourceCols.map((c) => {
+    const parts = [];
+    headerRows.forEach((row, level) => {
+      let text2 = headerText(row.cells[c]);
+      if (!text2 && level < headerRows.length - 1) {
+        const over = merges.find((m) => m.top === row.index && m.left <= c && m.right >= c);
+        if (over) text2 = headerText(row.cells[over.left]);
+      }
+      if (text2 && parts.at(-1) !== text2) parts.push(text2);
+    });
+    return parts.join("_");
+  });
+  if (headerRows.length > 1) {
+    notes.push({ code: "HEADER_ROWS_JOINED", vars: { count: headerRows.length }, message: `Joined a ${headerRows.length}-row header into single column names.` });
+  }
+  const columns = normalizeColumns(headers.map((h, i) => h || `column_${sourceCols[i] + 1}`));
+  const first = headerRows[0]?.cells ?? [];
+  if (headerRows.length === 1 && body.length > 0 && sourceCols.length > 1 && (!first.some(isLabel) || first.some((v) => parseDateLike(v) !== null) && first.some((v) => isNumeral(v) && !isYear(v)))) {
+    notes.push({ code: "HEADER_LOOKS_LIKE_DATA", vars: { row: headerRows[0].index + 1 }, message: `Row ${headerRows[0].index + 1} was used as the header but looks like data. Set headerRow to 0 if the table has no header.` });
+  }
+  const records = body.map((r) => {
+    const record = {};
+    for (let i = 0; i < columns.length; i++) record[columns[i]] = r.cells[sourceCols[i]] ?? null;
+    return record;
+  });
+  const totals = body.flatMap((r, i) => TOTAL_ROW_RE.test(headerText(r.cells.find((v) => !isBlank(v)))) ? [i + 1] : []);
+  if (totals.length && body.length > totals.length) {
+    notes.push({
+      code: "TOTAL_ROWS",
+      vars: { count: totals.length, rows: totals.slice(0, 5).join(", ") },
+      message: `${totals.length} row(s) look like totals (data row ${totals.slice(0, 5).join(", ")}): sums over the whole column count them twice.`
+    });
+  }
+  return {
+    columns,
+    rows: records,
+    headerRow: headerIdx < 0 ? 0 : headerRows.at(-1).index + 1,
+    sourceRows: body.map((r) => r.index),
+    sourceCols,
+    notes
+  };
+}
+
+// src/core/delimited.ts
+var NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
+var SCIENTIFIC_RE = /^[+-]?\d+(?:\.\d+)?[eE][+-]?\d+$/;
+var PADDED_RE = /^[+-]?0\d/;
+var BOOLEAN_RE = /^(?:true|false)$/i;
+function coerceColumn(values) {
+  let numbers = 0;
+  let scientific = 0;
+  let booleans = 0;
+  let present = 0;
+  for (const value of values) {
+    if (typeof value !== "string") continue;
+    const s = value.trim();
+    if (s === "" || isPlaceholder(s)) continue;
+    present++;
+    if (NUMBER_RE.test(s)) {
+      if (PADDED_RE.test(s) || /^[+-]?\d+$/.test(s) && s.replace(/^[+-]/, "").length > 15) return values.map(blankToNull);
+      numbers++;
+    } else if (SCIENTIFIC_RE.test(s)) scientific++;
+    else if (BOOLEAN_RE.test(s)) booleans++;
+  }
+  if (present > 0 && booleans === present) return values.map((v) => typeof v === "string" && BOOLEAN_RE.test(v.trim()) ? v.trim().toLowerCase() === "true" : blankToNull(v));
+  const allNumbers = numbers + scientific === present;
+  if (numbers + (allNumbers ? scientific : 0) < present * 0.5) return values.map(blankToNull);
+  return values.map((v) => {
+    if (typeof v !== "string") return v;
+    const s = v.trim();
+    return NUMBER_RE.test(s) || allNumbers && SCIENTIFIC_RE.test(s) ? Number(s) : blankToNull(v);
+  });
+}
+var blankToNull = (v) => isBlank(v) ? null : v;
+function withoutQuoting(quoted, body, delimiter) {
+  const plain = import_papaparse.default.parse(body, { delimiter, quoteChar: "\0", skipEmptyLines: false });
+  const widths = /* @__PURE__ */ new Map();
+  let lines = 0;
+  for (const row of plain.data) {
+    if (row.length === 1 && !row[0]?.trim()) continue;
+    lines++;
+    widths.set(row.length, (widths.get(row.length) ?? 0) + 1);
+  }
+  const [width, count2] = [...widths].sort((a, b) => b[1] - a[1])[0] ?? [0, 0];
+  if (width < 2 || count2 < lines * 0.95) return null;
+  const swallowed = quoted.data.some((row) => row.some((cell) => cell.includes("\n") && cell.split("\n").some((line) => line.split(delimiter).length >= width)));
+  if (!swallowed && widths.size !== 1) return null;
+  for (const row of plain.data) row.forEach((cell, i) => row[i] = cell.replace(/^"(.*)"$/, "$1").replaceAll('""', '"'));
+  return { ...plain, errors: [] };
+}
+function parseDelimitedText(text2, delimiter, name = "dataset", options = {}) {
+  let body = text2.replace(/^\uFEFF/, "");
+  let sep = delimiter;
+  const declared = /^"?sep=(.)"?\r?\n/i.exec(body);
+  if (declared) {
+    sep = declared[1];
+    body = body.slice(declared[0].length);
+  }
+  const config = { ...sep && { delimiter: sep }, delimitersToGuess: [",", "	", ";", "|"], skipEmptyLines: false };
+  let result = import_papaparse.default.parse(body, config);
+  if (result.errors.some((e) => e.type === "Quotes")) result = withoutQuoting(result, body, result.meta.delimiter) ?? result;
+  const used = result.meta.delimiter;
+  const format = used === "	" ? "tsv" : "csv";
+  const offset = declared ? 1 : 0;
+  const grid = result.data.map((cells, i) => ({ index: i + offset, cells }));
+  const table = layOutTable(grid, options);
+  for (const column of table.columns) {
+    const values = coerceColumn(table.rows.map((r) => r[column] ?? null));
+    table.rows.forEach((r, i) => {
+      r[column] = values[i];
+    });
+  }
+  const unclosed = result.errors.find((e) => e.code === "MissingQuotes") ?? result.errors.find((e) => e.type === "Quotes");
+  if (unclosed) {
+    table.notes.push({
+      code: "UNCLOSED_QUOTE",
+      vars: { row: (unclosed.row ?? 0) + 1 + offset },
+      message: `A quoted cell that starts near row ${(unclosed.row ?? 0) + 1 + offset} has unbalanced quotes; rows after it may have been swallowed.`
+    });
+  }
+  return {
+    name,
+    format,
+    columns: table.columns,
+    rows: table.rows,
+    ...used !== "," && used !== "	" && { delimiter: used },
+    ...table.headerRow !== 1 && { headerRow: table.headerRow },
+    ...table.notes.length > 0 && { notes: table.notes }
+  };
+}
+
+// src/core/describe.ts
+var ALERTS = {
+  SILENT_ROW_DROP: ["\u5C11\u4E86 {count} \u884C\uFF08\u539F\u6765 {before} \u884C\uFF0C\u5360 {percent}%\uFF09", "{count} of {before} rows removed ({percent}%)"],
+  JOIN_FAN_OUT: ["\u5173\u8054\u540E\u884C\u6570\u53D8\u591A\uFF1A{before} \u884C\u53D8\u6210 {after} \u884C\uFF08{ratio} \u500D\uFF09\u3002\u5173\u8054\u8868\u7684\u201C{key}\u201D\u6709\u91CD\u590D\uFF1A{keys}", "Rows multiplied from {before} to {after} ({ratio}\xD7): \u201C{key}\u201D repeats in the lookup table ({keys})"],
+  NULL_KEY_JOIN_LOSS: ["\u5173\u8054\u5217\u6709\u7A7A\u683C\u5B50\uFF08\u4E3B\u8868 {left} \u884C\uFF0C\u5173\u8054\u8868 {right} \u884C\uFF09\uFF0C\u8FD9\u4E9B\u884C\u5173\u8054\u4E0D\u4E0A", "Empty join keys (primary {left}, lookup {right}); those rows cannot match"],
+  ORPHAN_KEYS: ["\u4E3B\u8868\u6709 {count} \u884C\uFF08\u5171 {before} \u884C\uFF09\u5728\u5173\u8054\u8868\u91CC\u627E\u4E0D\u5230\uFF0C\u5173\u8054\u8FC7\u6765\u7684\u5217\u662F\u7A7A\u7684", "{count} of {before} primary rows have no match; the joined columns stay empty there"],
+  KEY_FORMAT_MISMATCH: ["\u6709 {count} \u884C\u53EA\u5DEE\u5199\u6CD5\u5C31\u80FD\u5BF9\u4E0A\uFF08\u524D\u5BFC\u96F6\u3001\u5927\u5C0F\u5199\u3001\u7A7A\u683C\u3001\u6A2A\u7EBF\u6216\u5168\u89D2\u5B57\u7B26\u4E0D\u540C\uFF09\uFF0C\u5148\u628A\u5173\u8054\u5217\u7EDF\u4E00", "{count} rows would match if keys were written the same way (leading zeros, case, spaces, hyphens, full-width)"],
+  SUM_CONSERVATION_DRIFT: ["\u201C{column}\u201D\u7684\u5408\u8BA1\u53D8\u4E86\uFF1A{before} \u2192 {after}\uFF08{delta}\uFF09", "Total of \u201C{column}\u201D changed: {before} \u2192 {after} ({delta})"],
+  INVALID_CAST_COERCION: ["\u6709 {count} \u4E2A\u503C\u8F6C\u6362\u4E0D\u4E86\uFF0C{mode}", "{count} values could not be converted and were {mode}"],
+  NON_NUMERIC_IGNORED: ["\u201C{column}\u201D\u6709 {count} \u4E2A\u503C\u4E0D\u662F\u6570\u5B57\u6216\u65E5\u671F\uFF0C\u6CA1\u6709\u8BA1\u5165", "{count} values in \u201C{column}\u201D are not numbers or dates and were left out"],
+  AMBIGUOUS_DATES: ["\u201C{column}\u201D\u7684\u65E5\u671F\u5206\u4E0D\u6E05\u6708\u548C\u65E5\uFF08\u5982 3/4/2026\uFF09\uFF0C\u53EF\u4EE5\u7528 dayFirst \u6307\u5B9A", "Day and month are ambiguous in \u201C{column}\u201D (e.g. 3/4/2026); set dayFirst to choose"],
+  FORMULAS_FROZEN: ["\u6709 {count} \u6761\u516C\u5F0F\u5F15\u7528\u7684\u884C\u3001\u5217\u6216\u5DE5\u4F5C\u8868\u53D8\u4E86\uFF0C\u6539\u4E3A\u4FDD\u7559\u7B97\u597D\u7684\u503C", "{count} formulas pointed at rows, columns or sheets that moved; their values were kept instead"]
+};
+var CAST_MODE = { null: ["\u5DF2\u7559\u7A7A", "left blank"], zero: ["\u5DF2\u8BB0\u4E3A 0", "set to 0"], keep: ["\u4FDD\u7559\u539F\u6837", "kept as they were"] };
+var NOTES = {
+  ENCODING: ["\u6587\u4EF6\u7F16\u7801\u662F {encoding}\uFF0C\u5DF2\u8F6C\u6210 UTF-8", "Decoded from {encoding}"],
+  TITLE_ROWS_SKIPPED: ["\u8DF3\u8FC7\u4E86\u8868\u5934\u4E0A\u65B9\u7684 {count} \u884C\u6807\u9898\uFF0C\u7B2C {row} \u884C\u662F\u8868\u5934", "Skipped {count} title row(s); the header is row {row}"],
+  FOOTNOTES_SKIPPED: ["\u8DF3\u8FC7\u4E86\u8868\u683C\u4E0B\u65B9\u7684 {count} \u884C\u8BF4\u660E", "Skipped {count} footnote row(s) below the table"],
+  MERGED_CELLS_FILLED: ["\u5408\u5E76\u5355\u5143\u683C\u91CC\u7684\u6587\u5B57\u5DF2\u8865\u5230 {count} \u4E2A\u683C\u5B50", "Filled {count} cells from merged labels"],
+  HEADER_ROWS_JOINED: ["{count} \u884C\u8868\u5934\u5DF2\u5408\u6210\u4E00\u884C\u5217\u540D", "Joined a {count}-row header into one"],
+  HEADER_LOOKS_LIKE_DATA: ["\u7B2C {row} \u884C\u5F53\u4E86\u8868\u5934\uFF0C\u4F46\u5B83\u770B\u8D77\u6765\u662F\u6570\u636E\u3002\u6CA1\u6709\u8868\u5934\u65F6\u628A\u201C\u8868\u5934\u884C\u201D\u586B 0", "Row {row} is used as the header but looks like data; set the header row to 0 if there is none"],
+  TOTAL_ROWS: ["\u8868\u91CC\u6709 {count} \u884C\u5408\u8BA1\uFF08\u7B2C {rows} \u884C\uFF09\uFF0C\u6C42\u548C\u65F6\u4F1A\u91CD\u590D\u8BA1\u7B97", "{count} total row(s) in the data (row {rows}); sums will count them twice"],
+  UNCLOSED_QUOTE: ["\u7B2C {row} \u884C\u9644\u8FD1\u7684\u5F15\u53F7\u4E0D\u6210\u5BF9\uFF0C\u540E\u9762\u7684\u5185\u5BB9\u53EF\u80FD\u88AB\u5E76\u8FDB\u4E86\u4E00\u683C", "Quotes near row {row} do not pair up; later rows may have been swallowed into one cell"],
+  ERROR_CELLS: ["\u6709 {count} \u4E2A\u683C\u5B50\u662F Excel \u9519\u8BEF\u503C\uFF08\u5982 #N/A\uFF09", "{count} cells hold Excel errors such as #N/A"],
+  OTHER_SHEETS: ["\u8BFB\u7684\u662F\u5DE5\u4F5C\u8868\u201C{sheet}\u201D\uFF0C\u6587\u4EF6\u91CC\u5171\u6709 {count} \u4E2A", "Read worksheet \u201C{sheet}\u201D, one of {count}"],
+  MORE_TABLES: ["\u6587\u6863\u91CC\u6709 {count} \u5F20\u8868\uFF0C\u8BFB\u7684\u662F\u7B2C\u4E00\u5F20", "Read the first of {count} tables"],
+  FORMULAS_FROZEN: ALERTS.FORMULAS_FROZEN,
+  DUPLICATE_ROWS: ["\u6709 {count} \u884C\u548C\u522B\u7684\u884C\u5B8C\u5168\u4E00\u6837", "{count} exact duplicate row(s)"],
+  DIRTY_WHITESPACE: ["\u201C{column}\u201D\u6709 {count} \u4E2A\u503C\u5E26\u591A\u4F59\u7A7A\u683C", "\u201C{column}\u201D: {count} values with stray spaces"],
+  CURRENCY_TEXT: ["\u201C{column}\u201D\u6709 {count} \u4E2A\u91D1\u989D\u662F\u6587\u5B57\uFF0C\u4E0D\u80FD\u76F4\u63A5\u6C42\u548C", "\u201C{column}\u201D: {count} amounts stored as text"],
+  PLACEHOLDERS: ["\u201C{column}\u201D\u6709 {count} \u4E2A\u683C\u5B50\u5199\u7684\u662F N/A\u3001-\u3001\u6682\u65E0\u8FD9\u7C7B\u5360\u4F4D", "\u201C{column}\u201D: {count} placeholders such as N/A or -"],
+  NOT_NUMERIC: ["\u201C{column}\u201D\u6709 {count} \u4E2A\u503C\u4E0D\u662F\u6570\u5B57\uFF0C\u7EDF\u8BA1\u65F6\u6CA1\u6709\u8BA1\u5165", "\u201C{column}\u201D: {count} values are not numbers and are skipped"],
+  AMBIGUOUS_DATES: ["\u201C{column}\u201D\u7684\u65E5\u671F\u5206\u4E0D\u6E05\u6708\u548C\u65E5\uFF08\u5982 3/4/2026\uFF09\uFF0C\u6309\u6708/\u65E5\u8BFB", "\u201C{column}\u201D: day and month are ambiguous (e.g. 3/4/2026); read as month/day"],
+  MIXED_DATES: ["\u201C{column}\u201D\u91CC\u65E5/\u6708\u548C\u6708/\u65E5\u4E24\u79CD\u5199\u6CD5\u6DF7\u5728\u4E00\u8D77", "\u201C{column}\u201D mixes day/month and month/day dates"],
+  HIGH_NULLS: ["\u201C{column}\u201D\u6709 {percent}% \u662F\u7A7A\u7684", "\u201C{column}\u201D is {percent}% empty"]
+};
+var ERRORS = {
+  columnNotFound: ["{table}\u91CC\u627E\u4E0D\u5230\u5217\u201C{column}\u201D\u3002\u73B0\u6709\u5217\uFF1A{columns}", "Column \u201C{column}\u201D not found in the {table}. Its columns: {columns}"],
+  headerRow: ["\u7B2C {row} \u884C\u662F\u7A7A\u7684\u6216\u8005\u8D85\u51FA\u4E86\u8868\u683C\uFF0C\u4E0D\u80FD\u5F53\u8868\u5934", "Row {row} is empty or outside the table, so it cannot be the header"],
+  tooLarge: ["\u6587\u4EF6\u5C55\u5F00\u540E\u592A\u5927\uFF0C\u6CA1\u6CD5\u5B89\u5168\u6253\u5F00", "The workbook is too large to open safely once unpacked"],
+  bodyTooLarge: ["\u5185\u5BB9\u592A\u5927\uFF08\u4E0A\u9650 {max} MB\uFF09\uFF0C\u8BF7\u62C6\u6210\u5C0F\u4E00\u4E9B\u7684\u6587\u4EF6", "Too much data (limit {max} MB). Split the file and try again"],
+  emptyFile: ["\u6587\u4EF6\u662F\u7A7A\u7684", "The file is empty"],
+  encrypted: ["\u5DE5\u4F5C\u7C3F\u6709\u5BC6\u7801\u3002\u8BF7\u5148\u5728 Excel \u6216 WPS \u91CC\u53D6\u6D88\u5BC6\u7801\u518D\u6253\u5F00", "The workbook is password-protected. Remove the password in Excel and try again"],
+  legacyXls: ["\u8FD9\u662F\u65E7\u7684 .xls \u683C\u5F0F\u3002\u8BF7\u7528 Excel \u6216 WPS \u53E6\u5B58\u4E3A .xlsx \u518D\u6253\u5F00", "This is the old .xls format. Save it as .xlsx in Excel or WPS and try again"],
+  notXlsx: ["\u8FD9\u4E0D\u662F\u6709\u6548\u7684 .xlsx \u6587\u4EF6\uFF0C\u53EF\u80FD\u5DF2\u635F\u574F\u6216\u6CA1\u4E0B\u8F7D\u5B8C\u6574", "Not a valid .xlsx workbook; it may be damaged or cut off"],
+  notTable: ["\u8FD9\u5176\u5B9E\u662F {kind} \u6587\u4EF6\uFF0C\u4E0D\u662F\u8868\u683C", "This is a {kind} file, not a table"],
+  htmlTable: ["\u8FD9\u5176\u5B9E\u662F\u7F51\u9875\uFF0C\u53EA\u662F\u6269\u5C55\u540D\u5199\u6210\u4E86\u8868\u683C\u3002\u8BF7\u7528 Excel \u6216 WPS \u6253\u5F00\u540E\u53E6\u5B58\u4E3A .xlsx", "This is a web page saved with a spreadsheet extension. Open it in Excel or WPS and save it as .xlsx"],
+  sheetNotFound: ["\u627E\u4E0D\u5230\u5DE5\u4F5C\u8868\u201C{sheet}\u201D\u3002\u6587\u4EF6\u91CC\u6709\uFF1A{sheets}", "Worksheet \u201C{sheet}\u201D not found. This file has: {sheets}"],
+  badJsonLine: ["\u7B2C {line} \u884C\u4E0D\u662F\u6709\u6548\u7684 JSON \u5BF9\u8C61", "Line {line} is not a valid JSON object"],
+  fileNotFound: ["\u627E\u4E0D\u5230\u6587\u4EF6\uFF1A{file}", "File not found: {file}"],
+  noInput: ["\u8BF7\u5148\u7C98\u8D34\u8868\u683C\u6216\u6253\u5F00\u4E00\u4E2A\u6587\u4EF6", "Paste a table or open a file first"],
+  badRecipeField: ["\u7B2C {step} \u6B65\uFF08{op}\uFF09\u7684 {field} \u6CA1\u5199\u6216\u5199\u9519\u4E86\uFF0C\u5199\u6CD5\uFF1A{expect}", "Step {step} ({op}): {field} is missing or wrong. Write it like: {expect}"],
+  badRecipeOp: ["\u7B2C {step} \u6B65\u4E0D\u8BA4\u8BC6\uFF0C\u53EF\u7528\u7684\u6B65\u9AA4\uFF1A{expect}", "Step {step} is not a known step. Use one of: {expect}"],
+  badExpression: ["\u7B97\u5F0F\u5199\u9519\u4E86\uFF1A{expression}\u3002\u5217\u540D\u91CC\u6709\u7A7A\u683C\u6216\u62EC\u53F7\u65F6\u7528\u65B9\u62EC\u53F7\u62EC\u8D77\u6765\uFF0C\u4F8B\u5982 [\u5355\u4EF7 (\u5143)] * qty", "Cannot read the expression: {expression}. Put column names with spaces in brackets, e.g. [unit price] * qty"],
+  unknownFunction: ["\u4E0D\u8BA4\u8BC6\u51FD\u6570 {name}\uFF0C\u53EF\u7528\uFF1A{names}", "Unknown function {name}. Use: {names}"],
+  badCompareValue: ["\u6BD4\u8F83\u5927\u5C0F\u8981\u7ED9\u6570\u5B57\u6216\u65E5\u671F\uFF0C\u201C{value}\u201D\u90FD\u4E0D\u662F", "Compare with a number or a date; \u201C{value}\u201D is neither"],
+  duplicateColumn: ["\u6539\u540D\u540E\u4F1A\u6709\u4E24\u5217\u90FD\u53EB\u201C{column}\u201D", "Two columns would both be called \u201C{column}\u201D"],
+  tooManyPivotColumns: ["\u201C{column}\u201D\u6709 {count} \u79CD\u53D6\u503C\uFF0C\u6A2A\u5411\u5C55\u5F00\u6700\u591A {max} \u5217", "\u201C{column}\u201D has {count} different values; a pivot takes at most {max} columns"]
+};
+var TABLES = { left: ["\u4E3B\u8868", "primary table"], right: ["\u5173\u8054\u8868", "lookup table"], chart: ["\u753B\u56FE\u7528\u7684\u7ED3\u679C\u8868", "result table used for the chart"] };
+var STEPS = {
+  trim: ["\u53BB\u7A7A\u683C", "Trim spaces"],
+  castNumber: ["\u8F6C\u6210\u6570\u5B57", "Convert to number"],
+  castDate: ["\u8F6C\u6210\u65E5\u671F", "Convert to date"],
+  fillNull: ["\u8865\u7A7A\u503C", "Fill blanks"],
+  filter: ["\u7B5B\u9009", "Filter"],
+  dedupe: ["\u53BB\u91CD", "Remove duplicates"],
+  derive: ["\u65B0\u589E\u8BA1\u7B97\u5217", "Add calculated column"],
+  select: ["\u53EA\u7559\u8FD9\u4E9B\u5217", "Keep columns"],
+  rename: ["\u6539\u5217\u540D", "Rename columns"],
+  join: ["\u5173\u8054\u53E6\u4E00\u5F20\u8868", "Join lookup table"],
+  groupPivot: ["\u5206\u7EC4\u6C47\u603B", "Group & pivot"],
+  sort: ["\u6392\u5E8F", "Sort"]
+};
+var RELATIONS = {
+  "1:1": ["\u4E00\u5BF9\u4E00", "one-to-one"],
+  "1:N": ["\u4E00\u5BF9\u591A", "one-to-many"],
+  "N:1": ["\u591A\u5BF9\u4E00", "many-to-one"],
+  "N:M": ["\u591A\u5BF9\u591A", "many-to-many"],
+  empty: ["\u6709\u4E00\u5F20\u8868\u662F\u7A7A\u7684", "one table is empty"]
+};
+var pick = (pair, locale) => pair?.[locale === "zh" ? 0 : 1] ?? "";
+var number = (v) => typeof v === "number" ? v.toLocaleString("en-US", { maximumSignificantDigits: 12 }) : v;
+var fill = (text2, vars) => text2.replace(/\{(\w+)\}/g, (_, name) => number(vars[name] ?? ""));
+function alertText(alert, locale) {
+  const vars = alert.code === "INVALID_CAST_COERCION" ? { ...alert.vars, mode: pick(CAST_MODE[String(alert.vars.mode)], locale) } : alert.vars;
+  const delta = Number(vars.delta);
+  return fill(pick(ALERTS[alert.code], locale), Number.isFinite(delta) ? { ...vars, delta: `${delta > 0 ? "+" : ""}${number(delta)}` } : vars);
+}
+var noteText = (note, locale) => fill(pick(NOTES[note.code], locale), note.vars);
+var stepName = (op, locale) => pick(STEPS[op], locale);
+var relationName = (relation, locale) => pick(RELATIONS[relation], locale);
+function errorText(code, vars, locale) {
+  const key = code === "badRecipe" ? vars.field === "op" ? "badRecipeOp" : vars.field ? "badRecipeField" : "" : code ?? "";
+  if (!Object.hasOwn(ERRORS, key)) return void 0;
+  return fill(pick(ERRORS[key], locale), { ...vars, ...vars.kind === "image" && locale === "zh" && { kind: "\u56FE\u7247" }, table: pick(TABLES[vars.table ?? ""], locale) || vars.table || "" });
+}
+function ledgerTable(ledger, locale) {
+  const columns = locale === "zh" ? ["\u6B65\u9AA4", "\u505A\u4E86\u4EC0\u4E48", "\u4E4B\u524D\u884C\u6570", "\u4E4B\u540E\u884C\u6570", "\u53D1\u73B0"] : ["Step", "Action", "Rows before", "Rows after", "Findings"];
+  return {
+    name: locale === "zh" ? "\u5BF9\u8D26\u8D26\u672C" : "Audit ledger",
+    format: "xlsx",
+    columns,
+    rows: ledger.steps.map((s) => {
+      const cells = [s.stepIndex + 1, stepName(s.op, locale), s.rowsBefore, s.rowsAfter, s.alerts.map((a) => alertText(a, locale)).join(locale === "zh" ? "\uFF1B" : "; ") || (locale === "zh" ? "\u65E0\u5F02\u5E38" : "Nothing unusual")];
+      return Object.fromEntries(columns.map((c, i) => [c, cells[i]]));
+    })
+  };
+}
+
+// src/core/encoding.ts
+var import_chardet = __toESM(require_lib(), 1);
+var SAMPLE = 256 * 1024;
+function decodeAs(bytes, encoding) {
+  return new TextDecoder(encoding).decode(bytes);
+}
+function utf16WithoutBom(sample) {
+  let even = 0;
+  let odd = 0;
+  for (let i = 0; i < sample.length; i++) if (sample[i] === 0) i % 2 ? odd++ : even++;
+  const half = sample.length / 2;
+  if (odd > half * 0.3 && even < odd / 10) return "utf-16le";
+  if (even > half * 0.3 && odd < even / 10) return "utf-16be";
+  return void 0;
+}
+function looksLikeGbk(sample) {
+  let pairs = 0;
+  let gb2312 = 0;
+  let common = 0;
+  let upper = 0;
+  for (let i = 0; i < sample.length - 1; i++) {
+    const lead = sample[i];
+    if (lead < 128) continue;
+    const trail = sample[i + 1];
+    if (lead === 128 || lead === 255 || trail < 48 || trail === 127 || trail === 255) return "no";
+    pairs++;
+    if (trail >= 161 && (lead >= 161 && lead <= 163 || lead >= 176 && lead <= 247)) gb2312++;
+    if (trail >= 161 && lead >= 176 && lead <= 215) common++;
+    if (trail >= 161 && lead >= 201 && lead <= 215) upper++;
+    i++;
+  }
+  if (pairs > 0 && gb2312 >= pairs * 0.95 && common >= pairs * 0.6 && upper >= common * 0.12) return "yes";
+  return pairs > 1 && common === pairs ? "maybe" : "no";
+}
+function decodeText(bytes) {
+  if (bytes[0] === 239 && bytes[1] === 187 && bytes[2] === 191) return { text: decodeAs(bytes, "utf-8"), encoding: "utf-8" };
+  if (bytes[0] === 255 && bytes[1] === 254) return { text: decodeAs(bytes, "utf-16le"), encoding: "utf-16le" };
+  if (bytes[0] === 254 && bytes[1] === 255) return { text: decodeAs(bytes, "utf-16be"), encoding: "utf-16be" };
+  const sample = bytes.subarray(0, SAMPLE);
+  const wide = utf16WithoutBom(sample);
+  if (wide) return { text: decodeAs(bytes, wide), encoding: wide };
+  const utf8 = decodeAs(bytes, "utf-8");
+  let broken = 0;
+  let beyondAscii = 0;
+  for (let i = 0; i < utf8.length; i++) {
+    const code = utf8.charCodeAt(i);
+    if (code === 65533) broken++;
+    else if (code > 127) beyondAscii++;
+  }
+  if (broken === 0 || broken * 50 < beyondAscii) return { text: utf8, encoding: "utf-8" };
+  const gbk = looksLikeGbk(sample);
+  const guesses = gbk === "yes" ? [] : (0, import_chardet.analyse)(sample);
+  if (gbk === "yes" || gbk === "maybe" && guesses[0]?.name !== "EUC-KR") return { text: decodeAs(bytes, "gb18030"), encoding: "gb18030" };
+  for (const { name } of guesses) {
+    try {
+      return { text: decodeAs(bytes, name), encoding: name.toLowerCase() };
+    } catch {
+    }
+  }
+  return { text: decodeAs(bytes, "windows-1252"), encoding: "windows-1252" };
+}
+
+// web/steps.ts
+var COLUMN = { key: "column", label: ["\u5217", "Column"], kind: "column" };
+var AGG = {
+  key: "agg",
+  label: ["\u7B97\u6CD5", "Calculate"],
+  kind: "choice",
+  choices: [["sum", ["\u6C42\u548C", "Sum"]], ["avg", ["\u5E73\u5747", "Average"]], ["median", ["\u4E2D\u4F4D\u6570", "Median"]], ["count", ["\u8BA1\u6570", "Count"]], ["countDistinct", ["\u53BB\u91CD\u8BA1\u6570", "Count distinct"]], ["min", ["\u6700\u5C0F", "Min"]], ["max", ["\u6700\u5927", "Max"]]]
+};
+var literal = (s) => /^-?(?:0|[1-9]\d{0,14})(?:\.\d+)?$/.test(s) ? Number(s) : s;
+var list = (s) => s.split(/[,，、]/).map((x) => x.trim()).filter(Boolean);
+var BUILDERS = {
+  trim: { fields: [], build: () => ({ collapseSpaces: true }) },
+  castNumber: { fields: [COLUMN], build: (v) => ({ columns: [v.column] }) },
+  castDate: {
+    fields: [COLUMN, { key: "order", label: ["3/4/2026 \u8BFB\u4F5C", "Read 3/4/2026 as"], kind: "choice", choices: [["", ["\u81EA\u52A8", "Auto"]], ["month", ["3 \u6708 4 \u65E5", "March 4"]], ["day", ["4 \u6708 3 \u65E5", "April 3"]]] }],
+    build: (v) => ({ columns: [v.column], ...v.order && { dayFirst: v.order === "day" } })
+  },
+  fillNull: {
+    fields: [
+      COLUMN,
+      { key: "how", label: ["\u8865\u6210", "Fill with"], kind: "choice", choices: [["value", ["\u6307\u5B9A\u7684\u503C", "This value"]], ["ffill", ["\u4E0A\u4E00\u884C\u7684\u503C", "Value above"]], ["mean", ["\u5E73\u5747\u503C", "Mean"]], ["median", ["\u4E2D\u4F4D\u6570", "Median"]], ["mode", ["\u51FA\u73B0\u6700\u591A\u7684\u503C", "Most common"]]] },
+      { key: "value", label: ["\u503C", "Value"], optional: true }
+    ],
+    build: (v) => ({ column: v.column, value: v.how === "value" ? literal(v.value) : v.how })
+  },
+  filter: {
+    fields: [
+      COLUMN,
+      { key: "operator", label: ["\u6761\u4EF6", "Condition"], kind: "choice", choices: [["eq", ["\u7B49\u4E8E", "equals"]], ["neq", ["\u4E0D\u7B49\u4E8E", "does not equal"]], ["gt", ["\u5927\u4E8E", "greater than"]], ["gte", ["\u5927\u4E8E\u7B49\u4E8E", "at least"]], ["lt", ["\u5C0F\u4E8E", "less than"]], ["lte", ["\u5C0F\u4E8E\u7B49\u4E8E", "at most"]], ["contains", ["\u5305\u542B", "contains"]], ["notEmpty", ["\u4E0D\u4E3A\u7A7A", "is not blank"]], ["isEmpty", ["\u4E3A\u7A7A", "is blank"]]] },
+      { key: "value", label: ["\u503C", "Value"], optional: true, hint: ["\u6570\u5B57\u3001\u65E5\u671F\u6216\u6587\u5B57", "number, date or text"] }
+    ],
+    build: (v) => ({ column: v.column, operator: v.operator, .../Empty$/.test(v.operator) ? {} : { value: literal(v.value) } })
+  },
+  dedupe: { fields: [{ ...COLUMN, key: "columns", label: ["\u6309\u54EA\u4E9B\u5217", "By columns"], optional: true, hint: ["\u4E0D\u586B\u5C31\u6BD4\u6574\u884C", "blank = whole row"] }], build: (v) => ({ ...v.columns && { columns: list(v.columns) } }) },
+  derive: {
+    fields: [
+      { key: "targetColumn", label: ["\u65B0\u5217\u540D", "New column"] },
+      { key: "expression", label: ["\u7B97\u5F0F", "Formula"], hint: ["round(qty * price, 2)", "round(qty * price, 2)"] }
+    ],
+    build: (v) => ({ targetColumn: v.targetColumn, expression: v.expression })
+  },
+  join: { fields: [], build: (v) => ({ leftKey: v.leftKey, rightKey: v.rightKey, how: "left" }) },
+  groupPivot: {
+    fields: [
+      { ...COLUMN, key: "groupBy", label: ["\u6309\u54EA\u5217\u5206\u7EC4", "Group by"], hint: ["\u591A\u5217\u7528\u9017\u53F7\u9694\u5F00", "commas for several"] },
+      { ...COLUMN, key: "pivotBy", label: ["\u6A2A\u5411\u5C55\u5F00", "Spread across"], optional: true, hint: ["\u53EF\u4E0D\u586B", "optional"] },
+      AGG,
+      { ...COLUMN, label: ["\u7B97\u54EA\u5217", "Of column"] }
+    ],
+    build: (v) => ({ groupBy: list(v.groupBy), ...v.pivotBy && { pivotBy: v.pivotBy }, metrics: [{ column: v.column, agg: v.agg }] })
+  },
+  select: { fields: [{ ...COLUMN, key: "columns", label: ["\u7559\u4E0B\u54EA\u4E9B\u5217", "Columns to keep"], hint: ["\u591A\u5217\u7528\u9017\u53F7\u9694\u5F00", "commas for several"] }], build: (v) => ({ columns: list(v.columns) }) },
+  rename: { fields: [{ ...COLUMN, label: ["\u539F\u5217\u540D", "Old name"] }, { key: "to", label: ["\u65B0\u5217\u540D", "New name"] }], build: (v) => ({ columns: { [v.column]: v.to } }) },
+  sort: {
+    fields: [COLUMN, { key: "dir", label: ["\u987A\u5E8F", "Order"], kind: "choice", choices: [["desc", ["\u4ECE\u5927\u5230\u5C0F", "High to low"]], ["asc", ["\u4ECE\u5C0F\u5230\u5927", "Low to high"]]] }],
+    build: (v) => ({ by: [{ column: v.column, dir: v.dir }] })
+  }
+};
+function describe(step, locale) {
+  const say = ([zh, en]) => locale === "zh" ? zh : en;
+  const choice = (op, key, value) => {
+    const found = BUILDERS[op]?.fields.find((f) => f.key === key)?.choices?.find(([v]) => v === value);
+    return found ? say(found[1]) : String(value ?? "");
+  };
+  const names = (xs) => Array.isArray(xs) ? xs.join(locale === "zh" ? "\u3001" : ", ") : "";
+  switch (step.op) {
+    case "trim":
+    case "castNumber":
+    case "castDate":
+    case "select":
+      return names(step.columns);
+    case "dedupe":
+      return step.columns?.length ? say([`\u6309 ${names(step.columns)}`, `by ${names(step.columns)}`]) : say(["\u6574\u884C\u76F8\u540C", "whole row"]);
+    case "fillNull":
+      return `${step.column} \u2190 ${["mean", "median", "mode", "ffill"].includes(String(step.value)) ? choice("fillNull", "how", step.value) : String(step.value)}`;
+    case "filter":
+      return `${step.column} ${choice("filter", "operator", step.operator)}${step.value === void 0 || step.value === null ? "" : ` ${step.value}`}`;
+    case "derive":
+      return `${step.targetColumn} = ${step.expression}`;
+    case "rename":
+      return Object.entries(step.columns ?? {}).map(([a, b]) => `${a} \u2192 ${b}`).join(", ");
+    case "join":
+      return `${step.leftKey} = ${step.rightKey}`;
+    case "groupPivot":
+      return `${names(step.groupBy)}${step.pivotBy ? ` \xD7 ${step.pivotBy}` : ""}${locale === "zh" ? "\uFF1A" : ": "}${(step.metrics ?? []).map((m) => say([`${m.column} ${choice("groupPivot", "agg", m.agg)}`, `${choice("groupPivot", "agg", m.agg)} of ${m.column}`])).join(locale === "zh" ? "\u3001" : ", ")}`;
+    case "sort":
+      return (step.by ?? []).map((b) => `${b.column} ${choice("sort", "dir", b.dir ?? "asc")}`).join(", ");
+    default:
+      return "";
+  }
+}
+function createStepBuilder(options) {
+  const { input, locale, t } = options;
+  const $3 = (selector) => document.querySelector(selector);
+  const say = ([zh, en]) => locale === "zh" ? zh : en;
+  const opSelect = $3("#step-op");
+  const fields = $3("#step-fields");
+  const controls = /* @__PURE__ */ new Map();
+  const read = () => {
+    if (!input.value.trim()) return [];
+    try {
+      const steps = JSON.parse(input.value);
+      return Array.isArray(steps) ? steps : null;
+    } catch {
+      return null;
+    }
+  };
+  const write = (steps) => {
+    input.value = steps.length ? `[
+${steps.map((s) => `  ${JSON.stringify(s)}`).join(",\n")}
+]` : "";
+    render();
+  };
+  function render() {
+    const steps = read();
+    const known = (steps ?? []).filter((s) => s && typeof s === "object");
+    $3("#step-empty").hidden = known.length > 0;
+    $3("#step-list").replaceChildren(
+      ...known.map((step, i) => {
+        const li = document.createElement("li");
+        const text2 = document.createElement("span");
+        const name = document.createElement("strong");
+        name.textContent = stepName(step.op, locale) || String(step.op);
+        text2.append(name, ` ${describe(step, locale)}`);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "step-remove";
+        remove.textContent = "\xD7";
+        remove.setAttribute("aria-label", t("removeStep", { n: i + 1 }));
+        remove.addEventListener("click", () => write((read() ?? []).filter((_, at) => at !== i)));
+        li.append(text2, remove);
+        return li;
+      })
+    );
+  }
+  function renderFields() {
+    controls.clear();
+    fields.replaceChildren(
+      ...BUILDERS[opSelect.value].fields.map((field) => {
+        const label2 = document.createElement("label");
+        label2.className = "field";
+        const caption = document.createElement("span");
+        caption.textContent = say(field.label);
+        const control = document.createElement(field.kind === "choice" ? "select" : "input");
+        if (field.kind === "choice") {
+          control.append(...field.choices.map(([value, text2]) => Object.assign(document.createElement("option"), { value, textContent: say(text2) })));
+        } else {
+          control.type = "text";
+          if (field.hint) control.placeholder = say(field.hint);
+          if (field.kind === "column") control.setAttribute("list", "left-columns");
+        }
+        control.dataset.field = field.key;
+        controls.set(field.key, control);
+        label2.append(caption, control);
+        return label2;
+      })
+    );
+  }
+  function add() {
+    const op = opSelect.value;
+    const builder = BUILDERS[op];
+    const values = { ...options.keys() };
+    for (const [key, control] of controls) values[key] = control.value.trim();
+    const needsValue = op === "fillNull" && values.how === "value" || op === "filter" && !/Empty$/.test(values.operator ?? "");
+    const blank = builder.fields.find((f) => !values[f.key] && f.kind !== "choice" && (!f.optional || f.key === "value" && needsValue));
+    if (blank) {
+      controls.get(blank.key).focus();
+      return options.complain(t("needField", { field: say(blank.label) }));
+    }
+    if (op === "join" && !(values.leftKey && values.rightKey)) {
+      $3("#left-key-input").focus();
+      return options.complain(t("needKeys"));
+    }
+    const steps = read();
+    if (!steps) {
+      $3("#recipe-details").open = true;
+      return options.complain(t("invalidRecipe"));
+    }
+    write([...steps, { op, ...builder.build(values) }]);
+    renderFields();
+    options.say("");
+  }
+  opSelect.replaceChildren(...Object.keys(BUILDERS).map((op) => Object.assign(document.createElement("option"), { value: op, textContent: stepName(op, locale) })));
+  opSelect.addEventListener("change", renderFields);
+  $3("#btn-add-step").addEventListener("click", add);
+  fields.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.target.tagName === "INPUT") {
+      event.preventDefault();
+      add();
+    }
+  });
+  input.addEventListener("input", render);
+  renderFields();
+  render();
+  return { render };
+}
+
+// src/core/totals.ts
+var numberOf = (v) => typeof v === "number" ? Number.isFinite(v) ? v : null : parseNumericLike(v ?? null, true).num;
+var columnLetters = (index) => (index < 26 ? "" : columnLetters(Math.floor(index / 26) - 1)) + String.fromCharCode(65 + index % 26);
+var NOT_ADDITIVE_RE = /(?:^|_)(?:id|no|code|zip|zipcode|postcode|year|month|day|quarter|week|lat|lng|lon|latitude|longitude|price|rate|ratio|pct|percent|percentage|avg|average|mean|median|min|max|age|rank|index|seq|version)$|^(?:avg|mean|median|min|max)_|编号|编码|代码|序号|单号|工号|学号|邮编|年份|月份|季度|经度|纬度|单价|均价|平均|比例|占比|比率|增速|年龄|排名|版本|率$|^[年月日]$/i;
+var isAdditiveName = (name) => !NOT_ADDITIVE_RE.test(name.trim().replace(/([a-z0-9])([A-Z])/g, "$1_$2").replace(/[\s-]+/g, "_"));
+function additiveColumns(ds, explicit) {
+  const pii = piiColumns(ds.columns, ds.rows);
+  if (explicit && explicit.length > 0) return explicit.filter((c) => ds.columns.includes(c) && !pii.has(c));
+  return ds.columns.filter((col) => {
+    if (pii.has(col) || !isAdditiveName(col)) return false;
+    let numeric = 0;
+    for (const row of ds.rows) {
+      const v = row[col];
+      if (isBlank(v) || isPlaceholder(v)) continue;
+      if (numberOf(v) === null) return false;
+      numeric++;
+    }
+    return numeric > 0;
+  });
+}
+function withTotals(dataset, label2 = "TOTAL") {
+  if (dataset.rows.length === 0 || dataset.formulas?.length || dataset.notes?.some((n) => n.code === "TOTAL_ROWS")) return dataset;
+  const columns = additiveColumns(dataset).filter((c) => dataset.rows.some((r) => typeof r[c] === "number"));
+  if (columns.length === 0) return dataset;
+  const labelColumn = dataset.columns.find((c) => !columns.includes(c));
+  const last = dataset.rows.length + 1;
+  return {
+    ...dataset,
+    rows: [...dataset.rows, Object.fromEntries(dataset.columns.map((c) => [c, c === labelColumn ? label2 : null]))],
+    formulas: columns.map((column) => {
+      const letter = columnLetters(dataset.columns.indexOf(column));
+      return { row: last, column, formula: `SUM(${letter}2:${letter}${last})` };
+    })
+  };
+}
+
 // web/page.ts
 var OWN_ACCOUNT_TEXT = {
   zh: {
-    "feature.profile": "\u79BB\u7EBF\u89E3\u6790 CSV / TSV / JSONL / Markdown / .xlsx \u5E76\u751F\u6210 <800 Token \u7EDF\u8BA1\u753B\u50CF",
+    "feature.profile": "\u68C0\u67E5 CSV\u3001Excel\u3001JSON\u3001Markdown \u8868\u683C\uFF1A\u7C7B\u578B\u3001\u7A7A\u503C\u3001\u79BB\u7FA4\u503C\u548C\u5199\u9519\u7684\u6570\u636E",
     "featureName.profile": "\u8868\u683C\u7EDF\u8BA1\u753B\u50CF",
-    "feature.recipe": "\u786E\u5B9A\u6027\u6E05\u6D17\u900F\u89C6\u6D41\u6C34\u7EBF + N:M Join \u6247\u51FA\u4E0E\u603B\u548C\u5B88\u6052\u5BA1\u8BA1\u8D26\u672C",
-    "featureName.recipe": "\u6570\u636E\u6E05\u6D17\u4E0E\u5B88\u6052\u5BA1\u8BA1",
-    "feature.export": "\u5BFC\u51FA\u542B\u5B9E\u65F6 Excel \u516C\u5F0F\u7684 .xlsx \u5DE5\u4F5C\u7C3F\u3001Markdown \u8868\u683C\u4E0E SVG \u56FE\u8868",
+    "feature.recipe": "\u6E05\u6D17\u3001\u5173\u8054\u3001\u900F\u89C6\u8868\u683C\uFF0C\u6BCF\u4E00\u6B65\u6838\u5BF9\u884C\u6570\u548C\u5408\u8BA1",
+    "featureName.recipe": "\u6570\u636E\u6E05\u6D17\u4E0E\u5BF9\u8D26",
+    "feature.export": "\u5BFC\u51FA\u5E26 Excel \u516C\u5F0F\u7684 .xlsx\u3001CSV\u3001Markdown \u548C SVG \u56FE\u8868",
     "featureName.export": "Excel \u516C\u5F0F\u4E0E\u56FE\u8868\u5BFC\u51FA",
-    "perk.profile": "<800 Token \u9690\u79C1\u8131\u654F\u7EDF\u8BA1\u753B\u50CF\uFF08\u5206\u4F4D\u6570 / IQR \u79BB\u7FA4\u70B9\uFF09",
-    "perk.ledger": "Join \u6247\u51FA\u81A8\u80C0\u4E0E\u603B\u548C\u5B88\u6052\u4E0D\u53D8\u91CF\u5BA1\u8BA1\u8D26\u672C",
-    "perk.xlsx": "\u7EAF\u672C\u673A\u5BFC\u51FA\u5E26 Excel \u516C\u5F0F\u7684 .xlsx \u4E0E SVG BI \u56FE\u8868",
+    "perk.profile": "\u770B\u6E05\u6BCF\u4E00\u5217\uFF1A\u7C7B\u578B\u3001\u7A7A\u503C\u3001\u5206\u5E03\u3001\u79BB\u7FA4\u503C\uFF0C\u654F\u611F\u5217\u81EA\u52A8\u6253\u7801",
+    "perk.ledger": "\u5173\u8054\u91CD\u590D\u3001\u4E22\u884C\u3001\u5408\u8BA1\u53D8\u5316\uFF0C\u6BCF\u4E00\u6B65\u90FD\u6709\u5BF9\u8D26\u8BB0\u5F55",
+    "perk.xlsx": "\u672C\u673A\u5BFC\u51FA\u5E26\u516C\u5F0F\u7684 Excel \u548C SVG \u56FE\u8868\uFF0C\u6570\u636E\u4E0D\u4E0A\u4F20",
     "perk.once": "\u4E00\u6B21\u4E70\u65AD\u6C38\u4E45\u6709\u6548\uFF0C\u5404\u7F16\u8F91\u5668\u4E0E\u667A\u80FD\u4F53\u91CC\u901A\u7528"
   },
   en: {
-    "feature.profile": "Profile CSV, TSV, JSONL, Markdown, and .xlsx into <800-token stats locally",
+    "feature.profile": "Check CSV, Excel, JSON and Markdown tables: types, blanks, outliers and bad values",
     "featureName.profile": "Tabular Profiler",
-    "feature.recipe": "Deterministic data wrangling recipes with N:M join fan-out & sum conservation audit",
-    "featureName.recipe": "Recipe & Invariant Ledger",
-    "feature.export": "Export real .xlsx workbooks with live Excel formulas, CSV, Markdown, and SVG charts",
-    "featureName.export": "Excel Formula & BI Export",
-    "perk.profile": "<800-token privacy-safe statistical profiler & IQR outliers",
-    "perk.ledger": "Invariant Audit Ledger catching N:M join fan-out & sum drift",
-    "perk.xlsx": "Local .xlsx formula workbook & crisp SVG BI chart export",
+    "feature.recipe": "Clean, join and pivot tables, with row counts and totals checked at every step",
+    "featureName.recipe": "Cleaning & Reconciliation",
+    "feature.export": "Export .xlsx with live formulas, CSV, Markdown and SVG charts",
+    "featureName.export": "Excel & Chart Export",
+    "perk.profile": "Every column at a glance: types, blanks, spread, outliers; personal data masked",
+    "perk.ledger": "Duplicate keys, lost rows and changed totals caught step by step",
+    "perk.xlsx": "Excel with live formulas and SVG charts, made on your computer",
     "perk.once": "One-time purchase \xB7 7-day full refund"
   }
 };
@@ -4102,133 +11607,231 @@ var PERKS = ["perk.profile", "perk.ledger", "perk.xlsx", "perk.once"];
 var TEXT2 = {
   zh: {
     needPro: "\u514D\u8D39\u6B21\u6570\u5DF2\u7528\u5B8C\uFF0C\u5904\u7406\u65B0\u7684\u8868\u683C\u9700\u8981\u5F00\u901A Pro\u3002",
-    title: "SheetForge \u2014 \u672C\u5730\u8868\u683C\u6570\u636E\u6E05\u6D17\u3001Excel \u516C\u5F0F\u4E0E BI \u5DE5\u4F5C\u53F0",
-    tryExample: "\u4E00\u952E\u8BD5\u73A9\u793A\u4F8B",
-    copyBrief: "\u590D\u5236 Agent \u7B80\u62A5",
-    workspaceHeading: "\u6570\u636E\u6E05\u6D17\u4E0E\u900F\u89C6\u5DE5\u4F5C\u53F0",
-    profileBtn: "\u7EDF\u8BA1\u753B\u50CF",
-    auditJoinBtn: "\u5BA1\u8BA1 Join \u98CE\u9669",
-    runRecipeBtn: "\u8FD0\u884C\u6E05\u6D17\u6D41\u6C34\u7EBF",
-    exportXlsxBtn: "\u5BFC\u51FA .xlsx\uFF08\u542B\u516C\u5F0F\uFF09",
-    exportMdBtn: "\u5BFC\u51FA Markdown",
-    leftTableLabel: "\u4E3B\u8868\u6570\u636E\uFF08CSV / TSV / JSONL / Markdown\uFF09",
-    rightTableLabel: "\u5173\u8054\u7EF4\u8868\uFF08\u7528\u4E8E Join \u6247\u51FA\u5BA1\u8BA1\uFF09",
-    recipeLabel: "\u786E\u5B9A\u6027\u6E05\u6D17\u914D\u65B9\uFF08Recipe JSON\uFF09",
-    leftKeyLabel: "\u5DE6\u952E",
-    rightKeyLabel: "\u53F3\u952E",
-    chartTypeLabel: "\u56FE\u8868",
-    chartXLabel: "X \u8F74",
-    chartYLabel: "Y \u8F74",
-    profilerHeading: "\u5217\u7EDF\u8BA1\u753B\u50CF\uFF08<800 Tokens\uFF09",
-    ledgerHeading: "\u4E0D\u53D8\u91CF\u5BA1\u8BA1\u8D26\u672C\uFF08Invariant Ledger\uFF09",
-    gridHeading: "\u6E05\u6D17\u7ED3\u679C\u9884\u89C8\u8868",
-    exportPreviewHeading: "\u5BFC\u51FA\u4E0E Excel \u516C\u5F0F\u72B6\u6001",
-    chartHeading: "\u786E\u5B9A\u6027 SVG BI \u56FE\u8868",
-    briefHeading: "\u667A\u80FD\u4F53\u7B80\u62A5\uFF08<sheetforge_brief>\uFF09",
-    noProfile: "\u6682\u65E0\u7EDF\u8BA1\u753B\u50CF\uFF0C\u8BF7\u7C98\u8D34\u8868\u683C\u6216\u70B9\u51FB\u300C\u4E00\u952E\u8BD5\u73A9\u793A\u4F8B\u300D\u3002",
-    noLedger: "\u5C1A\u672A\u6267\u884C\u6D41\u6C34\u7EBF\u6216\u5173\u8054\u5BA1\u8BA1\u3002",
-    noChart: "\u8FD0\u884C\u914D\u65B9\u540E\u5C06\u5728\u6B64\u5904\u6E32\u67D3\u786E\u5B9A\u6027 SVG \u56FE\u8868\u3002",
-    tokensFmt: "{tokens} tokens",
-    shapeFmt: "{rows} \u884C \xD7 {cols} \u5217",
-    ledgerPass: "\u901A\u8FC7 \xB7 {steps} \u6B65",
-    ledgerFlag: "\u62E6\u622A {count} \u9879\u4E25\u91CD\u6F02\u79FB",
-    exportedFmt: "\u5DF2\u751F\u6210 {format}\uFF08{bytes} \u5B57\u8282\uFF0C{rows} \u884C\uFF0C{formulas} \u4E2A Excel \u516C\u5F0F\uFF09",
-    copiedBrief: "\u5DF2\u590D\u5236 <sheetforge_brief> \u5230\u526A\u8D34\u677F",
-    requestFailed: "\u8BF7\u6C42\u5931\u8D25\uFF1A{reason}",
-    invalidRecipe: '\u914D\u65B9\u89E3\u6790\u5931\u8D25\uFF08\u683C\u5F0F\u9519\u8BEF\uFF09\uFF1A\u6E05\u6D17\u914D\u65B9\u8981\u5199\u6210 JSON \u6B65\u9AA4\u6570\u7EC4\uFF0C\u4F8B\u5982 [{"op": "trim"}, {"op": "dedupe"}]\u3002\u70B9"\u4E00\u952E\u8BD5\u73A9\u793A\u4F8B"\u53EF\u4EE5\u586B\u5165\u4E00\u4EFD\u5B8C\u6574\u7684\u793A\u4F8B\u3002',
-    emptyRecipe: '\u5148\u5199\u6E05\u6D17\u914D\u65B9\uFF1A\u4E00\u4E2A JSON \u6B65\u9AA4\u6570\u7EC4\uFF0C\u4F8B\u5982 [{"op": "trim"}]\u3002',
-    emptyData: "\u5148\u7C98\u8D34\u8981\u6E05\u6D17\u7684\u6570\u636E\uFF08CSV\u3001TSV \u6216 JSON\uFF09\u3002",
-    openLeftLabel: "\u6253\u5F00\u6587\u4EF6\uFF08\u4E3B\u8868\uFF0C\u53EF\u62D6\u5165\uFF09",
-    openRightLabel: "\u6253\u5F00\u6587\u4EF6\uFF08\u5173\u8054\u8868\uFF09",
+    title: "SheetForge \u2014 \u8868\u683C\u6E05\u6D17\u3001\u5173\u8054\u5BF9\u8D26\u4E0E Excel \u5BFC\u51FA",
+    tryExample: "\u8BD5\u7528\u793A\u4F8B",
+    copyBrief: "\u590D\u5236\u7ED9\u667A\u80FD\u4F53",
+    workspaceHeading: "\u653E\u5165\u8868\u683C",
+    openFileBtn: "\u6253\u5F00\u6587\u4EF6",
+    openLeftLabel: "\u6253\u5F00\u4E3B\u8868\u6587\u4EF6",
+    openRightLabel: "\u6253\u5F00\u5173\u8054\u8868\u6587\u4EF6",
+    dropHint: "\u4E5F\u53EF\u4EE5\u62D6\u8FDB\u6765",
+    pastedText: "\u7C98\u8D34\u7684\u5185\u5BB9",
+    leftTableLabel: "\u4E3B\u8868",
+    rightTableLabel: "\u5173\u8054\u8868\uFF08\u53EF\u9009\uFF09",
+    leftPlaceholder: "\u7C98\u8D34\u8868\u683C\uFF0C\u6216\u6253\u5F00 CSV\u3001Excel\u3001JSON\u3001Markdown \u6587\u4EF6",
+    rightPlaceholder: "\u8981\u548C\u4E3B\u8868\u5BF9\u4E0A\u7684\u53E6\u4E00\u5F20\u8868\uFF0C\u4F8B\u5982\u5BA2\u6237\u8868\u3001\u4EF7\u683C\u8868",
     sheetLabel: "\u5DE5\u4F5C\u8868",
-    leftPlaceholder: "\u7C98\u8D34\u8868\u683C\uFF0C\u6216\u5728\u4E0B\u9762\u6253\u5F00 CSV / Excel \u6587\u4EF6",
-    rightPlaceholder: "\u8981\u548C\u4E3B\u8868\u5173\u8054\u7684\u53E6\u4E00\u5F20\u8868\uFF08\u53EF\u4E0D\u586B\uFF09",
-    recipePlaceholder: '\u4F8B\u5982\uFF1A\n[{"op": "trim"},\n {"op": "filter", "column": "amount", "operator": "gt", "value": 0}]',
+    headerRowLabel: "\u8868\u5934\u884C",
+    headerRowAuto: "\u81EA\u52A8",
+    headerRowHint: "\u5217\u540D\u5728\u7B2C\u51E0\u884C\u3002\u6CA1\u6709\u5217\u540D\u586B 0",
+    leftKeyLabel: "\u4E3B\u8868\u5173\u8054\u5217",
+    rightKeyLabel: "\u5173\u8054\u8868\u5173\u8054\u5217",
     keyPlaceholder: "\u5217\u540D",
-    xPlaceholder: "\u5206\u7C7B\u5217\u540D",
-    yPlaceholder: "\u6570\u503C\u5217\u540D",
-    downloadSvgBtn: "\u4E0B\u8F7D SVG \u56FE\u8868",
-    fileLoaded: "\u5DF2\u6253\u5F00 {name}",
-    xlsxLoaded: "\u5DF2\u6253\u5F00 Excel \u6587\u4EF6 {name}\u3002\u5728\u8FD9\u91CC\u8F93\u5165\u6587\u5B57\u4F1A\u6539\u7528\u7C98\u8D34\u7684\u5185\u5BB9\u3002",
-    fileFailed: "\u65E0\u6CD5\u8BFB\u53D6 {name}",
-    needKeys: "\u8BF7\u586B\u5199\u4E24\u5F20\u8868\u7528\u6765\u5173\u8054\u7684\u5217\u540D\uFF08\u5DE6\u952E\u548C\u53F3\u952E\uFF09\u3002",
+    profileBtn: "\u68C0\u67E5\u6570\u636E",
+    auditJoinBtn: "\u68C0\u67E5\u5173\u8054",
+    recipeHeading: "\u6E05\u6D17\u6B65\u9AA4",
+    stepEmpty: "\u8FD8\u6CA1\u6709\u6B65\u9AA4\u3002\u5728\u4E0B\u9762\u9009\u4E00\u4E2A\u52A0\u8FDB\u6765\uFF0C\u6216\u8005\u8BA9\u667A\u80FD\u4F53\u5199\u597D\u540E\u7C98\u8D34\u3002",
+    stepOpLabel: "\u8981\u52A0\u7684\u6B65\u9AA4",
+    addStepBtn: "\u52A0\u5165",
+    removeStep: "\u5220\u9664\u7B2C {n} \u6B65",
+    recipeLabel: "\u6B65\u9AA4\u7684 JSON\uFF08\u53EF\u76F4\u63A5\u4FEE\u6539\uFF09",
+    recipePlaceholder: '\u4F8B\u5982\uFF1A\n[{"op": "trim"},\n {"op": "filter", "column": "amount", "operator": "gt", "value": 0}]',
+    chartTypeLabel: "\u56FE\u8868",
+    chartBar: "\u67F1\u72B6\u56FE",
+    chartLine: "\u6298\u7EBF\u56FE",
+    chartPareto: "\u5E15\u7D2F\u6258\u56FE",
+    chartScatter: "\u6563\u70B9\u56FE",
+    chartXLabel: "\u6A2A\u8F74",
+    chartYLabel: "\u7EB5\u8F74",
+    xPlaceholder: "\u7ED3\u679C\u91CC\u7684\u5217\u540D",
+    yPlaceholder: "\u6570\u5B57\u5217\u540D",
+    runRecipeBtn: "\u8FD0\u884C\u6E05\u6D17",
+    exportXlsxBtn: "\u5BFC\u51FA Excel",
+    exportCsvBtn: "\u5BFC\u51FA CSV",
+    exportMdBtn: "\u5BFC\u51FA Markdown",
+    totalOption: "Excel \u672B\u5C3E\u52A0\u5408\u8BA1\u516C\u5F0F",
+    totalLabel: "\u5408\u8BA1",
+    resultsEmpty: "\u7ED3\u679C\u4F1A\u663E\u793A\u5728\u8FD9\u91CC\uFF1A\u6BCF\u4E00\u5217\u7684\u60C5\u51B5\u3001\u6BCF\u4E00\u6B65\u7684\u5BF9\u8D26\u3001\u7ED3\u679C\u8868\u548C\u56FE\u8868\u3002",
+    profilerHeading: "\u6BCF\u4E00\u5217\u7684\u60C5\u51B5",
+    summaryLabel: "\u7ED9\u667A\u80FD\u4F53\u7684\u6458\u8981",
+    joinHeading: "\u5173\u8054\u68C0\u67E5",
+    ledgerHeading: "\u5BF9\u8D26\u8D26\u672C",
+    gridHeading: "\u6570\u636E\u9884\u89C8",
+    chartHeading: "\u56FE\u8868",
+    briefHeading: "\u7ED9\u667A\u80FD\u4F53\u7684\u7B80\u62A5",
+    noIssues: "\u6CA1\u6709\u53D1\u73B0\u95EE\u9898",
+    moreIssues: "\u53E6\u6709 {count} \u5904",
+    noProfile: "\u70B9\u201C\u68C0\u67E5\u6570\u636E\u201D\u67E5\u770B\u6BCF\u4E00\u5217\u7684\u60C5\u51B5\u3002",
+    noLedger: "\u8FD0\u884C\u6E05\u6D17\u540E\uFF0C\u8FD9\u91CC\u5217\u51FA\u6BCF\u4E00\u6B65\u7684\u884C\u6570\u548C\u5408\u8BA1\u53D8\u5316\u3002",
+    noChart: "\u586B\u597D\u6A2A\u8F74\u548C\u7EB5\u8F74\u7684\u5217\u540D\uFF0C\u8FD0\u884C\u6E05\u6D17\u540E\u51FA\u56FE\u3002",
+    tokensFmt: "\xB7 \u7EA6 {tokens} tokens",
+    shapeFmt: "{rows} \u884C \xD7 {cols} \u5217",
+    shapePreview: "{rows} \u884C \xD7 {cols} \u5217\uFF0C\u663E\u793A\u524D {shown} \u884C",
+    blankCell: "\u7A7A",
+    pointsFmt: "{count} \u4E2A\u70B9",
+    ledgerPass: "\u5BF9\u8D26\u901A\u8FC7",
+    ledgerFlag: "{count} \u5904\u4E25\u91CD\u95EE\u9898",
+    ledgerPassed: "\u5BF9\u8D26\u901A\u8FC7\uFF1A{steps} \u6B65\uFF0C{before} \u884C\u53D8\u6210 {after} \u884C{warnings}\u3002",
+    ledgerWarnings: "\uFF0C{count} \u5904\u9700\u8981\u7559\u610F",
+    ledgerFailed: "\u6709 {count} \u5904\u4E25\u91CD\u95EE\u9898\uFF1A{steps} \u6B65\uFF0C{before} \u884C\u53D8\u6210 {after} \u884C\u3002\u5148\u5904\u7406\u6807\u7EA2\u7684\u518D\u7528\u7ED3\u679C\u3002",
+    stepLine: "{name}\uFF1A{before} \u884C \u2192 {after} \u884C",
+    critical: "\u4E25\u91CD",
+    warning: "\u6CE8\u610F",
+    info: "\u8BF4\u660E",
+    joinSafe: "{relation}\uFF08{code}\uFF09\uFF0C{before} \u884C\u5173\u8054\u540E {after} \u884C\uFF0C\u53EF\u4EE5\u653E\u5FC3\u5173\u8054\u3002",
+    joinCheck: "{relation}\uFF08{code}\uFF09\uFF0C{before} \u884C\u5173\u8054\u540E {after} \u884C\u3002",
+    exportedFmt: "\u5DF2\u751F\u6210 {format}\uFF1A{rows} \u884C\uFF0C{size}{formulas}",
+    formulasFmt: "\uFF0C{count} \u4E2A Excel \u516C\u5F0F",
+    downloaded: "\u5DF2\u4E0B\u8F7D {name}",
+    copiedBrief: "\u5DF2\u590D\u5236\uFF0C\u7C98\u8D34\u7ED9\u667A\u80FD\u4F53\u5373\u53EF",
+    copyFailed: "\u6D4F\u89C8\u5668\u4E0D\u5141\u8BB8\u81EA\u52A8\u590D\u5236\uFF0C\u7B80\u62A5\u5DF2\u9009\u4E2D\uFF0C\u8BF7\u6309 Ctrl/\u2318+C\u3002",
+    working: "\u6B63\u5728\u5904\u7406\u2026",
+    requestFailed: "\u6CA1\u6709\u6210\u529F\uFF1A{reason}",
+    invalidRecipe: '\u6B65\u9AA4\u8BFB\u4E0D\u51FA\u6765\uFF1A\u8981\u5199\u6210 JSON \u6B65\u9AA4\u6570\u7EC4\uFF0C\u4F8B\u5982 [{"op": "trim"}, {"op": "dedupe"}]\u3002\u70B9\u201C\u8BD5\u7528\u793A\u4F8B\u201D\u53EF\u4EE5\u770B\u4E00\u4EFD\u5B8C\u6574\u7684\u5199\u6CD5\u3002',
+    emptyRecipe: "\u5148\u52A0\u81F3\u5C11\u4E00\u4E2A\u6E05\u6D17\u6B65\u9AA4\u3002",
+    emptyData: "\u5148\u7C98\u8D34\u8981\u6E05\u6D17\u7684\u6570\u636E\uFF0C\u6216\u6253\u5F00\u4E00\u4E2A\u6587\u4EF6\u3002",
+    needKeys: "\u8BF7\u586B\u5199\u4E24\u5F20\u8868\u7528\u6765\u5173\u8054\u7684\u5217\u540D\uFF08\u4E3B\u8868\u5173\u8054\u5217\u548C\u5173\u8054\u8868\u5173\u8054\u5217\uFF09\u3002",
     needLookup: "\u8BF7\u7C98\u8D34\u6216\u6253\u5F00\u5173\u8054\u8868\u3002",
     needInput: "\u8BF7\u5148\u7C98\u8D34\u8868\u683C\u6216\u6253\u5F00\u4E00\u4E2A\u6587\u4EF6\u3002",
-    columnNotFound: "{table}\u91CC\u627E\u4E0D\u5230\u5217 \u201C{column}\u201D\u3002\u73B0\u6709\u5217\uFF1A{columns}",
-    leftTable: "\u4E3B\u8868",
-    rightTable: "\u5173\u8054\u8868",
-    downloaded: "\u5DF2\u4E0B\u8F7D {name}",
-    copyFailed: "\u6D4F\u89C8\u5668\u4E0D\u5141\u8BB8\u81EA\u52A8\u590D\u5236\uFF0C\u7B80\u62A5\u5DF2\u9009\u4E2D\uFF0C\u8BF7\u6309 Ctrl/\u2318+C\u3002"
+    needField: "\u8BF7\u586B\u5199\u201C{field}\u201D\u3002",
+    fileLoaded: "\u5DF2\u6253\u5F00 {name}",
+    fileLoadedEncoding: "\u5DF2\u6253\u5F00 {name}\uFF08{encoding} \u7F16\u7801\uFF09",
+    bookLoaded: "\u5DF2\u6253\u5F00 {name}\u3002\u5728\u8FD9\u91CC\u8F93\u5165\u6587\u5B57\u4F1A\u6539\u7528\u7C98\u8D34\u7684\u5185\u5BB9\u3002",
+    fileFailed: "\u65E0\u6CD5\u8BFB\u53D6 {name}",
+    downloadSvgBtn: "\u4E0B\u8F7D SVG",
+    "type.integer": "\u6574\u6570",
+    "type.number": "\u6570\u5B57",
+    "type.currency": "\u91D1\u989D",
+    "type.boolean": "\u662F/\u5426",
+    "type.date": "\u65E5\u671F",
+    "type.string": "\u6587\u5B57",
+    "type.empty": "\u5168\u7A7A",
+    masked: "\u5DF2\u6253\u7801",
+    cardBlank: "\u7A7A\u503C {percent}%",
+    cardDistinct: "{count} \u79CD\u53D6\u503C",
+    cardRange: "{min} ~ {max}",
+    cardMiddle: "\u4E2D\u4F4D\u6570 {median}\uFF0C\u5E73\u5747 {mean}",
+    cardOutliers: "{count} \u4E2A\u79BB\u7FA4\u503C",
+    cardTop: "\u6700\u591A\uFF1A{value}\uFF08{count} \u6B21\uFF09"
   },
   en: {
     needPro: "Your free uses are used up. New tables need Pro.",
-    title: "SheetForge \u2014 Data Wrangler, Excel & BI Studio",
+    title: "SheetForge \u2014 Clean, reconcile and export tables",
     tryExample: "Try example",
-    copyBrief: "Copy Agent Brief",
-    workspaceHeading: "Data Wrangler & Pipeline Workspace",
-    profileBtn: "Profile Sheet",
-    auditJoinBtn: "Audit Join",
-    runRecipeBtn: "Run Recipe",
-    exportXlsxBtn: "Export .xlsx (Formulas)",
-    exportMdBtn: "Export Markdown",
-    leftTableLabel: "Primary Dataset (CSV / TSV / JSONL / Markdown)",
-    rightTableLabel: "Lookup Table (for Join Fan-Out Audit)",
-    recipeLabel: "Deterministic Recipe JSON",
-    leftKeyLabel: "Left key",
-    rightKeyLabel: "Right key",
-    chartTypeLabel: "Chart",
-    chartXLabel: "X",
-    chartYLabel: "Y",
-    profilerHeading: "Statistical Profiler (<800 Tokens)",
-    ledgerHeading: "Invariant Audit Ledger",
-    gridHeading: "Transformed Data Grid Preview",
-    exportPreviewHeading: "Export & Excel Formula Status",
-    chartHeading: "Deterministic BI SVG Chart",
-    briefHeading: "Agent Brief (<sheetforge_brief>)",
-    noProfile: "No profile yet. Paste tabular data or click Try example.",
-    noLedger: "Run a recipe or join audit to inspect step invariants.",
-    noChart: "Run a recipe to render a deterministic SVG BI chart.",
-    tokensFmt: "{tokens} tokens",
-    shapeFmt: "{rows} rows \xD7 {cols} cols",
-    ledgerPass: "PASSED \xB7 {steps} steps",
-    ledgerFlag: "{count} critical violation(s)",
-    exportedFmt: "Generated {format} ({bytes} bytes, {rows} row(s), {formulas} Excel formula(s))",
-    copiedBrief: "Copied <sheetforge_brief> to clipboard",
-    requestFailed: "Request failed: {reason}",
-    invalidRecipe: 'Could not parse the recipe. The recipe must be a JSON array of steps, e.g. [{"op": "trim"}, {"op": "dedupe"}]. Click "Try example" to load a complete one.',
-    emptyRecipe: 'Write a recipe first: a JSON array of steps, e.g. [{"op": "trim"}].',
-    emptyData: "Paste the data to clean first (CSV, TSV or JSON).",
-    openLeftLabel: "Open file (primary, or drop here)",
-    openRightLabel: "Open file (lookup)",
+    copyBrief: "Copy for agent",
+    workspaceHeading: "Your tables",
+    openFileBtn: "Open file",
+    openLeftLabel: "Open the primary table file",
+    openRightLabel: "Open the lookup table file",
+    dropHint: "or drop it here",
+    pastedText: "Pasted text",
+    leftTableLabel: "Primary table",
+    rightTableLabel: "Lookup table (optional)",
+    leftPlaceholder: "Paste a table, or open a CSV, Excel, JSON or Markdown file",
+    rightPlaceholder: "Another table to match with the primary one, e.g. customers or prices",
     sheetLabel: "Worksheet",
-    leftPlaceholder: "Paste a table, or open a CSV / Excel file below",
-    rightPlaceholder: "A second table to join with the primary one (optional)",
-    recipePlaceholder: 'e.g.\n[{"op": "trim"},\n {"op": "filter", "column": "amount", "operator": "gt", "value": 0}]',
+    headerRowLabel: "Header row",
+    headerRowAuto: "auto",
+    headerRowHint: "The row that holds the column names. Use 0 if there is none",
+    leftKeyLabel: "Primary key",
+    rightKeyLabel: "Lookup key",
     keyPlaceholder: "column name",
-    xPlaceholder: "label column",
+    profileBtn: "Check data",
+    auditJoinBtn: "Check join",
+    recipeHeading: "Cleaning steps",
+    stepEmpty: "No steps yet. Add one below, or paste steps your agent wrote.",
+    stepOpLabel: "Step to add",
+    addStepBtn: "Add",
+    removeStep: "Remove step {n}",
+    recipeLabel: "Steps as JSON (editable)",
+    recipePlaceholder: 'e.g.\n[{"op": "trim"},\n {"op": "filter", "column": "amount", "operator": "gt", "value": 0}]',
+    chartTypeLabel: "Chart",
+    chartBar: "Bar",
+    chartLine: "Line",
+    chartPareto: "Pareto",
+    chartScatter: "Scatter",
+    chartXLabel: "X axis",
+    chartYLabel: "Y axis",
+    xPlaceholder: "result column",
     yPlaceholder: "number column",
-    downloadSvgBtn: "Download SVG chart",
-    fileLoaded: "Opened {name}",
-    xlsxLoaded: "Opened Excel file {name}. Typing here switches to pasted text.",
-    fileFailed: "Could not read {name}",
-    needKeys: "Enter the column that links the two tables (left key and right key).",
+    runRecipeBtn: "Run steps",
+    exportXlsxBtn: "Export Excel",
+    exportCsvBtn: "Export CSV",
+    exportMdBtn: "Export Markdown",
+    totalOption: "Add a totals row to Excel",
+    totalLabel: "TOTAL",
+    resultsEmpty: "Results appear here: what is in each column, what each step changed, the result table and a chart.",
+    profilerHeading: "Columns",
+    summaryLabel: "Summary for your agent",
+    joinHeading: "Join check",
+    ledgerHeading: "Audit ledger",
+    gridHeading: "Data preview",
+    chartHeading: "Chart",
+    briefHeading: "Brief for your agent",
+    noIssues: "No problems found",
+    moreIssues: "{count} more",
+    noProfile: "Click Check data to see what is in each column.",
+    noLedger: "Run the steps to see how each one changed row counts and totals.",
+    noChart: "Fill in the X and Y columns, then run the steps to draw a chart.",
+    tokensFmt: "\xB7 about {tokens} tokens",
+    shapeFmt: "{rows} row{rows|s} \xD7 {cols} column{cols|s}",
+    shapePreview: "{rows} row{rows|s} \xD7 {cols} column{cols|s}, first {shown} shown",
+    blankCell: "blank",
+    pointsFmt: "{count} points",
+    ledgerPass: "Passed",
+    ledgerFlag: "{count} critical",
+    ledgerPassed: "Passed: {steps} steps, {before} rows became {after}{warnings}.",
+    ledgerWarnings: ", {count} to look at",
+    ledgerFailed: "{count} critical problem(s): {steps} steps, {before} rows became {after}. Fix the ones in red before using the result.",
+    stepLine: "{name}: {before} \u2192 {after} rows",
+    critical: "Critical",
+    warning: "Check",
+    info: "Note",
+    joinSafe: "{relation} ({code}), {before} rows become {after}. Safe to join.",
+    joinCheck: "{relation} ({code}), {before} rows become {after}.",
+    exportedFmt: "Generated {format}: {rows} row(s), {size}{formulas}",
+    formulasFmt: ", {count} Excel formula(s)",
+    downloaded: "Downloaded {name}",
+    copiedBrief: "Copied. Paste it to your agent",
+    copyFailed: "The browser blocked copying. The brief is selected: press Ctrl/\u2318+C.",
+    working: "Working\u2026",
+    requestFailed: "That did not work: {reason}",
+    invalidRecipe: 'Could not read the steps. The recipe must be a JSON array of steps, e.g. [{"op": "trim"}, {"op": "dedupe"}]. Click "Try example" to see a complete one.',
+    emptyRecipe: "Write a recipe first: add at least one step.",
+    emptyData: "Paste the data to clean first, or open a file.",
+    needKeys: "Enter the column that links the two tables (primary key and lookup key).",
     needLookup: "Paste or open the lookup table.",
     needInput: "Paste a table or open a file first.",
-    columnNotFound: 'Column "{column}" not found in the {table}. Its columns: {columns}',
-    leftTable: "primary table",
-    rightTable: "lookup table",
-    downloaded: "Downloaded {name}",
-    copyFailed: "The browser blocked copying. The brief is selected: press Ctrl/\u2318+C."
+    needField: "Fill in \u201C{field}\u201D.",
+    fileLoaded: "Opened {name}",
+    fileLoadedEncoding: "Opened {name} ({encoding})",
+    bookLoaded: "Opened {name}. Typing here switches to pasted text.",
+    fileFailed: "Could not read {name}",
+    downloadSvgBtn: "Download SVG",
+    "type.integer": "Integer",
+    "type.number": "Number",
+    "type.currency": "Amount",
+    "type.boolean": "Yes/No",
+    "type.date": "Date",
+    "type.string": "Text",
+    "type.empty": "Empty",
+    masked: "masked",
+    cardBlank: "{percent}% blank",
+    cardDistinct: "{count} distinct",
+    cardRange: "{min} to {max}",
+    cardMiddle: "median {median}, mean {mean}",
+    cardOutliers: "{count} outlier(s)",
+    cardTop: "Top: {value} ({count}\xD7)"
   }
 };
 var $2 = (selector) => document.querySelector(selector);
-function showToast(text) {
+var toastTimer = 0;
+function showToast(text2) {
   const toast = $2("#toast");
-  toast.textContent = text;
+  toast.textContent = text2;
   toast.hidden = false;
-  window.setTimeout(() => {
-    toast.hidden = true;
-  }, 3e3);
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.hidden = true, Math.min(1e4, Math.max(5e3, text2.length * 90)));
 }
 function download(name, content, type) {
   const link = document.createElement("a");
@@ -4244,7 +11847,10 @@ function toBase64(bytes) {
   for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
   return btoa(binary);
 }
-var columnLetters = (index) => (index < 26 ? "" : columnLetters(Math.floor(index / 26) - 1)) + String.fromCharCode(65 + index % 26);
+var MAX_TEXT_BYTES = 15e5;
+var GRID_ROWS = 50;
+var isBinary = (b) => b[0] === 80 && b[1] === 75 || b[0] === 208 && b[1] === 207;
+var sizeText = (bytes) => bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 var LOCAL_OPEN_HOSTS = /* @__PURE__ */ new Set(["vscode", "cursor", "antigravity"]);
 function openViaParent(url) {
   return new Promise((resolve, reject) => {
@@ -4294,7 +11900,7 @@ async function mountAccount(info, appName, signal) {
   const ui = createAccountUi({ strings, locale: info.locale, features: FEATURES, cardAmountCents: info.cardAmountCents });
   const removeMarkup = mountAccountMarkup($2("#account-slot"), PERKS);
   ui.applyI18n(document);
-  const pro = await createPro(host, ui, showToast, { signal });
+  const pro = await createPro(host, ui, showToast, { signal, firstStateMs: 150 });
   mountMoreTools(host, { locale: info.locale, signal });
   signal.addEventListener("abort", () => {
     host.close();
@@ -4307,19 +11913,22 @@ async function mountPage() {
   followColorScheme(stop.signal);
   const info = await (await fetch("/api/app")).json();
   const locale = info.account?.locale ?? (typeof navigator !== "undefined" && (Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language ?? ""]).some((l) => /^zh(?:[-_.]|$)/i.test(l ?? "")) ? "zh" : "en");
-  const t = (key, vars = {}) => (TEXT2[locale][key] ?? TEXT2.en[key] ?? key).replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ""));
+  const t = (key, vars = {}) => (TEXT2[locale][key] ?? TEXT2.en[key] ?? key).replace(/\{(\w+)(?:\|(\w+))?\}/g, (_, name, plural) => plural ? String(vars[name]) === "1" ? "" : plural : String(vars[name] ?? ""));
   document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
   document.title = t("title");
   $2("#app-name").textContent = info.name;
   $2("#app-version").textContent = info.version;
-  document.querySelectorAll("[data-sf-text]").forEach((el2) => {
-    el2.textContent = t(el2.dataset.sfText);
+  document.querySelectorAll("[data-sf-text]").forEach((el3) => {
+    el3.textContent = t(el3.dataset.sfText);
   });
-  document.querySelectorAll("[data-sf-placeholder]").forEach((el2) => {
-    el2.placeholder = t(el2.dataset.sfPlaceholder);
+  document.querySelectorAll("[data-sf-placeholder]").forEach((el3) => {
+    el3.placeholder = t(el3.dataset.sfPlaceholder);
   });
-  document.querySelectorAll("[data-sf-aria]").forEach((el2) => {
-    el2.setAttribute("aria-label", t(el2.dataset.sfAria));
+  document.querySelectorAll("[data-sf-title]").forEach((el3) => {
+    el3.title = t(el3.dataset.sfTitle);
+  });
+  document.querySelectorAll("[data-sf-aria]").forEach((el3) => {
+    el3.setAttribute("aria-label", t(el3.dataset.sfAria));
   });
   const account = info.account ? await mountAccount(info.account, info.name, stop.signal) : void 0;
   const moments = account && createPromoMoments(account.host, { slot: $2("#promo-slot"), form: account.form, labels: promoLabels(locale) });
@@ -4330,24 +11939,41 @@ async function mountPage() {
   const recipeInput = $2("#recipe-input");
   const leftKeyInput = $2("#left-key-input");
   const rightKeyInput = $2("#right-key-input");
+  const headerRowInput = $2("#left-header-row");
+  const sheetSelect = $2("#left-sheet");
   const chartTypeSelect = $2("#chart-type-select");
   const chartXInput = $2("#chart-x-input");
   const chartYInput = $2("#chart-y-input");
   const state = { dataset: null, profile: null, recipeResult: null, joinAudit: null, lastExport: null };
   const books = {};
   let baseName = "sheetforge";
-  const say = (text) => {
+  const say = (text2) => {
     const line = $2("#run-status");
-    line.textContent = text;
-    line.hidden = !text;
+    line.textContent = text2;
+    line.hidden = !text2;
+    $2("#toast").hidden = true;
   };
-  const complain = (text) => {
-    say(text);
-    showToast(text);
+  const complain = (text2) => {
+    say(text2);
+    showToast(text2);
   };
-  const primary = () => books.left ? { base64: books.left.base64, format: "xlsx", ...books.left.sheetName && { sheetName: books.left.sheetName } } : { content: leftInput.value, format: "auto" };
+  const headerRow = () => {
+    const n = Number(headerRowInput.value);
+    return headerRowInput.value.trim() && Number.isInteger(n) && n >= 0 ? { headerRow: n } : {};
+  };
+  const primary = () => ({
+    ...books.left ? { base64: books.left.base64, ...books.left.sheetName && { sheetName: books.left.sheetName } } : { content: leftInput.value, format: "auto" },
+    ...headerRow()
+  });
+  const lookup = () => books.right ? { rightBase64: books.right.base64 } : { rightContent: rightInput.value };
   const hasPrimary = () => Boolean(books.left) || Boolean(leftInput.value.trim());
-  const inputStamp = () => books.left ? `xlsx:${books.left.name}:${books.left.sheetName ?? ""}:${books.left.base64.length}` : leftInput.value;
+  const hasLookup = () => Boolean(books.right) || Boolean(rightInput.value.trim());
+  const stampOf = (side, input) => {
+    const book = books[side];
+    return book ? `file:${book.name}:${book.sheetName ?? ""}:${book.base64.length}` : input.value;
+  };
+  const inputStamp = () => `${headerRowInput.value}|${stampOf("left", leftInput)}`;
+  const recipeInputStamp = () => JSON.stringify([inputStamp(), recipeInput.value, stampOf("right", rightInput), leftKeyInput.value, rightKeyInput.value]);
   let datasetStamp = "";
   let recipeStamp = "";
   let demoShown = false;
@@ -4356,8 +11982,14 @@ async function mountPage() {
     clearDemoNote($2("#demo-note"));
   };
   const denied = (feature) => Boolean(account && !account.pro.allow(feature));
+  const working = (on) => {
+    document.querySelectorAll(".input-panel .btn, #try-example").forEach((el3) => el3.disabled = on);
+    $2("#content").setAttribute("aria-busy", String(on));
+    if (on) say(t("working"));
+  };
   async function postJson(url, payload, feature) {
     if (denied(feature)) return void 0;
+    working(true);
     try {
       const res = await fetch(url, {
         method: "POST",
@@ -4371,10 +12003,8 @@ async function mountPage() {
         return void 0;
       }
       if (!res.ok) {
-        const info2 = data;
-        complain(
-          info2.code === "columnNotFound" ? t("columnNotFound", { table: t(`${info2.table}Table`), column: info2.column ?? "", columns: info2.columns ?? "" }) : t("requestFailed", { reason: data.error || `HTTP ${res.status}` })
-        );
+        const { code, vars } = data;
+        complain(errorText(code, vars ?? {}, locale) ?? t("requestFailed", { reason: data.error || `HTTP ${res.status}` }));
         return void 0;
       }
       say("");
@@ -4382,6 +12012,8 @@ async function mountPage() {
     } catch (error) {
       complain(t("requestFailed", { reason: error instanceof Error ? error.message : String(error) }));
       return void 0;
+    } finally {
+      working(false);
     }
   }
   function buildAgentBrief() {
@@ -4404,260 +12036,325 @@ async function mountPage() {
   function refreshBrief() {
     $2("#agent-brief-output").value = buildAgentBrief();
   }
+  const el2 = (tag, className, text2 = "") => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    node.textContent = text2;
+    return node;
+  };
+  const finding = (severity, text2) => {
+    const li = el2("li", `finding finding-${severity}`);
+    li.append(el2("span", "finding-tag", t(severity)), el2("span", "", text2));
+    return li;
+  };
+  const showResults = (panel) => {
+    $2("#results").hidden = false;
+    $2("#results-empty").hidden = true;
+    if (panel) $2(panel).scrollIntoView?.({ block: "start", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  const fmt = new Intl.NumberFormat(locale === "zh" ? "zh-CN" : "en-US", { maximumFractionDigits: 4 });
+  const fmtShort = new Intl.NumberFormat(locale === "zh" ? "zh-CN" : "en-US", { maximumFractionDigits: 2 });
+  const setColumns = (id, names) => {
+    $2(id).replaceChildren(...names.map((name) => Object.assign(document.createElement("option"), { value: name })));
+  };
+  function columnCard(col) {
+    const card = el2("div", "prof-card");
+    const head = el2("div", "prof-card-head");
+    const name = el2("span", "prof-name", col.name);
+    name.title = col.name;
+    head.append(name, el2("span", "prof-type", t(`type.${col.inferredType}`)));
+    card.append(head);
+    const line = (text2, className = "prof-meta") => card.append(el2("div", className, text2));
+    const empty = Number((col.nullRate * 100).toFixed(1));
+    line([t("cardBlank", { percent: empty }), t("cardDistinct", { count: fmt.format(col.cardinality) }), ...col.piiRedacted ? [t("masked")] : []].join(" \xB7 "));
+    if (col.mean !== void 0) {
+      line(t("cardRange", { min: fmt.format(col.min), max: fmt.format(col.max) }));
+      line(t("cardMiddle", { median: fmt.format(col.median), mean: (Math.abs(col.mean) >= 100 ? fmtShort : fmt).format(col.mean) }));
+      if (col.outlierCount) line(t("cardOutliers", { count: col.outlierCount }), "prof-meta prof-warn");
+    } else if (col.minDate) line(t("cardRange", { min: col.minDate, max: col.maxDate }));
+    else if (col.topValues[0]) line(t("cardTop", { value: col.topValues[0].value, count: col.topValues[0].count }));
+    return card;
+  }
+  const SERIOUS = /* @__PURE__ */ new Set(["UNCLOSED_QUOTE", "HEADER_LOOKS_LIKE_DATA", "TOTAL_ROWS", "MIXED_DATES", "AMBIGUOUS_DATES", "NOT_NUMERIC", "CURRENCY_TEXT", "DUPLICATE_ROWS", "ERROR_CELLS", "HIGH_NULLS", "PLACEHOLDERS", "DIRTY_WHITESPACE"]);
   function renderProfile(profile) {
     state.profile = profile;
+    showResults();
     $2("#profile-tokens-badge").hidden = false;
     $2("#profile-tokens-badge").textContent = t("tokensFmt", { tokens: profile.estimatedTokens });
     $2("#profile-summary").textContent = profile.compactSummary;
-    const cards = $2("#profiler-cards");
-    cards.replaceChildren();
-    for (const col of profile.columns) {
-      const card = document.createElement("div");
-      card.className = "prof-card";
-      const head = document.createElement("div");
-      head.className = "prof-card-head";
-      const nameSpan = document.createElement("span");
-      nameSpan.textContent = col.name;
-      const typeSpan = document.createElement("span");
-      typeSpan.className = "prof-type";
-      typeSpan.textContent = col.inferredType;
-      head.append(nameSpan, typeSpan);
-      const meta = document.createElement("div");
-      meta.className = "prof-meta";
-      meta.textContent = col.mean !== void 0 ? `null=${(col.nullRate * 100).toFixed(0)}% med=${col.median} p75=${col.p75} out=${col.outlierCount ?? 0}` : `null=${(col.nullRate * 100).toFixed(0)}% card=${col.cardinality}${col.piiRedacted ? " PII" : ""}`;
-      card.append(head, meta);
-      cards.append(card);
-    }
+    const shown2 = profile.issues.slice(0, 12);
+    const items = shown2.map((note) => finding(SERIOUS.has(note.code) ? "warning" : "info", noteText(note, locale)));
+    if (profile.issues.length > shown2.length) items.push(el2("li", "muted", t("moreIssues", { count: profile.issues.length - shown2.length })));
+    $2("#profile-issues").replaceChildren(...items.length ? items : [el2("li", "muted", t("noIssues"))]);
+    $2("#profiler-cards").replaceChildren(...profile.columns.map(columnCard));
     refreshBrief();
   }
   function renderGrid(dataset, shownRows) {
     state.dataset = dataset;
-    $2("#grid-shape-badge").textContent = t("shapeFmt", { rows: dataset.rows.length, cols: dataset.columns.length });
-    const table = $2("#data-grid");
-    table.replaceChildren();
-    if (dataset.columns.length === 0) return;
-    const thead = document.createElement("thead");
-    const hr = document.createElement("tr");
+    showResults();
+    const rows = shownRows ?? maskRows(dataset.rows.slice(0, GRID_ROWS), piiColumns(dataset.columns, dataset.rows));
+    $2("#grid-shape-badge").textContent = t(rows.length < dataset.rows.length ? "shapePreview" : "shapeFmt", { rows: fmt.format(dataset.rows.length), cols: dataset.columns.length, shown: rows.length });
+    const numeric = new Set(dataset.columns.filter((c) => rows.some((r) => typeof r[c] === "number")));
+    const head = document.createElement("tr");
     for (const col of dataset.columns) {
-      const th = document.createElement("th");
-      th.textContent = col;
-      hr.append(th);
+      const th = el2("th", numeric.has(col) ? "num" : "", col);
+      th.setAttribute("scope", "col");
+      head.append(th);
     }
-    thead.append(hr);
+    const thead = document.createElement("thead");
+    thead.append(head);
     const tbody = document.createElement("tbody");
-    for (const row of shownRows ?? maskRows(dataset.rows.slice(0, 30), piiColumns(dataset.columns, dataset.rows))) {
+    for (const row of rows) {
       const tr = document.createElement("tr");
       for (const col of dataset.columns) {
-        const td = document.createElement("td");
         const val = row[col];
-        td.textContent = val === null || val === void 0 ? "\u2205" : String(val);
+        const blank = val === null || val === void 0 || val === "";
+        const text2 = blank ? t("blankCell") : String(val);
+        const td = el2("td", blank ? "blank" : numeric.has(col) ? "num" : "", text2);
+        if (text2.length > 40) td.title = text2;
         tr.append(td);
       }
       tbody.append(tr);
     }
-    table.append(thead, tbody);
+    $2("#data-grid").replaceChildren(...dataset.columns.length ? [thead, tbody] : []);
   }
   function renderRecipeResult(res) {
     state.recipeResult = res;
-    const badge = $2("#ledger-badge");
-    const statusBadge = $2("#ledger-status-badge");
-    badge.classList.remove("pill-muted", "pill-safe", "pill-danger");
-    statusBadge.classList.remove("pill-muted", "pill-safe", "pill-danger");
-    if (res.ledger.passed) {
-      badge.classList.add("pill-safe");
-      statusBadge.classList.add("pill-safe");
-      badge.textContent = t("ledgerPass", { steps: res.ledger.steps.length });
-      statusBadge.textContent = "PASS";
-    } else {
-      badge.classList.add("pill-danger");
-      statusBadge.classList.add("pill-danger");
-      badge.textContent = t("ledgerFlag", { count: res.ledger.criticalCount });
-      statusBadge.textContent = "FLAGGED";
+    $2("#ledger-panel").hidden = false;
+    const { ledger } = res;
+    for (const badge of [$2("#ledger-badge"), $2("#ledger-status-badge")]) {
+      badge.hidden = false;
+      badge.className = `pill ${ledger.passed ? "pill-safe" : "pill-danger"}`;
+      badge.textContent = ledger.passed ? t("ledgerPass") : t("ledgerFlag", { count: ledger.criticalCount });
     }
-    $2("#ledger-summary").textContent = res.ledger.summary;
-    const alertsList = $2("#ledger-alerts");
-    alertsList.replaceChildren();
-    for (const a of res.ledger.alerts) {
-      const li = document.createElement("li");
-      li.className = a.severity === "critical" ? "alert-critical" : a.severity === "warning" ? "alert-warning" : "";
-      li.textContent = `[${a.code}] ${a.message}`;
-      alertsList.append(li);
-    }
-    const stepsList = $2("#ledger-steps");
-    stepsList.replaceChildren();
-    for (const s of res.ledger.steps) {
-      const li = document.createElement("li");
-      li.textContent = `#${s.stepIndex + 1} ${s.op}: ${s.rowsBefore} -> ${s.rowsAfter} rows (fanOut=${s.fanOutRatio}x)`;
-      stepsList.append(li);
-    }
+    $2("#ledger-summary").textContent = t(ledger.passed ? "ledgerPassed" : "ledgerFailed", {
+      steps: ledger.steps.length,
+      before: fmt.format(ledger.totalRowsIn),
+      after: fmt.format(ledger.totalRowsOut),
+      warnings: ledger.warningCount ? t("ledgerWarnings", { count: ledger.warningCount }) : "",
+      count: ledger.criticalCount
+    });
+    const rank = { critical: 0, warning: 1, info: 2 };
+    $2("#ledger-alerts").replaceChildren(
+      ...[...ledger.alerts].filter((a) => a.severity !== "info").sort((a, b) => rank[a.severity] - rank[b.severity]).map((a) => finding(a.severity, `${a.stepIndex + 1}. ${stepName(a.op, locale)}${locale === "zh" ? "\uFF1A" : ": "}${alertText(a, locale)}`))
+    );
+    $2("#ledger-steps").replaceChildren(
+      ...ledger.steps.map((s) => {
+        const li = el2("li", "", t("stepLine", { name: stepName(s.op, locale), before: fmt.format(s.rowsBefore), after: fmt.format(s.rowsAfter) }));
+        for (const a of s.alerts.filter((a2) => a2.severity === "info")) li.append(el2("div", "muted", alertText(a, locale)));
+        return li;
+      })
+    );
+    setColumns("#result-columns", res.dataset.columns);
     renderGrid(res.dataset, res.previewRows);
-    $2("#btn-download-svg").hidden = !res.chart;
-    $2("#chart-meta-badge").textContent = res.chart ? `${res.chart.type} \xB7 ${res.chart.pointCount} pts` : "";
-    if (res.chart) $2("#chart-container").innerHTML = res.chart.svg;
-    else $2("#chart-container").textContent = t("noChart");
+    renderChart();
     refreshBrief();
+  }
+  const chartWidth = () => {
+    const room = $2("#results").clientWidth || $2("#content").clientWidth;
+    return room ? Math.max(360, Math.min(760, room - 50)) : 680;
+  };
+  function renderChart() {
+    const chart = state.recipeResult?.chart;
+    $2("#btn-download-svg").hidden = !chart;
+    $2("#chart-meta-badge").textContent = chart && (chart.type === "line" || chart.type === "scatter") ? t("pointsFmt", { count: chart.pointCount }) : "";
+    if (chart) $2("#chart-container").innerHTML = recolorChart(chart.svg, document.documentElement.classList.contains("dark") ? "dark" : "light");
+    else $2("#chart-container").textContent = t("noChart");
   }
   function renderJoinAudit(audit) {
     state.joinAudit = audit;
+    showResults();
     const box = $2("#join-audit-box");
-    box.textContent = audit.summary;
-    box.classList.toggle("alert-critical", !audit.safe);
-    if (audit.alerts.length > 0 && !state.recipeResult) {
-      const alertsList = $2("#ledger-alerts");
-      alertsList.replaceChildren();
-      for (const a of audit.alerts) {
-        const li = document.createElement("li");
-        li.className = a.severity === "critical" ? "alert-critical" : "alert-warning";
-        li.textContent = `[${a.code}] ${a.message}`;
-        alertsList.append(li);
-      }
-    }
+    $2("#join-panel").hidden = false;
+    const list2 = el2("ul", "findings");
+    list2.append(...audit.alerts.map((a) => finding(a.severity, alertText(a, locale))));
+    box.replaceChildren(
+      el2("p", "", t(audit.alerts.length ? "joinCheck" : "joinSafe", { relation: relationName(audit.relationship, locale), code: audit.relationship, before: fmt.format(audit.leftRows), after: fmt.format(audit.projectedRows) })),
+      ...audit.alerts.length ? [list2] : []
+    );
     refreshBrief();
   }
   function maybeOfferPromo() {
     void moments?.done("sheet_exported");
     moments?.opened(`sheet_exported-${++promoResults}`);
   }
+  const clearResults = () => {
+    state.recipeResult = null;
+    state.joinAudit = null;
+    for (const id of ["#ledger-panel", "#join-panel", "#ledger-badge", "#export-output"]) $2(id).hidden = true;
+    renderChart();
+  };
   const loadProfile = async () => {
     const stamp = inputStamp();
     const data = await postJson("/api/profile", { ...primary(), name: "primary" }, "profile");
     if (!data) return void 0;
     leaveDemo();
+    if (datasetStamp && datasetStamp !== stamp) clearResults();
     datasetStamp = stamp;
+    setColumns("#left-columns", data.dataset.columns);
+    setColumns("#result-columns", data.dataset.columns);
     renderGrid(data.dataset);
     renderProfile(data.profile);
     return data.dataset;
   };
   const runProfile = async () => {
     if (!hasPrimary()) return complain(t("needInput"));
-    await loadProfile();
+    if (await loadProfile()) showResults("#profile-panel");
+  };
+  const missing = (input, text2) => {
+    input.focus();
+    complain(text2);
   };
   const runJoinAudit = async () => {
-    if (!hasPrimary()) return complain(t("needInput"));
-    if (!books.right && !rightInput.value.trim()) return complain(t("needLookup"));
+    if (!hasPrimary()) return missing(leftInput, t("needInput"));
+    if (!hasLookup()) return missing(rightInput, t("needLookup"));
     const leftKey = leftKeyInput.value.trim();
     const rightKey = rightKeyInput.value.trim();
-    if (!leftKey || !rightKey) return complain(t("needKeys"));
-    const left = books.left ? { leftBase64: books.left.base64, leftFormat: "xlsx" } : { leftContent: leftInput.value };
-    const right = books.right ? { rightBase64: books.right.base64, rightFormat: "xlsx" } : { rightContent: rightInput.value };
-    const data = await postJson("/api/audit-join", { ...left, ...right, leftKey, rightKey, how: "left" }, "recipe");
+    if (!leftKey || !rightKey) return missing(leftKey ? rightKeyInput : leftKeyInput, t("needKeys"));
+    const left = books.left ? { leftBase64: books.left.base64, ...books.left.sheetName && { leftSheetName: books.left.sheetName } } : { leftContent: leftInput.value };
+    const row = headerRow().headerRow;
+    const data = await postJson("/api/audit-join", { ...left, ...row !== void 0 && { leftHeaderRow: row }, ...lookup(), leftKey, rightKey, how: "left" }, "recipe");
     if (!data) {
       state.joinAudit = null;
-      $2("#join-audit-box").textContent = "";
+      $2("#join-panel").hidden = true;
       return refreshBrief();
     }
     leaveDemo();
     renderJoinAudit(data);
+    showResults("#join-panel");
+  };
+  const withLookup = (steps2) => steps2.map(
+    (step) => step?.op === "join" && !step.rightContent && !step.rightBase64 && !step.rightTable && !step.rightFilePath && hasLookup() ? { ...step, ...lookup() } : step
+  );
+  const readSteps = () => {
+    try {
+      const steps2 = JSON.parse(recipeInput.value);
+      return Array.isArray(steps2) ? steps2 : null;
+    } catch {
+      return null;
+    }
   };
   const runPipeline = async () => {
-    if (!hasPrimary()) return complain(t("emptyData"));
-    if (!recipeInput.value.trim()) return complain(t("emptyRecipe"));
-    let steps;
-    try {
-      steps = JSON.parse(recipeInput.value);
-    } catch {
-      return complain(t("invalidRecipe"));
+    if (!hasPrimary()) return missing(leftInput, t("emptyData")), false;
+    if (!recipeInput.value.trim() || recipeInput.value.trim() === "[]") return missing($2("#step-op"), t("emptyRecipe")), false;
+    const steps2 = readSteps();
+    if (!steps2) {
+      $2("#recipe-details").open = true;
+      return missing(recipeInput, t("invalidRecipe")), false;
     }
-    if (!Array.isArray(steps)) return complain(t("invalidRecipe"));
-    const xCol = chartXInput.value.trim();
-    const yCol = chartYInput.value.trim();
-    const chart = xCol && yCol ? {
-      type: chartTypeSelect.value || "pareto",
-      xColumn: xCol,
-      yColumn: yCol
-    } : void 0;
-    const stamp = inputStamp();
-    const data = await postJson("/api/recipe", { ...primary(), steps, previewLimit: 30, ...chart && { chart } }, "recipe");
-    if (!data) return;
+    if (steps2.some((s) => s?.op === "join" && !s.rightContent && !s.rightBase64 && !s.rightTable && !s.rightFilePath) && !hasLookup()) return missing(rightInput, t("needLookup")), false;
+    const xColumn = chartXInput.value.trim();
+    const yColumn = chartYInput.value.trim();
+    const chart = xColumn && yColumn ? { type: chartTypeSelect.value, xColumn, yColumn, width: chartWidth() } : void 0;
+    const stamp = recipeInputStamp();
+    const data = await postJson("/api/recipe", { ...primary(), steps: withLookup(steps2), previewLimit: GRID_ROWS, ...chart && { chart } }, "recipe");
+    if (!data) return false;
     leaveDemo();
     recipeStamp = stamp;
     renderRecipeResult(data);
+    return true;
   };
-  const withTotal = (dataset) => {
-    const numColIdx = dataset.columns.findIndex((c) => dataset.rows.some((r) => typeof r[c] === "number"));
-    if (numColIdx < 0 || dataset.rows.length === 0 || dataset.formulas?.length) return dataset;
-    const numCol = dataset.columns[numColIdx];
-    const colLetter = columnLetters(numColIdx);
-    const labelCol = dataset.columns[0];
-    const summaryRow = {};
-    for (const col of dataset.columns) summaryRow[col] = col === labelCol && col !== numCol ? "TOTAL" : null;
-    return {
-      ...dataset,
-      rows: [...dataset.rows, summaryRow],
-      formulas: [{ row: dataset.rows.length + 1, column: numCol, formula: `SUM(${colLetter}2:${colLetter}${dataset.rows.length + 1})` }]
-    };
+  const runSteps = async () => {
+    if (await runPipeline()) showResults("#ledger-panel");
   };
   const runExport = async (exportFormat) => {
-    const stamp = inputStamp();
-    let dataset = state.recipeResult && recipeStamp === stamp ? state.recipeResult.dataset : datasetStamp === stamp ? state.dataset : null;
-    if (!dataset) {
+    const hasSteps = Boolean(recipeInput.value.trim()) && recipeInput.value.trim() !== "[]";
+    if (denied("export")) return;
+    if (hasSteps && !(state.recipeResult && recipeStamp === recipeInputStamp()) && !await runPipeline()) return;
+    if (!hasSteps && !(state.dataset && datasetStamp === inputStamp() && !state.recipeResult)) {
       if (!hasPrimary()) return complain(t("needInput"));
-      if (denied("export")) return;
-      dataset = await loadProfile() ?? null;
-      if (!dataset) return;
+      state.recipeResult = null;
+      if (!await loadProfile()) return;
     }
-    const payload = exportFormat === "xlsx" ? { dataset: withTotal(dataset), exportFormat, sheetName: "SheetForge" } : { dataset, exportFormat };
+    const dataset = (hasSteps ? state.recipeResult?.dataset : state.dataset) ?? null;
+    if (!dataset) return;
+    const payload = exportFormat === "xlsx" ? {
+      dataset: $2("#opt-total").checked ? withTotals(dataset, t("totalLabel")) : dataset,
+      exportFormat,
+      sheetName: "SheetForge",
+      ...hasSteps && state.recipeResult && { extraSheets: [ledgerTable(state.recipeResult.ledger, locale)] }
+    } : { dataset, exportFormat };
     const data = await postJson("/api/export", payload, "export");
     if (!data) return;
     state.lastExport = data;
-    const header = t("exportedFmt", {
-      format: data.format.toUpperCase(),
-      bytes: data.byteLength,
-      rows: data.rowCount,
-      formulas: data.formulaCount
-    });
     const name = `${baseName}${data.extension}`;
-    download(name, data.text ?? Uint8Array.from(atob(data.base64), (c) => c.charCodeAt(0)), data.mimeType);
-    $2("#export-output").textContent = [header, t("downloaded", { name }), ...data.text ? ["", data.text] : []].join("\n");
+    const text2 = data.text === void 0 ? void 0 : exportFormat === "csv" && /[^\u0000-\u007f]/.test(data.text) ? `\uFEFF${data.text}` : data.text;
+    download(name, text2 ?? Uint8Array.from(atob(data.base64), (c) => c.charCodeAt(0)), data.mimeType);
+    const header = t("exportedFmt", {
+      format: { xlsx: "Excel", csv: "CSV", markdown: "Markdown" }[exportFormat],
+      size: sizeText(data.byteLength),
+      rows: fmt.format(dataset.rows.length),
+      formulas: data.formulaCount ? t("formulasFmt", { count: data.formulaCount }) : ""
+    });
+    const lines = data.text?.split("\n") ?? [];
+    $2("#export-output").hidden = false;
+    $2("#export-output").textContent = [header, t("downloaded", { name }), ...lines.length ? ["", ...lines.slice(0, 30), ...lines.length > 30 ? ["\u2026"] : []] : []].join("\n");
+    say(`${t("downloaded", { name })} \xB7 ${header}`);
     maybeOfferPromo();
   };
+  const steps = createStepBuilder({ input: recipeInput, locale, t, say, complain, keys: () => ({ leftKey: leftKeyInput.value.trim(), rightKey: rightKeyInput.value.trim() }) });
   const downloadSvg = () => {
     const chart = state.recipeResult?.chart;
     if (chart && !denied("export")) download(`${baseName}-chart.svg`, chart.svg, "image/svg+xml");
   };
-  const openFile = async (side, file, sheetName) => {
+  const inputOf = (side) => side === "left" ? leftInput : rightInput;
+  const nameOf = (side) => $2(`#${side}-name`);
+  const openFile = async (side, file) => {
     if (!file) return;
-    const input = side === "left" ? leftInput : rightInput;
+    const input = inputOf(side);
+    let opened = t("fileLoaded", { name: file.name });
     try {
-      if (/\.xlsx$/i.test(file.name)) {
-        books[side] = { name: file.name, base64: toBase64(new Uint8Array(await file.arrayBuffer())), ...sheetName && { sheetName } };
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (isBinary(bytes) || bytes.length > MAX_TEXT_BYTES || /\.(?:xls[xmb]?|xlt[xm])$/i.test(file.name)) {
+        books[side] = { name: file.name, base64: toBase64(bytes) };
         input.value = "";
-        input.placeholder = t("xlsxLoaded", { name: file.name });
+        input.placeholder = t("bookLoaded", { name: file.name });
       } else {
+        const { text: text2, encoding } = decodeText(bytes);
         delete books[side];
-        input.value = await file.text();
+        input.value = text2;
+        input.placeholder = t(`${side}Placeholder`);
+        if (encoding !== "utf-8") opened = t("fileLoadedEncoding", { name: file.name, encoding: encoding.toUpperCase() });
       }
     } catch {
       return complain(t("fileFailed", { name: file.name }));
     }
-    say(t("fileLoaded", { name: file.name }));
+    nameOf(side).textContent = file.name;
+    nameOf(side).title = file.name;
+    say(opened);
+    guessColumns(side);
     if (side !== "left") return;
+    headerRowInput.value = "";
     baseName = file.name.replace(/\.[^.]+$/, "") || "sheetforge";
     const dataset = await loadProfile();
-    const sheets = $2("#left-sheet");
-    const names = books.left && dataset?.sheetNames || [];
-    if (!sheetName) {
-      sheets.replaceChildren(
-        ...names.map((n) => {
-          const option = document.createElement("option");
-          option.value = n;
-          option.textContent = n;
-          return option;
-        })
-      );
-    }
-    sheets.hidden = names.length < 2;
+    if (!dataset) return;
+    say(opened);
+    const names = books.left && dataset.sheetNames || [];
+    sheetSelect.replaceChildren(...names.map((n) => Object.assign(document.createElement("option"), { value: n, textContent: n })));
+    if (dataset.sheetName) sheetSelect.value = dataset.sheetName;
+    sheetSelect.parentElement.hidden = names.length < 2;
   };
   const forgetBook = (side) => {
     delete books[side];
-    const input = side === "left" ? leftInput : rightInput;
-    input.placeholder = t(`${side}Placeholder`);
-    if (side === "left") $2("#left-sheet").hidden = true;
+    inputOf(side).placeholder = t(`${side}Placeholder`);
+    nameOf(side).textContent = inputOf(side).value.trim() ? t("pastedText") : t("dropHint");
+    nameOf(side).title = "";
+    if (side === "left") sheetSelect.parentElement.hidden = true;
+  };
+  const guessColumns = (side) => {
+    const text2 = inputOf(side).value;
+    if (!text2.trim() || /^\s*[[{|]/.test(text2)) return;
+    try {
+      const head = text2.slice(0, 2e4).split("\n").slice(0, 40).join("\n");
+      setColumns(`#${side}-columns`, parseDelimitedText(head, void 0, side, side === "left" ? headerRow() : {}).columns);
+    } catch {
+    }
   };
   const fillExample = () => {
     forgetBook("left");
     forgetBook("right");
     baseName = "sheetforge";
+    headerRowInput.value = "";
     leftKeyInput.value = rightKeyInput.value = "customer_id";
     leftInput.value = info.demo.ordersCsv;
     rightInput.value = info.demo.customersCsv;
@@ -4665,9 +12362,18 @@ async function mountPage() {
     chartTypeSelect.value = info.demo.chart.type;
     chartXInput.value = info.demo.chart.xColumn;
     chartYInput.value = info.demo.chart.yColumn;
+    for (const side of ["left", "right"]) {
+      nameOf(side).textContent = t("pastedText");
+      guessColumns(side);
+    }
+    steps.render();
   };
   const runBuiltInDemo = async () => {
     fillExample();
+    working(true);
+    await showDemo().finally(() => working(false));
+  };
+  const showDemo = async () => {
     const ask = async (url) => {
       try {
         const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ demo: "sample" }) });
@@ -4698,24 +12404,24 @@ async function mountPage() {
     if (join) renderJoinAudit(join);
     const recipe = await ask("/api/recipe");
     if (recipe) {
-      recipeStamp = stamp;
+      recipeStamp = recipeInputStamp();
       renderRecipeResult(recipe);
     }
   };
   const onTryExample = async () => {
     if (account && !account.pro.isPro()) return runBuiltInDemo();
     fillExample();
-    await runProfile();
+    await loadProfile();
     await runJoinAudit();
     await runPipeline();
   };
   const onCopyBrief = async () => {
     if (demoShown && denied("export")) return;
-    const text = buildAgentBrief();
-    $2("#agent-brief-output").value = text;
+    const text2 = buildAgentBrief();
+    $2("#agent-brief-output").value = text2;
     let copied = false;
     try {
-      await copyText(text);
+      await copyText(text2);
       copied = true;
     } catch {
       $2("#agent-brief-output").select();
@@ -4723,20 +12429,21 @@ async function mountPage() {
     }
     showToast(t(copied ? "copiedBrief" : "copyFailed"));
   };
-  $2("#profile-summary").textContent = t("noProfile");
+  $2("#profiler-cards").replaceChildren(el2("p", "muted", t("noProfile")));
   $2("#ledger-summary").textContent = t("noLedger");
   $2("#chart-container").textContent = t("noChart");
   const bindClick = (sel, fn) => {
-    const el2 = $2(sel);
+    const el3 = $2(sel);
     const handler = () => void fn();
-    el2.addEventListener("click", handler);
-    return () => el2.removeEventListener("click", handler);
+    el3.addEventListener("click", handler);
+    return () => el3.removeEventListener("click", handler);
   };
   const cleanups = [
     bindClick("#btn-profile", runProfile),
     bindClick("#btn-audit-join", runJoinAudit),
-    bindClick("#btn-run-recipe", runPipeline),
+    bindClick("#btn-run-recipe", runSteps),
     bindClick("#btn-export-xlsx", () => runExport("xlsx")),
+    bindClick("#btn-export-csv", () => runExport("csv")),
     bindClick("#btn-export-md", () => runExport("markdown")),
     bindClick("#try-example", onTryExample),
     bindClick("#copy-agent-brief", onCopyBrief),
@@ -4746,10 +12453,16 @@ async function mountPage() {
     const input = side === "left" ? leftInput : rightInput;
     const picker = $2(`#${side}-file`);
     picker.addEventListener("change", () => {
-      const file = picker.files?.[0];
-      void openFile(side, file);
+      void openFile(side, picker.files?.[0]);
+      try {
+        picker.value = "";
+      } catch {
+      }
     });
-    input.addEventListener("input", () => forgetBook(side));
+    input.addEventListener("input", () => {
+      forgetBook(side);
+      guessColumns(side);
+    });
     const box = input.parentElement;
     box.addEventListener("dragover", (event) => {
       event.preventDefault();
@@ -4762,13 +12475,17 @@ async function mountPage() {
       void openFile(side, event.dataTransfer?.files[0]);
     });
   }
-  $2("#left-sheet").addEventListener("change", () => {
-    const sheet = $2("#left-sheet").value;
-    const book = books.left;
-    if (!book) return;
-    book.sheetName = sheet;
+  sheetSelect.addEventListener("change", () => {
+    if (!books.left) return;
+    books.left.sheetName = sheetSelect.value;
     void loadProfile();
   });
+  headerRowInput.addEventListener("change", () => {
+    if (hasPrimary()) void loadProfile();
+  });
+  const themed = new window.MutationObserver(() => renderChart());
+  themed.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  stop.signal.addEventListener("abort", () => themed.disconnect());
   if (new URLSearchParams(window.location.search).get("demo") === "1") {
     void onTryExample();
   }

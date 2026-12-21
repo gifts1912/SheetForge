@@ -2,24 +2,36 @@
 
 ## Unreleased
 
+## 0.1.10 (2026-12-21)
+
+- On a slow or dead network the page no longer waits for the account answer: its buttons work at once, instead of after up to 8 seconds.
+- Files open the way they look in Excel: dates are dates instead of numbers like 46000, title rows and merged multi-row headers are recognised, other worksheets can be picked, and CSV files in GBK, Big5, Shift_JIS and other encodings are no longer garbled.
+- Build the cleaning steps from a menu instead of writing JSON. New steps: dates from text, keep columns, rename, fill down, pivot across columns, median and distinct count.
+- Calculated columns accept names with spaces, comparisons, `if`, and date and text functions.
+- A mistyped column name now stops with a message that lists the columns. It used to be treated as an empty column and could remove every row.
+- The join check also reports rows without a match and keys that differ only in leading zeros, case or spaces.
+- Excel export: formulas follow their row after filtering and sorting, their stored results are recalculated when the data changed (LibreOffice and file previews used to show old amounts), a totals row can be added, and the audit ledger is saved as a second worksheet.
+- More personal data is masked: names, birthdays, and phone or ID numbers inside notes.
+- Charts add up repeated categories, group the long tail into “others” and keep the peaks of long series.
+- Messages and results are now fully in Chinese or English, following your language.
+- Command line: `sheetforge recipe <file> --steps steps.json --out result.xlsx`.
+- Fixed: a tiny damaged or malicious workbook could use up all memory.
+
 ## 0.1.9 (2026-12-21)
 
 - Recommendations: the panel offers other Yunfan tools at the same three moments as every Yunfan plugin: right after a task finishes, after a result has been on screen for a few seconds, and in the account panel's "More tools" list. One card at a time, dismissable with one click, never while you are typing or while a problem needs your attention.
 - The card's slot now docks to the bottom of the window so a counted recommendation was really on screen.
-
 
 ## 0.1.8 (2026-12-21)
 
 - VS Code: the card payment page opens beside the panel instead of over it, so paying no longer hides the panel (with two or more editor groups open it takes a tab as before).
 - Narrow panels: the refund confirmation and error messages are no longer cut off.
 
-
 ## 0.1.7 (2026-12-20)
 
 - Buying by card (outside mainland China): the card form starts loading as soon as the Pro window or the account panel appears, comes back into the panel by itself when it was slow to load, and is drawn dark in a dark panel.
 - VS Code: the card payment page opens in the editor's own browser tab (VS Code 1.109 or later) instead of sending you to the system browser.
 - An account that already has Pro is no longer handed an unpaid order.
-
 
 ## 0.1.6 (2026-12-17)
 

@@ -1,9 +1,13 @@
 # Excel表格数据清洗与数据透视表 · SheetForge (`dsh-sheetforge`)
 
-在 DeepSeek Harness 右侧栏直接清洗 CSV / TSV / JSONL / Markdown / `.xlsx` 表格、生成 `<800-token` 脱敏统计画像、拦截 `N:M` Join 扇出膨胀与总和漂移，并导出带实时 Excel 公式的 `.xlsx` 与确定性 SVG BI 图表。
+在 DeepSeek Harness 右侧栏里清洗、关联、透视 Excel 和 CSV 表格，每一步都对账：少了几行、合计变没变，一眼看清。
 
-- 100% 本机确定性执行（纯 TypeScript + Node.js >= 24，零云端外传与零原生编译依赖）
-- Invariant Audit Ledger 自动捕获静默丢行、Join 扇出倍增与数值总和守恒漂移
+- 直接打开 CSV、TSV、JSONL、Markdown 和 `.xlsx`：GBK 等编码、标题行、合并表头、Excel 日期、多个工作表都能认
+- 用选单加清洗步骤，不用写代码：去空格、文字金额和日期转格式、补空值、筛选、去重、计算列、改名、关联、分类汇总与交叉透视、排序
+- 关联两张表之前先检查：哪些键重复会让行数翻倍、哪些对不上、哪些只差前导零或大小写、金额合计会不会变
+- 导出带公式的 Excel（第二张表是对账账本）、CSV、Markdown，或 SVG 图表
+- 给模型看的是 800 token 以内的摘要，手机号、姓名、证件号自动打码，不把明细贴进对话
+- 全部在本机运行，数据不上传
 - 前 5 次免费，无需登录；用完后 Pro 为国内 ¥19.9 终身买断，海外 $5 终身买断（7 天无理由全额退款）
 
 官网：https://zhiyuanv.com/sheetforge.html

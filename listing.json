@@ -5,20 +5,20 @@
   "displayNameZh": "Excel表格数据清洗与数据透视表 · SheetForge",
   "displayNameMiniZh": "数据清洗·SheetForge",
   "description": "Excel data cleaning and pivot table: dedupe, fill blanks and filter CSV, JSONL and .xlsx files, join tables with fan-out and sum checks, export Excel with live formulas or SVG charts. Local data wrangler for Cursor, Claude Code, VS Code.",
-  "descriptionZh": "Excel表格数据清洗与数据透视表：给 Excel、CSV 做表格清洗（去重、补空值），按键多表关联（类似 VLOOKUP）并核对金额总和，导出带公式的 .xlsx 和 SVG 图表；画像自动脱敏，数据不出本机。",
+  "descriptionZh": "Excel表格数据清洗与数据透视表：打开 Excel、CSV（含 GBK）就能去重、补空值、筛选、分类汇总；多表关联（类似 VLOOKUP）前先查重复键和金额合计，导出带公式的 .xlsx 和图表，数据不出本机。",
   "githubDescription": "Excel data cleaning & pivot table plugin for DeepSeek Harness, VS Code, Cursor & Claude Code. DeepSeek Harness Excel数据清洗与数据透视表插件：dedupe, fill and filter CSV, JSONL and .xlsx, join tables with sum checks, export Excel formulas or SVG charts. Runs locally.",
   "capabilities": [
-    "Read and write CSV, TSV, JSONL, Markdown tables, and multi-sheet .xlsx workbooks with live Excel formulas offline",
+    "Read and write CSV (UTF-8, GBK, Big5), TSV, JSONL, Markdown tables, and multi-sheet .xlsx workbooks with real dates and live Excel formulas offline",
     "Distill large local tables into <800-token PII-redacted statistical profiles (types, null rates, quantiles, categories) for safe agent reasoning",
-    "Execute deterministic wrangling pipelines (filter, derive, group-by, pivot, N:M join) captured as reproducible JSON recipes",
-    "Audit row-count conservation, join fan-out expansion, orphan keys, and financial sum invariants before export",
+    "Execute deterministic wrangling pipelines (filter, dedupe, derive, group-by, pivot, join) captured as reproducible JSON recipes",
+    "Audit row counts, join fan-out, unmatched or differently written keys, and amount totals at every step, and save the ledger with the workbook",
     "Render SVG BI charts and formula-preserving .xlsx reports 100% locally without uploading spreadsheet data"
   ],
   "capabilitiesZh": [
-    "纯离线读写 CSV、TSV、JSONL、Markdown 表格及含真实动态公式的多工作表 .xlsx 文件",
-    "秒级生成 <800 Token 自动脱敏统计画像（字段类型、空值率、分位数与高频分布），不把敏感明细喂给大模型",
-    "执行可复现的确定性清洗与透视流水线（过滤、派生列、分组聚合、透视表与多表关联），全程留存 JSON 配方",
-    "内置数据对账审计账本：自动校验清洗前后行数变化、Join 扇出膨胀率、孤儿键占比与金额总和守恒不变量",
+    "离线读写 CSV（自动认 GBK、Big5 等编码）、TSV、JSONL、Markdown 表格和多工作表 .xlsx，日期和公式都保留",
+    "生成 800 Token 以内的脱敏统计画像（字段类型、空值率、分位数与高频值），不把敏感明细喂给大模型",
+    "执行可复现的确定性清洗与透视流水线（筛选、去重、计算列、分类汇总、透视表与多表关联），可以用选单加步骤，也可以存成 JSON 重复使用",
+    "每一步都对账：行数变化、关联后行数翻倍、对不上或写法不同的键、金额合计，账本随 Excel 一起导出",
     "在本机一键渲染高清 SVG 可视化图表并导出带真实公式的 .xlsx 报表，业务数据全程不出本机"
   ],
   "keywords": [
@@ -85,5 +85,9 @@
   },
   "homepage": "https://zhiyuanv.com/sheetforge.html",
   "repository": "https://github.com/gifts1912/SheetForge",
+  "packageNames": {
+    "harness": "dsh-sheetforge",
+    "mcp": "sheetforge-mcp"
+  },
   "category": "development"
 }
