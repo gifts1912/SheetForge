@@ -254,7 +254,7 @@ textarea, input[type="text"], select {
   from { opacity: 0; transform: translateY(-4px) scale(.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-#account-panel { position: absolute; top: calc(100% + 7px); right: 0; box-sizing: border-box; width: min(368px, calc(100vw - 20px));
+#account-panel { position: absolute; top: calc(100% + 7px); right: 0; z-index: 40; box-sizing: border-box; width: min(368px, calc(100vw - 20px));
   max-height: calc(100dvh - var(--toolbar-height, 36px) - 30px); overflow: auto; padding: 0; background: var(--ui-solid);
   border: 1px solid var(--ui-border-strong); border-radius: 14px;
   box-shadow: 0 6px 16px rgba(15, 23, 42, .08), 0 20px 44px -8px rgba(15, 23, 42, .2);
@@ -310,7 +310,7 @@ textarea, input[type="text"], select {
 
 .account-primary { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 10px; }
 .account-primary:not(:has(> :not([hidden]))), .account-actions[hidden] { display: none; }
-.account-primary .buy { min-height: 36px; padding: 6px 12px; font-size: 12.5px; white-space: nowrap; }
+.account-primary .buy { min-height: 36px; padding: 6px 12px; font-size: 12.5px; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; }
 
 #account-panel .account-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 4px; padding: 6px 8px; margin: 0; border-top: 1px solid var(--ui-border); background: color-mix(in srgb, var(--ui-subtle) 50%, transparent); }
 #account-panel .account-actions[hidden] { display: none; }
@@ -385,6 +385,35 @@ textarea, input[type="text"], select {
 .bundle-offer-link { flex: 1 0 100%; text-align: center; font-size: 12px; font-weight: 560; color: var(--ui-primary); text-decoration: none; padding: 4px 6px; border-radius: 6px; transition: background .12s ease; }
 .bundle-offer-link:hover { background: color-mix(in srgb, var(--ui-primary) 9%, transparent); text-decoration: underline; }
 .bundle-offer-link[hidden] { display: none; }
+
+/* The paywall where Pro can be bought (AccountUi.topFeatures): main features first, price and button pinned to the bottom of the card. */
+.upgrade-card--short { max-width: 420px; padding: 20px 20px 16px; }
+.upgrade-card--short .upgrade-sub { display: none; }
+.upgrade-card--short .upgrade-head { margin-bottom: 10px; }
+.upgrade-card--short #trial-expired-message { padding: 0; background: none; color: var(--ui-text); font-size: 13.5px; }
+:root.dark .upgrade-card--short #trial-expired-message { background: none; color: var(--ui-text); }
+.upgrade-card--short .upgrade-usage { padding: 0; border: 0; background: none; color: var(--ui-muted); font-size: 12px; font-weight: 500; }
+.upgrade-card--short .upgrade-features { grid-template-columns: 1fr; gap: 4px; margin: 0 0 4px; padding: 0; border: 0; background: none; }
+.upgrade-card--short .upgrade-features li[hidden], .upgrade-more[hidden], .upgrade-price[hidden], .upgrade-assure[hidden] { display: none; }
+.upgrade-more { margin: 0 0 6px 19px; }
+/* Paying or signing in: only that step, so the code to scan or the form starts at the top of a narrow panel. */
+.upgrade-card--short:has(.phone-sign-in, .wechat-pay) :is(.upgrade-close, .upgrade-head, #trial-expired-message, #trial-status, .upgrade-usage, .upgrade-locked, .upgrade-more,
+  .product-showcase-link, .bundle-offer-link, .upgrade-fallback-wrap, .upgrade-feedback-wrap) { display: none; }
+.upgrade-card--short:has(.phone-sign-in, .wechat-pay) { padding: 12px; }
+.upgrade-card.upgrade-card--short :is(.phone-sign-in, .wechat-pay) { margin: 0; padding: 8px; border: 0; background: none; }
+.upgrade-card--short .upgrade-buy { position: sticky; bottom: -16px; z-index: 1; flex-direction: column; align-items: stretch; gap: 7px;
+  margin: 8px -20px 0; padding: 12px 20px 14px; background: var(--ui-solid); border-top: 1px solid var(--ui-border); }
+.upgrade-card--short h2 { font-size: 17px; }
+.upgrade-card--short .upgrade-buy .buy { flex: none; width: 100%; min-height: 42px; }
+.upgrade-card--short .upgrade-buy #upgrade-sign-in { min-height: 0; padding: 3px 6px; border: 0; background: none; box-shadow: none; color: var(--ui-primary); font-size: 12.5px; }
+.upgrade-card--short .upgrade-buy #upgrade-sign-in:hover { text-decoration: underline; }
+.upgrade-card--short .bundle-offer-link { display: block; }
+.upgrade-card--short .bundle-offer-link[hidden] { display: none; }
+.upgrade-price { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; color: var(--ui-text); font-variant-numeric: tabular-nums; }
+.upgrade-assure { margin: 0; text-align: center; text-wrap: balance; font-size: 12px; color: var(--ui-muted); }
+.upgrade-card--short .product-showcase-link { margin: 8px 0 0; padding: 4px; border: 0; background: none; font-size: 12px; }
+.upgrade-card--short .product-showcase-link[hidden] { display: none; }
+
 .upgrade-buy[hidden], .upgrade-features[hidden], .upgrade-close[hidden], .buy[hidden] { display: none; }
 .upgrade-card:has(.phone-sign-in, .wechat-pay) :is(.upgrade-buy, #upgrade-account-actions) { display: none; }
 
@@ -407,7 +436,7 @@ textarea, input[type="text"], select {
 .billing-message[data-state="error"] { background: rgba(220, 38, 38, .08); color: #b42318; }
 :root.dark .billing-message[data-state="error"] { background: rgba(248, 113, 113, .14); color: #fca5a5; }
 
-.phone-sign-in { display: grid; gap: 12px; padding: 14px; box-sizing: border-box; }
+.phone-sign-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px; box-sizing: border-box; }
 .upgrade-card .phone-sign-in { margin-top: 4px; padding: 16px; border: 1px solid var(--ui-border-strong); border-radius: 12px; background: var(--ui-subtle); }
 .phone-sign-in-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .phone-sign-in-brand { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
@@ -423,7 +452,7 @@ textarea, input[type="text"], select {
 .phone-sign-in-close:hover { background: var(--ui-hover); color: var(--ui-text); }
 .phone-sign-in-close:disabled { opacity: .45; cursor: not-allowed; }
 
-.phone-field { display: grid; gap: 5px; }
+.phone-field { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 5px; }
 .phone-sign-in label { font-size: 12px; font-weight: 540; color: var(--ui-muted); }
 
 .phone-email-row { position: relative; padding: 0 4px 0 28px; }
@@ -494,7 +523,7 @@ textarea, input[type="text"], select {
 .popup-copy-link { background: var(--ui-solid); color: var(--ui-text); border: 1px solid var(--ui-border-strong); }
 .popup-copy-link:hover { background: var(--ui-hover); }
 
-.wechat-pay { display: grid; gap: 10px; padding: 14px; box-sizing: border-box; }
+.wechat-pay { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; box-sizing: border-box; }
 .upgrade-card .wechat-pay { margin-top: 4px; padding: 16px; border: 1px solid var(--ui-border-strong); border-radius: 12px; background: var(--ui-subtle); }
 .wechat-pay-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .wechat-pay-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
@@ -513,7 +542,20 @@ textarea, input[type="text"], select {
 .wechat-pay-stage { position: relative; justify-self: center; width: 184px; height: 184px; padding: 8px; box-sizing: border-box;
   border-radius: 12px; background: #fff; border: 1px solid rgba(15, 23, 42, .1);
   box-shadow: 0 4px 16px rgba(15, 23, 42, .06); display: flex; align-items: center; justify-content: center; }
-.card-pay-stage { display: flex; padding: 4px 0; }
+.card-pay-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.card-pay-frame { display: block; width: 100%; height: 560px; border: 0; border-radius: 10px; background: #fff; color-scheme: light; }
+/* Their page follows the colour scheme it is given: in a dark panel it draws itself dark instead of as a white slab. */
+:root.dark .card-pay-frame { background: #0d0d0d; color-scheme: dark; }
+.card-pay-form[hidden], .card-pay-loading[hidden], #card-pay-btn[hidden] { display: none; }
+/* While it loads, the form is out of sight but keeps its full height: their page measures itself against the height it is
+   given, and one held at 1px reported that as its size and stayed scrolled to its last line. */
+.wechat-pay[data-step="loading"]:not([data-alive]) .card-pay-form { height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.wechat-pay[data-step="loading"][data-alive] .card-pay-loading { padding: 6px 8px; }
+/* A form the browser was offered for may only be slow: it stays in the page, out of sight, and is shown when it gets
+   ready. Taken out of the layout (display: none) its page stops loading. */
+.wechat-pay[data-step="browser"] .card-pay-form { height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.card-pay-loading { margin: 0; padding: 28px 8px; text-align: center; font-size: 12.5px; color: var(--ui-muted); }
+.card-pay-link { justify-self: center; font-size: 11.5px; padding: 2px 6px; }
 .card-pay-stage .buy { width: 100%; min-height: 40px; font-size: 13px; border-radius: 9px; }
 .wechat-pay[data-mode="card"] .wechat-pay-icon { background: color-mix(in srgb, var(--ui-primary) 12%, transparent); color: var(--ui-primary); }
 .wechat-pay[data-mode="card"] .wechat-pay-status { background: color-mix(in srgb, var(--ui-primary) 10%, transparent); color: var(--ui-primary); }
@@ -656,6 +698,21 @@ textarea, input[type="text"], select {
 .yunfan-demo-action:hover { text-decoration: underline; }
 .yunfan-demo-action:focus-visible { outline: 2px solid var(--ui-primary, #336df4); outline-offset: 2px; }
 
+/* A newer version is out (new-version.ts): a card once per version, and a line in the account panel. */
+.new-version-card { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 45; margin: 0 auto; max-width: 420px; padding: 12px 40px 12px 14px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border: 1px solid var(--ui-border-strong); border-radius: 12px;
+  background: var(--ui-solid); color: var(--ui-text); box-shadow: 0 8px 28px rgba(15, 23, 42, .16); font-size: 12.5px; line-height: 1.5; text-align: left; }
+.account-new-version { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 10px 0; padding: 10px 12px;
+  border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-subtle); color: var(--ui-text); font-size: 12px; line-height: 1.5; text-align: left; }
+.new-version-card code, .account-new-version code { max-width: 100%; box-sizing: border-box; padding: 4px 8px; border-radius: 6px; background: var(--ui-subtle);
+  border: 1px solid var(--ui-border); font-size: 11.5px; overflow-wrap: anywhere; user-select: all; }
+.new-version-card button:not(.new-version-close), .account-new-version button { width: auto; min-height: 28px; padding: 4px 10px; border: 1px solid var(--ui-border-strong);
+  border-radius: 8px; background: transparent; color: var(--ui-text); font: inherit; font-weight: 600; cursor: pointer; }
+.new-version-card button:hover, .account-new-version button:hover { background: var(--ui-hover); }
+.new-version-card button:focus-visible, .account-new-version button:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 1px; }
+.new-version-close { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; padding: 0; border: none; border-radius: 6px;
+  background: transparent; color: var(--ui-muted); font-size: 17px; line-height: 1; cursor: pointer; }
+
 /* A cross-promotion recommendation (web/src/promo.ts). It sits in the page's flow and never covers the content.
    Colours come from --yf-promo-* variables so a plugin can match its own theme. */
 .yf-promo {
@@ -680,7 +737,7 @@ textarea, input[type="text"], select {
 .yf-promo-image { display: block; width: 100%; height: 100%; object-fit: contain; }
 .yf-promo-banner .yf-promo-body { width: 100%; box-sizing: border-box; padding: 0 40px 0 16px; }
 
-.yf-promo-body { min-width: 0; flex: 1; }
+.yf-promo-body { min-width: 0; flex: 1; overflow-wrap: anywhere; }
 .yf-promo-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
 .yf-promo-tag {
   flex: none;
@@ -690,8 +747,26 @@ textarea, input[type="text"], select {
   font-size: 11px;
   opacity: 0.65;
 }
-.yf-promo-title { font-size: 14px; }
+.yf-promo-title { font-size: 14px; min-width: 0; }
 .yf-promo-text { margin: 4px 0 0; opacity: 0.85; }
+/* A card is a note in a corner, whatever the backend wrote: the longest title takes two lines and the longest text
+   four, the rest is cut with an ellipsis (the whole text is in the element's tooltip). */
+.yf-promo-popup .yf-promo-title, .yf-promo-popup .yf-promo-text { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.yf-promo-popup .yf-promo-title { -webkit-line-clamp: 2; }
+.yf-promo-popup .yf-promo-text { -webkit-line-clamp: 4; }
+/* The picture's room is capped (not the picture inside it, which left an empty band under it), wherever the card sits. */
+.yf-promo-popup .yf-promo-media { max-height: 150px; }
+/* A narrow or short panel (an editor's side panel, DeepSeek Harness): a smaller card with no picture and two lines of
+   text, so it takes as little of the page as a note can, whether it floats in a corner or sits in the page's flow. */
+@media (max-width: 640px), (max-height: 520px) {
+  .yf-promo-popup { padding: 12px 36px 12px 14px; }
+  .yf-promo-popup .yf-promo-media { display: none; }
+  .yf-promo-popup.yf-promo-banner { gap: 0; }
+  .yf-promo-popup.yf-promo-banner .yf-promo-body { padding: 0; }
+  .yf-promo-popup.yf-promo-banner .yf-promo-close { background: none; }
+  .yf-promo-popup .yf-promo-text { -webkit-line-clamp: 2; }
+  .yf-promo-popup .yf-promo-actions { margin-top: 8px; }
+}
 .yf-promo-actions { position: relative; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
 
 /* row: one line of text and the button, taking its own room. */
@@ -730,7 +805,9 @@ textarea, input[type="text"], select {
   z-index: 1;
   display: flex;
   flex-direction: column;
+  width: max-content;
   min-width: 190px;
+  max-width: min(280px, calc(100vw - 48px));
   padding: 4px;
   border: 1px solid var(--yf-promo-border, rgba(127, 127, 127, 0.35));
   border-radius: 8px;
@@ -759,3 +836,19 @@ textarea, input[type="text"], select {
 #account-panel .account-tools strong { font-size: 12.5px; font-weight: 600; }
 #account-panel .account-tools span { font-size: 11.5px; line-height: 1.45; color: var(--ui-muted); }
 #account-panel:has(.phone-sign-in, .wechat-pay) > .account-tools { display: none; }
+
+/* A slot that keeps its card in view: put `class="yf-promo-dock"` on the element a page gives to `createPromoMoments`
+   when that element sits at the end of a long page. The card then stays at the bottom of the window wherever the page
+   is scrolled, on a solid background, so a recommendation that is counted as shown was in fact on screen. A slot near
+   the top of a page needs none of this. */
+.yf-promo-dock { position: sticky; bottom: 12px; z-index: 5; margin-left: auto; max-width: min(420px, calc(100% - 16px)); color: var(--ui-text, CanvasText);
+  --yf-promo-border: var(--ui-border-strong, rgba(127, 127, 127, 0.5)); --yf-promo-bg: var(--ui-solid, Canvas); --yf-promo-accent: var(--ui-primary, #2563eb); }
+.yf-promo-dock:empty { display: none; }
+.yf-promo-dock:has(.yf-promo-inline) { max-width: none; }
+.yf-promo-dock .yf-promo { margin: 0; }
+/* While the account panel or the paywall is open the card waits out of sight instead of showing half of itself. */
+body:has(#account-panel:not([hidden])) .yf-promo-dock, body:has(#upgrade:not([hidden])) .yf-promo-dock { visibility: hidden; }
+/* A narrow or short panel (an editor's side panel, DeepSeek Harness): the docked card is narrower too. */
+@media (max-width: 640px), (max-height: 520px) {
+  .yf-promo-dock { max-width: min(340px, calc(100% - 16px)); }
+}

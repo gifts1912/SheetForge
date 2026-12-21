@@ -8378,6 +8378,17 @@ function findCli(candidates, machine, accept) {
   return void 0;
 }
 
+// ../../packages/kit-core/dist/new-version.js
+var HOWS = /* @__PURE__ */ new Set(["harness", "command", "market", "reinstall"]);
+function parseNewVersion(raw) {
+  const value = raw;
+  if (!value || typeof value.version !== "string" || !/^\d+\.\d+\.\d+$/.test(value.version) || !HOWS.has(value.how ?? ""))
+    return void 0;
+  if (value.how === "command" && typeof value.command !== "string")
+    return void 0;
+  return { version: value.version, how: value.how, ...typeof value.command === "string" && { command: value.command.slice(0, 200) } };
+}
+
 // ../../packages/kit-core/dist/host-policy.js
 var NO_PURCHASE_HOSTS = /* @__PURE__ */ new Set(["codex", "chatgpt"]);
 var purchaseAllowed = (host) => !NO_PURCHASE_HOSTS.has((host ?? "").trim().toLowerCase());
@@ -8387,7 +8398,8 @@ var PROMO_FLOORS = {
   popupIntervalDays: 1,
   inlineIntervalDays: 0.5,
   maxPerSession: 1,
-  maxPerWeek: 3
+  maxPerWeek: 3,
+  viewDelaySeconds: 5
 };
 var PROMO_RULES = {
   minCompletedReviews: 3,
@@ -8395,9 +8407,11 @@ var PROMO_RULES = {
   inlineIntervalDays: 1,
   maxPerSession: 1,
   maxPerWeek: 2,
+  viewDelaySeconds: 5,
   quietDaysAfterInstall: 1,
   maxShowsPerItem: 3
 };
+var REFERRAL_DAYS = 30;
 function emptyPromoState() {
   return { lastShown: {}, items: {} };
 }
@@ -8425,6 +8439,26 @@ function readPromoState(raw) {
         (state.apps ??= {})[app] = true;
     }
   }
+  if (record2.used && typeof record2.used === "object") {
+    for (const [app, at] of Object.entries(record2.used)) {
+      if (APP.test(app) && finite(at) && at > 0)
+        (state.used ??= {})[app] = at;
+    }
+  }
+  if (record2.referrals && typeof record2.referrals === "object") {
+    for (const [app, value] of Object.entries(record2.referrals)) {
+      const r = value;
+      if (!APP.test(app) || !r || typeof r !== "object" || typeof r.campaign !== "string" || !ID.test(r.campaign) || !finite(r.at))
+        continue;
+      (state.referrals ??= {})[app] = {
+        campaign: r.campaign,
+        at: r.at,
+        ...finite(r.version) && { version: r.version },
+        ...typeof r.variant === "string" && TOKEN.test(r.variant) && { variant: r.variant },
+        ...typeof r.from === "string" && APP.test(r.from) && { from: r.from }
+      };
+    }
+  }
   if (Array.isArray(record2.recent)) {
     const recent = record2.recent.filter(finite).slice(-RECENT_KEEP);
     if (recent.length)
@@ -8447,7 +8481,8 @@ function readPromoState(raw) {
         ...finite(v.lastShown) && { lastShown: v.lastShown },
         ...v.clicked === true && { clicked: true },
         ...v.dismissed === true && { dismissed: true },
-        ...finite(v.dismissedAt) && { dismissedAt: v.dismissedAt }
+        ...finite(v.dismissedAt) && { dismissedAt: v.dismissedAt },
+        ...finite(v.dismissals) && v.dismissals > 0 && { dismissals: Math.floor(v.dismissals) }
       };
     }
   }
@@ -8489,6 +8524,8 @@ function sanitizeAudience(raw) {
     out.minCompleted = Math.floor(a.minCompleted);
   if (inRange(a.sinceInstallDays, 0, 3650))
     out.sinceInstallDays = a.sinceInstallDays;
+  if (inRange(a.minUseDays, 0, 3650) && a.minUseDays > 0)
+    out.minUseDays = a.minUseDays;
   const excluded = list(a.excludeInstalled, (v) => APP.test(v), 16);
   if (excluded)
     out.excludeInstalled = excluded;
@@ -8505,6 +8542,8 @@ function sanitizeFrequency(raw) {
     out.minIntervalDays = f.minIntervalDays;
   if (inRange(f.cooldownAfterDismissDays, 0, 3650))
     out.cooldownAfterDismissDays = f.cooldownAfterDismissDays;
+  if (inRange(f.maxDismissals, 1, 10))
+    out.maxDismissals = Math.floor(f.maxDismissals);
   if (typeof f.retireOnClick === "boolean")
     out.retireOnClick = f.retireOnClick;
   return Object.keys(out).length ? out : void 0;
@@ -8611,6 +8650,13 @@ function mergePromoRules(raw, base = PROMO_RULES) {
   const r = raw;
   const num = (value, fallback, min, max) => typeof value === "number" && Number.isFinite(value) && value >= min && value <= max ? value : fallback;
   const interval = r.popupIntervalDays;
+  const byTier = r.maxPerWeekByTier;
+  const weekByTier = { ...base.maxPerWeekByTier };
+  for (const tier of ["trial", "pro"]) {
+    const n = byTier?.[tier];
+    if (finite(n) && n >= 0 && n <= PROMO_FLOORS.maxPerWeek)
+      weekByTier[tier] = Math.floor(n);
+  }
   return {
     minCompletedReviews: Math.floor(num(r.minCompletedReviews, base.minCompletedReviews, 0, 1e3)),
     popupIntervalDays: {
@@ -8621,6 +8667,8 @@ function mergePromoRules(raw, base = PROMO_RULES) {
     inlineIntervalDays: num(r.inlineIntervalDays, base.inlineIntervalDays, PROMO_FLOORS.inlineIntervalDays, 3650),
     maxPerSession: Math.floor(num(r.maxPerSession, base.maxPerSession, 0, PROMO_FLOORS.maxPerSession)),
     maxPerWeek: Math.floor(num(r.maxPerWeek, base.maxPerWeek, 0, PROMO_FLOORS.maxPerWeek)),
+    ...Object.keys(weekByTier).length && { maxPerWeekByTier: weekByTier },
+    viewDelaySeconds: Math.floor(num(r.viewDelaySeconds, base.viewDelaySeconds, PROMO_FLOORS.viewDelaySeconds, 120)),
     quietDaysAfterInstall: num(r.quietDaysAfterInstall, base.quietDaysAfterInstall, 0, 3650),
     maxShowsPerItem: Math.floor(num(r.maxShowsPerItem, base.maxShowsPerItem, 1, 20))
   };
@@ -8668,15 +8716,27 @@ function assignExperiment(installId, experiment) {
   }
   return { held: false };
 }
+var PROMO_DONE_PLACEMENT = "task_done";
+var PROMO_VIEW_PLACEMENT = "view_opened";
+var PROMO_TOOLS_PLACEMENT = "tools_menu";
+function promoPlacementNames(placement) {
+  if (!placement)
+    return [];
+  return placement === PROMO_VIEW_PLACEMENT || placement === PROMO_TOOLS_PLACEMENT || placement === PROMO_DONE_PLACEMENT ? [placement] : [placement, PROMO_DONE_PLACEMENT];
+}
+function promoViewWaitMs(rules, seenMs) {
+  const delayMs = Math.max(PROMO_FLOORS.viewDelaySeconds, rules?.viewDelaySeconds ?? 0) * 1e3;
+  return Math.max(0, Math.ceil(delayMs - Math.max(0, seenMs)));
+}
 function eligible(item, pick2) {
   const { rules, state, now } = pick2;
   if (item.app === pick2.self || pick2.isInstalled(item.app) || state.apps?.[item.app])
     return false;
   if (item.audience?.excludeInstalled?.some((app) => pick2.isInstalled(app)))
     return false;
-  if (item.placements && (!pick2.placement || !item.placements.includes(pick2.placement)))
+  if (item.placements && !promoPlacementNames(pick2.placement).some((name) => item.placements.includes(name)))
     return false;
-  if (pick2.explicitPlacement && !item.placements)
+  if (!item.placements && (pick2.explicitPlacement || pick2.placement === PROMO_VIEW_PLACEMENT))
     return false;
   if (item.forms && !item.forms.includes(pick2.form))
     return false;
@@ -8689,6 +8749,9 @@ function eligible(item, pick2) {
   const sinceInstall = item.audience?.sinceInstallDays;
   if (sinceInstall && state.firstSeen !== void 0 && now - Math.min(state.firstSeen, now) < sinceInstall * DAY_MS)
     return false;
+  const useDays = item.audience?.minUseDays;
+  if (useDays && (pick2.selfFirstSeen === void 0 || now - Math.min(pick2.selfFirstSeen, now) < useDays * DAY_MS))
+    return false;
   const seen = state.items[item.id];
   const f = item.frequency;
   if (seen?.clicked && f?.retireOnClick !== false)
@@ -8696,6 +8759,8 @@ function eligible(item, pick2) {
   if (seen?.dismissed) {
     const cooldown = f?.cooldownAfterDismissDays;
     if (!cooldown || seen.dismissedAt === void 0 || now - Math.min(seen.dismissedAt, now) < cooldown * DAY_MS)
+      return false;
+    if (f?.maxDismissals && (seen.dismissals ?? 1) >= f.maxDismissals)
       return false;
   }
   if ((seen?.shows ?? 0) >= (f?.maxShows ?? item.maxShows ?? rules.maxShowsPerItem))
@@ -8722,7 +8787,7 @@ function pickPromoDecision(pick2) {
   if (state.firstSeen !== void 0 && now - Math.min(state.firstSeen, now) < rules.quietDaysAfterInstall * DAY_MS)
     return {};
   const week = (state.recent ?? []).filter((at) => now - Math.min(at, now) < 7 * DAY_MS).length;
-  if (week >= rules.maxPerWeek)
+  if (week >= (rules.maxPerWeekByTier?.[pick2.tier] ?? rules.maxPerWeek))
     return {};
   const intervalDays = pick2.form === "popup" ? rules.popupIntervalDays[pick2.tier] : rules.inlineIntervalDays;
   const last = state.lastShown[pick2.form];
@@ -8740,7 +8805,6 @@ function pickPromoDecision(pick2) {
   }
   return { item: withVariant(chosen, void 0, pick2.placement) };
 }
-var PROMO_TOOLS_PLACEMENT = "tools_menu";
 function pickPromoTools(pick2) {
   const { state, now } = pick2;
   if (state.disabled)
@@ -8763,18 +8827,40 @@ function applyPromoEvent(state, id, event, form, now, app) {
     case "clicked":
       return { ...state, items: { ...state.items, [id]: { ...seen, clicked: true } } };
     case "dismissed":
-      return { ...state, items: { ...state.items, [id]: { ...seen, dismissed: true, dismissedAt: now } } };
+      return { ...state, items: { ...state.items, [id]: closed(seen, now) } };
+    // An older page's "no more recommendations" silences the product it was shown for: they are not turned off at once.
     case "dismissed_app":
+    case "opted_out":
       return {
         ...state,
         ...app && APP.test(app) && { apps: { ...state.apps, [app]: true } },
-        items: { ...state.items, [id]: { ...seen, dismissed: true, dismissedAt: now } }
+        items: { ...state.items, [id]: closed(seen, now) }
       };
-    case "opted_out":
-      return { ...state, disabled: true };
     default:
       return state;
   }
+}
+function closed(seen, now) {
+  return { ...seen, dismissed: true, dismissedAt: now, dismissals: (seen.dismissals ?? (seen.dismissed ? 1 : 0)) + 1 };
+}
+function notePromoReferral(state, app, referral) {
+  if (!APP.test(app) || !ID.test(referral.campaign) || state.used?.[app] !== void 0)
+    return state;
+  return { ...state, referrals: { ...state.referrals, [app]: referral } };
+}
+function notePromoUse(state, app, now) {
+  if (!APP.test(app) || state.used?.[app] !== void 0)
+    return { state };
+  const { [app]: referral, ...rest } = state.referrals ?? {};
+  const next = { ...state, used: { ...state.used, [app]: now } };
+  if (referral) {
+    if (Object.keys(rest).length)
+      next.referrals = rest;
+    else
+      delete next.referrals;
+  }
+  const fresh = referral && referral.at <= now && now - referral.at < REFERRAL_DAYS * DAY_MS;
+  return { state: next, ...fresh && { referral } };
 }
 
 // ../../packages/kit-core/dist/products.generated.js
@@ -8835,12 +8921,16 @@ function productStoreReviewUrl(productIdOrSlug, host) {
 
 // ../../packages/kit-core/dist/index.js
 var YUNFAN_BILLING_ORIGIN = "https://zhiyuanv.com";
+function isLoopbackOrigin(origin) {
+  return /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$/.test(origin);
+}
 function billingFlowUrl(raw, origin, mode, legacy = false) {
   if (typeof raw !== "string")
     throw new Error("Invalid Yunfan account link.");
   const url2 = new URL(raw);
   const base = mode === "restore" && !legacy ? "login" : "checkout";
-  if (url2.protocol !== "https:" || url2.origin !== origin || url2.username || url2.password || url2.search || url2.hash || !new RegExp(`^/billing/${base}/[0-9a-f]{32}$`).test(url2.pathname)) {
+  const local = isLoopbackOrigin(origin);
+  if (url2.protocol !== "https:" || !local && url2.origin !== origin || url2.username || url2.password || url2.search || url2.hash || !new RegExp(`^/billing/${base}/[0-9a-f]{32}$`).test(url2.pathname)) {
     throw new Error("Invalid Yunfan account link.");
   }
   return url2.href;
@@ -9144,7 +9234,7 @@ function billingOrigin(kit, raw) {
   if (!raw)
     throw new Error(`${kit.config.appName} checkout is not configured.`);
   const url2 = new URL(raw);
-  if (url2.protocol !== "https:" || url2.origin !== raw.replace(/\/$/, "")) {
+  if (url2.protocol !== "https:" && !isLoopbackOrigin(url2.origin) || url2.origin !== raw.replace(/\/$/, "")) {
     throw new Error(`${kit.config.appName} checkout requires an HTTPS origin.`);
   }
   return url2.origin;
@@ -9212,12 +9302,14 @@ function accountLinkRequest(kit, origin, path, body, loc, existingToken) {
 }
 function checkoutPost(kit, checkoutUrl, action, origin, body, token, cookie, localeHint) {
   const loc = clientLocale(kit, localeHint);
-  return fetch(checkoutUrl + "/" + action, {
+  const link2 = new URL(checkoutUrl);
+  const local = isLoopbackOrigin(origin);
+  return fetch((local ? origin + link2.pathname : checkoutUrl) + "/" + action, {
     method: "POST",
     headers: {
       "content-type": "application/json",
       ...editionHeaders(kit, loc),
-      origin,
+      origin: local ? link2.origin : origin,
       ...token && { authorization: "Bearer " + token },
       ...cookie && { cookie }
     },
@@ -9325,350 +9417,8 @@ function telemetryRequest(origin, payload) {
   });
 }
 
-// ../../packages/kit-node/dist/license/session.js
-var OFFLINE_PRO_GRACE_MS = 7 * 24 * 60 * 6e4;
-var PRO_RECHECK_STAMP_MS = 12 * 60 * 6e4;
-var CATALOG_CACHE_TTL_MS = 10 * 6e4;
-var catalogCache = /* @__PURE__ */ new Map();
-function toLivePricing(entry2) {
-  const copyZh = entry2.pricingCopy?.zh && Object.keys(entry2.pricingCopy.zh).length > 0 ? { ...entry2.pricingCopy.zh } : void 0;
-  const copyEn = entry2.pricingCopy?.en && Object.keys(entry2.pricingCopy.en).length > 0 ? { ...entry2.pricingCopy.en } : void 0;
-  return {
-    priceFen: entry2.priceFen,
-    priceZh: entry2.priceCny,
-    ...typeof entry2.priceCents === "number" && entry2.priceCents > 0 && { priceCents: entry2.priceCents },
-    ...typeof entry2.priceUsd === "string" && entry2.priceUsd && { priceEn: entry2.priceUsd },
-    ...entry2.billingPeriod === "month" && { billingPeriod: "month" },
-    ...entry2.passPeriod === "year" && { passPeriod: "year" },
-    ...entry2.cardBillingPeriod && { cardBillingPeriod: entry2.cardBillingPeriod },
-    ...typeof entry2.trialDays === "number" && entry2.trialDays > 0 && { trialDays: entry2.trialDays },
-    ...typeof entry2.refundDays === "number" && entry2.refundDays > 0 && { refundDays: entry2.refundDays },
-    ...(copyZh || copyEn) && { copy: { ...copyZh && { zh: copyZh }, ...copyEn && { en: copyEn } } }
-  };
-}
-function shouldFetchLivePricing(origin) {
-  if (process.env.YUNFAN_TEST_LIVE_PRICING === "1")
-    return true;
-  if (origin === "https://billing.example.com")
-    return false;
-  if (process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID)
-    return false;
-  return true;
-}
-async function resolveLivePricing(origin, productId) {
-  if (!shouldFetchLivePricing(origin))
-    return void 0;
-  const now = Date.now();
-  let entry2 = catalogCache.get(origin);
-  if (entry2 && entry2.products.size > 0 && now - entry2.at < CATALOG_CACHE_TTL_MS) {
-    return entry2.products.get(productId);
-  }
-  if (!entry2) {
-    entry2 = { at: 0, products: /* @__PURE__ */ new Map() };
-    catalogCache.set(origin, entry2);
-  }
-  if (!entry2.pending) {
-    const target = entry2;
-    target.pending = (async () => {
-      try {
-        const res = await fetchProductsRequest(origin);
-        if (!res.ok)
-          return;
-        const body = await res.json();
-        if (!Array.isArray(body?.products))
-          return;
-        const next = /* @__PURE__ */ new Map();
-        for (const item of body.products) {
-          if (item && typeof item.id === "string" && typeof item.priceFen === "number" && typeof item.priceCny === "string") {
-            next.set(item.id, toLivePricing(item));
-          }
-        }
-        if (next.size > 0) {
-          target.products = next;
-          target.at = Date.now();
-        }
-      } catch {
-      } finally {
-        target.pending = void 0;
-      }
-    })();
-  }
-  await Promise.race([
-    entry2.pending,
-    new Promise((resolve5) => {
-      const timer = setTimeout(resolve5, 800);
-      timer.unref?.();
-    })
-  ]);
-  return entry2.products.get(productId);
-}
-var expectPurchase = (ctx) => void (ctx.fastPollUntil = Date.now() + 15 * 6e4);
-var sessionRecord = (ctx, fields) => JSON.stringify({ ...fields, ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn } });
-var signedOutRecord = (ctx) => ctx.lastSignIn || ctx.waiting.length ? JSON.stringify({ ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }, ...ctx.waiting.length && { waiting: ctx.waiting } }) : void 0;
-async function rememberSignIn(ctx, id) {
-  const clean2 = id.trim().slice(0, 254);
-  if (!clean2 || clean2 === ctx.lastSignIn)
-    return;
-  ctx.lastSignIn = clean2;
-  ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
-  await writeSession(ctx, async () => {
-    let record2 = {};
-    try {
-      record2 = JSON.parse(await ctx.storage.read() || "{}");
-    } catch {
-    }
-    await ctx.storage.write(JSON.stringify({ ...record2, lastSignIn: ctx.lastSignIn }));
-  }).catch(() => {
-  });
-}
-function writeSession(ctx, operation) {
-  const next = ctx.pendingWrite.then(operation);
-  ctx.pendingWrite = next.then(() => {
-  }, () => {
-  });
-  return next;
-}
-async function loadApplePurchase(ctx) {
-  if (!ctx.appleIap)
-    return ctx.appleTx;
-  const found = await ctx.appleIap.localPurchase().catch(() => void 0);
-  ctx.appleTx = found?.transactionId ? found : void 0;
-  return ctx.appleTx;
-}
-var serverSaysPro = (ctx, state) => state?.connected === true && state.active === true && state.entitlement === ctx.kit.config.entitlement;
-function applyEntitlement(ctx, state) {
-  ctx.lastCheck = Date.now();
-  const connected = state.connected === true;
-  const active = serverSaysPro(ctx, state);
-  const account = typeof state.account === "string" ? state.account.trim().slice(0, 64) : "";
-  if (!connected && state.pending === true && ctx.current.connected)
-    return;
-  const expiresAt = typeof state.expiresAt === "string" ? Date.parse(state.expiresAt) : NaN;
-  if (active && Number.isFinite(expiresAt))
-    ctx.subscription = { expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } };
-  else
-    delete ctx.subscription;
-  const refundUntil = typeof state.refundEligibleUntil === "string" ? Date.parse(state.refundEligibleUntil) : NaN;
-  if (active && !ctx.subscription?.renews && Number.isFinite(refundUntil) && refundUntil > Date.now())
-    ctx.refundEligibleUntil = refundUntil;
-  else
-    delete ctx.refundEligibleUntil;
-  if (connected && state.needsEmailLink === true)
-    ctx.needsEmailLink = true;
-  else
-    delete ctx.needsEmailLink;
-  update(ctx, active, connected, account);
-}
-function update(ctx, pro, connected = false, account, signInAgain = false) {
-  const effectivePro = pro || Boolean(ctx.appleTx?.transactionId);
-  const cleanAccount = (connected || signInAgain) && account ? account : void 0;
-  const subscription = pro ? ctx.subscription : void 0;
-  const refundEligibleUntil = pro && !subscription?.renews ? ctx.refundEligibleUntil : void 0;
-  const needsEmailLink = connected && !signInAgain && ctx.needsEmailLink === true;
-  const pricing = ctx.pricing;
-  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
-    return;
-  ctx.current = {
-    pro: effectivePro,
-    ...ctx.current.trialUntil !== void 0 && { trialUntil: ctx.current.trialUntil },
-    ...connected && { connected: true },
-    ...cleanAccount && { account: cleanAccount },
-    ...needsEmailLink && { needsEmailLink: true },
-    ...signInAgain && { signInAgain: true },
-    ...subscription && { expiresAt: subscription.expiresAt, renews: subscription.renews, ...subscription.trial && { trial: true } },
-    ...refundEligibleUntil !== void 0 && { refundEligibleUntil },
-    ...pricing && { pricing },
-    ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }
-  };
-  notify(ctx);
-}
-function notify(ctx) {
-  for (const listener of ctx.listeners) {
-    try {
-      listener(ctx.current);
-    } catch {
-    }
-  }
-}
-async function sessionChangedElsewhere(ctx) {
-  if (ctx.sessionStamp === void 0 || ctx.ownWrites > 0)
-    return false;
-  return await storageStamp(ctx.storage) !== ctx.sessionStamp;
-}
-function schedule(ctx, delay) {
-  clearTimeout(ctx.timer);
-  if (ctx.disposed)
-    return;
-  ctx.timer = setTimeout(() => void refresh(ctx), delay);
-  ctx.timer.unref();
-}
-async function rememberProCheck(ctx, token, active, account) {
-  const version2 = ctx.generation;
-  await writeSession(ctx, async () => {
-    if (version2 !== ctx.generation || ctx.disposed)
-      return;
-    const before = await storageStamp(ctx.storage);
-    let record2;
-    try {
-      record2 = JSON.parse(await ctx.storage.read() || "{}");
-    } catch {
-      return;
-    }
-    if (record2.token !== token)
-      return;
-    const at = typeof record2.proVerifiedAt === "number" ? record2.proVerifiedAt : void 0;
-    if (active ? at !== void 0 && Date.now() - at < PRO_RECHECK_STAMP_MS && at <= Date.now() : at === void 0)
-      return;
-    if (version2 !== ctx.generation || ctx.disposed || await storageStamp(ctx.storage) !== before)
-      return;
-    const { proVerifiedAt: _at, proAccount: _account, ...rest } = record2;
-    await ctx.storage.write(JSON.stringify(active ? { ...rest, proVerifiedAt: Date.now(), ...account && { proAccount: account } } : rest));
-  }).catch(() => {
-  });
-}
-async function settlePendingToken(ctx, record2, version2) {
-  const pending = record2.pendingToken;
-  if (typeof pending !== "string")
-    return record2;
-  let promote = false;
-  let gone = false;
-  try {
-    const response = await entitlement(record2.origin, pending);
-    if (response.status === 401)
-      gone = true;
-    else if (response.ok) {
-      const state = await response.json();
-      promote = state.connected === true && state.entitlement === ctx.kit.config.entitlement;
-    }
-  } catch {
-  }
-  if (!promote && !gone)
-    return record2;
-  return await writeSession(ctx, async () => {
-    if (version2 !== ctx.generation || ctx.disposed)
-      return record2;
-    const latest = JSON.parse(await ctx.storage.read() || "{}");
-    if (latest.origin !== record2.origin || latest.token !== record2.token || latest.pendingToken !== pending)
-      return record2;
-    const { pendingToken: _token, pendingCheckoutUrl, ...kept } = latest;
-    let next = kept;
-    if (promote) {
-      const { checkoutUrl: _url2, cookie: _cookie, proVerifiedAt: _at, proAccount: _account, ...rest } = kept;
-      next = { ...rest, token: pending, ...typeof pendingCheckoutUrl === "string" && { checkoutUrl: pendingCheckoutUrl } };
-    }
-    await ctx.storage.write(JSON.stringify(next));
-    return next;
-  }).catch(() => record2);
-}
-function refresh(ctx) {
-  if (ctx.connection)
-    return ctx.connection;
-  const version2 = ctx.generation;
-  ctx.connection = (async () => {
-    let token;
-    let delay = 6e4;
-    let offlinePro;
-    try {
-      const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-      if (origin !== ctx.activeOrigin) {
-        ctx.lastCheck = 0;
-        ctx.activeOrigin = origin;
-        ctx.pricing = void 0;
-        update(ctx, false);
-      }
-      const livePricing = await resolveLivePricing(origin, ctx.kit.config.id);
-      if (version2 !== ctx.generation || ctx.disposed)
-        return;
-      if (livePricing)
-        ctx.pricing = livePricing;
-      ctx.sessionStamp = await storageStamp(ctx.storage);
-      const stored = await ctx.storage.read();
-      if (version2 !== ctx.generation || ctx.disposed)
-        return;
-      if (!stored)
-        return update(ctx, false);
-      let record2 = JSON.parse(stored);
-      if (record2.origin !== origin || typeof record2.token !== "string")
-        return update(ctx, false);
-      record2 = await settlePendingToken(ctx, record2, version2);
-      if (version2 !== ctx.generation || ctx.disposed)
-        return;
-      token = record2.token;
-      const verifiedAt = record2.proVerifiedAt;
-      if (typeof verifiedAt === "number" && verifiedAt <= Date.now() && Date.now() - verifiedAt < OFFLINE_PRO_GRACE_MS) {
-        offlinePro = { ...typeof record2.proAccount === "string" && { account: record2.proAccount.slice(0, 64) } };
-      }
-      const response = await entitlement(origin, record2.token);
-      if (version2 !== ctx.generation || ctx.disposed)
-        return;
-      if (response.status === 401) {
-        if (typeof record2.pendingToken === "string") {
-          token = void 0;
-          const pending = record2.pendingToken;
-          return await writeSession(ctx, async () => {
-            if (version2 !== ctx.generation || ctx.disposed)
-              return;
-            const latest = JSON.parse(await ctx.storage.read() || "{}");
-            if (latest.token !== record2.token || latest.pendingToken !== pending)
-              return;
-            const checkoutUrl = latest.pendingCheckoutUrl;
-            await ctx.storage.write(sessionRecord(ctx, { origin, token: pending, ...typeof checkoutUrl === "string" && { checkoutUrl } }));
-            token = pending;
-            delay = 2500;
-            update(ctx, false);
-          });
-        }
-        if (offlinePro) {
-          ctx.lastCheck = Date.now();
-          return update(ctx, true, false, offlinePro.account, true);
-        }
-        token = void 0;
-        return await writeSession(ctx, async () => {
-          if (version2 !== ctx.generation || ctx.disposed)
-            return;
-          try {
-            const latest = JSON.parse(await ctx.storage.read() || "{}");
-            if (typeof latest.token === "string" && latest.token !== record2.token)
-              return;
-            if (!ctx.lastSignIn && typeof latest.lastSignIn === "string" && latest.lastSignIn.trim()) {
-              ctx.lastSignIn = latest.lastSignIn.trim().slice(0, 254);
-            }
-          } catch {
-          }
-          await ctx.storage.write(signedOutRecord(ctx)).catch(() => {
-          });
-          update(ctx, false);
-        });
-      }
-      if (!response.ok)
-        throw new Error(`Unable to check ${ctx.kit.config.appName} Pro.`);
-      const state = await response.json();
-      if (version2 !== ctx.generation || ctx.disposed)
-        return;
-      if (state.connected === true && state.active !== true && ctx.appleTx?.signedTransactionInfo) {
-        if (await bindApplePurchaseToToken(ctx, origin, record2.token, ctx.appleTx))
-          state.active = true;
-      }
-      applyEntitlement(ctx, state);
-      if (state.connected === true || state.pending !== true)
-        await rememberProCheck(ctx, record2.token, serverSaysPro(ctx, state), ctx.current.account);
-      delay = state.active !== true && (state.pending === true || Date.now() < ctx.fastPollUntil) ? 2500 : 6e4;
-    } catch {
-      if (version2 === ctx.generation)
-        ctx.retryAfter = Date.now() + (Date.now() < ctx.fastPollUntil ? 2e3 : 3e4);
-      if (version2 === ctx.generation && offlinePro)
-        update(ctx, true, true, offlinePro.account);
-      else if (version2 === ctx.generation && Date.now() - ctx.lastCheck > 15 * 6e4)
-        update(ctx, false);
-    } finally {
-      if (version2 === ctx.generation && token)
-        schedule(ctx, delay);
-    }
-  })().finally(() => {
-    ctx.connection = void 0;
-  });
-  return ctx.connection;
-}
+// ../../packages/kit-node/dist/license/telemetry.js
+var import_node_os5 = require("node:os");
 
 // ../../packages/kit-node/dist/license/storage.js
 var import_promises2 = require("node:fs/promises");
@@ -9807,6 +9557,494 @@ async function localTrial(kit) {
     }
   }
   return { deadline: started + trialMs(kit.config), startedNow };
+}
+
+// ../../packages/kit-node/dist/promo.js
+var import_node_crypto3 = require("node:crypto");
+var import_node_fs10 = require("node:fs");
+var import_node_os4 = require("node:os");
+var import_node_path13 = require("node:path");
+
+// ../../packages/kit-node/dist/license/mcp-host.js
+var noted;
+var awaitingClient = false;
+function hostFromMcpClientName(name) {
+  const n = (name ?? "").trim().toLowerCase();
+  if (!n)
+    return void 0;
+  if (n.includes("antigravity"))
+    return "antigravity";
+  if (n.includes("cursor"))
+    return "cursor";
+  if (n.includes("codex"))
+    return "codex";
+  if (n.includes("windsurf"))
+    return "windsurf";
+  if (n.includes("qoder"))
+    return "qoder";
+  if (n.includes("trae"))
+    return "trae";
+  if (n.includes("workbuddy") || n.includes("work buddy"))
+    return "workbuddy";
+  if (n.includes("deepseek") || n.includes("dsh") || n.includes("harness"))
+    return "deepseek";
+  if (n.includes("visual studio code") || n.includes("vscode") || n.includes("vs code") || n.includes("vscodium"))
+    return "vscode";
+  if (/claude[\s_-]?code/.test(n))
+    return "claude-code";
+  if (n.includes("claude"))
+    return "claude";
+  return void 0;
+}
+function noteMcpClient(name) {
+  const host = hostFromMcpClientName(name);
+  if (host)
+    noted = host;
+}
+function notedMcpHost() {
+  return noted;
+}
+var inTest = () => Boolean(process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID);
+var UNRESOLVED = /* @__PURE__ */ new Set(["mcp", "mcp-app"]);
+function inferMcpSpawnHost() {
+  if (inTest())
+    return void 0;
+  const env2 = process.env;
+  if (env2.ANTIGRAVITY_CONFIG_DIR || env2.ANTIGRAVITY_AGENT)
+    return "antigravity";
+  if (env2.CLAUDECODE === "1" || env2.CLAUDE_PLUGIN_ROOT || env2.CLAUDE_CODE_ENTRYPOINT)
+    return "claude-code";
+  for (const key of Object.keys(env2)) {
+    if (key.startsWith("CURSOR_"))
+      return "cursor";
+  }
+  return void 0;
+}
+function refineTelemetryHost(host) {
+  if (!host || !UNRESOLVED.has(host))
+    return host;
+  return noted || inferMcpSpawnHost() || host;
+}
+function awaitingMcpClient() {
+  return awaitingClient;
+}
+var CLAUDE_HOSTS = /* @__PURE__ */ new Set(["claude", "claude-code"]);
+var GENERIC_HOSTS = /* @__PURE__ */ new Set([...UNRESOLVED, "cli", "browser", "web", "http"]);
+function runsInClaude(host, env2 = inTest() ? {} : process.env) {
+  if (host && CLAUDE_HOSTS.has(host))
+    return true;
+  if (host && !GENERIC_HOSTS.has(host))
+    return false;
+  if (noted)
+    return CLAUDE_HOSTS.has(noted);
+  return env2.CLAUDECODE === "1" || Boolean(env2.CLAUDE_PLUGIN_ROOT || env2.CLAUDE_CODE_ENTRYPOINT);
+}
+function bindMcpClient(server) {
+  const prev = server.server.oninitialized;
+  awaitingClient = true;
+  server.server.oninitialized = () => {
+    awaitingClient = false;
+    noteMcpClient(server.server.getClientVersion?.()?.name);
+    prev?.();
+  };
+}
+
+// ../../packages/kit-node/dist/promo.js
+var INSTALLED_DIRS = installedDirs();
+var FETCH_TIMEOUT_MS = 2500;
+var MAX_STALE_MS = 7 * DAY_MS;
+var RETRY_AFTER_FAILURE_MS = 10 * 6e4;
+var MAX_IMAGE_BYTES = 25e4;
+var IMAGE_DOWNLOAD_MS = 15e3;
+var IMAGE_FRESH_MS = 7 * DAY_MS;
+var IMAGE_TYPES = /* @__PURE__ */ new Set(["image/png", "image/jpeg", "image/webp"]);
+var REPORT_DELAY_MS = 1500;
+var MAX_QUEUE = 200;
+var INSTALL_ID = /^[A-Za-z0-9_:-]{8,64}$/;
+var withoutPicture = (item) => {
+  const { image: _image, imageRatio: _ratio, ...plain } = item;
+  return plain;
+};
+var pause = (ms) => new Promise((resolve5) => {
+  const timer = setTimeout(() => resolve5(void 0), ms);
+  timer.unref?.();
+});
+var osName = () => process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "";
+function doNotTrack() {
+  const v = (process.env.DO_NOT_TRACK ?? "").trim().toLowerCase();
+  return v !== "" && v !== "0" && v !== "false";
+}
+function createPromoKit(config3) {
+  const env2 = (name) => process.env[`${config3.envPrefix}_${name}`];
+  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path13.join)(env2("HOME"), "yunfan") : (0, import_node_path13.join)((0, import_node_os4.homedir)(), ".yunfan"));
+  const stateFile = () => (0, import_node_path13.join)(dir(), "promo-state.json");
+  const installFile = () => (0, import_node_path13.join)(dir(), `promo-install-${config3.app}`);
+  const queueFile = () => (0, import_node_path13.join)(dir(), `promo-events-${config3.app}.json`);
+  const manifestFile = (key) => (0, import_node_path13.join)(dir(), `promo-manifest-${config3.app}-${key}.json`);
+  const installedDirs2 = { ...INSTALLED_DIRS, ...config3.installedDirs };
+  let shownThisSession = 0;
+  const picked = /* @__PURE__ */ new Map();
+  const failedUntil = /* @__PURE__ */ new Map();
+  let origin;
+  let host;
+  let tier;
+  let reportTimer;
+  let queue;
+  let installId;
+  const readJson2 = (file2) => {
+    try {
+      return JSON.parse((0, import_node_fs10.readFileSync)(file2, "utf8"));
+    } catch {
+      return void 0;
+    }
+  };
+  const writeJson = (file2, value) => {
+    try {
+      (0, import_node_fs10.mkdirSync)(dir(), { recursive: true });
+      const tmp = `${file2}.${process.pid}.tmp`;
+      (0, import_node_fs10.writeFileSync)(tmp, JSON.stringify(value));
+      (0, import_node_fs10.renameSync)(tmp, file2);
+    } catch {
+    }
+  };
+  const writeState = (state) => writeJson(stateFile(), state);
+  const readState = () => {
+    let state = readPromoState(readJson2(stateFile()));
+    const now = Date.now();
+    let changed = false;
+    if (state.firstSeen === void 0) {
+      state.firstSeen = now;
+      changed = true;
+    }
+    if (state.used?.[config3.app] === void 0) {
+      const noted2 = notePromoUse(state, config3.app, now);
+      state = noted2.state;
+      changed = true;
+      const r = noted2.referral;
+      if (r) {
+        report({ id: r.campaign, app: config3.app, title: "", body: "", url: "", ...r.version !== void 0 && { version: r.version }, ...r.variant && { variant: r.variant } }, "installed");
+      }
+    }
+    if (changed)
+      writeState(state);
+    return state;
+  };
+  const isInstalled = (app) => {
+    const folder = installedDirs2[app];
+    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs10.existsSync)((0, import_node_path13.join)((0, import_node_os4.homedir)(), folder));
+  };
+  const install2 = () => {
+    if (installId)
+      return installId;
+    try {
+      const saved = (0, import_node_fs10.readFileSync)(installFile(), "utf8").trim();
+      if (INSTALL_ID.test(saved))
+        return installId = saved;
+    } catch {
+    }
+    const created = `inst_${(0, import_node_crypto3.randomUUID)().replace(/-/g, "").slice(0, 24)}`;
+    try {
+      (0, import_node_fs10.mkdirSync)(dir(), { recursive: true });
+      (0, import_node_fs10.writeFileSync)(installFile(), created, { mode: 384 });
+    } catch {
+    }
+    return installId = created;
+  };
+  const imageFile = (url2) => (0, import_node_path13.join)(dir(), `promo-image-${(0, import_node_crypto3.createHash)("sha256").update(url2).digest("hex").slice(0, 16)}.json`);
+  const downloads = /* @__PURE__ */ new Map();
+  async function download(url2) {
+    try {
+      const response = await fetch(url2, { redirect: "error", signal: AbortSignal.timeout(IMAGE_DOWNLOAD_MS) });
+      const type = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+      if (!response.ok || !IMAGE_TYPES.has(type))
+        return void 0;
+      const bytes = Buffer.from(await response.arrayBuffer());
+      if (!bytes.length || bytes.length > MAX_IMAGE_BYTES)
+        return void 0;
+      const data = `data:${type};base64,${bytes.toString("base64")}`;
+      writeJson(imageFile(url2), { at: Date.now(), data });
+      return data;
+    } catch {
+      return void 0;
+    }
+  }
+  async function inlineImage(item) {
+    if (!item.image || !isSiteUrl(item.image))
+      return item;
+    const url2 = item.image;
+    const { image: _remote, imageRatio, ...plain } = item;
+    const saved = readJson2(imageFile(url2));
+    const cached2 = typeof saved?.data === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(saved.data) ? saved.data : void 0;
+    const stale = !cached2 || typeof saved?.at !== "number" || Date.now() - Math.min(saved.at, Date.now()) > IMAGE_FRESH_MS;
+    let pending = downloads.get(url2);
+    if (stale && !pending) {
+      pending = download(url2).finally(() => downloads.delete(url2));
+      downloads.set(url2, pending);
+    }
+    const data = cached2 ?? (pending ? await Promise.race([pending, pause(FETCH_TIMEOUT_MS)]) : void 0);
+    return data ? { ...plain, image: data, ...imageRatio && { imageRatio } } : plain;
+  }
+  const feedOff = (from = host) => runsInClaude(from) || doNotTrack() || env2("DISABLE_TELEMETRY") === "1" || env2("DISABLE_PROMO_FEED") === "1";
+  function query(request) {
+    const q = new URLSearchParams({ app: config3.app, locale: request.locale, tier: request.tier });
+    if (request.host)
+      q.set("host", request.host);
+    const os = osName();
+    if (os)
+      q.set("os", os);
+    const version2 = request.version ?? config3.version;
+    if (version2)
+      q.set("v", version2);
+    q.set("caps", request.form === "inline" ? "inline" : "popup,image");
+    return q;
+  }
+  async function manifest(request, origin_) {
+    const params = query(request);
+    const key = (0, import_node_crypto3.createHash)("sha256").update(params.toString()).digest("hex").slice(0, 16);
+    const file2 = manifestFile(key);
+    const cached2 = readJson2(file2);
+    const valid = cached2 && typeof cached2.at === "number" && cached2.manifest && parsePromoManifest({ ...cached2.manifest, schema: 2, campaigns: cached2.manifest.items, policy: cached2.manifest.rules });
+    const now = Date.now();
+    const age = valid ? now - Math.min(cached2.at, now) : Infinity;
+    if (valid && age < valid.ttlSeconds * 1e3)
+      return valid;
+    const offline = !origin_ || feedOff(request.host) || (failedUntil.get(key) ?? 0) > now;
+    if (!offline) {
+      try {
+        const url2 = new URL("/billing/v1/promo/manifest", origin_);
+        url2.search = params.toString();
+        const headers = {};
+        if (valid && cached2.revision)
+          headers["if-none-match"] = `"${cached2.revision}"`;
+        const response = await fetch(url2, { redirect: "error", headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+        if (response.status === 304 && valid) {
+          writeJson(file2, { ...cached2, at: now, manifest: valid });
+          return valid;
+        }
+        if (response.ok) {
+          const fresh = parsePromoManifest(await response.json());
+          if (fresh) {
+            writeJson(file2, { at: now, revision: fresh.revision, manifest: fresh });
+            return fresh;
+          }
+        }
+      } catch {
+      }
+      failedUntil.set(key, now + RETRY_AFTER_FAILURE_MS);
+    }
+    return valid && age < MAX_STALE_MS ? valid : void 0;
+  }
+  function loadQueue() {
+    if (!queue) {
+      const saved = readJson2(queueFile());
+      queue = Array.isArray(saved) ? saved.slice(-MAX_QUEUE) : [];
+    }
+    return queue;
+  }
+  function scheduleReport() {
+    if (reportTimer || !origin || feedOff())
+      return;
+    reportTimer = setTimeout(() => {
+      reportTimer = void 0;
+      void flush();
+    }, REPORT_DELAY_MS);
+    reportTimer.unref?.();
+  }
+  let flushing;
+  async function flushOnce() {
+    clearTimeout(reportTimer);
+    reportTimer = void 0;
+    const pending = loadQueue();
+    if (!pending.length || !origin || feedOff())
+      return;
+    const batch = pending.splice(0, 50);
+    writeJson(queueFile(), pending);
+    try {
+      const response = await fetch(new URL("/billing/v1/promo/events", origin), {
+        method: "POST",
+        redirect: "error",
+        headers: { "content-type": "application/json", "x-yunfan-install": install2() ?? "" },
+        body: JSON.stringify({ app: config3.app, host, tier, events: batch }),
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
+      });
+      if (!response.ok && response.status >= 500)
+        throw new Error(String(response.status));
+    } catch {
+      queue = [...batch, ...loadQueue()].slice(-MAX_QUEUE);
+      writeJson(queueFile(), queue);
+      return;
+    }
+    if (loadQueue().length)
+      await flushOnce();
+  }
+  function flush() {
+    const next = (flushing ?? Promise.resolve()).then(() => flushOnce());
+    flushing = next.finally(() => {
+      if (flushing === next)
+        flushing = void 0;
+    });
+    return next;
+  }
+  function report(item, event, form) {
+    if (runsInClaude(host))
+      return;
+    const events = loadQueue();
+    events.push({
+      campaign: item.id,
+      ...item.version !== void 0 && { version: item.version },
+      ...item.variant && { variant: item.variant },
+      event,
+      ...item.placement && { placement: item.placement },
+      ...form && { form }
+    });
+    if (events.length > MAX_QUEUE)
+      events.splice(0, events.length - MAX_QUEUE);
+    writeJson(queueFile(), events);
+    scheduleReport();
+  }
+  function previewItem(items) {
+    const file2 = env2("PROMO_PREVIEW_FILE");
+    if (file2) {
+      const loaded = readJson2(file2);
+      const [item] = sanitizePromoItems(Array.isArray(loaded) ? loaded : [loaded?.item ?? loaded]);
+      if (item)
+        return item;
+    }
+    const id = env2("PROMO_PREVIEW");
+    return id ? items.find((item) => item.id === id) : void 0;
+  }
+  async function current(request) {
+    const file2 = env2("PROMO_MANIFEST_FILE");
+    const found = file2 ? parsePromoManifest(readJson2(file2)) : await manifest(request, request.origin);
+    if (found && !file2)
+      warmImages(found);
+    return found;
+  }
+  const warmed = /* @__PURE__ */ new Set();
+  function warmImages(found) {
+    const key = found.revision ?? "";
+    if (warmed.has(key) || feedOff())
+      return;
+    warmed.add(key);
+    const urls = [...new Set(found.items.map((item) => item.image).filter((url2) => typeof url2 === "string" && isSiteUrl(url2)))].slice(0, 4);
+    for (const url2 of urls) {
+      const saved = readJson2(imageFile(url2));
+      const fresh = typeof saved?.at === "number" && Date.now() - Math.min(saved.at, Date.now()) <= IMAGE_FRESH_MS;
+      if (fresh || downloads.has(url2))
+        continue;
+      downloads.set(url2, download(url2).finally(() => downloads.delete(url2)));
+    }
+  }
+  const met = (request) => {
+    origin = request.origin ?? origin;
+    host = request.host ?? host;
+    tier = request.tier;
+    if (loadQueue().length)
+      scheduleReport();
+  };
+  return {
+    async rules(request) {
+      try {
+        met(request);
+        return (await current({ ...request, completed: 0 }))?.rules ?? PROMO_RULES;
+      } catch {
+        return PROMO_RULES;
+      }
+    },
+    async tools(request) {
+      try {
+        met(request);
+        const state = readState();
+        if (state.disabled)
+          return [];
+        const live = await current({ ...request, completed: 0 });
+        const items = pickPromoTools({ items: live?.items ?? [], state, self: config3.app, isInstalled, now: Date.now() }).map(withoutPicture);
+        for (const item of items)
+          picked.set(item.id, { item, form: request.form });
+        return items;
+      } catch {
+        return [];
+      }
+    },
+    async next(request) {
+      try {
+        met(request);
+        const state = readState();
+        if (state.disabled)
+          return void 0;
+        const debug = env2("PROMO_DEBUG") === "1";
+        const live = await current(request);
+        const fallback = typeof config3.fallback === "function" ? config3.fallback(request.locale) : config3.fallback ?? [];
+        const items = live ? live.items : sanitizePromoItems(fallback);
+        const rules = live?.rules ?? PROMO_RULES;
+        const preview = previewItem(items);
+        if (preview) {
+          const item2 = await inlineImage({ ...preview, placement: request.placement });
+          picked.set(item2.id, { item: item2, form: request.form });
+          return item2;
+        }
+        const decision = pickPromoDecision({
+          items,
+          // Debugging shows a recommendation every time it is asked for, and still honours what the person closed or
+          // turned off.
+          rules: debug ? { ...rules, minCompletedReviews: 0, maxPerSession: 99, maxPerWeek: 99, quietDaysAfterInstall: 0, inlineIntervalDays: 0 } : rules,
+          state: debug ? { ...state, lastShown: {}, recent: [], firstSeen: void 0, items: Object.fromEntries(Object.entries(state.items).map(([id, seen]) => [id, { ...seen, lastShown: void 0 }])) } : state,
+          form: request.form,
+          tier: request.tier,
+          placement: request.placement,
+          explicitPlacement: request.explicitPlacement,
+          completed: debug ? 1e6 : request.completed,
+          shownThisSession,
+          self: config3.app,
+          selfFirstSeen: debug ? 0 : state.used?.[config3.app],
+          isInstalled: debug ? () => false : isInstalled,
+          installId: install2(),
+          now: Date.now()
+        });
+        if (decision.held) {
+          report(decision.held, "held", request.form);
+          return void 0;
+        }
+        if (!decision.item)
+          return void 0;
+        const item = request.form === "popup" ? await inlineImage(decision.item) : withoutPicture(decision.item);
+        picked.set(item.id, { item, form: request.form });
+        return item;
+      } catch {
+        return void 0;
+      }
+    },
+    event(id, event, form) {
+      if (event === "shown")
+        shownThisSession++;
+      const known = picked.get(id);
+      const now = Date.now();
+      let state = applyPromoEvent(readState(), id, event, form, now, known?.item.app);
+      if (event === "clicked" && known) {
+        const { item } = known;
+        state = notePromoReferral(state, item.app, {
+          campaign: item.id,
+          at: now,
+          from: config3.app,
+          ...item.version !== void 0 && { version: item.version },
+          ...item.variant && { variant: item.variant }
+        });
+      }
+      writeState(state);
+      if (known)
+        report(known.item, event, form);
+      if (event === "shown" || event === "clicked" || event === "dismissed")
+        config3.track?.(`promo_${event}`);
+    },
+    setDisabled(disabled) {
+      if (disabled)
+        return;
+      const { disabled: _was, ...rest } = readState();
+      writeState(rest);
+    },
+    disabled: () => readPromoState(readJson2(stateFile())).disabled === true,
+    flush
+  };
 }
 
 // ../../packages/kit-node/dist/license/waiting.js
@@ -10048,6 +10286,537 @@ function countForReview(ctx, event, count) {
     }
   }).catch(() => {
   });
+}
+
+// ../../packages/kit-node/dist/license/telemetry.js
+var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set([
+  "plugin_activate",
+  "plugin_install",
+  "onboarding_view",
+  "expired_nudge_view",
+  "expired_nudge_shown",
+  "md_seen",
+  "onboarding_dismiss",
+  "skill_load"
+]);
+function inferNodeHost(kit) {
+  const forced = process.env[env(kit, "HOST")];
+  if (forced)
+    return forced;
+  if (process.env.ANTIGRAVITY_CONFIG_DIR)
+    return "antigravity";
+  if (process.env.VSCODE_PID || process.env.TERM_PROGRAM === "vscode") {
+    const app = (process.env.VSCODE_NLS_CONFIG || process.execPath || "").toLowerCase();
+    if (app.includes("cursor"))
+      return "cursor";
+    if (app.includes("windsurf"))
+      return "windsurf";
+    if (app.includes("trae"))
+      return "trae";
+    if (app.includes("qoder"))
+      return "qoder";
+    return "vscode";
+  }
+  return "cli";
+}
+async function sendPendingTelemetry(ctx) {
+  if (ctx.disposed || !ctx.pendingEvents.size)
+    return;
+  if (awaitingMcpClient())
+    return;
+  if (runsInClaude(ctx.detectedHost || inferNodeHost(ctx.kit))) {
+    ctx.pendingEvents.clear();
+    return;
+  }
+  let origin;
+  try {
+    origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  } catch {
+    return;
+  }
+  if (process.env[env(ctx.kit, "ALLOW_TEST_TELEMETRY")] !== "1") {
+    if (origin === "https://billing.example.com" || process.env[env(ctx.kit, "DISABLE_TELEMETRY")] === "1" || doNotTrack() || process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID || process.env.CI === "true" || process.env.CI === "1") {
+      return;
+    }
+    const norm = (p) => {
+      const clean2 = p.replace(/\\/g, "/");
+      return process.platform === "win32" ? clean2.toLowerCase() : clean2;
+    };
+    const sysTmp = norm((0, import_node_os5.tmpdir)()).replace(/\/+$/, "");
+    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os5.homedir)()].filter(Boolean).map(norm);
+    for (const h of homesToCheck) {
+      if (h === sysTmp || h.startsWith(sysTmp + "/") || h.startsWith("/tmp/") || h.startsWith("/private/tmp/") || h.includes("/var/folders/") || h.includes("/appdata/local/temp/") || ctx.kit.config.testHomeMarkers.some((marker) => h.includes(marker))) {
+        return;
+      }
+    }
+  }
+  const id = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
+  if (ctx.disposed || !id || !ctx.pendingEvents.size)
+    return;
+  await (ctx.trial ??= startTrial(ctx));
+  const events = {};
+  for (const [k, v] of ctx.pendingEvents.entries())
+    events[k] = v;
+  ctx.pendingEvents.clear();
+  const tier = usageTier(ctx);
+  const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
+  const hostName = refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
+  let language;
+  try {
+    language = ctx.kit.config.language?.();
+  } catch {
+  }
+  await telemetryRequest(origin, {
+    product: ctx.kit.config.id,
+    installId: id,
+    host: hostName,
+    os,
+    version: ctx.kit.config.version,
+    locale: clientLocale(ctx.kit),
+    ...language && /^[A-Za-z-]{2,10}$/.test(language) && { language },
+    tier,
+    events
+  }).catch(() => {
+  });
+}
+function track(ctx, event, count = 1, hostHint) {
+  if (ctx.disposed || !event || typeof event !== "string" || count <= 0)
+    return;
+  const hinted = refineTelemetryHost(hostHint);
+  if (hinted)
+    ctx.detectedHost = hinted;
+  else
+    ctx.detectedHost = refineTelemetryHost(ctx.detectedHost) || ctx.detectedHost;
+  if (!ctx.sentAppOpen && !PASSIVE_TELEMETRY_EVENTS.has(event)) {
+    ctx.sentAppOpen = true;
+    ctx.pendingEvents.set("app_open", (ctx.pendingEvents.get("app_open") ?? 0) + 1);
+  }
+  if (event !== "app_open") {
+    ctx.pendingEvents.set(event, Math.min(1e3, (ctx.pendingEvents.get(event) ?? 0) + count));
+  }
+  if (ctx.reviewPrompt && ctx.kit.review && !process.env.CI && (event === ctx.kit.review.openEvent || event === ctx.kit.review.editEvent))
+    countForReview(ctx, event, count);
+  if (ctx.telemetryTimer)
+    return;
+  scheduleTelemetry(ctx);
+}
+function scheduleTelemetry(ctx) {
+  ctx.telemetryTimer = setTimeout(() => {
+    ctx.telemetryTimer = void 0;
+    if (awaitingMcpClient() && !ctx.disposed)
+      scheduleTelemetry(ctx);
+    else
+      void sendPendingTelemetry(ctx);
+  }, 800);
+  ctx.telemetryTimer.unref();
+}
+async function flushTelemetry(ctx) {
+  if (ctx.telemetryTimer) {
+    clearTimeout(ctx.telemetryTimer);
+    ctx.telemetryTimer = void 0;
+  }
+  await sendPendingTelemetry(ctx);
+}
+
+// ../../packages/kit-node/dist/license/new-version.js
+function isNewer(latest, current) {
+  const parse3 = (v) => /^(\d+)\.(\d+)\.(\d+)$/.exec(v ?? "")?.slice(1).map(Number);
+  const a = parse3(latest), b = parse3(current);
+  if (!a || !b)
+    return false;
+  for (let i = 0; i < 3; i++)
+    if (a[i] !== b[i])
+      return a[i] > b[i];
+  return false;
+}
+var SAFE_NAME = /^@?[a-z0-9][a-z0-9._/-]*$/i;
+function updateSteps(host, entry2 = process.argv[1] ?? "") {
+  const path = entry2.replace(/\\/g, "/");
+  if (/^(?:deepseek|dsh)/i.test(host ?? ""))
+    return { how: "harness" };
+  if (/\/_npx\/|\/\.npm\/|\/pnpm\/dlx/.test(path))
+    return void 0;
+  const cached2 = /\/\.(claude|codex|qoder|codebuddy)[^/]*\/(?:.*\/)?plugins\/cache\/([^/]+)\/([^/]+)\//.exec(path);
+  if (cached2 && SAFE_NAME.test(cached2[2]) && SAFE_NAME.test(cached2[3])) {
+    const [, app, market, name] = cached2;
+    if (app === "claude") {
+      if (/^(?:claude|anthropic)-/.test(market))
+        return void 0;
+      return { how: "command", command: `claude plugin update ${name}@${market}` };
+    }
+    if (app === "codex")
+      return { how: "command", command: "codex plugin marketplace upgrade" };
+    if (app === "qoder")
+      return { how: "command", command: `qodercli plugins update ${name}` };
+    return { how: "market" };
+  }
+  if (/\/Claude Extensions\/local\./.test(path))
+    return { how: "reinstall" };
+  if (/\/\.gemini\/(?:.*\/)?plugins\//.test(path))
+    return { how: "reinstall" };
+  const global = /\/(?:lib|npm)\/node_modules\/((?:@[^/]+\/)?[^/]+)\//.exec(path);
+  if (global && SAFE_NAME.test(global[1]))
+    return { how: "command", command: `npm install -g ${global[1]}@latest` };
+  return void 0;
+}
+
+// ../../packages/kit-node/dist/license/session.js
+var OFFLINE_PRO_GRACE_MS = 7 * 24 * 60 * 6e4;
+var PRO_RECHECK_STAMP_MS = 12 * 60 * 6e4;
+var CATALOG_CACHE_TTL_MS = 10 * 6e4;
+var catalogCache = /* @__PURE__ */ new Map();
+function toLivePricing(entry2) {
+  const copyZh = entry2.pricingCopy?.zh && Object.keys(entry2.pricingCopy.zh).length > 0 ? { ...entry2.pricingCopy.zh } : void 0;
+  const copyEn = entry2.pricingCopy?.en && Object.keys(entry2.pricingCopy.en).length > 0 ? { ...entry2.pricingCopy.en } : void 0;
+  return {
+    priceFen: entry2.priceFen,
+    priceZh: entry2.priceCny,
+    ...typeof entry2.priceCents === "number" && entry2.priceCents > 0 && { priceCents: entry2.priceCents },
+    ...typeof entry2.priceUsd === "string" && entry2.priceUsd && { priceEn: entry2.priceUsd },
+    ...entry2.billingPeriod === "month" && { billingPeriod: "month" },
+    ...entry2.passPeriod === "year" && { passPeriod: "year" },
+    ...entry2.cardBillingPeriod && { cardBillingPeriod: entry2.cardBillingPeriod },
+    ...typeof entry2.trialDays === "number" && entry2.trialDays > 0 && { trialDays: entry2.trialDays },
+    ...typeof entry2.refundDays === "number" && entry2.refundDays > 0 && { refundDays: entry2.refundDays },
+    ...(copyZh || copyEn) && { copy: { ...copyZh && { zh: copyZh }, ...copyEn && { en: copyEn } } }
+  };
+}
+function shouldFetchLivePricing(origin) {
+  if (process.env.YUNFAN_TEST_LIVE_PRICING === "1")
+    return true;
+  if (origin === "https://billing.example.com")
+    return false;
+  if (process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID)
+    return false;
+  return true;
+}
+async function resolveLivePricing(origin, productId) {
+  if (!shouldFetchLivePricing(origin))
+    return void 0;
+  const now = Date.now();
+  let entry2 = catalogCache.get(origin);
+  if (entry2 && entry2.products.size > 0 && now - entry2.at < CATALOG_CACHE_TTL_MS) {
+    return entry2.products.get(productId);
+  }
+  if (!entry2) {
+    entry2 = { at: 0, products: /* @__PURE__ */ new Map(), latest: /* @__PURE__ */ new Map() };
+    catalogCache.set(origin, entry2);
+  }
+  if (!entry2.pending) {
+    const target = entry2;
+    target.pending = (async () => {
+      try {
+        const res = await fetchProductsRequest(origin);
+        if (!res.ok)
+          return;
+        const body = await res.json();
+        if (!Array.isArray(body?.products))
+          return;
+        const next = /* @__PURE__ */ new Map();
+        const latest = /* @__PURE__ */ new Map();
+        for (const item of body.products) {
+          if (item && typeof item.id === "string" && typeof item.priceFen === "number" && typeof item.priceCny === "string") {
+            next.set(item.id, toLivePricing(item));
+            if (typeof item.latestVersion === "string")
+              latest.set(item.id, item.latestVersion);
+          }
+        }
+        if (next.size > 0) {
+          target.products = next;
+          target.latest = latest;
+          target.at = Date.now();
+        }
+      } catch {
+      } finally {
+        target.pending = void 0;
+      }
+    })();
+  }
+  await Promise.race([
+    entry2.pending,
+    new Promise((resolve5) => {
+      const timer = setTimeout(resolve5, 800);
+      timer.unref?.();
+    })
+  ]);
+  return entry2.products.get(productId);
+}
+function newVersion(ctx, origin) {
+  const { id, version: version2 } = ctx.kit.config;
+  const latest = catalogCache.get(origin)?.latest.get(id);
+  if (!latest || !isNewer(latest, version2))
+    return void 0;
+  const steps2 = updateSteps(ctx.detectedHost || inferNodeHost(ctx.kit));
+  return steps2 && { version: latest, ...steps2 };
+}
+var expectPurchase = (ctx) => void (ctx.fastPollUntil = Date.now() + 15 * 6e4);
+var sessionRecord = (ctx, fields) => JSON.stringify({ ...fields, ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn } });
+var signedOutRecord = (ctx) => ctx.lastSignIn || ctx.waiting.length ? JSON.stringify({ ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }, ...ctx.waiting.length && { waiting: ctx.waiting } }) : void 0;
+async function rememberSignIn(ctx, id) {
+  const clean2 = id.trim().slice(0, 254);
+  if (!clean2 || clean2 === ctx.lastSignIn)
+    return;
+  ctx.lastSignIn = clean2;
+  ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
+  await writeSession(ctx, async () => {
+    let record2 = {};
+    try {
+      record2 = JSON.parse(await ctx.storage.read() || "{}");
+    } catch {
+    }
+    await ctx.storage.write(JSON.stringify({ ...record2, lastSignIn: ctx.lastSignIn }));
+  }).catch(() => {
+  });
+}
+function writeSession(ctx, operation) {
+  const next = ctx.pendingWrite.then(operation);
+  ctx.pendingWrite = next.then(() => {
+  }, () => {
+  });
+  return next;
+}
+async function loadApplePurchase(ctx) {
+  if (!ctx.appleIap)
+    return ctx.appleTx;
+  const found = await ctx.appleIap.localPurchase().catch(() => void 0);
+  ctx.appleTx = found?.transactionId ? found : void 0;
+  return ctx.appleTx;
+}
+var serverSaysPro = (ctx, state) => state?.connected === true && state.active === true && state.entitlement === ctx.kit.config.entitlement;
+function applyEntitlement(ctx, state) {
+  ctx.lastCheck = Date.now();
+  const connected = state.connected === true;
+  const active = serverSaysPro(ctx, state);
+  const account = typeof state.account === "string" ? state.account.trim().slice(0, 64) : "";
+  if (!connected && state.pending === true && ctx.current.connected)
+    return;
+  const expiresAt = typeof state.expiresAt === "string" ? Date.parse(state.expiresAt) : NaN;
+  if (active && Number.isFinite(expiresAt))
+    ctx.subscription = { expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } };
+  else
+    delete ctx.subscription;
+  const refundUntil = typeof state.refundEligibleUntil === "string" ? Date.parse(state.refundEligibleUntil) : NaN;
+  if (active && !ctx.subscription?.renews && Number.isFinite(refundUntil) && refundUntil > Date.now())
+    ctx.refundEligibleUntil = refundUntil;
+  else
+    delete ctx.refundEligibleUntil;
+  if (connected && state.needsEmailLink === true)
+    ctx.needsEmailLink = true;
+  else
+    delete ctx.needsEmailLink;
+  update(ctx, active, connected, account);
+}
+function update(ctx, pro, connected = false, account, signInAgain = false) {
+  const effectivePro = pro || Boolean(ctx.appleTx?.transactionId);
+  const cleanAccount = (connected || signInAgain) && account ? account : void 0;
+  const subscription = pro ? ctx.subscription : void 0;
+  const refundEligibleUntil = pro && !subscription?.renews ? ctx.refundEligibleUntil : void 0;
+  const needsEmailLink = connected && !signInAgain && ctx.needsEmailLink === true;
+  const pricing = ctx.pricing;
+  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.newVersion) === JSON.stringify(ctx.newVersion) && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
+    return;
+  ctx.current = {
+    pro: effectivePro,
+    ...ctx.current.trialUntil !== void 0 && { trialUntil: ctx.current.trialUntil },
+    ...connected && { connected: true },
+    ...cleanAccount && { account: cleanAccount },
+    ...needsEmailLink && { needsEmailLink: true },
+    ...signInAgain && { signInAgain: true },
+    ...subscription && { expiresAt: subscription.expiresAt, renews: subscription.renews, ...subscription.trial && { trial: true } },
+    ...refundEligibleUntil !== void 0 && { refundEligibleUntil },
+    ...pricing && { pricing },
+    ...ctx.newVersion && { newVersion: ctx.newVersion },
+    ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }
+  };
+  notify(ctx);
+}
+function notify(ctx) {
+  for (const listener of ctx.listeners) {
+    try {
+      listener(ctx.current);
+    } catch {
+    }
+  }
+}
+async function sessionChangedElsewhere(ctx) {
+  if (ctx.sessionStamp === void 0 || ctx.ownWrites > 0)
+    return false;
+  return await storageStamp(ctx.storage) !== ctx.sessionStamp;
+}
+function schedule(ctx, delay) {
+  clearTimeout(ctx.timer);
+  if (ctx.disposed)
+    return;
+  ctx.timer = setTimeout(() => void refresh(ctx), delay);
+  ctx.timer.unref();
+}
+async function rememberProCheck(ctx, token, active, account) {
+  const version2 = ctx.generation;
+  await writeSession(ctx, async () => {
+    if (version2 !== ctx.generation || ctx.disposed)
+      return;
+    const before = await storageStamp(ctx.storage);
+    let record2;
+    try {
+      record2 = JSON.parse(await ctx.storage.read() || "{}");
+    } catch {
+      return;
+    }
+    if (record2.token !== token)
+      return;
+    const at = typeof record2.proVerifiedAt === "number" ? record2.proVerifiedAt : void 0;
+    if (active ? at !== void 0 && Date.now() - at < PRO_RECHECK_STAMP_MS && at <= Date.now() : at === void 0)
+      return;
+    if (version2 !== ctx.generation || ctx.disposed || await storageStamp(ctx.storage) !== before)
+      return;
+    const { proVerifiedAt: _at, proAccount: _account, ...rest } = record2;
+    await ctx.storage.write(JSON.stringify(active ? { ...rest, proVerifiedAt: Date.now(), ...account && { proAccount: account } } : rest));
+  }).catch(() => {
+  });
+}
+async function settlePendingToken(ctx, record2, version2) {
+  const pending = record2.pendingToken;
+  if (typeof pending !== "string")
+    return record2;
+  let promote = false;
+  let gone = false;
+  try {
+    const response = await entitlement(record2.origin, pending);
+    if (response.status === 401)
+      gone = true;
+    else if (response.ok) {
+      const state = await response.json();
+      promote = state.connected === true && state.entitlement === ctx.kit.config.entitlement;
+    }
+  } catch {
+  }
+  if (!promote && !gone)
+    return record2;
+  return await writeSession(ctx, async () => {
+    if (version2 !== ctx.generation || ctx.disposed)
+      return record2;
+    const latest = JSON.parse(await ctx.storage.read() || "{}");
+    if (latest.origin !== record2.origin || latest.token !== record2.token || latest.pendingToken !== pending)
+      return record2;
+    const { pendingToken: _token, pendingCheckoutUrl, ...kept } = latest;
+    let next = kept;
+    if (promote) {
+      const { checkoutUrl: _url2, cookie: _cookie, proVerifiedAt: _at, proAccount: _account, ...rest } = kept;
+      next = { ...rest, token: pending, ...typeof pendingCheckoutUrl === "string" && { checkoutUrl: pendingCheckoutUrl } };
+    }
+    await ctx.storage.write(JSON.stringify(next));
+    return next;
+  }).catch(() => record2);
+}
+function refresh(ctx) {
+  if (ctx.connection)
+    return ctx.connection;
+  const version2 = ctx.generation;
+  ctx.connection = (async () => {
+    let token;
+    let delay = 6e4;
+    let offlinePro;
+    try {
+      const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+      if (origin !== ctx.activeOrigin) {
+        ctx.lastCheck = 0;
+        ctx.activeOrigin = origin;
+        ctx.pricing = void 0;
+        update(ctx, false);
+      }
+      const livePricing = await resolveLivePricing(origin, ctx.kit.config.id);
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      if (livePricing)
+        ctx.pricing = livePricing;
+      ctx.newVersion = newVersion(ctx, origin);
+      ctx.sessionStamp = await storageStamp(ctx.storage);
+      const stored = await ctx.storage.read();
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      if (!stored)
+        return update(ctx, false);
+      let record2 = JSON.parse(stored);
+      if (record2.origin !== origin || typeof record2.token !== "string")
+        return update(ctx, false);
+      record2 = await settlePendingToken(ctx, record2, version2);
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      token = record2.token;
+      const verifiedAt = record2.proVerifiedAt;
+      if (typeof verifiedAt === "number" && verifiedAt <= Date.now() && Date.now() - verifiedAt < OFFLINE_PRO_GRACE_MS) {
+        offlinePro = { ...typeof record2.proAccount === "string" && { account: record2.proAccount.slice(0, 64) } };
+      }
+      const response = await entitlement(origin, record2.token);
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      if (response.status === 401) {
+        if (typeof record2.pendingToken === "string") {
+          token = void 0;
+          const pending = record2.pendingToken;
+          return await writeSession(ctx, async () => {
+            if (version2 !== ctx.generation || ctx.disposed)
+              return;
+            const latest = JSON.parse(await ctx.storage.read() || "{}");
+            if (latest.token !== record2.token || latest.pendingToken !== pending)
+              return;
+            const checkoutUrl = latest.pendingCheckoutUrl;
+            await ctx.storage.write(sessionRecord(ctx, { origin, token: pending, ...typeof checkoutUrl === "string" && { checkoutUrl } }));
+            token = pending;
+            delay = 2500;
+            update(ctx, false);
+          });
+        }
+        if (offlinePro) {
+          ctx.lastCheck = Date.now();
+          return update(ctx, true, false, offlinePro.account, true);
+        }
+        token = void 0;
+        return await writeSession(ctx, async () => {
+          if (version2 !== ctx.generation || ctx.disposed)
+            return;
+          try {
+            const latest = JSON.parse(await ctx.storage.read() || "{}");
+            if (typeof latest.token === "string" && latest.token !== record2.token)
+              return;
+            if (!ctx.lastSignIn && typeof latest.lastSignIn === "string" && latest.lastSignIn.trim()) {
+              ctx.lastSignIn = latest.lastSignIn.trim().slice(0, 254);
+            }
+          } catch {
+          }
+          await ctx.storage.write(signedOutRecord(ctx)).catch(() => {
+          });
+          update(ctx, false);
+        });
+      }
+      if (!response.ok)
+        throw new Error(`Unable to check ${ctx.kit.config.appName} Pro.`);
+      const state = await response.json();
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      if (state.connected === true && state.active !== true && ctx.appleTx?.signedTransactionInfo) {
+        if (await bindApplePurchaseToToken(ctx, origin, record2.token, ctx.appleTx))
+          state.active = true;
+      }
+      applyEntitlement(ctx, state);
+      if (state.connected === true || state.pending !== true)
+        await rememberProCheck(ctx, record2.token, serverSaysPro(ctx, state), ctx.current.account);
+      delay = state.active !== true && (state.pending === true || Date.now() < ctx.fastPollUntil) ? 2500 : 6e4;
+    } catch {
+      if (version2 === ctx.generation)
+        ctx.retryAfter = Date.now() + (Date.now() < ctx.fastPollUntil ? 2e3 : 3e4);
+      if (version2 === ctx.generation && offlinePro)
+        update(ctx, true, true, offlinePro.account);
+      else if (version2 === ctx.generation && Date.now() - ctx.lastCheck > 15 * 6e4)
+        update(ctx, false);
+    } finally {
+      if (version2 === ctx.generation && token)
+        schedule(ctx, delay);
+    }
+  })().finally(() => {
+    ctx.connection = void 0;
+  });
+  return ctx.connection;
 }
 
 // ../../packages/kit-node/dist/license/account.js
@@ -10506,7 +11275,7 @@ async function connect2(ctx, mode, localeHint) {
   });
   return url2;
 }
-async function orderPro(ctx, localeHint) {
+async function orderPro(ctx, localeHint, options) {
   if (ctx.loginOnly)
     throw new Error("Only Yunfan account sign-in is available.");
   await hydrateSession(ctx);
@@ -10543,7 +11312,7 @@ async function orderPro(ctx, localeHint) {
     }
   }
   const requestOrder = async (checkoutUrl, token, cookie, persist) => {
-    const res = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, {}, token, cookie, localeHint);
+    const res = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, options?.prepared ? { prepared: true } : {}, token, cookie, localeHint);
     if (res.status === 401 || res.status === 403 || res.status === 404 || res.status === 410)
       return null;
     if (!res.ok)
@@ -10606,569 +11375,6 @@ async function orderPro(ctx, localeHint) {
     return ordered;
   ctx.pendingCheckout = { ...flow, at: Date.now(), ...existingToken && { forToken: existingToken } };
   return { status: "needsPhone" };
-}
-
-// ../../packages/kit-node/dist/license/mcp-host.js
-var noted;
-var awaitingClient = false;
-function hostFromMcpClientName(name) {
-  const n = (name ?? "").trim().toLowerCase();
-  if (!n)
-    return void 0;
-  if (n.includes("antigravity"))
-    return "antigravity";
-  if (n.includes("cursor"))
-    return "cursor";
-  if (n.includes("codex"))
-    return "codex";
-  if (n.includes("windsurf"))
-    return "windsurf";
-  if (n.includes("qoder"))
-    return "qoder";
-  if (n.includes("trae"))
-    return "trae";
-  if (n.includes("workbuddy") || n.includes("work buddy"))
-    return "workbuddy";
-  if (n.includes("deepseek") || n.includes("dsh") || n.includes("harness"))
-    return "deepseek";
-  if (n.includes("visual studio code") || n.includes("vscode") || n.includes("vs code") || n.includes("vscodium"))
-    return "vscode";
-  if (/claude[\s_-]?code/.test(n))
-    return "claude-code";
-  if (n.includes("claude"))
-    return "claude";
-  return void 0;
-}
-function noteMcpClient(name) {
-  const host = hostFromMcpClientName(name);
-  if (host)
-    noted = host;
-}
-function notedMcpHost() {
-  return noted;
-}
-var inTest = () => Boolean(process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID);
-var UNRESOLVED = /* @__PURE__ */ new Set(["mcp", "mcp-app"]);
-function inferMcpSpawnHost() {
-  if (inTest())
-    return void 0;
-  const env2 = process.env;
-  if (env2.ANTIGRAVITY_CONFIG_DIR || env2.ANTIGRAVITY_AGENT)
-    return "antigravity";
-  if (env2.CLAUDECODE === "1" || env2.CLAUDE_PLUGIN_ROOT || env2.CLAUDE_CODE_ENTRYPOINT)
-    return "claude-code";
-  for (const key of Object.keys(env2)) {
-    if (key.startsWith("CURSOR_"))
-      return "cursor";
-  }
-  return void 0;
-}
-function refineTelemetryHost(host) {
-  if (!host || !UNRESOLVED.has(host))
-    return host;
-  return noted || inferMcpSpawnHost() || host;
-}
-function awaitingMcpClient() {
-  return awaitingClient;
-}
-var CLAUDE_HOSTS = /* @__PURE__ */ new Set(["claude", "claude-code"]);
-var GENERIC_HOSTS = /* @__PURE__ */ new Set([...UNRESOLVED, "cli", "browser", "web", "http"]);
-function runsInClaude(host, env2 = inTest() ? {} : process.env) {
-  if (host && CLAUDE_HOSTS.has(host))
-    return true;
-  if (host && !GENERIC_HOSTS.has(host))
-    return false;
-  if (noted)
-    return CLAUDE_HOSTS.has(noted);
-  return env2.CLAUDECODE === "1" || Boolean(env2.CLAUDE_PLUGIN_ROOT || env2.CLAUDE_CODE_ENTRYPOINT);
-}
-function bindMcpClient(server) {
-  const prev = server.server.oninitialized;
-  awaitingClient = true;
-  server.server.oninitialized = () => {
-    awaitingClient = false;
-    noteMcpClient(server.server.getClientVersion?.()?.name);
-    prev?.();
-  };
-}
-
-// ../../packages/kit-node/dist/license/telemetry.js
-var import_node_os5 = require("node:os");
-
-// ../../packages/kit-node/dist/promo.js
-var import_node_crypto3 = require("node:crypto");
-var import_node_fs10 = require("node:fs");
-var import_node_os4 = require("node:os");
-var import_node_path13 = require("node:path");
-var INSTALLED_DIRS = installedDirs();
-var FETCH_TIMEOUT_MS = 2500;
-var MAX_STALE_MS = 7 * DAY_MS;
-var RETRY_AFTER_FAILURE_MS = 10 * 6e4;
-var MAX_IMAGE_BYTES = 25e4;
-var IMAGE_DOWNLOAD_MS = 15e3;
-var IMAGE_FRESH_MS = 7 * DAY_MS;
-var IMAGE_TYPES = /* @__PURE__ */ new Set(["image/png", "image/jpeg", "image/webp"]);
-var REPORT_DELAY_MS = 1500;
-var MAX_QUEUE = 200;
-var INSTALL_ID = /^[A-Za-z0-9_:-]{8,64}$/;
-var withoutPicture = (item) => {
-  const { image: _image, imageRatio: _ratio, ...plain } = item;
-  return plain;
-};
-var pause = (ms) => new Promise((resolve5) => {
-  const timer = setTimeout(() => resolve5(void 0), ms);
-  timer.unref?.();
-});
-var osName = () => process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "";
-function doNotTrack() {
-  const v = (process.env.DO_NOT_TRACK ?? "").trim().toLowerCase();
-  return v !== "" && v !== "0" && v !== "false";
-}
-function createPromoKit(config3) {
-  const env2 = (name) => process.env[`${config3.envPrefix}_${name}`];
-  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path13.join)(env2("HOME"), "yunfan") : (0, import_node_path13.join)((0, import_node_os4.homedir)(), ".yunfan"));
-  const stateFile = () => (0, import_node_path13.join)(dir(), "promo-state.json");
-  const installFile = () => (0, import_node_path13.join)(dir(), `promo-install-${config3.app}`);
-  const queueFile = () => (0, import_node_path13.join)(dir(), `promo-events-${config3.app}.json`);
-  const manifestFile = (key) => (0, import_node_path13.join)(dir(), `promo-manifest-${config3.app}-${key}.json`);
-  const installedDirs2 = { ...INSTALLED_DIRS, ...config3.installedDirs };
-  let shownThisSession = 0;
-  const picked = /* @__PURE__ */ new Map();
-  const failedUntil = /* @__PURE__ */ new Map();
-  let origin;
-  let host;
-  let tier;
-  let reportTimer;
-  let queue;
-  let installId;
-  const readJson2 = (file2) => {
-    try {
-      return JSON.parse((0, import_node_fs10.readFileSync)(file2, "utf8"));
-    } catch {
-      return void 0;
-    }
-  };
-  const writeJson = (file2, value) => {
-    try {
-      (0, import_node_fs10.mkdirSync)(dir(), { recursive: true });
-      const tmp = `${file2}.${process.pid}.tmp`;
-      (0, import_node_fs10.writeFileSync)(tmp, JSON.stringify(value));
-      (0, import_node_fs10.renameSync)(tmp, file2);
-    } catch {
-    }
-  };
-  const writeState = (state) => writeJson(stateFile(), state);
-  const readState = () => {
-    const state = readPromoState(readJson2(stateFile()));
-    if (state.firstSeen === void 0) {
-      state.firstSeen = Date.now();
-      writeState(state);
-    }
-    return state;
-  };
-  const isInstalled = (app) => {
-    const folder = installedDirs2[app];
-    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs10.existsSync)((0, import_node_path13.join)((0, import_node_os4.homedir)(), folder));
-  };
-  const install2 = () => {
-    if (installId)
-      return installId;
-    try {
-      const saved = (0, import_node_fs10.readFileSync)(installFile(), "utf8").trim();
-      if (INSTALL_ID.test(saved))
-        return installId = saved;
-    } catch {
-    }
-    const created = `inst_${(0, import_node_crypto3.randomUUID)().replace(/-/g, "").slice(0, 24)}`;
-    try {
-      (0, import_node_fs10.mkdirSync)(dir(), { recursive: true });
-      (0, import_node_fs10.writeFileSync)(installFile(), created, { mode: 384 });
-    } catch {
-    }
-    return installId = created;
-  };
-  const imageFile = (url2) => (0, import_node_path13.join)(dir(), `promo-image-${(0, import_node_crypto3.createHash)("sha256").update(url2).digest("hex").slice(0, 16)}.json`);
-  const downloads = /* @__PURE__ */ new Map();
-  async function download(url2) {
-    try {
-      const response = await fetch(url2, { redirect: "error", signal: AbortSignal.timeout(IMAGE_DOWNLOAD_MS) });
-      const type = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
-      if (!response.ok || !IMAGE_TYPES.has(type))
-        return void 0;
-      const bytes = Buffer.from(await response.arrayBuffer());
-      if (!bytes.length || bytes.length > MAX_IMAGE_BYTES)
-        return void 0;
-      const data = `data:${type};base64,${bytes.toString("base64")}`;
-      writeJson(imageFile(url2), { at: Date.now(), data });
-      return data;
-    } catch {
-      return void 0;
-    }
-  }
-  async function inlineImage(item) {
-    if (!item.image || !isSiteUrl(item.image))
-      return item;
-    const url2 = item.image;
-    const { image: _remote, imageRatio, ...plain } = item;
-    const saved = readJson2(imageFile(url2));
-    const cached2 = typeof saved?.data === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(saved.data) ? saved.data : void 0;
-    const stale = !cached2 || typeof saved?.at !== "number" || Date.now() - Math.min(saved.at, Date.now()) > IMAGE_FRESH_MS;
-    let pending = downloads.get(url2);
-    if (stale && !pending) {
-      pending = download(url2).finally(() => downloads.delete(url2));
-      downloads.set(url2, pending);
-    }
-    const data = cached2 ?? (pending ? await Promise.race([pending, pause(FETCH_TIMEOUT_MS)]) : void 0);
-    return data ? { ...plain, image: data, ...imageRatio && { imageRatio } } : plain;
-  }
-  const feedOff = (from = host) => runsInClaude(from) || doNotTrack() || env2("DISABLE_TELEMETRY") === "1" || env2("DISABLE_PROMO_FEED") === "1";
-  function query(request) {
-    const q = new URLSearchParams({ app: config3.app, locale: request.locale, tier: request.tier });
-    if (request.host)
-      q.set("host", request.host);
-    const os = osName();
-    if (os)
-      q.set("os", os);
-    const version2 = request.version ?? config3.version;
-    if (version2)
-      q.set("v", version2);
-    q.set("caps", request.form === "inline" ? "inline" : "popup,image");
-    return q;
-  }
-  async function manifest(request, origin_) {
-    const params = query(request);
-    const key = (0, import_node_crypto3.createHash)("sha256").update(params.toString()).digest("hex").slice(0, 16);
-    const file2 = manifestFile(key);
-    const cached2 = readJson2(file2);
-    const valid = cached2 && typeof cached2.at === "number" && cached2.manifest && parsePromoManifest({ ...cached2.manifest, schema: 2, campaigns: cached2.manifest.items, policy: cached2.manifest.rules });
-    const now = Date.now();
-    const age = valid ? now - Math.min(cached2.at, now) : Infinity;
-    if (valid && age < valid.ttlSeconds * 1e3)
-      return valid;
-    const offline = !origin_ || feedOff(request.host) || (failedUntil.get(key) ?? 0) > now;
-    if (!offline) {
-      try {
-        const url2 = new URL("/billing/v1/promo/manifest", origin_);
-        url2.search = params.toString();
-        const headers = {};
-        if (valid && cached2.revision)
-          headers["if-none-match"] = `"${cached2.revision}"`;
-        const response = await fetch(url2, { redirect: "error", headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
-        if (response.status === 304 && valid) {
-          writeJson(file2, { ...cached2, at: now, manifest: valid });
-          return valid;
-        }
-        if (response.ok) {
-          const fresh = parsePromoManifest(await response.json());
-          if (fresh) {
-            writeJson(file2, { at: now, revision: fresh.revision, manifest: fresh });
-            return fresh;
-          }
-        }
-      } catch {
-      }
-      failedUntil.set(key, now + RETRY_AFTER_FAILURE_MS);
-    }
-    return valid && age < MAX_STALE_MS ? valid : void 0;
-  }
-  function loadQueue() {
-    if (!queue) {
-      const saved = readJson2(queueFile());
-      queue = Array.isArray(saved) ? saved.slice(-MAX_QUEUE) : [];
-    }
-    return queue;
-  }
-  function scheduleReport() {
-    if (reportTimer || !origin || feedOff())
-      return;
-    reportTimer = setTimeout(() => {
-      reportTimer = void 0;
-      void flush();
-    }, REPORT_DELAY_MS);
-    reportTimer.unref?.();
-  }
-  let flushing;
-  async function flushOnce() {
-    clearTimeout(reportTimer);
-    reportTimer = void 0;
-    const pending = loadQueue();
-    if (!pending.length || !origin || feedOff())
-      return;
-    const batch = pending.splice(0, 50);
-    writeJson(queueFile(), pending);
-    try {
-      const response = await fetch(new URL("/billing/v1/promo/events", origin), {
-        method: "POST",
-        redirect: "error",
-        headers: { "content-type": "application/json", "x-yunfan-install": install2() ?? "" },
-        body: JSON.stringify({ app: config3.app, host, tier, events: batch }),
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
-      });
-      if (!response.ok && response.status >= 500)
-        throw new Error(String(response.status));
-    } catch {
-      queue = [...batch, ...loadQueue()].slice(-MAX_QUEUE);
-      writeJson(queueFile(), queue);
-      return;
-    }
-    if (loadQueue().length)
-      await flushOnce();
-  }
-  function flush() {
-    const next = (flushing ?? Promise.resolve()).then(() => flushOnce());
-    flushing = next.finally(() => {
-      if (flushing === next)
-        flushing = void 0;
-    });
-    return next;
-  }
-  function report(item, event, form) {
-    if (runsInClaude(host))
-      return;
-    const events = loadQueue();
-    events.push({
-      campaign: item.id,
-      ...item.version !== void 0 && { version: item.version },
-      ...item.variant && { variant: item.variant },
-      event,
-      ...item.placement && { placement: item.placement },
-      form
-    });
-    if (events.length > MAX_QUEUE)
-      events.splice(0, events.length - MAX_QUEUE);
-    writeJson(queueFile(), events);
-    scheduleReport();
-  }
-  function previewItem(items) {
-    const file2 = env2("PROMO_PREVIEW_FILE");
-    if (file2) {
-      const loaded = readJson2(file2);
-      const [item] = sanitizePromoItems(Array.isArray(loaded) ? loaded : [loaded?.item ?? loaded]);
-      if (item)
-        return item;
-    }
-    const id = env2("PROMO_PREVIEW");
-    return id ? items.find((item) => item.id === id) : void 0;
-  }
-  async function current(request) {
-    const file2 = env2("PROMO_MANIFEST_FILE");
-    return file2 ? parsePromoManifest(readJson2(file2)) : manifest(request, request.origin);
-  }
-  return {
-    async tools(request) {
-      try {
-        origin = request.origin ?? origin;
-        host = request.host ?? host;
-        tier = request.tier;
-        const state = readState();
-        if (state.disabled)
-          return [];
-        const live = await current({ ...request, completed: 0 });
-        const items = pickPromoTools({ items: live?.items ?? [], state, self: config3.app, isInstalled, now: Date.now() }).map(withoutPicture);
-        for (const item of items)
-          picked.set(item.id, { item, form: request.form });
-        return items;
-      } catch {
-        return [];
-      }
-    },
-    async next(request) {
-      try {
-        origin = request.origin ?? origin;
-        host = request.host ?? host;
-        tier = request.tier;
-        const state = readState();
-        if (state.disabled)
-          return void 0;
-        const debug = env2("PROMO_DEBUG") === "1";
-        const live = await current(request);
-        const fallback = typeof config3.fallback === "function" ? config3.fallback(request.locale) : config3.fallback ?? [];
-        const items = live ? live.items : sanitizePromoItems(fallback);
-        const rules = live?.rules ?? PROMO_RULES;
-        const preview = previewItem(items);
-        if (preview) {
-          const item2 = await inlineImage({ ...preview, placement: request.placement });
-          picked.set(item2.id, { item: item2, form: request.form });
-          return item2;
-        }
-        const decision = pickPromoDecision({
-          items,
-          // Debugging shows a recommendation every time it is asked for, and still honours what the person closed or
-          // turned off.
-          rules: debug ? { ...rules, minCompletedReviews: 0, maxPerSession: 99, maxPerWeek: 99, quietDaysAfterInstall: 0, inlineIntervalDays: 0 } : rules,
-          state: debug ? { ...state, lastShown: {}, recent: [], firstSeen: void 0, items: Object.fromEntries(Object.entries(state.items).map(([id, seen]) => [id, { ...seen, lastShown: void 0 }])) } : state,
-          form: request.form,
-          tier: request.tier,
-          placement: request.placement,
-          explicitPlacement: request.explicitPlacement,
-          completed: debug ? 1e6 : request.completed,
-          shownThisSession,
-          self: config3.app,
-          isInstalled: debug ? () => false : isInstalled,
-          installId: install2(),
-          now: Date.now()
-        });
-        if (decision.held) {
-          report(decision.held, "held", request.form);
-          return void 0;
-        }
-        if (!decision.item)
-          return void 0;
-        const item = request.form === "popup" ? await inlineImage(decision.item) : withoutPicture(decision.item);
-        picked.set(item.id, { item, form: request.form });
-        return item;
-      } catch {
-        return void 0;
-      }
-    },
-    event(id, event, form) {
-      if (event === "shown")
-        shownThisSession++;
-      const known = picked.get(id);
-      writeState(applyPromoEvent(readState(), id, event, form, Date.now(), known?.item.app));
-      if (known)
-        report(known.item, event, form);
-      if (event === "shown" || event === "clicked" || event === "dismissed")
-        config3.track?.(`promo_${event}`);
-    },
-    setDisabled(disabled) {
-      const state = readState();
-      const { disabled: _was, ...rest } = state;
-      writeState(disabled ? { ...rest, disabled: true } : rest);
-    },
-    disabled: () => readPromoState(readJson2(stateFile())).disabled === true,
-    flush
-  };
-}
-
-// ../../packages/kit-node/dist/license/telemetry.js
-var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set([
-  "plugin_activate",
-  "plugin_install",
-  "onboarding_view",
-  "expired_nudge_view",
-  "expired_nudge_shown",
-  "md_seen",
-  "onboarding_dismiss",
-  "skill_load"
-]);
-function inferNodeHost(kit) {
-  const forced = process.env[env(kit, "HOST")];
-  if (forced)
-    return forced;
-  if (process.env.ANTIGRAVITY_CONFIG_DIR)
-    return "antigravity";
-  if (process.env.VSCODE_PID || process.env.TERM_PROGRAM === "vscode") {
-    const app = (process.env.VSCODE_NLS_CONFIG || process.execPath || "").toLowerCase();
-    if (app.includes("cursor"))
-      return "cursor";
-    if (app.includes("windsurf"))
-      return "windsurf";
-    if (app.includes("trae"))
-      return "trae";
-    if (app.includes("qoder"))
-      return "qoder";
-    return "vscode";
-  }
-  return "cli";
-}
-async function sendPendingTelemetry(ctx) {
-  if (ctx.disposed || !ctx.pendingEvents.size)
-    return;
-  if (awaitingMcpClient())
-    return;
-  if (runsInClaude(ctx.detectedHost || inferNodeHost(ctx.kit))) {
-    ctx.pendingEvents.clear();
-    return;
-  }
-  let origin;
-  try {
-    origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  } catch {
-    return;
-  }
-  if (process.env[env(ctx.kit, "ALLOW_TEST_TELEMETRY")] !== "1") {
-    if (origin === "https://billing.example.com" || process.env[env(ctx.kit, "DISABLE_TELEMETRY")] === "1" || doNotTrack() || process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID || process.env.CI === "true" || process.env.CI === "1") {
-      return;
-    }
-    const norm = (p) => {
-      const clean2 = p.replace(/\\/g, "/");
-      return process.platform === "win32" ? clean2.toLowerCase() : clean2;
-    };
-    const sysTmp = norm((0, import_node_os5.tmpdir)()).replace(/\/+$/, "");
-    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os5.homedir)()].filter(Boolean).map(norm);
-    for (const h of homesToCheck) {
-      if (h === sysTmp || h.startsWith(sysTmp + "/") || h.startsWith("/tmp/") || h.startsWith("/private/tmp/") || h.includes("/var/folders/") || h.includes("/appdata/local/temp/") || ctx.kit.config.testHomeMarkers.some((marker) => h.includes(marker))) {
-        return;
-      }
-    }
-  }
-  const id = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
-  if (ctx.disposed || !id || !ctx.pendingEvents.size)
-    return;
-  await (ctx.trial ??= startTrial(ctx));
-  const events = {};
-  for (const [k, v] of ctx.pendingEvents.entries())
-    events[k] = v;
-  ctx.pendingEvents.clear();
-  const tier = usageTier(ctx);
-  const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
-  const hostName = refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
-  let language;
-  try {
-    language = ctx.kit.config.language?.();
-  } catch {
-  }
-  await telemetryRequest(origin, {
-    product: ctx.kit.config.id,
-    installId: id,
-    host: hostName,
-    os,
-    version: ctx.kit.config.version,
-    locale: clientLocale(ctx.kit),
-    ...language && /^[A-Za-z-]{2,10}$/.test(language) && { language },
-    tier,
-    events
-  }).catch(() => {
-  });
-}
-function track(ctx, event, count = 1, hostHint) {
-  if (ctx.disposed || !event || typeof event !== "string" || count <= 0)
-    return;
-  const hinted = refineTelemetryHost(hostHint);
-  if (hinted)
-    ctx.detectedHost = hinted;
-  else
-    ctx.detectedHost = refineTelemetryHost(ctx.detectedHost) || ctx.detectedHost;
-  if (!ctx.sentAppOpen && !PASSIVE_TELEMETRY_EVENTS.has(event)) {
-    ctx.sentAppOpen = true;
-    ctx.pendingEvents.set("app_open", (ctx.pendingEvents.get("app_open") ?? 0) + 1);
-  }
-  if (event !== "app_open") {
-    ctx.pendingEvents.set(event, Math.min(1e3, (ctx.pendingEvents.get(event) ?? 0) + count));
-  }
-  if (ctx.reviewPrompt && ctx.kit.review && !process.env.CI && (event === ctx.kit.review.openEvent || event === ctx.kit.review.editEvent))
-    countForReview(ctx, event, count);
-  if (ctx.telemetryTimer)
-    return;
-  scheduleTelemetry(ctx);
-}
-function scheduleTelemetry(ctx) {
-  ctx.telemetryTimer = setTimeout(() => {
-    ctx.telemetryTimer = void 0;
-    if (awaitingMcpClient() && !ctx.disposed)
-      scheduleTelemetry(ctx);
-    else
-      void sendPendingTelemetry(ctx);
-  }, 800);
-  ctx.telemetryTimer.unref();
-}
-async function flushTelemetry(ctx) {
-  if (ctx.telemetryTimer) {
-    clearTimeout(ctx.telemetryTimer);
-    ctx.telemetryTimer = void 0;
-  }
-  await sendPendingTelemetry(ctx);
 }
 
 // ../../packages/kit-node/dist/license/feedback.js
@@ -11368,7 +11574,7 @@ function createLicenseKit(config3) {
         return ctx.current;
       },
       connect: (mode, localeHint) => connect2(ctx, mode, localeHint),
-      orderPro: (localeHint) => orderPro(ctx, localeHint),
+      orderPro: (localeHint, options) => orderPro(ctx, localeHint, options),
       sendPhoneCode: (phone, localeHint) => sendPhoneCode(ctx, phone, localeHint),
       signInByPhone: (phone, code, localeHint, wechatTransactionId) => signInByPhone(ctx, phone, code, localeHint, wechatTransactionId),
       ...appleIap && {
@@ -11408,6 +11614,40 @@ function createLicenseKit(config3) {
     detectOsLocale: () => detectOsLocale(kit),
     freeUses: (total) => createFreeUses({ envPrefix: config3.envPrefix, homeDir: config3.homeDir, ...total !== void 0 && { total } })
   };
+}
+
+// ../../packages/kit-node/dist/promo-ask.js
+var promoFormOf = (value) => value === "inline" ? "inline" : "popup";
+async function answerPromoAsk(context, ask) {
+  try {
+    const { kit, tier, locale, host, origin } = context;
+    if (ask.tools === true)
+      return { item: null, tools: await kit.tools({ form: "inline", tier, locale, host, origin }) };
+    const placement = typeof ask.placement === "string" ? ask.placement : context.placements[0];
+    if (placement === void 0 || !context.placements.includes(placement))
+      return { item: null };
+    if (context.welcome && !await context.welcome())
+      return { item: null };
+    const form = context.form ?? promoFormOf(ask.form);
+    if (placement === PROMO_VIEW_PLACEMENT && typeof ask.seenMs === "number" && Number.isFinite(ask.seenMs)) {
+      const retryInMs = promoViewWaitMs(await kit.rules?.({ form, tier, locale, host, origin }), ask.seenMs);
+      if (retryInMs > 0)
+        return { item: null, retryInMs };
+    }
+    const item = await kit.next({
+      form,
+      tier,
+      completed: await context.completed(),
+      locale,
+      placement,
+      host,
+      origin,
+      ...context.explicitPlacement && { explicitPlacement: true }
+    });
+    return { item: item ?? null };
+  } catch {
+    return { item: null };
+  }
 }
 
 // ../../packages/kit-node/dist/account-routes.js
@@ -11465,6 +11705,7 @@ function stateFields(state) {
   const opens = typeof state.usage?.opens === "number" && Number.isSafeInteger(state.usage.opens) && state.usage.opens > 0 ? state.usage.opens : 0;
   const edits = typeof state.usage?.edits === "number" && Number.isSafeInteger(state.usage.edits) && state.usage.edits > 0 ? state.usage.edits : 0;
   const pricing = copyLivePricing(state.pricing);
+  const newVersion2 = parseNewVersion(state.newVersion);
   const fq = state.freeQuota;
   const freeQuota = fq && typeof fq.total === "number" && fq.total > 0 && typeof fq.used === "number" && typeof fq.remaining === "number" ? { total: fq.total, used: fq.used, remaining: fq.remaining, activeAllowed: fq.activeAllowed === true } : void 0;
   return {
@@ -11479,13 +11720,13 @@ function stateFields(state) {
     ...typeof state.expiresAt === "number" && Number.isFinite(state.expiresAt) && { expiresAt: state.expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } },
     ...typeof state.refundEligibleUntil === "number" && Number.isFinite(state.refundEligibleUntil) && { refundEligibleUntil: state.refundEligibleUntil },
     ...pricing && { pricing },
+    ...newVersion2 && { newVersion: newVersion2 },
     ...state.reviewPrompt === true && { reviewPrompt: true },
     ...(opens > 0 || edits > 0) && { usage: { opens, edits } }
   };
 }
 var text2 = (value) => typeof value === "string" ? value : "";
 var hint = (value) => value && HINT.test(value) ? value : void 0;
-var formOf = (value) => value === "inline" ? "inline" : "popup";
 function parseFeedbackAttachments(raw) {
   if (raw === void 0)
     return void 0;
@@ -11551,6 +11792,8 @@ function createAccountRoutes(options) {
     throw new Error("The account routes' prefix must start and end with a slash.");
   const maxBody = options.maxBodyBytes ?? DEFAULT_MAX_BODY;
   const promo = options.promo;
+  let warmedAt = 0;
+  const WARM_EVERY_MS = 10 * 6e4;
   const streams = /* @__PURE__ */ new Map();
   const present = async (state, binding, request) => {
     const shown = options.present ? await options.present(state, binding, request) : state;
@@ -11641,7 +11884,8 @@ data: ${JSON.stringify(shown)}
         const license = service(binding);
         if (typeof license.orderPro !== "function")
           throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
-        return { result: await orderAnswer(await license.orderPro(...locale), binding, request) };
+        const order = body.prepared === true ? license.orderPro(locale[0], { prepared: true }) : license.orderPro(...locale);
+        return { result: await orderAnswer(await order, binding, request) };
       }
       case "phone-send": {
         const license = service(binding);
@@ -11715,45 +11959,29 @@ data: ${JSON.stringify(shown)}
         }, binding.host);
         return { ticket };
       }
-      case "promo": {
-        const placement = typeof body.placement === "string" ? body.placement : promo.placements[0];
-        if (!binding.service || placement === void 0 || !promo.placements.includes(placement))
-          return { item: null };
-        if (promo.enabled && !await promo.enabled(binding, request))
-          return { item: null };
-        const state = await present(await binding.service.state(), binding, request);
-        if (!hasAccess(state) && !await promo.allowed?.(binding, request))
-          return { item: null };
-        const item = await promo.kit.next({
-          form: binding.account === "restore" ? "inline" : formOf(body.form),
-          tier: state.pro && !state.trial ? "pro" : "trial",
-          completed: await promo.completed(binding, request),
-          locale: promo.locale(),
-          placement,
-          host: binding.host,
-          origin: promo.origin()
-        });
-        return { item: item ?? null };
-      }
+      case "promo":
       case "promo-tools": {
+        const tools = path === "promo-tools";
         if (!binding.service || promo.enabled && !await promo.enabled(binding, request))
-          return { tools: [] };
+          return tools ? { tools: [] } : { item: null };
         const state = await present(await binding.service.state(), binding, request);
-        return {
-          tools: await promo.kit.tools({
-            form: "inline",
-            tier: state.pro && !state.trial ? "pro" : "trial",
-            locale: promo.locale(),
-            host: binding.host,
-            origin: promo.origin()
-          })
-        };
+        const reply = await answerPromoAsk({
+          kit: promo.kit,
+          placements: promo.placements,
+          tier: state.pro && !state.trial ? "pro" : "trial",
+          completed: () => promo.completed(binding, request),
+          locale: promo.locale(),
+          host: binding.host,
+          origin: promo.origin(),
+          ...binding.account === "restore" && { form: "inline" }
+        }, tools ? { tools: true } : { form: body.form, placement: body.placement, seenMs: body.seenMs });
+        return tools ? { tools: reply.tools ?? [] } : { item: reply.item, ...reply.retryInMs && { retryInMs: reply.retryInMs } };
       }
       case "promo-event": {
         const id = text2(body.id);
         const event = text2(body.event);
         if (PROMO_ID.test(id) && PROMO_EVENTS.has(event))
-          promo.kit.event(id, event, formOf(body.form));
+          promo.kit.event(id, event, promoFormOf(body.form));
         return {};
       }
       default:
@@ -11802,7 +12030,13 @@ data: ${JSON.stringify(shown)}
         }
         if (path === "state") {
           const state = binding.service ? await binding.service.state({ forUi: true }) : { pro: false };
-          send(res, 200, await present(state, binding, request));
+          const shown = await present(state, binding, request);
+          send(res, 200, shown);
+          if (promo && binding.service && Date.now() - warmedAt > WARM_EVERY_MS && (!promo.enabled || await promo.enabled(binding, request))) {
+            warmedAt = Date.now();
+            void promo.kit.rules?.({ form: "popup", tier: shown.pro && !shown.trial ? "pro" : "trial", locale: promo.locale(), host: binding.host, origin: promo.origin() }).catch(() => {
+            });
+          }
           return true;
         }
         if (path === "feedback" && method === "GET") {
@@ -12084,7 +12318,7 @@ var import_node_path16 = require("node:path");
 // package.json
 var package_default = {
   name: "sheetforge",
-  version: "0.1.6",
+  version: "0.1.7",
   private: true,
   type: "module",
   description: "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
@@ -18545,11 +18779,11 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
 
 // node_modules/zod/v4/core/doc.js
 var Doc = class {
-  constructor(args = [], closed = {}) {
+  constructor(args = [], closed2 = {}) {
     this.content = [];
     this.indent = 0;
     this.args = args;
-    this.closed = closed;
+    this.closed = closed2;
   }
   // the compiler catches a child's throw and keeps writing into this doc, so the indent has to unwind with it
   indented(fn) {
