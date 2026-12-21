@@ -12242,7 +12242,7 @@ function useScopeOf(owner, builtIn) {
 }
 
 // src/account.ts
-var PROMO_PLACEMENTS = ["sheet_exported"];
+var PROMO_PLACEMENTS = ["sheet_exported", "view_opened"];
 function createAccount(product) {
   const sold = product.sold;
   if (!sold) return void 0;
@@ -12318,7 +12318,7 @@ var import_node_path16 = require("node:path");
 // package.json
 var package_default = {
   name: "sheetforge",
-  version: "0.1.8",
+  version: "0.1.9",
   private: true,
   type: "module",
   description: "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
