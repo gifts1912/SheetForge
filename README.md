@@ -84,8 +84,8 @@ Optional environment variables:
 ## Pricing & Privacy
 
 - **100% Local**: Zero spreadsheet rows leave your machine; PII columns are masked inside `<800-token` LLM summaries.
-- **Free for your first 5 tables**: no sign-in needed. Profiling, join audits, recipes and exports of the same table within two hours are one use. The built-in example in the Studio never counts and stays free.
-- **Pro**: once the free uses are used up, new tables need Pro. ¥19.9 one-time lifetime in mainland China (WeChat Pay; the payment code is shown at once and Pro unlocks on payment) or $5 one-time lifetime elsewhere (card), both with a 7-day full refund. Earlier purchases remain valid forever.
+- **Free**: Profiling, join audits and recipes with their audit ledger are free for tables of any size, without sign-in and without a usage limit. Exports of up to 200 rows are free too (a totals row is not counted; slices of one larger table add up). The built-in example in the Studio is always free.
+- **Pro**: exporting more than 200 rows needs Pro. ¥19.9 one-time lifetime in mainland China (WeChat Pay; the payment code is shown at once and Pro unlocks on payment) or $5 one-time lifetime elsewhere (card), both with a 7-day full refund. Earlier purchases remain valid forever.
 
 ## Links
 

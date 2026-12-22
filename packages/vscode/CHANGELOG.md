@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.1.11 (2026-12-22)
+
+- Checking, join audits and recipes with their ledger are free for tables of any size, without a usage limit. Exports of up to 200 rows are free; exporting more needs Pro. When an export is refused, no file is written and the ledger is still shown.
+- The page no longer opens the purchase dialog by itself: it appears only when you export more than 200 rows.
+- The upgrade window says what is free and what the step needs.
+- The payment window can switch between WeChat Pay and a bank card.
+
 ## 0.1.10 (2026-12-21)
 
 - On a slow or dead network the page no longer waits for the account answer: its buttons work at once, instead of after up to 8 seconds.
