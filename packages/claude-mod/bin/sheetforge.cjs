@@ -17974,11 +17974,12 @@ function assignExperiment(installId, experiment) {
 }
 var PROMO_DONE_PLACEMENT = "task_done";
 var PROMO_VIEW_PLACEMENT = "view_opened";
+var PROMO_WELCOME_PLACEMENT = "first_open";
 var PROMO_TOOLS_PLACEMENT = "tools_menu";
 function promoPlacementNames(placement) {
   if (!placement)
     return [];
-  return placement === PROMO_VIEW_PLACEMENT || placement === PROMO_TOOLS_PLACEMENT || placement === PROMO_DONE_PLACEMENT ? [placement] : [placement, PROMO_DONE_PLACEMENT];
+  return placement === PROMO_VIEW_PLACEMENT || placement === PROMO_WELCOME_PLACEMENT || placement === PROMO_TOOLS_PLACEMENT || placement === PROMO_DONE_PLACEMENT ? [placement] : [placement, PROMO_DONE_PLACEMENT];
 }
 function promoViewWaitMs(rules, seenMs) {
   const delayMs = Math.max(PROMO_FLOORS.viewDelaySeconds, rules?.viewDelaySeconds ?? 0) * 1e3;
@@ -17992,7 +17993,7 @@ function eligible(item, pick3) {
     return false;
   if (item.placements && !promoPlacementNames(pick3.placement).some((name) => item.placements.includes(name)))
     return false;
-  if (!item.placements && (pick3.explicitPlacement || pick3.placement === PROMO_VIEW_PLACEMENT))
+  if (!item.placements && (pick3.explicitPlacement || pick3.placement === PROMO_VIEW_PLACEMENT || pick3.placement === PROMO_WELCOME_PLACEMENT))
     return false;
   if (item.forms && !item.forms.includes(pick3.form))
     return false;
@@ -18000,6 +18001,8 @@ function eligible(item, pick3) {
     return false;
   if (item.endsAt && Date.parse(item.endsAt) <= now)
     return false;
+  if (pick3.placement === PROMO_WELCOME_PLACEMENT)
+    return !state.items[item.id] && !pick3.welcomed?.[item.app];
   if (pick3.completed < (item.audience?.minCompleted ?? rules.minCompletedReviews))
     return false;
   const sinceInstall = item.audience?.sinceInstallDays;
@@ -18034,27 +18037,32 @@ function withVariant(item, variant, placement) {
     ...placement && { placement }
   };
 }
-function pickPromoDecision(pick3) {
+function paced(pick3) {
   const { rules, state, now } = pick3;
+  if (state.firstSeen !== void 0 && now - Math.min(state.firstSeen, now) < rules.quietDaysAfterInstall * DAY_MS)
+    return true;
+  const week = (state.recent ?? []).filter((at) => now - Math.min(at, now) < 7 * DAY_MS).length;
+  if (week >= (rules.maxPerWeekByTier?.[pick3.tier] ?? rules.maxPerWeek))
+    return true;
+  const intervalDays = pick3.form === "popup" ? rules.popupIntervalDays[pick3.tier] : rules.inlineIntervalDays;
+  const last = state.lastShown[pick3.form];
+  return last !== void 0 && now - Math.min(last, now) < intervalDays * DAY_MS;
+}
+function pickPromoDecision(pick3) {
+  const { rules, state } = pick3;
   if (state.disabled)
     return {};
   if (pick3.shownThisSession >= rules.maxPerSession)
     return {};
-  if (state.firstSeen !== void 0 && now - Math.min(state.firstSeen, now) < rules.quietDaysAfterInstall * DAY_MS)
-    return {};
-  const week = (state.recent ?? []).filter((at) => now - Math.min(at, now) < 7 * DAY_MS).length;
-  if (week >= (rules.maxPerWeekByTier?.[pick3.tier] ?? rules.maxPerWeek))
-    return {};
-  const intervalDays = pick3.form === "popup" ? rules.popupIntervalDays[pick3.tier] : rules.inlineIntervalDays;
-  const last = state.lastShown[pick3.form];
-  if (last !== void 0 && now - Math.min(last, now) < intervalDays * DAY_MS)
+  const welcome = pick3.placement === PROMO_WELCOME_PLACEMENT;
+  if (!welcome && paced(pick3))
     return {};
   const candidates = pick3.items.map((item, index) => ({ item, index })).filter(({ item }) => eligible(item, pick3)).sort((a, b) => (b.item.priority ?? 0) - (a.item.priority ?? 0) || (state.items[a.item.id]?.shows ?? 0) - (state.items[b.item.id]?.shows ?? 0) || (Date.parse(a.item.startsAt ?? "") || 0) - (Date.parse(b.item.startsAt ?? "") || 0) || a.index - b.index);
   const chosen = candidates[0]?.item;
   if (!chosen)
     return {};
   if (chosen.experiment && pick3.installId) {
-    const arm = assignExperiment(pick3.installId, chosen.experiment);
+    const arm = assignExperiment(pick3.installId, welcome ? { ...chosen.experiment, holdoutPercent: 0 } : chosen.experiment);
     if (arm.held)
       return { held: withVariant(chosen, void 0, pick3.placement) };
     return { item: withVariant(chosen, arm.variant, pick3.placement) };
@@ -19052,6 +19060,7 @@ var MAX_IMAGE_BYTES = 25e4;
 var IMAGE_DOWNLOAD_MS = 15e3;
 var IMAGE_FRESH_MS = 7 * DAY_MS;
 var IMAGE_TYPES = /* @__PURE__ */ new Set(["image/png", "image/jpeg", "image/webp"]);
+var NEW_USER_MS = DAY_MS;
 var REPORT_DELAY_MS = 1500;
 var MAX_QUEUE = 200;
 var INSTALL_ID = /^[A-Za-z0-9_:-]{8,64}$/;
@@ -19122,6 +19131,26 @@ function createPromoKit(config3) {
     if (changed)
       writeState(state);
     return state;
+  };
+  const welcomeFile = () => (0, import_node_path14.join)(dir(), "promo-welcome.json");
+  const readWelcome = () => {
+    const saved = readJson2(welcomeFile());
+    const record2 = (value, ok) => Object.fromEntries(Object.entries(value && typeof value === "object" ? value : {}).filter(([, v]) => ok(v)));
+    return {
+      apps: record2(saved?.apps, (v) => v === "due" || v === "done"),
+      shown: record2(saved?.shown, (v) => typeof v === "number")
+    };
+  };
+  const welcomeDue = (request, state, saved) => {
+    const known = saved.apps[config3.app];
+    if (known)
+      return known === "due";
+    const first = state.used?.[config3.app];
+    if (!(request.newUser ?? (first === void 0 || Date.now() - first < NEW_USER_MS)))
+      return false;
+    saved.apps[config3.app] = "due";
+    writeJson(welcomeFile(), saved);
+    return true;
   };
   const isInstalled = (app) => {
     const folder = installedDirs2[app];
@@ -19366,6 +19395,9 @@ function createPromoKit(config3) {
         const state = readState();
         if (state.disabled)
           return void 0;
+        const welcome = request.placement === PROMO_WELCOME_PLACEMENT ? readWelcome() : void 0;
+        if (welcome && !welcomeDue(request, state, welcome))
+          return void 0;
         const debug = env2("PROMO_DEBUG") === "1";
         const live = await current(request);
         const fallback = typeof config3.fallback === "function" ? config3.fallback(request.locale) : config3.fallback ?? [];
@@ -19392,6 +19424,7 @@ function createPromoKit(config3) {
           self: config3.app,
           selfFirstSeen: debug ? 0 : state.used?.[config3.app],
           isInstalled: debug ? () => false : isInstalled,
+          ...welcome && { welcomed: welcome.shown },
           installId: install2(),
           now: Date.now()
         });
@@ -19425,6 +19458,10 @@ function createPromoKit(config3) {
         });
       }
       writeState(state);
+      if (event === "shown" && known?.item.placement === PROMO_WELCOME_PLACEMENT) {
+        const saved = readWelcome();
+        writeJson(welcomeFile(), { apps: { ...saved.apps, [config3.app]: "done" }, shown: { ...saved.shown, [known.item.app]: now } });
+      }
       if (known)
         report(known.item, event, form);
       if (event === "shown" || event === "clicked" || event === "dismissed")
@@ -21055,9 +21092,9 @@ async function answerPromoAsk(context, ask) {
     if (ask.tools === true)
       return { item: null, tools: await kit.tools({ form: "inline", tier, locale, host, origin }) };
     const placement = typeof ask.placement === "string" ? ask.placement : context.placements[0];
-    if (placement === void 0 || !context.placements.includes(placement))
+    if (placement === void 0 || placement !== PROMO_WELCOME_PLACEMENT && !context.placements.includes(placement))
       return { item: null };
-    if (context.welcome && !await context.welcome())
+    if (context.welcome && !await context.welcome(placement))
       return { item: null };
     const form = context.form ?? promoFormOf(ask.form);
     if (placement === PROMO_VIEW_PLACEMENT && typeof ask.seenMs === "number" && Number.isFinite(ask.seenMs)) {
@@ -21073,7 +21110,8 @@ async function answerPromoAsk(context, ask) {
       placement,
       host,
       origin,
-      ...context.explicitPlacement && { explicitPlacement: true }
+      ...context.explicitPlacement && { explicitPlacement: true },
+      ...context.newUser !== void 0 && { newUser: context.newUser }
     });
     return { item: item ?? null };
   } catch {
@@ -21138,7 +21176,7 @@ function stateFields(state) {
   const pricing = copyLivePricing(state.pricing);
   const newVersion2 = parseNewVersion(state.newVersion);
   const fq = state.freeQuota;
-  const freeQuota = fq && typeof fq.total === "number" && fq.total > 0 && typeof fq.used === "number" && typeof fq.remaining === "number" ? { total: fq.total, used: fq.used, remaining: fq.remaining, activeAllowed: fq.activeAllowed === true } : void 0;
+  const freeQuota = fq && typeof fq.total === "number" && fq.total > 0 && typeof fq.used === "number" && typeof fq.remaining === "number" ? { total: fq.total, used: fq.used, remaining: fq.remaining, activeAllowed: fq.activeAllowed === true, ...fq.rulesChanged === true && { rulesChanged: true } } : void 0;
   return {
     pro: state.pro === true,
     ...typeof state.trialUntil === "number" && { trialUntil: state.trialUntil },
@@ -21396,7 +21434,7 @@ data: ${JSON.stringify(shown)}
       case "promo":
       case "promo-tools": {
         const tools = path === "promo-tools";
-        if (!binding.service || promo.enabled && !await promo.enabled(binding, request))
+        if (!binding.service || promo.enabled && !await promo.enabled(binding, request, tools ? void 0 : text2(body.placement) || void 0))
           return tools ? { tools: [] } : { item: null };
         const state = await present(await binding.service.state(), binding, request);
         const reply = await answerPromoAsk({
@@ -32351,7 +32389,7 @@ var import_node_path18 = require("node:path");
 // package.json
 var package_default = {
   name: "sheetforge",
-  version: "0.1.13",
+  version: "0.1.14",
   private: true,
   type: "module",
   description: "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
