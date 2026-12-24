@@ -18138,6 +18138,7 @@ var GENERATED_PRODUCTS = [
   { id: "copyreg", name: "CopyReg", homeDir: ".copyreg" },
   { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
   { id: "defensedeck", name: "DefenseDeck", homeDir: ".defensedeck" },
+  { id: "demoredo", name: "DemoRedo", homeDir: ".demoredo" },
   { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
   { id: "dubquill", name: "DubQuill", homeDir: ".dubquill" },
   { id: "exampress", name: "ExamPress", homeDir: ".exampress" },
@@ -18147,6 +18148,7 @@ var GENERATED_PRODUCTS = [
   { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
   { id: "livegloss", name: "LiveGloss", homeDir: ".livegloss" },
+  { id: "mockmend", name: "MockMend", homeDir: ".mockmend" },
   { id: "noterecall", name: "NoteHandoff", homeDir: ".noterecall" },
   { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
   { id: "paperplot", name: "PaperPlot", homeDir: ".paperplot" },
@@ -18546,6 +18548,8 @@ function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now
 }
 
 // ../../packages/kit-node/dist/license/api.js
+var import_node_http = require("node:http");
+var import_node_https = require("node:https");
 var import_node_fs10 = require("node:fs");
 var import_node_os3 = require("node:os");
 var import_node_path12 = require("node:path");
@@ -18729,6 +18733,24 @@ function fetchProductsRequest(origin) {
   return fetch(origin + api("/billing/v1/products"), {
     redirect: "error",
     signal: AbortSignal.timeout(2500)
+  });
+}
+function telemetryLastRequest(origin, payload, timeoutMs) {
+  return new Promise((resolve5) => {
+    const url2 = new URL(origin + api("/billing/v1/telemetry"));
+    const body = JSON.stringify(payload);
+    const request = (url2.protocol === "https:" ? import_node_https.request : import_node_http.request)(url2, { method: "POST", headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body) } }, (response) => {
+      response.resume();
+      response.on("end", done);
+    });
+    const timer = setTimeout(done, timeoutMs);
+    function done() {
+      clearTimeout(timer);
+      request.destroy();
+      resolve5();
+    }
+    request.on("error", done);
+    request.end(body);
   });
 }
 function telemetryRequest(origin, payload) {
@@ -19872,13 +19894,14 @@ function inferNodeHost(kit) {
   }
   return "cli";
 }
-async function sendPendingTelemetry(ctx) {
-  if (ctx.disposed || !ctx.pendingEvents.size)
+async function sendPendingTelemetry(ctx, last = false) {
+  const queue = last ? new Map(ctx.pendingEvents) : ctx.pendingEvents;
+  if (ctx.disposed && !last || !queue.size)
     return;
   if (awaitingMcpClient())
     return;
   if (runsInClaude(ctx.detectedHost || inferNodeHost(ctx.kit))) {
-    ctx.pendingEvents.clear();
+    queue.clear();
     return;
   }
   let origin;
@@ -19904,13 +19927,14 @@ async function sendPendingTelemetry(ctx) {
     }
   }
   const id = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
-  if (ctx.disposed || !id || !ctx.pendingEvents.size)
+  if (ctx.disposed && !last || !id || !queue.size)
     return;
-  await (ctx.trial ??= startTrial(ctx));
+  await (last ? ctx.trial?.catch(() => {
+  }) : ctx.trial ??= startTrial(ctx));
   const events = {};
-  for (const [k, v] of ctx.pendingEvents.entries())
+  for (const [k, v] of queue.entries())
     events[k] = v;
-  ctx.pendingEvents.clear();
+  queue.clear();
   const tier = usageTier(ctx);
   const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
   const hostName = refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
@@ -19919,7 +19943,7 @@ async function sendPendingTelemetry(ctx) {
     language = ctx.kit.config.language?.();
   } catch {
   }
-  await telemetryRequest(origin, {
+  const counts = {
     product: ctx.kit.config.id,
     installId: id,
     host: hostName,
@@ -19929,8 +19953,12 @@ async function sendPendingTelemetry(ctx) {
     ...language && /^[A-Za-z-]{2,10}$/.test(language) && { language },
     tier,
     events
-  }).catch(() => {
-  });
+  };
+  if (last)
+    await telemetryLastRequest(origin, counts, LAST_SEND_TIMEOUT_MS);
+  else
+    await telemetryRequest(origin, counts).catch(() => {
+    });
 }
 function track(ctx, event, count2 = 1, hostHint) {
   if (ctx.disposed || !event || typeof event !== "string" || count2 <= 0)
@@ -19949,9 +19977,36 @@ function track(ctx, event, count2 = 1, hostHint) {
   }
   if (ctx.reviewPrompt && ctx.kit.review && !process.env.CI && (event === ctx.kit.review.openEvent || event === ctx.kit.review.editEvent))
     countForReview(ctx, event, count2);
+  sendBeforeExit(ctx);
   if (ctx.telemetryTimer)
     return;
   scheduleTelemetry(ctx);
+}
+var waitingAtExit = /* @__PURE__ */ new Set();
+var exitHooked = false;
+function sendBeforeExit(ctx) {
+  waitingAtExit.add(ctx);
+  if (exitHooked)
+    return;
+  exitHooked = true;
+  process.once("beforeExit", () => {
+    exitHooked = false;
+    const all = [...waitingAtExit];
+    waitingAtExit.clear();
+    for (const one of all) {
+      if (one.disposed || !one.pendingEvents.size)
+        continue;
+      clearTimeout(one.telemetryTimer);
+      one.telemetryTimer = void 0;
+      const waiting = new Map(one.pendingEvents);
+      void sendPendingTelemetry(one, true).then(() => {
+        for (const [event, n] of waiting)
+          if (one.pendingEvents.get(event) === n)
+            one.pendingEvents.delete(event);
+      }, () => {
+      });
+    }
+  });
 }
 function scheduleTelemetry(ctx) {
   ctx.telemetryTimer = setTimeout(() => {
@@ -19962,6 +20017,13 @@ function scheduleTelemetry(ctx) {
       void sendPendingTelemetry(ctx);
   }, 800);
   ctx.telemetryTimer.unref();
+}
+var LAST_SEND_TIMEOUT_MS = 1500;
+function sendLastTelemetry(ctx) {
+  waitingAtExit.delete(ctx);
+  if (ctx.pendingEvents.size)
+    void sendPendingTelemetry(ctx, true).catch(() => {
+    });
 }
 async function flushTelemetry(ctx) {
   if (ctx.telemetryTimer) {
@@ -20169,6 +20231,7 @@ function applyEntitlement(ctx, state) {
     ctx.subscription = { expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } };
   else
     delete ctx.subscription;
+  ctx.expired = connected && !active && state.expired === true && state.entitlement === ctx.kit.config.entitlement;
   const refundUntil = typeof state.refundEligibleUntil === "string" ? Date.parse(state.refundEligibleUntil) : NaN;
   if ((active || ctx.pieces.length) && !ctx.subscription?.renews && Number.isFinite(refundUntil) && refundUntil > Date.now())
     ctx.refundEligibleUntil = refundUntil;
@@ -20196,8 +20259,9 @@ function update(ctx, pro, connected = false, account, signInAgain = false) {
   const refundEligibleUntil = (pro || item?.count) && !subscription?.renews ? ctx.refundEligibleUntil : void 0;
   const needsEmailLink = connected && !signInAgain && ctx.needsEmailLink === true;
   const signInNotKept = connected && ctx.storage.temporary?.() === true;
+  const expired = connected && !effectivePro && ctx.expired === true;
   const pricing = ctx.pricing;
-  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && Boolean(ctx.current.signInNotKept) === signInNotKept && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.item) === JSON.stringify(item) && JSON.stringify(ctx.current.newVersion) === JSON.stringify(ctx.newVersion) && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
+  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && Boolean(ctx.current.signInNotKept) === signInNotKept && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && Boolean(ctx.current.expired) === expired && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.item) === JSON.stringify(item) && JSON.stringify(ctx.current.newVersion) === JSON.stringify(ctx.newVersion) && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
     return;
   ctx.current = {
     pro: effectivePro,
@@ -20208,6 +20272,7 @@ function update(ctx, pro, connected = false, account, signInAgain = false) {
     ...signInAgain && { signInAgain: true },
     ...signInNotKept && { signInNotKept: true },
     ...subscription && { expiresAt: subscription.expiresAt, renews: subscription.renews, ...subscription.trial && { trial: true } },
+    ...expired && { expired: true },
     ...refundEligibleUntil !== void 0 && { refundEligibleUntil },
     ...item && { item },
     ...pricing && { pricing },
@@ -21248,6 +21313,7 @@ function createLicenseKit(config3) {
         clearTimeout(ctx.trialTimer);
         clearTimeout(ctx.timer);
         clearTimeout(ctx.telemetryTimer);
+        sendLastTelemetry(ctx);
         ctx.pendingEvents.clear();
         ctx.listeners.clear();
       }
@@ -21373,6 +21439,7 @@ function stateFields(state) {
     ...state.signInAgain === true && { signInAgain: true },
     ...state.signInNotKept === true && { signInNotKept: true },
     ...typeof state.expiresAt === "number" && Number.isFinite(state.expiresAt) && { expiresAt: state.expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } },
+    ...state.expired === true && { expired: true },
     ...typeof state.refundEligibleUntil === "number" && Number.isFinite(state.refundEligibleUntil) && { refundEligibleUntil: state.refundEligibleUntil },
     ...state.item && { item: { chosen: state.item.chosen === true, owned: state.item.owned === true, count: Number(state.item.count) || 0 } },
     ...pricing && { pricing },
@@ -32575,7 +32642,7 @@ var import_node_path18 = require("node:path");
 // package.json
 var package_default = {
   name: "sheetforge",
-  version: "0.1.15",
+  version: "0.1.16",
   private: true,
   type: "module",
   description: "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
@@ -62826,7 +62893,7 @@ async function runMcpStdio(options = {}) {
 
 // src/server.ts
 var import_node_fs18 = require("node:fs");
-var import_node_http = require("node:http");
+var import_node_http2 = require("node:http");
 var import_node_path22 = require("node:path");
 var PAGE_FILES = {
   "/": ["index.html", "text/html; charset=utf-8"],
@@ -62938,7 +63005,7 @@ async function startServer(options) {
       cardAmountCents: account.sold.price.cents
     } : null
   });
-  const server = (0, import_node_http.createServer)(async (req, res) => {
+  const server = (0, import_node_http2.createServer)(async (req, res) => {
     try {
       if (accountRoutes && await accountRoutes.handle(req, res)) return;
       const path = new URL(req.url ?? "/", "http://127.0.0.1").pathname;
