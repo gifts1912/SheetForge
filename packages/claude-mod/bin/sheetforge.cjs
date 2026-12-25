@@ -16520,8 +16520,8 @@ __export(cli_exports, {
 });
 module.exports = __toCommonJS(cli_exports);
 var import_node_child_process3 = require("node:child_process");
-var import_node_fs19 = require("node:fs");
-var import_node_path23 = require("node:path");
+var import_node_fs20 = require("node:fs");
+var import_node_path24 = require("node:path");
 var import_node_util2 = require("node:util");
 
 // ../../packages/kit-hosts/dist/types.js
@@ -16587,7 +16587,25 @@ function writeFileAtomic(file2, text4, mode) {
   }
   const temporary = `${target}.${process.pid}.${Date.now()}.tmp`;
   (0, import_node_fs2.writeFileSync)(temporary, text4, mode === void 0 ? "utf8" : { encoding: "utf8", mode });
-  (0, import_node_fs2.renameSync)(temporary, target);
+  replaceFile(temporary, target);
+}
+function replaceFile(temporary, target, rename4 = import_node_fs2.renameSync, pause2 = sleepSync) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      rename4(temporary, target);
+      return;
+    } catch (error62) {
+      const code = error62.code;
+      if (attempt >= 20 || code !== "EPERM" && code !== "EBUSY" && code !== "EACCES") {
+        (0, import_node_fs2.rmSync)(temporary, { force: true });
+        throw error62;
+      }
+      pause2(100);
+    }
+  }
+}
+function sleepSync(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
 function editJsonFile(file2, change, options = {}) {
   const document = readJsonFile(file2);
@@ -18049,6 +18067,7 @@ function paced(pick3) {
   const last = state.lastShown[pick3.form];
   return last !== void 0 && now - Math.min(last, now) < intervalDays * DAY_MS;
 }
+var shownToday = ({ state, now }) => (state.recent ?? []).some((at) => now - Math.min(at, now) < DAY_MS);
 function pickPromoDecision(pick3) {
   const { rules, state } = pick3;
   if (state.disabled)
@@ -18056,7 +18075,7 @@ function pickPromoDecision(pick3) {
   if (pick3.shownThisSession >= rules.maxPerSession)
     return {};
   const welcome = pick3.placement === PROMO_WELCOME_PLACEMENT;
-  if (!welcome && paced(pick3))
+  if (welcome ? shownToday(pick3) : paced(pick3))
     return {};
   const candidates = pick3.items.map((item, index) => ({ item, index })).filter(({ item }) => eligible(item, pick3)).sort((a, b) => (b.item.priority ?? 0) - (a.item.priority ?? 0) || (state.items[a.item.id]?.shows ?? 0) - (state.items[b.item.id]?.shows ?? 0) || (Date.parse(a.item.startsAt ?? "") || 0) - (Date.parse(b.item.startsAt ?? "") || 0) || a.index - b.index);
   const chosen = candidates[0]?.item;
@@ -18139,6 +18158,7 @@ var GENERATED_PRODUCTS = [
   { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
   { id: "defensedeck", name: "DefenseDeck", homeDir: ".defensedeck" },
   { id: "demoredo", name: "DemoRedo", homeDir: ".demoredo" },
+  { id: "docpeek", name: "DocPeek", homeDir: ".docpeek" },
   { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
   { id: "dubquill", name: "DubQuill", homeDir: ".dubquill" },
   { id: "exampress", name: "ExamPress", homeDir: ".exampress" },
@@ -18147,14 +18167,18 @@ var GENERATED_PRODUCTS = [
   { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
   { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
+  { id: "lecturetrace", name: "LectureTrace", homeDir: ".lecturetrace" },
   { id: "livegloss", name: "LiveGloss", homeDir: ".livegloss" },
   { id: "mockmend", name: "MockMend", homeDir: ".mockmend" },
   { id: "noterecall", name: "NoteHandoff", homeDir: ".noterecall" },
   { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
+  { id: "paperlucid", name: "PaperLucid", homeDir: ".paperlucid" },
   { id: "paperplot", name: "PaperPlot", homeDir: ".paperplot" },
   { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
+  { id: "pixpeek", name: "PixPeek", homeDir: ".pixpeek" },
   { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
   { id: "planvas", name: "Planvas", homeDir: ".planvas" },
+  { id: "playpeek", name: "PlayPeek", homeDir: ".playpeek" },
   { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
   { id: "redmast", name: "RedMast", homeDir: ".redmast" },
   { id: "schemadock", name: "SchemaDock", homeDir: ".schemadock" },
@@ -18221,6 +18245,30 @@ var RULES = [
   ["\u4F4F\u5740", /(?<![0-9A-Za-z])\d{1,5} (?:[NSEW]\.? )?[A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+){0,2} (?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Court|Ct)\b\.?(?:,? (?:Apt|Suite|Unit|#)\.? ?\w{1,6})?(?:, [A-Z][A-Za-z ]{1,25}, [A-Z]{2} \d{5})?/g],
   ["\u4F4F\u5740", /(?<![A-Za-z])P\.? ?O\.? Box \d{1,6}/gi]
 ];
+
+// ../../packages/kit-core/dist/ai-label.js
+var TOOL = "(?:AIGC|AI|\u4EBA\u5DE5\u667A\u80FD|\u5927\u8BED\u8A00\u6A21\u578B|\u5927\u6A21\u578B|\u751F\u6210\u5F0F|\u667A\u80FD\u52A9\u624B|DeepSeek|Chat ?GPT|GPT|\u8C46\u5305|Kimi|\u901A\u4E49\u5343\u95EE|\u901A\u4E49|\u5343\u95EE|Qwen|\u6587\u5FC3\u4E00\u8A00|\u6587\u5C0F\u8A00|\u5143\u5B9D|\u6DF7\u5143|\u667A\u8C31\u6E05\u8A00|ChatGLM|Claude|Gemini|Copilot|\u8BAF\u98DE\u661F\u706B|\u661F\u706B|\u5373\u68A6|\u53EF\u7075|Midjourney|Stable ?Diffusion|Grok|MiniMax|\u6D77\u87BA)";
+var MAKE = "(?:\u751F\u6210|\u5408\u6210|\u8F85\u52A9|\u534F\u52A9|\u521B\u4F5C|\u64B0\u5199|\u5199\u4F5C|\u5236\u4F5C|\u7ED8\u5236|\u6DA6\u8272|\u6539\u5199|\u7FFB\u8BD1|\u6821\u5BF9)";
+var THING = "(?:\u6587|\u8BBA\u6587|\u6587\u7AE0|\u5185\u5BB9|\u7BC7|\u56FE|\u6BB5|\u62A5\u544A|\u7A3F\u4EF6|\u7A3F|\u4F5C\u54C1|\u89C6\u9891|\u97F3\u9891|\u56FE\u7247|\u56FE\u50CF|\u63D2\u56FE|\u914D\u56FE|\u5C01\u9762|\u6587\u5B57|\u6587\u6848|\u6458\u8981|\u8BD1\u6587)";
+var SELF = `(?:[\u672C\u8BE5\u6B64]${THING}|(?:\u4EE5\u4E0A|\u4EE5\u4E0B|\u4E0A\u8FF0|\u4E0B\u8FF0|\u6587\u4E2D|\u90E8\u5206|\u5168\u90E8)${THING}|(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u89C6\u9891|\u97F3\u9891|\u914D\u56FE|\u63D2\u56FE|\u5C01\u9762|\u6587\u6848))`;
+var NOT_NOUN = "(?!\u7684)";
+var LABELS = [
+  // 本文由 AI 辅助生成、部分内容由 DeepSeek 润色、该图片由人工智能合成
+  `${SELF}(?:\u4E2D|\u91CC)?(?:\u5747|\u90FD|\u5168\u90E8|\u90E8\u5206|\u4E3B\u8981|\u7CFB|\u662F|\u4E3A)*(?:\u7531|\u7ECF)[^\u3002\uFF01\uFF1F\\n]{0,12}?${TOOL}[^\u3002\uFF01\uFF1F\\n]{0,10}?${MAKE}${NOT_NOUN}`,
+  // 本论文使用 ChatGPT 进行了语言润色、本文借助豆包翻译
+  `\u672C(?:\u6587|\u8BBA\u6587|\u62A5\u544A|\u7A3F)(?:\u5728[^\u3002\uFF01\uFF1F\\n]{0,12})?(?:\u4F7F\u7528|\u501F\u52A9|\u5229\u7528|\u91C7\u7528|\u901A\u8FC7)\u4E86?[^\u3002\uFF01\uFF1F\\n]{0,8}?${TOOL}[^\u3002\uFF01\uFF1F\\n]{0,14}?(?:\u8F85\u52A9|\u534F\u52A9|\u6DA6\u8272|\u6539\u5199|\u7FFB\u8BD1|\u6821\u5BF9|\u64B0\u5199|\u5199\u4F5C)${NOT_NOUN}`,
+  // 作者在写作过程中使用了 DeepSeek；声明：撰写时借助了生成式人工智能
+  `(?:\u4F5C\u8005|\u672C\u4EBA|\u7B14\u8005|\u6211\u4EEC|\u6211|\u672C\u6587|\u672C\u8BBA\u6587|\u58F0\u660E[\uFF1A:\uFF0C,]?)[^\u3002\uFF01\uFF1F\\n]{0,16}?(?:\u5199\u4F5C|\u64B0\u5199|\u884C\u6587|\u6210\u6587|\u5199\u7A3F|\u8BBA\u6587\u51C6\u5907)[^\u3002\uFF01\uFF1F\\n]{0,10}?(?:\u4F7F\u7528|\u501F\u52A9|\u5229\u7528|\u91C7\u7528)[^\u3002\uFF01\uFF1F\\n]{0,16}?${TOOL}`,
+  // 句首或整句：由豆包 AI 生成
+  `(?<=^|[\u3002\uFF01\uFF1F\uFF1B;\\n\uFF08(\u3010\\[])\\s*[\u7531\u7ECF][^\u3002\uFF01\uFF1F\uFF0C,\\n]{0,6}?${TOOL}[^\u3002\uFF01\uFF1F\uFF0C,\\n]{0,8}?${MAKE}(?=\\s*(?:$|[\u3002\uFF01\uFF1F\uFF1B;\uFF0C,\\n\uFF09)\u3011\\]]))`,
+  // 括号里：（AI生成）【内容由 AI 生成】
+  `[\uFF08(\u3010\\[]\\s*(?:[^\uFF08()\uFF09\u3010\u3011\\[\\]\\n]{0,8}[\u7531\u7ECF])?\\s*${TOOL}\\s*(?:\u5DE5\u5177|\u6A21\u578B)?(?:\u8F85\u52A9|\u534F\u52A9)?(?:\u751F\u6210|\u5408\u6210|\u521B\u4F5C|\u5236\u4F5C|\u7ED8\u5236|\u5199\u4F5C|\u6DA6\u8272|\u7FFB\u8BD1)(?:\u5408\u6210)?(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u4F5C\u54C1)?[^\uFF08()\uFF09\u3010\u3011\\[\\]\\n]{0,10}[\uFF09)\u3011\\]]`,
+  // 整段只有标识：AI生成；人工智能生成合成内容，仅供参考
+  `^[\\s*_>#]*${TOOL}\\s*(?:\u8F85\u52A9|\u534F\u52A9)?(?:\u751F\u6210|\u5408\u6210|\u521B\u4F5C|\u5236\u4F5C)(?:\u5408\u6210)?(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u89C6\u9891|\u97F3\u9891|\u4F5C\u54C1)?(?:[\uFF0C,\u3001\\s]*(?:\u4EC5\u4F9B\u53C2\u8003|\u8BF7\u6CE8\u610F\u7504\u522B|\u8BF7\u4ED4\u7EC6\u7504\u522B|\u6CE8\u610F\u7504\u522B|\u8BF7\u8C28\u614E\u53C2\u8003))?[\\s*_\u3002.\uFF01!]*$`,
+  // 一段写完的声明：人工智能使用声明：……
+  `^[\\s*_>#\u3010\\[]*[^\u3002\uFF01\uFF1F\uFF1A:\\n]{0,12}?${TOOL}[^\u3002\uFF01\uFF1F\uFF1A:\\n]{0,10}?(?:\u4F7F\u7528\u58F0\u660E|\u4F7F\u7528\u8BF4\u660E|\u4F7F\u7528\u60C5\u51B5\u8BF4\u660E|\u4F7F\u7528\u62AB\u9732|\u8F85\u52A9\u58F0\u660E|\u7684\u58F0\u660E|\u6807\u8BC6)[\u3011\\]*_\\s]*[\uFF1A:]`
+].map((source) => new RegExp(source, "giu"));
+var NAMES_AI = new RegExp(TOOL, "iu");
 
 // ../../packages/kit-core/dist/paper.js
 var CAPTION = new RegExp("^\\s*(?:\u7EED?[\u56FE\u8868]|\u9644[\u56FE\u8868]|Fig(?:ure|\\.)?|Table|Tab\\.?)\\s*[A-Za-z]?\\d+(?:\\s*[-\u2014\u2013.\uFF0E]\\s*\\d+)*(?=[\\s\\u3000:\uFF1A.\u3001\uFF08(]|\\p{Script=Han}|$)", "iu");
@@ -18859,7 +18907,7 @@ async function isPrivate(target, kind) {
     return false;
   return !process.getuid || found.uid === process.getuid() && (found.mode & 63) === 0;
 }
-async function replaceFile(path, content) {
+async function replaceFile2(path, content) {
   const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
   try {
     await (0, import_promises2.writeFile)(temporary, content, { mode: 384, flag: "wx" });
@@ -18919,7 +18967,7 @@ function fileSessionStorage(kit, path = (0, import_node_path13.join)(home(kit), 
       try {
         if (token) {
           await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
-          await replaceFile(path, token);
+          await replaceFile2(path, token);
         } else {
           await (0, import_promises2.rm)(path, { force: true });
         }
@@ -18938,7 +18986,7 @@ function fileSessionStorage(kit, path = (0, import_node_path13.join)(home(kit), 
         });
         if (!await isPrivate(fallbackDir, "directory"))
           throw new Error("The fallback directory is not ours.");
-        await replaceFile(fallback, token ?? "");
+        await replaceFile2(fallback, token ?? "");
         kit.sessionMemory.delete(path);
       } catch {
         const count2 = (kit.sessionMemory.get(path)?.count ?? 0) + 1;
@@ -19872,7 +19920,9 @@ var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set([
   "skill_load",
   "entry_milestone_view",
   "tools_register_fail",
-  "service_start_fail"
+  "service_start_fail",
+  // A desktop app was started. It is sent on its own like any other count, so someone who installs and only looks is seen.
+  "app_launch"
 ]);
 function inferNodeHost(kit) {
   const forced = process.env[env(kit, "HOST")];
@@ -19935,7 +19985,7 @@ async function sendPendingTelemetry(ctx, last = false) {
   for (const [k, v] of queue.entries())
     events[k] = v;
   queue.clear();
-  const tier = usageTier(ctx);
+  const tier = !ctx.current.pro && await storedSessionIsPro(ctx, origin) ? "pro" : usageTier(ctx);
   const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
   const hostName = refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
   let language;
@@ -20217,6 +20267,14 @@ async function loadApplePurchase(ctx) {
   ctx.appleTx = found?.transactionId ? found : void 0;
   return ctx.appleTx;
 }
+async function storedSessionIsPro(ctx, origin) {
+  try {
+    const record2 = JSON.parse(await ctx.storage.read() || "{}");
+    return record2.origin === origin && typeof record2.token === "string" && !record2.proPieces && typeof record2.proVerifiedAt === "number" && record2.proVerifiedAt <= Date.now() + CLOCK_SKEW_MS && Date.now() - record2.proVerifiedAt < OFFLINE_PRO_GRACE_MS;
+  } catch {
+    return false;
+  }
+}
 var serverSaysPro = (ctx, state) => state?.connected === true && state.active === true && state.entitlement === ctx.kit.config.entitlement;
 function applyEntitlement(ctx, state) {
   ctx.lastCheck = Date.now();
@@ -20464,8 +20522,11 @@ function refresh(ctx) {
         await rememberProCheck(ctx, record2.token, serverSaysPro(ctx, state), ctx.current.account);
       delay = !unlocks(ctx, state) && (state.pending === true || Date.now() < ctx.fastPollUntil) ? 2500 : 6e4;
     } catch {
+      const awaited = Date.now() < ctx.fastPollUntil;
+      if (awaited)
+        delay = 2500;
       if (version2 === ctx.generation)
-        ctx.retryAfter = Date.now() + (Date.now() < ctx.fastPollUntil ? 2e3 : 3e4);
+        ctx.retryAfter = Date.now() + (awaited ? 2e3 : 3e4);
       if (version2 === ctx.generation && offlinePro) {
         if (offlinePro.pieces)
           ctx.pieces = offlinePro.pieces;
@@ -21879,6 +21940,14 @@ var import_node_fs13 = require("node:fs");
 var import_node_os8 = require("node:os");
 var import_node_path16 = require("node:path");
 
+// ../../packages/kit-node/dist/stop.js
+var import_node_crypto5 = require("node:crypto");
+var import_node_fs14 = require("node:fs");
+var import_node_http2 = require("node:http");
+var import_node_net = require("node:net");
+var import_node_path17 = require("node:path");
+var STOP_FRESH_MS = 3 * 6e4;
+
 // src/account.ts
 var PROMO_PLACEMENTS = ["sheet_exported", "view_opened"];
 function createAccount(product) {
@@ -21944,8 +22013,8 @@ function createAccount(product) {
 }
 
 // src/core/tabular-io.ts
-var import_node_fs14 = require("node:fs");
-var import_node_path17 = require("node:path");
+var import_node_fs15 = require("node:fs");
+var import_node_path18 = require("node:path");
 
 // src/core/delimited.ts
 var import_papaparse = __toESM(require_papaparse(), 1);
@@ -31063,7 +31132,7 @@ function serializeMarkdownTable(dataset) {
 function detectTabularFormat(input2) {
   if (input2.format && input2.format !== "auto") return input2.format;
   if (input2.bytes || input2.base64) return "xlsx";
-  const ext = input2.filePath ? (0, import_node_path17.extname)(input2.filePath).toLowerCase() : "";
+  const ext = input2.filePath ? (0, import_node_path18.extname)(input2.filePath).toLowerCase() : "";
   if (/^\.xl(?:s|t)[xm]$/.test(ext)) return "xlsx";
   if (ext === ".tsv") return "tsv";
   if (ext === ".jsonl" || ext === ".ndjson" || ext === ".json") return "jsonl";
@@ -31130,8 +31199,8 @@ function parseTable(input2) {
     return parseText(input2.content, { ...input2, filePath: void 0 }, name);
   }
   if (!input2.filePath) throw new InputError("noInput", "Tabular input requires content, filePath, bytes, or base64");
-  if (!(0, import_node_fs14.existsSync)(input2.filePath) || !(0, import_node_fs14.statSync)(input2.filePath).isFile()) throw new InputError("fileNotFound", `File not found: ${input2.filePath}`, { file: input2.filePath });
-  return parseBytes((0, import_node_fs14.readFileSync)(input2.filePath), input2, name);
+  if (!(0, import_node_fs15.existsSync)(input2.filePath) || !(0, import_node_fs15.statSync)(input2.filePath).isFile()) throw new InputError("fileNotFound", `File not found: ${input2.filePath}`, { file: input2.filePath });
+  return parseBytes((0, import_node_fs15.readFileSync)(input2.filePath), input2, name);
 }
 var META = {
   xlsx: { ext: ".xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
@@ -31143,8 +31212,8 @@ var META = {
 function exportTable(dataset, format, options = {}) {
   const save = (data) => {
     if (!options.outputPath) return {};
-    (0, import_node_fs14.mkdirSync)((0, import_node_path17.dirname)(options.outputPath), { recursive: true });
-    (0, import_node_fs14.writeFileSync)(options.outputPath, data);
+    (0, import_node_fs15.mkdirSync)((0, import_node_path18.dirname)(options.outputPath), { recursive: true });
+    (0, import_node_fs15.writeFileSync)(options.outputPath, data);
     return { writtenPath: options.outputPath };
   };
   const { ext, mime } = META[format];
@@ -32160,7 +32229,7 @@ function rename3(run, step) {
   if (clash) throw new RecipeError(`rename would make two columns called "${clash}".`, "duplicateColumn", { column: clash });
   rebuild(run, run.table.columns.map((c, i2) => [c, names[i2]]));
 }
-function join15(run, step, tracked) {
+function join16(run, step, tracked) {
   const right = step.rightTable ?? parseTable({ content: step.rightContent, base64: step.rightBase64, filePath: step.rightFilePath, sheetName: step.rightSheetName, headerRow: step.rightHeaderRow, format: step.rightFormat ?? "auto", name: "right_table" });
   const how = step.how ?? "left";
   const leftKey = column(run, step.leftKey);
@@ -32421,7 +32490,7 @@ function runRecipe(inputDataset, steps2, options = {}) {
         rename3(run, step);
         break;
       case "join":
-        join15(run, step, tracked);
+        join16(run, step, tracked);
         break;
       case "groupPivot":
         groupPivot(run, step);
@@ -32632,17 +32701,17 @@ var DEMO_BUNDLE = {
 };
 
 // src/install.ts
-var import_node_fs15 = require("node:fs");
-var import_node_path19 = require("node:path");
+var import_node_fs16 = require("node:fs");
+var import_node_path20 = require("node:path");
 
 // src/product.ts
 var import_node_os9 = require("node:os");
-var import_node_path18 = require("node:path");
+var import_node_path19 = require("node:path");
 
 // package.json
 var package_default = {
   name: "sheetforge",
-  version: "0.1.16",
+  version: "0.1.17",
   private: true,
   type: "module",
   description: "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
@@ -32727,13 +32796,13 @@ var PRODUCT = {
   ...config && price && { sold: { config, price } }
 };
 function productHome(product, env2 = process.env, home2 = (0, import_node_os9.homedir)()) {
-  return env2[`${product.envPrefix}_HOME`] || (0, import_node_path18.join)(home2, product.homeDir);
+  return env2[`${product.envPrefix}_HOME`] || (0, import_node_path19.join)(home2, product.homeDir);
 }
 
 // src/install.ts
 var VSCODE_EXTENSION_ID = "inkmap.sheetforge-vscode";
 var HARNESS_PACKAGE = "dsh-sheetforge";
-function stableNodePath(execPath, exists = import_node_fs15.existsSync) {
+function stableNodePath(execPath, exists = import_node_fs16.existsSync) {
   const m = /^(.*)\/Cellar\/(node(?:@[\w.]+)?)\/[^/]+\/bin\/node$/.exec(execPath);
   if (!m) return execPath;
   const [, prefix2, formula] = m;
@@ -32745,22 +32814,22 @@ function stableNodePath(execPath, exists = import_node_fs15.existsSync) {
 function resolveNodeCommand(machine, options) {
   const execPath = options?.execPath ?? process.execPath;
   const isElectron = options?.isElectron ?? Boolean(process.versions.electron);
-  const exists = options?.exists ?? import_node_fs15.existsSync;
-  const base = (0, import_node_path19.basename)(execPath).toLowerCase();
+  const exists = options?.exists ?? import_node_fs16.existsSync;
+  const base = (0, import_node_path20.basename)(execPath).toLowerCase();
   if (!isElectron && (base === "node" || base === "node.exe") && exists(execPath)) {
     return stableNodePath(execPath, exists);
   }
   const candidates = machine.platform === "win32" ? [
     "C:\\Program Files\\nodejs\\node.exe",
-    (0, import_node_path19.join)(machine.home, "AppData", "Local", "Volta", "bin", "node.exe")
+    (0, import_node_path20.join)(machine.home, "AppData", "Local", "Volta", "bin", "node.exe")
   ] : [
     "/opt/homebrew/opt/node/bin/node",
     "/opt/homebrew/bin/node",
     "/usr/local/opt/node/bin/node",
     "/usr/local/bin/node",
-    (0, import_node_path19.join)(machine.home, ".volta", "bin", "node"),
-    (0, import_node_path19.join)(machine.home, ".asdf", "shims", "node"),
-    (0, import_node_path19.join)(machine.home, ".local", "share", "mise", "shims", "node"),
+    (0, import_node_path20.join)(machine.home, ".volta", "bin", "node"),
+    (0, import_node_path20.join)(machine.home, ".asdf", "shims", "node"),
+    (0, import_node_path20.join)(machine.home, ".local", "share", "mise", "shims", "node"),
     "/usr/bin/node"
   ];
   for (const cand of candidates) {
@@ -32791,24 +32860,24 @@ function renderDshSkillMarkdown(nodeCommand, installedProgram) {
   ].join("\n");
 }
 function writeDshSkill(product, machine, nodeCommand, installedProgram) {
-  const skillDir = (0, import_node_path19.join)(dshHome(machine), "skills", product.slug);
-  (0, import_node_fs15.mkdirSync)(skillDir, { recursive: true });
-  const skillFile = (0, import_node_path19.join)(skillDir, "SKILL.md");
-  (0, import_node_fs15.writeFileSync)(skillFile, renderDshSkillMarkdown(nodeCommand, installedProgram), "utf8");
+  const skillDir = (0, import_node_path20.join)(dshHome(machine), "skills", product.slug);
+  (0, import_node_fs16.mkdirSync)(skillDir, { recursive: true });
+  const skillFile = (0, import_node_path20.join)(skillDir, "SKILL.md");
+  (0, import_node_fs16.writeFileSync)(skillFile, renderDshSkillMarkdown(nodeCommand, installedProgram), "utf8");
   return skillFile;
 }
 var HOSTS2 = {
-  cursor: { name: "Cursor", present: (machine) => (0, import_node_fs15.existsSync)((0, import_node_path19.join)(machine.home, ".cursor")) },
+  cursor: { name: "Cursor", present: (machine) => (0, import_node_fs16.existsSync)((0, import_node_path20.join)(machine.home, ".cursor")) },
   "claude-code": {
     name: "Claude Code",
-    present: (machine) => (0, import_node_fs15.existsSync)((0, import_node_path19.join)(machine.home, ".claude.json")) || (0, import_node_fs15.existsSync)((0, import_node_path19.join)(machine.home, ".claude"))
+    present: (machine) => (0, import_node_fs16.existsSync)((0, import_node_path20.join)(machine.home, ".claude.json")) || (0, import_node_fs16.existsSync)((0, import_node_path20.join)(machine.home, ".claude"))
   },
-  codex: { name: "Codex", present: (machine) => (0, import_node_fs15.existsSync)((0, import_node_path19.join)(machine.home, ".codex")) },
-  antigravity: { name: "Google Antigravity", present: (machine) => (0, import_node_fs15.existsSync)(antigravityConfigDir(machine)) },
-  vscode: { name: "VS Code", present: (machine) => (0, import_node_fs15.existsSync)((0, import_node_path19.join)(machine.home, ".vscode")) },
+  codex: { name: "Codex", present: (machine) => (0, import_node_fs16.existsSync)((0, import_node_path20.join)(machine.home, ".codex")) },
+  antigravity: { name: "Google Antigravity", present: (machine) => (0, import_node_fs16.existsSync)(antigravityConfigDir(machine)) },
+  vscode: { name: "VS Code", present: (machine) => (0, import_node_fs16.existsSync)((0, import_node_path20.join)(machine.home, ".vscode")) },
   "deepseek-harness": {
     name: "DeepSeek Harness",
-    present: (machine) => (0, import_node_fs15.existsSync)(dshHome(machine)) || (0, import_node_fs15.existsSync)(dshProfileDir(machine))
+    present: (machine) => (0, import_node_fs16.existsSync)(dshHome(machine)) || (0, import_node_fs16.existsSync)(dshProfileDir(machine))
   }
 };
 var HOST_IDS2 = Object.keys(HOSTS2);
@@ -32819,20 +32888,20 @@ function wanted(options) {
   return options.hosts ?? HOST_IDS2;
 }
 function packaged(programDir2, hostDir, name) {
-  const source = (0, import_node_path19.join)(programDir2, "..", hostDir, name);
-  if (!(0, import_node_fs15.existsSync)(source)) throw new Error(`${source} is missing: run \`npm run build\` first`);
+  const source = (0, import_node_path20.join)(programDir2, "..", hostDir, name);
+  if (!(0, import_node_fs16.existsSync)(source)) throw new Error(`${source} is missing: run \`npm run build\` first`);
   return source;
 }
 function install(options) {
   const { product, machine, programDir: programDir2 } = options;
   const hosts = wanted(options);
   const steps2 = [];
-  const bin = (0, import_node_path19.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
-  if (!(0, import_node_fs15.existsSync)((0, import_node_path19.join)(programDir2, `${product.slug}.cjs`))) {
+  const bin = (0, import_node_path20.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
+  if (!(0, import_node_fs16.existsSync)((0, import_node_path20.join)(programDir2, `${product.slug}.cjs`))) {
     throw new Error(`${programDir2} has no ${product.slug}.cjs: run \`npm run build\` first`);
   }
   replaceFolder(programDir2, bin);
-  const program = (0, import_node_path19.join)(bin, `${product.slug}.cjs`);
+  const program = (0, import_node_path20.join)(bin, `${product.slug}.cjs`);
   steps2.push({ target: "program", status: "installed", path: bin });
   const nodeCommand = resolveNodeCommand(machine);
   const server = { name: product.slug, command: nodeCommand, args: [program, "mcp"] };
@@ -32842,13 +32911,13 @@ function install(options) {
       steps2.push({ target: host.name, status: "skipped", note: "not found on this computer" });
       continue;
     }
-    const agyPackage = id === "antigravity" ? (0, import_node_path19.join)(programDir2, "..", "antigravity", product.slug) : void 0;
-    if (agyPackage && (0, import_node_fs15.existsSync)(agyPackage)) {
+    const agyPackage = id === "antigravity" ? (0, import_node_path20.join)(programDir2, "..", "antigravity", product.slug) : void 0;
+    if (agyPackage && (0, import_node_fs16.existsSync)(agyPackage)) {
       const placed = installPackage("antigravity", agyPackage, machine);
       if (placed.dir) {
         const pluginServer = { command: nodeCommand, args: [`\${PLUGIN_ROOT}/bin/${product.slug}.cjs`, "mcp"] };
-        (0, import_node_fs15.writeFileSync)(
-          (0, import_node_path19.join)(placed.dir, "mcp_config.json"),
+        (0, import_node_fs16.writeFileSync)(
+          (0, import_node_path20.join)(placed.dir, "mcp_config.json"),
           JSON.stringify({ mcpServers: { [product.slug]: pluginServer } }, null, 2) + "\n"
         );
       }
@@ -32866,8 +32935,8 @@ function install(options) {
       });
     }
     if (id === "cursor") {
-      const cursorPackage = (0, import_node_path19.join)(programDir2, "..", "cursor", product.slug);
-      if ((0, import_node_fs15.existsSync)(cursorPackage)) {
+      const cursorPackage = (0, import_node_path20.join)(programDir2, "..", "cursor", product.slug);
+      if ((0, import_node_fs16.existsSync)(cursorPackage)) {
         const placed = installPackage("cursor", cursorPackage, machine);
         steps2.push({ target: "Cursor plugin", status: placed.status, ...placed.dir && { path: placed.dir } });
       }
@@ -32875,7 +32944,7 @@ function install(options) {
       const placed = installPackage("vscode", packaged(programDir2, "vscode", product.slug), machine);
       steps2.push({ target: host.name, status: placed.status, ...placed.dir && { path: placed.dir } });
     } else if (id === "deepseek-harness") {
-      (0, import_node_fs15.mkdirSync)(dshProfileDir(machine), { recursive: true });
+      (0, import_node_fs16.mkdirSync)(dshProfileDir(machine), { recursive: true });
       const placed = installPackage("deepseek-harness", packaged(programDir2, "harness", HARNESS_PACKAGE), machine);
       steps2.push({ target: host.name, status: placed.status, ...placed.dir && { path: placed.dir } });
       const skillFile = writeDshSkill(product, machine, nodeCommand, program);
@@ -32905,16 +32974,16 @@ function uninstall(options) {
     } else if (id === "deepseek-harness") {
       const removed = uninstallPackage("deepseek-harness", HARNESS_PACKAGE, machine);
       steps2.push({ target: host.name, status: removed.status, ...removed.dir && { path: removed.dir } });
-      const skillDir = (0, import_node_path19.join)(dshHome(machine), "skills", product.slug);
-      const skillThere = (0, import_node_fs15.existsSync)(skillDir);
-      (0, import_node_fs15.rmSync)(skillDir, { recursive: true, force: true });
+      const skillDir = (0, import_node_path20.join)(dshHome(machine), "skills", product.slug);
+      const skillThere = (0, import_node_fs16.existsSync)(skillDir);
+      (0, import_node_fs16.rmSync)(skillDir, { recursive: true, force: true });
       steps2.push({ target: "DeepSeek Harness skill", status: skillThere ? "removed" : "absent", path: skillDir });
     }
   }
   if (!options.hosts) {
-    const bin = (0, import_node_path19.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
-    const there = (0, import_node_fs15.existsSync)(bin);
-    (0, import_node_fs15.rmSync)(bin, { recursive: true, force: true });
+    const bin = (0, import_node_path20.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
+    const there = (0, import_node_fs16.existsSync)(bin);
+    (0, import_node_fs16.rmSync)(bin, { recursive: true, force: true });
     steps2.push({ target: "program", status: there ? "removed" : "absent", path: bin });
   }
   return steps2;
@@ -62320,18 +62389,18 @@ var StdioServerTransport = class {
 };
 
 // src/work.ts
-var import_node_crypto6 = require("node:crypto");
-var import_node_fs17 = require("node:fs");
-var import_node_path21 = require("node:path");
+var import_node_crypto7 = require("node:crypto");
+var import_node_fs18 = require("node:fs");
+var import_node_path22 = require("node:path");
 
 // src/free.ts
-var import_node_crypto5 = require("node:crypto");
-var import_node_fs16 = require("node:fs");
+var import_node_crypto6 = require("node:crypto");
+var import_node_fs17 = require("node:fs");
 var import_node_os10 = require("node:os");
-var import_node_path20 = require("node:path");
+var import_node_path21 = require("node:path");
 var FILE = "free-exports.json";
 var KEEP = 200;
-var hashOf = (...parts) => (0, import_node_crypto5.createHash)("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 24);
+var hashOf = (...parts) => (0, import_node_crypto6.createHash)("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 24);
 var memory = {};
 function files() {
   const home2 = productHome(PRODUCT);
@@ -62340,7 +62409,7 @@ function files() {
     user = String((0, import_node_os10.userInfo)().uid);
   } catch {
   }
-  return [(0, import_node_path20.join)(home2, FILE), (0, import_node_path20.join)((0, import_node_os10.tmpdir)(), `${PRODUCT.slug}-${user}-${hashOf(home2).slice(0, 8)}-${FILE}`)];
+  return [(0, import_node_path21.join)(home2, FILE), (0, import_node_path21.join)((0, import_node_os10.tmpdir)(), `${PRODUCT.slug}-${user}-${hashOf(home2).slice(0, 8)}-${FILE}`)];
 }
 function read() {
   const all = {};
@@ -62351,7 +62420,7 @@ function read() {
 }
 function load(path) {
   try {
-    const saved = JSON.parse((0, import_node_fs16.readFileSync)(path, "utf8"));
+    const saved = JSON.parse((0, import_node_fs17.readFileSync)(path, "utf8"));
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
     return Object.fromEntries(Object.entries(saved).filter(([, ids]) => Array.isArray(ids)).map(([key, ids]) => [key, ids.map(String)]));
   } catch {
@@ -62368,13 +62437,13 @@ function addFreeUsed(key, ids) {
   for (const path of files()) {
     const temporary = `${path}.${process.pid}.tmp`;
     try {
-      (0, import_node_fs16.mkdirSync)((0, import_node_path20.dirname)(path), { recursive: true, mode: 448 });
-      (0, import_node_fs16.writeFileSync)(temporary, JSON.stringify(kept), { mode: 384 });
-      (0, import_node_fs16.renameSync)(temporary, path);
+      (0, import_node_fs17.mkdirSync)((0, import_node_path21.dirname)(path), { recursive: true, mode: 448 });
+      (0, import_node_fs17.writeFileSync)(temporary, JSON.stringify(kept), { mode: 384 });
+      (0, import_node_fs17.renameSync)(temporary, path);
       memory = {};
       return;
     } catch {
-      (0, import_node_fs16.rmSync)(temporary, { force: true });
+      (0, import_node_fs17.rmSync)(temporary, { force: true });
     }
   }
   memory = kept;
@@ -62445,7 +62514,7 @@ function checkFormulas(formulas, dataset, format) {
 }
 var BY_EXTENSION = { ".xlsx": "xlsx", ".csv": "csv", ".tsv": "tsv", ".jsonl": "jsonl", ".md": "markdown", ".markdown": "markdown" };
 function formatOf(path) {
-  const format = BY_EXTENSION[(0, import_node_path21.extname)(path).toLowerCase()];
+  const format = BY_EXTENSION[(0, import_node_path22.extname)(path).toLowerCase()];
   if (!format) throw new RecipeError(`Cannot tell the format from "${path}". End the file name with ${Object.keys(BY_EXTENSION).join(", ")}, or pass the format.`);
   return format;
 }
@@ -62455,7 +62524,7 @@ function dataRows({ rows, formulas = [] }) {
   return total2.length && total2.every((f) => new RegExp(`^SUM\\([A-Z]+2:[A-Z]+${last}\\)$`).test(f.formula)) ? last - 1 : last;
 }
 function fingerprint(dataset) {
-  const hash2 = (0, import_node_crypto6.createHash)("sha256").update(JSON.stringify(dataset.columns));
+  const hash2 = (0, import_node_crypto7.createHash)("sha256").update(JSON.stringify(dataset.columns));
   for (const row2 of dataset.rows) hash2.update(JSON.stringify(dataset.columns.map((c) => row2[c] ?? null)));
   return hash2.digest("hex").slice(0, 24);
 }
@@ -62586,8 +62655,8 @@ function createSheetForge(account, host) {
         });
         const byteLength = Buffer.byteLength(chart.svg, "utf8");
         if (input2.outputPath) {
-          (0, import_node_fs17.mkdirSync)((0, import_node_path21.dirname)(input2.outputPath), { recursive: true });
-          (0, import_node_fs17.writeFileSync)(input2.outputPath, chart.svg, "utf8");
+          (0, import_node_fs18.mkdirSync)((0, import_node_path22.dirname)(input2.outputPath), { recursive: true });
+          (0, import_node_fs18.writeFileSync)(input2.outputPath, chart.svg, "utf8");
         }
         exported();
         track2("sheet_export_svg");
@@ -62892,9 +62961,9 @@ async function runMcpStdio(options = {}) {
 }
 
 // src/server.ts
-var import_node_fs18 = require("node:fs");
-var import_node_http2 = require("node:http");
-var import_node_path22 = require("node:path");
+var import_node_fs19 = require("node:fs");
+var import_node_http3 = require("node:http");
+var import_node_path23 = require("node:path");
 var PAGE_FILES = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/main.js": ["main.js", "text/javascript; charset=utf-8"],
@@ -62950,7 +63019,7 @@ function completedCounter(file2, enabled) {
   const read2 = () => {
     if (!enabled) return 0;
     try {
-      return Math.max(0, Number.parseInt((0, import_node_fs18.readFileSync)(file2, "utf8"), 10) || 0);
+      return Math.max(0, Number.parseInt((0, import_node_fs19.readFileSync)(file2, "utf8"), 10) || 0);
     } catch {
       return 0;
     }
@@ -62960,8 +63029,8 @@ function completedCounter(file2, enabled) {
     add() {
       if (!enabled) return;
       try {
-        (0, import_node_fs18.mkdirSync)((0, import_node_path22.dirname)(file2), { recursive: true });
-        (0, import_node_fs18.writeFileSync)(file2, String(read2() + 1));
+        (0, import_node_fs19.mkdirSync)((0, import_node_path23.dirname)(file2), { recursive: true });
+        (0, import_node_fs19.writeFileSync)(file2, String(read2() + 1));
       } catch {
       }
     }
@@ -62977,7 +63046,7 @@ async function startServer(options) {
   const product = options.product ?? PRODUCT;
   const account = options.account;
   const forge = createSheetForge(account, options.host);
-  const completed = completedCounter((0, import_node_path22.join)(productHome(product), "completed"), Boolean(account));
+  const completed = completedCounter((0, import_node_path23.join)(productHome(product), "completed"), Boolean(account));
   const fallbackWorkspace = options.defaultWorkspace ?? "";
   const accountRoutes = account ? createAccountRoutes({
     resolve: (request) => account.bind(request.host, request.account),
@@ -63005,7 +63074,7 @@ async function startServer(options) {
       cardAmountCents: account.sold.price.cents
     } : null
   });
-  const server = (0, import_node_http2.createServer)(async (req, res) => {
+  const server = (0, import_node_http3.createServer)(async (req, res) => {
     try {
       if (accountRoutes && await accountRoutes.handle(req, res)) return;
       const path = new URL(req.url ?? "/", "http://127.0.0.1").pathname;
@@ -63124,10 +63193,10 @@ async function startServer(options) {
       }
       const page = req.method === "GET" ? PAGE_FILES[path] : void 0;
       if (page) {
-        const file2 = (0, import_node_path22.resolve)(options.webDir, page[0]);
-        if (file2.startsWith((0, import_node_path22.resolve)(options.webDir)) && (0, import_node_fs18.existsSync)(file2)) {
+        const file2 = (0, import_node_path23.resolve)(options.webDir, page[0]);
+        if (file2.startsWith((0, import_node_path23.resolve)(options.webDir)) && (0, import_node_fs19.existsSync)(file2)) {
           res.writeHead(200, { "content-type": page[1], "cache-control": "no-store" });
-          return void res.end((0, import_node_fs18.readFileSync)(file2));
+          return void res.end((0, import_node_fs19.readFileSync)(file2));
         }
       }
       sendJson(res, 404, { error: "not found" });
@@ -63184,15 +63253,15 @@ Usage: ${PRODUCT.slug} <command>
 `;
 var EXPORT_FORMATS = ["xlsx", "csv", "tsv", "jsonl", "markdown", "svg"];
 function programDir() {
-  const entry2 = process.argv[1] ? (0, import_node_fs19.realpathSync)(process.argv[1]) : "";
-  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path23.dirname)(entry2);
-  return (0, import_node_path23.join)((0, import_node_path23.dirname)(entry2), "..", "dist", "bin");
+  const entry2 = process.argv[1] ? (0, import_node_fs20.realpathSync)(process.argv[1]) : "";
+  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path24.dirname)(entry2);
+  return (0, import_node_path24.join)((0, import_node_path24.dirname)(entry2), "..", "dist", "bin");
 }
 function webDir() {
-  const beside = (0, import_node_path23.join)(programDir(), "web");
-  if ((0, import_node_fs19.existsSync)((0, import_node_path23.join)(beside, "index.html"))) return beside;
-  for (const other of [(0, import_node_path23.join)(programDir(), "..", "web"), (0, import_node_path23.join)(programDir(), "..", "dist", "bin", "web")]) {
-    if ((0, import_node_fs19.existsSync)((0, import_node_path23.join)(other, "index.html")) && (0, import_node_fs19.existsSync)((0, import_node_path23.join)(other, "main.js"))) return other;
+  const beside = (0, import_node_path24.join)(programDir(), "web");
+  if ((0, import_node_fs20.existsSync)((0, import_node_path24.join)(beside, "index.html"))) return beside;
+  for (const other of [(0, import_node_path24.join)(programDir(), "..", "web"), (0, import_node_path24.join)(programDir(), "..", "dist", "bin", "web")]) {
+    if ((0, import_node_fs20.existsSync)((0, import_node_path24.join)(other, "index.html")) && (0, import_node_fs20.existsSync)((0, import_node_path24.join)(other, "main.js"))) return other;
   }
   return beside;
 }
@@ -63274,7 +63343,7 @@ async function runCli(argv = process.argv.slice(2)) {
     return 2;
   }
   const workspaceArg = typeof values.workspace === "string" ? values.workspace : command === "serve" ? positionals[1] : void 0;
-  if (command === "serve" && workspaceArg !== void 0 && !((0, import_node_fs19.existsSync)(workspaceArg) && (0, import_node_fs19.statSync)(workspaceArg).isDirectory())) {
+  if (command === "serve" && workspaceArg !== void 0 && !((0, import_node_fs20.existsSync)(workspaceArg) && (0, import_node_fs20.statSync)(workspaceArg).isDirectory())) {
     process.stderr.write(`Folder not found: ${workspaceArg}
 `);
     return 2;
@@ -63361,10 +63430,10 @@ ${proRequiredText(zh2 ? "zh" : "en", error62.limit)}${zh2 ? `\u8FD0\u884C \`${PR
       const filePath = typeof values.file === "string" ? values.file : positionals[1];
       const stepsPath = typeof values.steps === "string" ? values.steps : void 0;
       if (!filePath || !stepsPath) throw new InputError("noInput", `Name a file and the steps, e.g. ${PRODUCT.slug} recipe data.csv --steps steps.json --out clean.xlsx`);
-      if (!(0, import_node_fs19.existsSync)(stepsPath)) throw new InputError("fileNotFound", `File not found: ${stepsPath}`, { file: stepsPath });
+      if (!(0, import_node_fs20.existsSync)(stepsPath)) throw new InputError("fileNotFound", `File not found: ${stepsPath}`, { file: stepsPath });
       let steps2;
       try {
-        steps2 = JSON.parse((0, import_node_fs19.readFileSync)(stepsPath, "utf8").replace(/^\uFEFF/, ""));
+        steps2 = JSON.parse((0, import_node_fs20.readFileSync)(stepsPath, "utf8").replace(/^\uFEFF/, ""));
       } catch {
         throw new InputError("badSteps", `${stepsPath} is not valid JSON. It must be an array of steps, e.g. [{"op": "trim"}, {"op": "dedupe"}].`);
       }
