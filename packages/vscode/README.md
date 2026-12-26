@@ -20,5 +20,5 @@ SheetForge keeps spreadsheet cleaning, profiling, joining, and BI charting 100% 
 ## Privacy & Pricing
 
 - 100% local tabular computation; raw PII rows are never sent off-machine.
-- Profiling, join audits and recipes with their audit ledger are free for tables of any size, without sign-in and without a usage limit. Exports of up to 200 rows are free too (a totals row is not counted; slices of one larger table add up). Exporting more than 200 rows needs Pro. Pro is a one-time purchase: ¥19.9 lifetime in mainland China (WeChat Pay) or $5 lifetime elsewhere (card), both with a 7-day full refund.
+- Profiling, join audits and recipes with their audit ledger are free for tables of any size, without sign-in and without a usage limit. Exports of up to 200 rows are free too (a totals row is not counted; slices of one larger table add up). Exporting more than 200 rows needs Pro. Pro is a one-time purchase: ¥19.9 lifetime in mainland China (WeChat Pay) or $5 lifetime elsewhere (card), both.
 - Documentation: https://zhiyuanv.com/sheetforge.html · Privacy Policy: https://zhiyuanv.com/software.html#sheetforge-privacy

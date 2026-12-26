@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "sheetforge-mcp@0.1.17",
+        "sheetforge-mcp@0.1.19",
         "mcp"
       ]
     }

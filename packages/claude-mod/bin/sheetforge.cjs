@@ -16519,7 +16519,7 @@ __export(cli_exports, {
   runCli: () => runCli
 });
 module.exports = __toCommonJS(cli_exports);
-var import_node_child_process3 = require("node:child_process");
+var import_node_child_process4 = require("node:child_process");
 var import_node_fs20 = require("node:fs");
 var import_node_path24 = require("node:path");
 var import_node_util2 = require("node:util");
@@ -21947,6 +21947,9 @@ var import_node_http2 = require("node:http");
 var import_node_net = require("node:net");
 var import_node_path17 = require("node:path");
 var STOP_FRESH_MS = 3 * 6e4;
+
+// ../../packages/kit-node/dist/open-url.js
+var import_node_child_process3 = require("node:child_process");
 
 // src/account.ts
 var PROMO_PLACEMENTS = ["sheet_exported", "view_opened"];
@@ -32711,7 +32714,7 @@ var import_node_path19 = require("node:path");
 // package.json
 var package_default = {
   name: "sheetforge",
-  version: "0.1.17",
+  version: "0.1.19",
   private: true,
   type: "module",
   description: "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
@@ -32779,8 +32782,7 @@ var PRODUCT_CONFIG = {
   entitlement: "sheetforge.pro",
   appName: "SheetForge",
   homeDir: ".sheetforge",
-  trialDays: 0,
-  refundDays: 7
+  trialDays: 0
 };
 var PRICE = { zh: "\xA519.9", en: "$5", fen: 1990, cents: 500 };
 
@@ -62462,15 +62464,15 @@ var ProRequired = class extends Error {
 var SOLD_PRICE = PRODUCT.sold?.price;
 function proRequiredText(locale, { rows, before }) {
   if (locale === "zh") {
-    const offer2 = SOLD_PRICE ? `\uFF08${SOLD_PRICE.zh} \u7EC8\u8EAB\u4E70\u65AD\uFF0C\u8D2D\u540E 7 \u5929\u5185\u65E0\u7406\u7531\u5168\u989D\u9000\u6B3E\uFF09` : "";
+    const offer2 = SOLD_PRICE ? `\uFF08${SOLD_PRICE.zh} \u7EC8\u8EAB\u4E70\u65AD\uFF09` : "";
     const done2 = before ? `\uFF0C\u8FD9\u5F20\u8868\u4E4B\u524D\u5DF2\u514D\u8D39\u5BFC\u51FA ${before} \u884C` : "";
     return `\u8FD9\u6B21\u8981\u5BFC\u51FA ${rows} \u884C${done2}\u3002${FREE_ROWS} \u884C\u4EE5\u5185\u514D\u8D39\uFF0C\u8D85\u8FC7\u7684\u9700\u8981 ${PRODUCT.name} Pro${offer2}\u3002\u6CA1\u6709\u5199\u6587\u4EF6\uFF1B\u68C0\u67E5\u3001\u5173\u8054\u5BA1\u8BA1\u548C\u6E05\u6D17\u5BF9\u8D26\u4ECD\u7136\u514D\u8D39\u3002`;
   }
-  const offer = SOLD_PRICE ? ` (${SOLD_PRICE.en} lifetime, 7-day full refund)` : "";
+  const offer = SOLD_PRICE ? ` (${SOLD_PRICE.en} lifetime)` : "";
   const done = before ? ` and ${before} rows of the same table were already exported free` : "";
   return `This export has ${rows} rows${done}. Up to ${FREE_ROWS} rows are free; more needs ${PRODUCT.name} Pro${offer}. No file was written; profiling, join audits and recipes stay free.`;
 }
-var MCP_PRICE = SOLD_PRICE ? `: ${SOLD_PRICE.zh} lifetime (7-day full refund) in mainland China or ${SOLD_PRICE.en} lifetime (7-day full refund) elsewhere` : "";
+var MCP_PRICE = SOLD_PRICE ? `: ${SOLD_PRICE.zh} lifetime in mainland China or ${SOLD_PRICE.en} lifetime elsewhere` : "";
 function proRequiredMcp({ rows, before }) {
   const done = before ? `, and ${before} rows of the same table were already exported free` : "";
   return `This export has ${rows} rows${done}. Without Pro, up to ${FREE_ROWS} rows can be exported; more needs ${PRODUCT.name} Pro${MCP_PRICE}. No file was written. Profiling, join audits and recipes with their ledger stay free. Tell the user that, and stop. Do not split the table or write the file yourself to get around it.`;
@@ -63268,7 +63270,7 @@ function webDir() {
 function openInBrowser(url2) {
   if (process.env[`${PRODUCT.envPrefix}_NO_BROWSER`] === "1" || !/^https?:\/\//.test(url2)) return;
   const [command, args] = process.platform === "darwin" ? ["open", [url2]] : process.platform === "win32" ? ["rundll32", ["url.dll,FileProtocolHandler", url2]] : ["xdg-open", [url2]];
-  (0, import_node_child_process3.spawn)(command, args, { stdio: "ignore", detached: true }).on("error", () => void 0).unref();
+  (0, import_node_child_process4.spawn)(command, args, { stdio: "ignore", detached: true }).on("error", () => void 0).unref();
 }
 function printSteps(steps2) {
   for (const step of steps2) {
