@@ -18152,9 +18152,11 @@ var GENERATED_PRODUCTS = [
   { id: "aigccheck", name: "AigcCheck", homeDir: ".aigccheck" },
   { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
   { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
+  { id: "briefcheck", name: "BriefCheck", homeDir: ".briefcheck" },
   { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
   { id: "copyreg", name: "CopyReg", homeDir: ".copyreg" },
+  { id: "crosspost", name: "CrossPost", homeDir: ".crosspost" },
   { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
   { id: "defensedeck", name: "DefenseDeck", homeDir: ".defensedeck" },
   { id: "demoredo", name: "DemoRedo", homeDir: ".demoredo" },
@@ -18175,10 +18177,12 @@ var GENERATED_PRODUCTS = [
   { id: "paperlucid", name: "PaperLucid", homeDir: ".paperlucid" },
   { id: "paperplot", name: "PaperPlot", homeDir: ".paperplot" },
   { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
+  { id: "penprint", name: "PenPrint", homeDir: ".penprint" },
   { id: "pixpeek", name: "PixPeek", homeDir: ".pixpeek" },
   { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
   { id: "planvas", name: "Planvas", homeDir: ".planvas" },
   { id: "playpeek", name: "PlayPeek", homeDir: ".playpeek" },
+  { id: "postguard", name: "PostGuard", homeDir: ".postguard" },
   { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
   { id: "redmast", name: "RedMast", homeDir: ".redmast" },
   { id: "schemadock", name: "SchemaDock", homeDir: ".schemadock" },
@@ -18293,6 +18297,15 @@ function billingFlowUrl(raw, origin, mode, legacy = false) {
 var DAY_MS = 24 * 60 * 60 * 1e3;
 function trialMs(config3) {
   return config3.trialDays * DAY_MS;
+}
+function trialDeadline(config3, start) {
+  if (config3.trialPeriod !== "month")
+    return start + trialMs(config3);
+  const end = new Date(start);
+  const day2 = end.getDate();
+  end.setMonth(end.getMonth() + 2, 0);
+  end.setDate(Math.min(day2, end.getDate()));
+  return end.getTime();
 }
 function hasAccess(state, now = Date.now()) {
   return state.pro || (state.trialUntil ?? 0) > now || state.freeQuota?.activeAllowed === true;
@@ -19020,7 +19033,7 @@ async function localTrial(kit) {
     }
   }
   if (value === void 0)
-    return { deadline: Date.now() + trialMs(kit.config), startedNow: false };
+    return { deadline: trialDeadline(kit.config, Date.now()), startedNow: false };
   let started = Number(value);
   if (!Number.isSafeInteger(started) || started <= 0 || started > Date.now()) {
     started = Date.now();
@@ -19035,7 +19048,7 @@ async function localTrial(kit) {
       });
     }
   }
-  return { deadline: started + trialMs(kit.config), startedNow };
+  return { deadline: trialDeadline(kit.config, started), startedNow };
 }
 
 // ../../packages/kit-node/dist/promo.js
@@ -20152,7 +20165,7 @@ function toLivePricing(entry2) {
     priceZh: entry2.priceCny,
     ...typeof entry2.priceCents === "number" && entry2.priceCents > 0 && { priceCents: entry2.priceCents },
     ...typeof entry2.priceUsd === "string" && entry2.priceUsd && { priceEn: entry2.priceUsd },
-    ...entry2.billingPeriod === "month" && { billingPeriod: "month" },
+    ...entry2.billingPeriod && { billingPeriod: entry2.billingPeriod },
     ...entry2.passPeriod === "year" && { passPeriod: "year" },
     ...entry2.cardBillingPeriod && { cardBillingPeriod: entry2.cardBillingPeriod },
     ...typeof entry2.trialDays === "number" && entry2.trialDays > 0 && { trialDays: entry2.trialDays },
@@ -21474,7 +21487,7 @@ function copyLivePricing(raw) {
     priceZh: raw.priceZh,
     ...typeof raw.priceCents === "number" && { priceCents: raw.priceCents },
     ...typeof raw.priceEn === "string" && { priceEn: raw.priceEn },
-    ...raw.billingPeriod === "month" && { billingPeriod: "month" },
+    ...(raw.billingPeriod === "month" || raw.billingPeriod === "year") && { billingPeriod: raw.billingPeriod },
     ...raw.passPeriod === "year" && { passPeriod: "year" },
     ...raw.cardBillingPeriod && { cardBillingPeriod: raw.cardBillingPeriod },
     ...typeof raw.trialDays === "number" && { trialDays: raw.trialDays },
@@ -32714,7 +32727,7 @@ var import_node_path19 = require("node:path");
 // package.json
 var package_default = {
   name: "sheetforge",
-  version: "0.1.19",
+  version: "0.1.20",
   private: true,
   type: "module",
   description: "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
