@@ -19,9 +19,9 @@ var __export = (target, all) => {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (let key2 of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key2) && key2 !== except)
-        __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
   }
   return to;
 };
@@ -35,9 +35,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/papaparse/papaparse.js
+// node_modules/papaparse/papaparse.js
 var require_papaparse = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/papaparse/papaparse.js"(exports2, module2) {
+  "node_modules/papaparse/papaparse.js"(exports2, module2) {
     (function(root, factory) {
       if (typeof define === "function" && define.amd) {
         define([], factory);
@@ -1292,8 +1292,8 @@ var require_papaparse = __commonJS({
         if (typeof obj !== "object" || obj === null)
           return obj;
         var cpy = Array.isArray(obj) ? [] : {};
-        for (var key2 in obj)
-          cpy[key2] = copy(obj[key2]);
+        for (var key in obj)
+          cpy[key] = copy(obj[key]);
         return cpy;
       }
       function bindFunction(f, self2) {
@@ -1309,9 +1309,9 @@ var require_papaparse = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/fs/node.js
+// node_modules/chardet/lib/fs/node.js
 var require_node = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/fs/node.js"(exports2, module2) {
+  "node_modules/chardet/lib/fs/node.js"(exports2, module2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var fsModule;
@@ -1325,9 +1325,9 @@ var require_node = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/match.js
+// node_modules/chardet/lib/match.js
 var require_match = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/match.js"(exports2) {
+  "node_modules/chardet/lib/match.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = (ctx, rec, confidence) => ({
@@ -1338,9 +1338,9 @@ var require_match = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/ascii.js
+// node_modules/chardet/lib/encoding/ascii.js
 var require_ascii = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/ascii.js"(exports2) {
+  "node_modules/chardet/lib/encoding/ascii.js"(exports2) {
     "use strict";
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -1366,9 +1366,9 @@ var require_ascii = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/utf8.js
+// node_modules/chardet/lib/encoding/utf8.js
 var require_utf8 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/utf8.js"(exports2) {
+  "node_modules/chardet/lib/encoding/utf8.js"(exports2) {
     "use strict";
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -1437,9 +1437,9 @@ var require_utf8 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/unicode.js
+// node_modules/chardet/lib/encoding/unicode.js
 var require_unicode = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/unicode.js"(exports2) {
+  "node_modules/chardet/lib/encoding/unicode.js"(exports2) {
     "use strict";
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -1536,9 +1536,9 @@ var require_unicode = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/mbcs.js
+// node_modules/chardet/lib/encoding/mbcs.js
 var require_mbcs = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/mbcs.js"(exports2) {
+  "node_modules/chardet/lib/encoding/mbcs.js"(exports2) {
     "use strict";
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -2281,9 +2281,9 @@ var require_mbcs = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/sbcs.js
+// node_modules/chardet/lib/encoding/sbcs.js
 var require_sbcs = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/sbcs.js"(exports2) {
+  "node_modules/chardet/lib/encoding/sbcs.js"(exports2) {
     "use strict";
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -7069,9 +7069,9 @@ var require_sbcs = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/iso2022.js
+// node_modules/chardet/lib/encoding/iso2022.js
 var require_iso2022 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/encoding/iso2022.js"(exports2) {
+  "node_modules/chardet/lib/encoding/iso2022.js"(exports2) {
     "use strict";
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -7188,9 +7188,9 @@ var require_iso2022 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/utils.js
+// node_modules/chardet/lib/utils.js
 var require_utils = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/utils.js"(exports2) {
+  "node_modules/chardet/lib/utils.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.isByteArray = void 0;
@@ -7203,9 +7203,9 @@ var require_utils = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/index.js
+// node_modules/chardet/lib/index.js
 var require_lib = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/chardet/lib/index.js"(exports2) {
+  "node_modules/chardet/lib/index.js"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -7343,15 +7343,15 @@ var require_lib = __commonJS({
       const sampleSize = (opts === null || opts === void 0 ? void 0 : opts.sampleSize) || 0;
       if (sampleSize > 0) {
         fd2 = fs.openSync(filepath, "r");
-        let sample2 = Buffer.allocUnsafe(sampleSize);
-        fs.read(fd2, sample2, 0, sampleSize, opts.offset, (err2, bytesRead) => {
+        let sample = Buffer.allocUnsafe(sampleSize);
+        fs.read(fd2, sample, 0, sampleSize, opts.offset, (err2, bytesRead) => {
           if (err2) {
             handler(err2, null);
           } else {
             if (bytesRead < sampleSize) {
-              sample2 = sample2.subarray(0, bytesRead);
+              sample = sample.subarray(0, bytesRead);
             }
-            handler(null, sample2);
+            handler(null, sample);
           }
         });
         return;
@@ -7363,13 +7363,13 @@ var require_lib = __commonJS({
       const fs = (0, node_1.default)();
       if (opts && opts.sampleSize) {
         const fd2 = fs.openSync(filepath, "r");
-        let sample2 = Buffer.allocUnsafe(opts.sampleSize);
-        const bytesRead = fs.readSync(fd2, sample2, 0, opts.sampleSize, opts.offset);
+        let sample = Buffer.allocUnsafe(opts.sampleSize);
+        const bytesRead = fs.readSync(fd2, sample, 0, opts.sampleSize, opts.offset);
         if (bytesRead < opts.sampleSize) {
-          sample2 = sample2.subarray(0, bytesRead);
+          sample = sample.subarray(0, bytesRead);
         }
         fs.closeSync(fd2);
-        return (0, exports2.detect)(sample2);
+        return (0, exports2.detect)(sample);
       }
       return (0, exports2.detect)(fs.readFileSync(filepath));
     };
@@ -7383,9 +7383,9 @@ var require_lib = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/xmlchars/xml/1.0/ed5.js
+// node_modules/xmlchars/xml/1.0/ed5.js
 var require_ed5 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/xmlchars/xml/1.0/ed5.js"(exports2) {
+  "node_modules/xmlchars/xml/1.0/ed5.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CHAR = "	\n\r -\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}";
@@ -7422,9 +7422,9 @@ var require_ed5 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/xmlchars/xml/1.1/ed2.js
+// node_modules/xmlchars/xml/1.1/ed2.js
 var require_ed2 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/xmlchars/xml/1.1/ed2.js"(exports2) {
+  "node_modules/xmlchars/xml/1.1/ed2.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CHAR = "-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}";
@@ -7471,9 +7471,9 @@ var require_ed2 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/xmlchars/xmlns/1.0/ed3.js
+// node_modules/xmlchars/xmlns/1.0/ed3.js
 var require_ed3 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/xmlchars/xmlns/1.0/ed3.js"(exports2) {
+  "node_modules/xmlchars/xmlns/1.0/ed3.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.NC_NAME_START_CHAR = "A-Z_a-z\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u{10000}-\u{EFFFF}";
@@ -7492,9 +7492,9 @@ var require_ed3 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/saxes/saxes.js
+// node_modules/saxes/saxes.js
 var require_saxes = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/saxes/saxes.js"(exports2) {
+  "node_modules/saxes/saxes.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.SaxesParser = exports2.EVENTS = void 0;
@@ -9291,9 +9291,9 @@ var require_saxes = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/codegen/code.js
+// node_modules/ajv/dist/compile/codegen/code.js
 var require_code = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/codegen/code.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/code.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.regexpCode = exports2.getEsmExportName = exports2.getProperty = exports2.safeStringify = exports2.stringify = exports2.strConcat = exports2.addCodeArg = exports2.str = exports2._ = exports2.nil = exports2._Code = exports2.Name = exports2.IDENTIFIER = exports2._CodeOrName = void 0;
@@ -9427,15 +9427,15 @@ var require_code = __commonJS({
       return JSON.stringify(x2).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
     }
     exports2.safeStringify = safeStringify;
-    function getProperty(key2) {
-      return typeof key2 == "string" && exports2.IDENTIFIER.test(key2) ? new _Code(`.${key2}`) : _`[${key2}]`;
+    function getProperty(key) {
+      return typeof key == "string" && exports2.IDENTIFIER.test(key) ? new _Code(`.${key}`) : _`[${key}]`;
     }
     exports2.getProperty = getProperty;
-    function getEsmExportName(key2) {
-      if (typeof key2 == "string" && exports2.IDENTIFIER.test(key2)) {
-        return new _Code(`${key2}`);
+    function getEsmExportName(key) {
+      if (typeof key == "string" && exports2.IDENTIFIER.test(key)) {
+        return new _Code(`${key}`);
       }
-      throw new Error(`CodeGen: invalid export name: ${key2}, use explicit $id name mapping`);
+      throw new Error(`CodeGen: invalid export name: ${key}, use explicit $id name mapping`);
     }
     exports2.getEsmExportName = getEsmExportName;
     function regexpCode(rx) {
@@ -9445,9 +9445,9 @@ var require_code = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/codegen/scope.js
+// node_modules/ajv/dist/compile/codegen/scope.js
 var require_scope = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/codegen/scope.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/scope.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ValueScope = exports2.ValueScopeName = exports2.Scope = exports2.varKinds = exports2.UsedValueState = void 0;
@@ -9590,9 +9590,9 @@ var require_scope = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/codegen/index.js
+// node_modules/ajv/dist/compile/codegen/index.js
 var require_codegen = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/codegen/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.or = exports2.and = exports2.not = exports2.CodeGen = exports2.operators = exports2.varKinds = exports2.ValueScopeName = exports2.ValueScope = exports2.Scope = exports2.Name = exports2.regexpCode = exports2.stringify = exports2.getProperty = exports2.nil = exports2.strConcat = exports2.str = exports2._ = void 0;
@@ -10062,11 +10062,11 @@ var require_codegen = __commonJS({
       // returns code for object literal for the passed argument list of key-value pairs
       object(...keyValues) {
         const code = ["{"];
-        for (const [key2, value] of keyValues) {
+        for (const [key, value] of keyValues) {
           if (code.length > 1)
             code.push(",");
-          code.push(key2);
-          if (key2 !== value || this.opts.es5) {
+          code.push(key);
+          if (key !== value || this.opts.es5) {
             code.push(":");
             (0, code_1.addCodeArg)(code, value);
           }
@@ -10310,9 +10310,9 @@ var require_codegen = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/util.js
+// node_modules/ajv/dist/compile/util.js
 var require_util = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/util.js"(exports2) {
+  "node_modules/ajv/dist/compile/util.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.checkStrictMode = exports2.getErrorPath = exports2.Type = exports2.useFunc = exports2.setEvaluated = exports2.evaluatedPropsToName = exports2.mergeEvaluated = exports2.eachItem = exports2.unescapeJsonPointer = exports2.escapeJsonPointer = exports2.escapeFragment = exports2.unescapeFragment = exports2.schemaRefOrVal = exports2.schemaHasRulesButRef = exports2.schemaHasRules = exports2.checkUnknownRules = exports2.alwaysValidSchema = exports2.toHash = void 0;
@@ -10341,17 +10341,17 @@ var require_util = __commonJS({
       if (typeof schema === "boolean")
         return;
       const rules = self2.RULES.keywords;
-      for (const key2 in schema) {
-        if (!rules[key2])
-          checkStrictMode(it, `unknown keyword: "${key2}"`);
+      for (const key in schema) {
+        if (!rules[key])
+          checkStrictMode(it, `unknown keyword: "${key}"`);
       }
     }
     exports2.checkUnknownRules = checkUnknownRules;
     function schemaHasRules(schema, rules) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key2 in schema)
-        if (rules[key2])
+      for (const key in schema)
+        if (rules[key])
           return true;
       return false;
     }
@@ -10359,8 +10359,8 @@ var require_util = __commonJS({
     function schemaHasRulesButRef(schema, RULES2) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key2 in schema)
-        if (key2 !== "$ref" && RULES2.all[key2])
+      for (const key in schema)
+        if (key !== "$ref" && RULES2.all[key])
           return true;
       return false;
     }
@@ -10477,9 +10477,9 @@ var require_util = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/names.js
+// node_modules/ajv/dist/compile/names.js
 var require_names = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/names.js"(exports2) {
+  "node_modules/ajv/dist/compile/names.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -10516,9 +10516,9 @@ var require_names = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/errors.js
+// node_modules/ajv/dist/compile/errors.js
 var require_errors = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/errors.js"(exports2) {
+  "node_modules/ajv/dist/compile/errors.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.extendErrors = exports2.resetErrorsCount = exports2.reportExtraError = exports2.reportError = exports2.keyword$DataError = exports2.keywordError = void 0;
@@ -10638,9 +10638,9 @@ var require_errors = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/boolSchema.js
+// node_modules/ajv/dist/compile/validate/boolSchema.js
 var require_boolSchema = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/boolSchema.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/boolSchema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.boolOrEmptySchema = exports2.topBoolOrEmptySchema = void 0;
@@ -10689,9 +10689,9 @@ var require_boolSchema = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/rules.js
+// node_modules/ajv/dist/compile/rules.js
 var require_rules = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/rules.js"(exports2) {
+  "node_modules/ajv/dist/compile/rules.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getRules = exports2.isJSONType = void 0;
@@ -10720,9 +10720,9 @@ var require_rules = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/applicability.js
+// node_modules/ajv/dist/compile/validate/applicability.js
 var require_applicability = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/applicability.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/applicability.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.shouldUseRule = exports2.shouldUseGroup = exports2.schemaHasRulesForType = void 0;
@@ -10743,9 +10743,9 @@ var require_applicability = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/dataType.js
+// node_modules/ajv/dist/compile/validate/dataType.js
 var require_dataType = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/dataType.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/dataType.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.reportTypeError = exports2.checkDataTypes = exports2.checkDataType = exports2.coerceAndCheckDataType = exports2.getJSONTypes = exports2.getSchemaTypes = exports2.DataType = void 0;
@@ -10927,9 +10927,9 @@ var require_dataType = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/defaults.js
+// node_modules/ajv/dist/compile/validate/defaults.js
 var require_defaults = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/defaults.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/defaults.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.assignDefaults = void 0;
@@ -10938,8 +10938,8 @@ var require_defaults = __commonJS({
     function assignDefaults(it, ty) {
       const { properties, items } = it.schema;
       if (ty === "object" && properties) {
-        for (const key2 in properties) {
-          assignDefault(it, key2, properties[key2].default);
+        for (const key in properties) {
+          assignDefault(it, key, properties[key].default);
         }
       } else if (ty === "array" && Array.isArray(items)) {
         items.forEach((sch, i2) => assignDefault(it, i2, sch.default));
@@ -10964,9 +10964,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/code.js
+// node_modules/ajv/dist/vocabularies/code.js
 var require_code2 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/code.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/code.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateUnion = exports2.validateArray = exports2.usePattern = exports2.callValidateCode = exports2.schemaProperties = exports2.allSchemaProperties = exports2.noPropertyInData = exports2.propertyInData = exports2.isOwnProperty = exports2.hasPropFunc = exports2.reportMissingProp = exports2.checkMissingProp = exports2.checkReportMissingProp = void 0;
@@ -11097,9 +11097,9 @@ var require_code2 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/keyword.js
+// node_modules/ajv/dist/compile/validate/keyword.js
 var require_keyword = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/keyword.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/keyword.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateKeywordUsage = exports2.validSchemaType = exports2.funcKeywordCode = exports2.macroKeywordCode = void 0;
@@ -11215,9 +11215,9 @@ var require_keyword = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/subschema.js
+// node_modules/ajv/dist/compile/validate/subschema.js
 var require_subschema = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/subschema.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/subschema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.extendSubschemaMode = exports2.extendSubschemaData = exports2.getSubschema = void 0;
@@ -11298,9 +11298,9 @@ var require_subschema = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/fast-deep-equal/index.js
+// node_modules/fast-deep-equal/index.js
 var require_fast_deep_equal = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/fast-deep-equal/index.js"(exports2, module2) {
+  "node_modules/fast-deep-equal/index.js"(exports2, module2) {
     "use strict";
     module2.exports = function equal(a, b) {
       if (a === b) return true;
@@ -11323,8 +11323,8 @@ var require_fast_deep_equal = __commonJS({
         for (i2 = length; i2-- !== 0; )
           if (!Object.prototype.hasOwnProperty.call(b, keys[i2])) return false;
         for (i2 = length; i2-- !== 0; ) {
-          var key2 = keys[i2];
-          if (!equal(a[key2], b[key2])) return false;
+          var key = keys[i2];
+          if (!equal(a[key], b[key])) return false;
         }
         return true;
       }
@@ -11333,9 +11333,9 @@ var require_fast_deep_equal = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/json-schema-traverse/index.js
+// node_modules/json-schema-traverse/index.js
 var require_json_schema_traverse = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/json-schema-traverse/index.js"(exports2, module2) {
+  "node_modules/json-schema-traverse/index.js"(exports2, module2) {
     "use strict";
     var traverse = module2.exports = function(schema, opts, cb) {
       if (typeof opts == "function") {
@@ -11396,20 +11396,20 @@ var require_json_schema_traverse = __commonJS({
     function _traverse(opts, pre, post, schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex) {
       if (schema && typeof schema == "object" && !Array.isArray(schema)) {
         pre(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
-        for (var key2 in schema) {
-          var sch = schema[key2];
+        for (var key in schema) {
+          var sch = schema[key];
           if (Array.isArray(sch)) {
-            if (key2 in traverse.arrayKeywords) {
+            if (key in traverse.arrayKeywords) {
               for (var i2 = 0; i2 < sch.length; i2++)
-                _traverse(opts, pre, post, sch[i2], jsonPtr + "/" + key2 + "/" + i2, rootSchema, jsonPtr, key2, schema, i2);
+                _traverse(opts, pre, post, sch[i2], jsonPtr + "/" + key + "/" + i2, rootSchema, jsonPtr, key, schema, i2);
             }
-          } else if (key2 in traverse.propsKeywords) {
+          } else if (key in traverse.propsKeywords) {
             if (sch && typeof sch == "object") {
               for (var prop in sch)
-                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key2 + "/" + escapeJsonPtr(prop), rootSchema, jsonPtr, key2, schema, prop);
+                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key + "/" + escapeJsonPtr(prop), rootSchema, jsonPtr, key, schema, prop);
             }
-          } else if (key2 in traverse.keywords || opts.allKeys && !(key2 in traverse.skipKeywords)) {
-            _traverse(opts, pre, post, sch, jsonPtr + "/" + key2, rootSchema, jsonPtr, key2, schema);
+          } else if (key in traverse.keywords || opts.allKeys && !(key in traverse.skipKeywords)) {
+            _traverse(opts, pre, post, sch, jsonPtr + "/" + key, rootSchema, jsonPtr, key, schema);
           }
         }
         post(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
@@ -11421,9 +11421,9 @@ var require_json_schema_traverse = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/resolve.js
+// node_modules/ajv/dist/compile/resolve.js
 var require_resolve = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/resolve.js"(exports2) {
+  "node_modules/ajv/dist/compile/resolve.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getSchemaRefs = exports2.resolveUrl = exports2.normalizeId = exports2._getFullPath = exports2.getFullPath = exports2.inlineRef = void 0;
@@ -11466,10 +11466,10 @@ var require_resolve = __commonJS({
       "$dynamicAnchor"
     ]);
     function hasRef(schema) {
-      for (const key2 in schema) {
-        if (REF_KEYWORDS.has(key2))
+      for (const key in schema) {
+        if (REF_KEYWORDS.has(key))
           return true;
-        const sch = schema[key2];
+        const sch = schema[key];
         if (Array.isArray(sch) && sch.some(hasRef))
           return true;
         if (typeof sch == "object" && hasRef(sch))
@@ -11479,14 +11479,14 @@ var require_resolve = __commonJS({
     }
     function countKeys(schema) {
       let count2 = 0;
-      for (const key2 in schema) {
-        if (key2 === "$ref")
+      for (const key in schema) {
+        if (key === "$ref")
           return Infinity;
         count2++;
-        if (SIMPLE_INLINED.has(key2))
+        if (SIMPLE_INLINED.has(key))
           continue;
-        if (typeof schema[key2] == "object") {
-          (0, util_1.eachItem)(schema[key2], (sch) => count2 += countKeys(sch));
+        if (typeof schema[key] == "object") {
+          (0, util_1.eachItem)(schema[key], (sch) => count2 += countKeys(sch));
         }
         if (count2 === Infinity)
           return Infinity;
@@ -11577,9 +11577,9 @@ var require_resolve = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/index.js
+// node_modules/ajv/dist/compile/validate/index.js
 var require_validate = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/validate/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getData = exports2.KeywordCxt = exports2.validateFunctionCode = void 0;
@@ -11675,8 +11675,8 @@ var require_validate = __commonJS({
     function schemaCxtHasRules({ schema, self: self2 }) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key2 in schema)
-        if (self2.RULES.all[key2])
+      for (const key in schema)
+        if (self2.RULES.all[key])
           return true;
       return false;
     }
@@ -12085,9 +12085,9 @@ var require_validate = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/runtime/validation_error.js
+// node_modules/ajv/dist/runtime/validation_error.js
 var require_validation_error = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/runtime/validation_error.js"(exports2) {
+  "node_modules/ajv/dist/runtime/validation_error.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var ValidationError = class extends Error {
@@ -12101,9 +12101,9 @@ var require_validation_error = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/ref_error.js
+// node_modules/ajv/dist/compile/ref_error.js
 var require_ref_error = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/ref_error.js"(exports2) {
+  "node_modules/ajv/dist/compile/ref_error.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var resolve_1 = require_resolve();
@@ -12118,9 +12118,9 @@ var require_ref_error = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/index.js
+// node_modules/ajv/dist/compile/index.js
 var require_compile = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/compile/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.resolveSchema = exports2.getCompilingSchema = exports2.resolveRef = exports2.compileSchema = exports2.SchemaEnv = void 0;
@@ -12342,9 +12342,9 @@ var require_compile = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/refs/data.json
+// node_modules/ajv/dist/refs/data.json
 var require_data = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/refs/data.json"(exports2, module2) {
+  "node_modules/ajv/dist/refs/data.json"(exports2, module2) {
     module2.exports = {
       $id: "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#",
       description: "Meta-schema for $data reference (JSON AnySchema extension proposal)",
@@ -12361,9 +12361,9 @@ var require_data = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/fast-uri/lib/utils.js
+// node_modules/fast-uri/lib/utils.js
 var require_utils2 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/fast-uri/lib/utils.js"(exports2, module2) {
+  "node_modules/fast-uri/lib/utils.js"(exports2, module2) {
     "use strict";
     var isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
     var isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
@@ -12895,9 +12895,9 @@ var require_utils2 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/fast-uri/lib/schemes.js
+// node_modules/fast-uri/lib/schemes.js
 var require_schemes = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/fast-uri/lib/schemes.js"(exports2, module2) {
+  "node_modules/fast-uri/lib/schemes.js"(exports2, module2) {
     "use strict";
     var { isUUID } = require_utils2();
     var URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
@@ -13106,9 +13106,9 @@ var require_schemes = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/fast-uri/index.js
+// node_modules/fast-uri/index.js
 var require_fast_uri = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/fast-uri/index.js"(exports2, module2) {
+  "node_modules/fast-uri/index.js"(exports2, module2) {
     "use strict";
     var { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils2();
     var { SCHEMES, getSchemeHandler } = require_schemes();
@@ -13536,9 +13536,9 @@ var require_fast_uri = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/runtime/uri.js
+// node_modules/ajv/dist/runtime/uri.js
 var require_uri = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/runtime/uri.js"(exports2) {
+  "node_modules/ajv/dist/runtime/uri.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var uri = require_fast_uri();
@@ -13547,9 +13547,9 @@ var require_uri = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/core.js
+// node_modules/ajv/dist/core.js
 var require_core = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/core.js"(exports2) {
+  "node_modules/ajv/dist/core.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CodeGen = exports2.Name = exports2.nil = exports2.stringify = exports2.str = exports2._ = exports2.KeywordCxt = void 0;
@@ -13771,7 +13771,7 @@ var require_core = __commonJS({
         }
       }
       // Adds schema to the instance
-      addSchema(schema, key2, _meta, _validateSchema = this.opts.validateSchema) {
+      addSchema(schema, key, _meta, _validateSchema = this.opts.validateSchema) {
         if (Array.isArray(schema)) {
           for (const sch of schema)
             this.addSchema(sch, void 0, _meta, _validateSchema);
@@ -13785,15 +13785,15 @@ var require_core = __commonJS({
             throw new Error(`schema ${schemaId} must be string`);
           }
         }
-        key2 = (0, resolve_1.normalizeId)(key2 || id);
-        this._checkUnique(key2);
-        this.schemas[key2] = this._addSchema(schema, _meta, key2, _validateSchema, true);
+        key = (0, resolve_1.normalizeId)(key || id);
+        this._checkUnique(key);
+        this.schemas[key] = this._addSchema(schema, _meta, key, _validateSchema, true);
         return this;
       }
       // Add schema that will be used to validate other schemas
       // options in META_IGNORE_OPTIONS are alway set to false
-      addMetaSchema(schema, key2, _validateSchema = this.opts.validateSchema) {
-        this.addSchema(schema, key2, true, _validateSchema);
+      addMetaSchema(schema, key, _validateSchema = this.opts.validateSchema) {
+        this.addSchema(schema, key, true, _validateSchema);
         return this;
       }
       //  Validate schema against its meta-schema
@@ -13949,14 +13949,14 @@ var require_core = __commonJS({
           let keywords = metaSchema;
           for (const seg of segments)
             keywords = keywords[seg];
-          for (const key2 in rules) {
-            const rule = rules[key2];
+          for (const key in rules) {
+            const rule = rules[key];
             if (typeof rule != "object")
               continue;
             const { $data } = rule.definition;
-            const schema = keywords[key2];
+            const schema = keywords[key];
             if ($data && schema)
-              keywords[key2] = schemaOrData(schema);
+              keywords[key] = schemaOrData(schema);
           }
         }
         return metaSchema;
@@ -14029,10 +14029,10 @@ var require_core = __commonJS({
     Ajv2.MissingRefError = ref_error_1.default;
     exports2.default = Ajv2;
     function checkOptions(checkOpts, options, msg, log = "error") {
-      for (const key2 in checkOpts) {
-        const opt = key2;
+      for (const key in checkOpts) {
+        const opt = key;
         if (opt in options)
-          this.logger[log](`${msg}: option ${key2}. ${checkOpts[opt]}`);
+          this.logger[log](`${msg}: option ${key}. ${checkOpts[opt]}`);
       }
     }
     function getSchEnv(keyRef) {
@@ -14046,8 +14046,8 @@ var require_core = __commonJS({
       if (Array.isArray(optsSchemas))
         this.addSchema(optsSchemas);
       else
-        for (const key2 in optsSchemas)
-          this.addSchema(optsSchemas[key2], key2);
+        for (const key in optsSchemas)
+          this.addSchema(optsSchemas[key], key);
     }
     function addInitialFormats() {
       for (const name in this.opts.formats) {
@@ -14158,9 +14158,9 @@ var require_core = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/core/id.js
+// node_modules/ajv/dist/vocabularies/core/id.js
 var require_id = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/core/id.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/id.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var def = {
@@ -14173,9 +14173,9 @@ var require_id = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/core/ref.js
+// node_modules/ajv/dist/vocabularies/core/ref.js
 var require_ref = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/core/ref.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/ref.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.callRef = exports2.getValidate = void 0;
@@ -14295,9 +14295,9 @@ var require_ref = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/core/index.js
+// node_modules/ajv/dist/vocabularies/core/index.js
 var require_core2 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/core/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var id_1 = require_id();
@@ -14316,9 +14316,9 @@ var require_core2 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/limitNumber.js
+// node_modules/ajv/dist/vocabularies/validation/limitNumber.js
 var require_limitNumber = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14348,9 +14348,9 @@ var require_limitNumber = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/multipleOf.js
+// node_modules/ajv/dist/vocabularies/validation/multipleOf.js
 var require_multipleOf = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14376,9 +14376,9 @@ var require_multipleOf = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/runtime/ucs2length.js
+// node_modules/ajv/dist/runtime/ucs2length.js
 var require_ucs2length = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
+  "node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     function ucs2length(str2) {
@@ -14402,9 +14402,9 @@ var require_ucs2length = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/limitLength.js
+// node_modules/ajv/dist/vocabularies/validation/limitLength.js
 var require_limitLength = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14434,9 +14434,9 @@ var require_limitLength = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/pattern.js
+// node_modules/ajv/dist/vocabularies/validation/pattern.js
 var require_pattern = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -14471,9 +14471,9 @@ var require_pattern = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/limitProperties.js
+// node_modules/ajv/dist/vocabularies/validation/limitProperties.js
 var require_limitProperties = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14500,9 +14500,9 @@ var require_limitProperties = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/required.js
+// node_modules/ajv/dist/vocabularies/validation/required.js
 var require_required = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/required.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/required.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -14582,9 +14582,9 @@ var require_required = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/limitItems.js
+// node_modules/ajv/dist/vocabularies/validation/limitItems.js
 var require_limitItems = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14611,9 +14611,9 @@ var require_limitItems = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/runtime/equal.js
+// node_modules/ajv/dist/runtime/equal.js
 var require_equal = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/runtime/equal.js"(exports2) {
+  "node_modules/ajv/dist/runtime/equal.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var equal = require_fast_deep_equal();
@@ -14622,9 +14622,9 @@ var require_equal = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
+// node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
 var require_uniqueItems = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var dataType_1 = require_dataType();
@@ -14689,9 +14689,9 @@ var require_uniqueItems = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/const.js
+// node_modules/ajv/dist/vocabularies/validation/const.js
 var require_const = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/const.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/const.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14718,9 +14718,9 @@ var require_const = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/enum.js
+// node_modules/ajv/dist/vocabularies/validation/enum.js
 var require_enum = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/enum.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/enum.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14767,9 +14767,9 @@ var require_enum = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/index.js
+// node_modules/ajv/dist/vocabularies/validation/index.js
 var require_validation = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/validation/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var limitNumber_1 = require_limitNumber();
@@ -14805,9 +14805,9 @@ var require_validation = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
+// node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
 var require_additionalItems = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateAdditionalItems = void 0;
@@ -14858,9 +14858,9 @@ var require_additionalItems = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/items.js
+// node_modules/ajv/dist/vocabularies/applicator/items.js
 var require_items = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/items.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/items.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateTuple = void 0;
@@ -14915,9 +14915,9 @@ var require_items = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
+// node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
 var require_prefixItems = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var items_1 = require_items();
@@ -14932,9 +14932,9 @@ var require_prefixItems = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/items2020.js
+// node_modules/ajv/dist/vocabularies/applicator/items2020.js
 var require_items2020 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14967,9 +14967,9 @@ var require_items2020 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/contains.js
+// node_modules/ajv/dist/vocabularies/applicator/contains.js
 var require_contains = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15061,9 +15061,9 @@ var require_contains = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/dependencies.js
+// node_modules/ajv/dist/vocabularies/applicator/dependencies.js
 var require_dependencies = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateSchemaDeps = exports2.validatePropertyDeps = exports2.error = void 0;
@@ -15095,11 +15095,11 @@ var require_dependencies = __commonJS({
     function splitDependencies({ schema }) {
       const propertyDeps = {};
       const schemaDeps = {};
-      for (const key2 in schema) {
-        if (key2 === "__proto__")
+      for (const key in schema) {
+        if (key === "__proto__")
           continue;
-        const deps = Array.isArray(schema[key2]) ? propertyDeps : schemaDeps;
-        deps[key2] = schema[key2];
+        const deps = Array.isArray(schema[key]) ? propertyDeps : schemaDeps;
+        deps[key] = schema[key];
       }
       return [propertyDeps, schemaDeps];
     }
@@ -15155,9 +15155,9 @@ var require_dependencies = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
+// node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
 var require_propertyNames = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15176,13 +15176,13 @@ var require_propertyNames = __commonJS({
         if ((0, util_1.alwaysValidSchema)(it, schema))
           return;
         const valid = gen.name("valid");
-        gen.forIn("key", data, (key2) => {
-          cxt.setParams({ propertyName: key2 });
+        gen.forIn("key", data, (key) => {
+          cxt.setParams({ propertyName: key });
           cxt.subschema({
             keyword: "propertyNames",
-            data: key2,
+            data: key,
             dataTypes: ["string"],
-            propertyName: key2,
+            propertyName: key,
             compositeRule: true
           }, valid);
           gen.if((0, codegen_1.not)(valid), () => {
@@ -15198,9 +15198,9 @@ var require_propertyNames = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
+// node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
 var require_additionalProperties = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -15231,38 +15231,38 @@ var require_additionalProperties = __commonJS({
         checkAdditionalProperties();
         cxt.ok((0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
         function checkAdditionalProperties() {
-          gen.forIn("key", data, (key2) => {
+          gen.forIn("key", data, (key) => {
             if (!props.length && !patProps.length)
-              additionalPropertyCode(key2);
+              additionalPropertyCode(key);
             else
-              gen.if(isAdditional(key2), () => additionalPropertyCode(key2));
+              gen.if(isAdditional(key), () => additionalPropertyCode(key));
           });
         }
-        function isAdditional(key2) {
+        function isAdditional(key) {
           let definedProp;
           if (props.length > 8) {
             const propsSchema = (0, util_1.schemaRefOrVal)(it, parentSchema.properties, "properties");
-            definedProp = (0, code_1.isOwnProperty)(gen, propsSchema, key2);
+            definedProp = (0, code_1.isOwnProperty)(gen, propsSchema, key);
           } else if (props.length) {
-            definedProp = (0, codegen_1.or)(...props.map((p) => (0, codegen_1._)`${key2} === ${p}`));
+            definedProp = (0, codegen_1.or)(...props.map((p) => (0, codegen_1._)`${key} === ${p}`));
           } else {
             definedProp = codegen_1.nil;
           }
           if (patProps.length) {
-            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)`${(0, code_1.usePattern)(cxt, p)}.test(${key2})`));
+            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)`${(0, code_1.usePattern)(cxt, p)}.test(${key})`));
           }
           return (0, codegen_1.not)(definedProp);
         }
-        function deleteAdditional(key2) {
-          gen.code((0, codegen_1._)`delete ${data}[${key2}]`);
+        function deleteAdditional(key) {
+          gen.code((0, codegen_1._)`delete ${data}[${key}]`);
         }
-        function additionalPropertyCode(key2) {
+        function additionalPropertyCode(key) {
           if (opts.removeAdditional === "all" || opts.removeAdditional && schema === false) {
-            deleteAdditional(key2);
+            deleteAdditional(key);
             return;
           }
           if (schema === false) {
-            cxt.setParams({ additionalProperty: key2 });
+            cxt.setParams({ additionalProperty: key });
             cxt.error();
             if (!allErrors)
               gen.break();
@@ -15271,22 +15271,22 @@ var require_additionalProperties = __commonJS({
           if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it, schema)) {
             const valid = gen.name("valid");
             if (opts.removeAdditional === "failing") {
-              applyAdditionalSchema(key2, valid, false);
+              applyAdditionalSchema(key, valid, false);
               gen.if((0, codegen_1.not)(valid), () => {
                 cxt.reset();
-                deleteAdditional(key2);
+                deleteAdditional(key);
               });
             } else {
-              applyAdditionalSchema(key2, valid);
+              applyAdditionalSchema(key, valid);
               if (!allErrors)
                 gen.if((0, codegen_1.not)(valid), () => gen.break());
             }
           }
         }
-        function applyAdditionalSchema(key2, valid, errors) {
+        function applyAdditionalSchema(key, valid, errors) {
           const subschema = {
             keyword: "additionalProperties",
-            dataProp: key2,
+            dataProp: key,
             dataPropType: util_1.Type.Str
           };
           if (errors === false) {
@@ -15304,9 +15304,9 @@ var require_additionalProperties = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/properties.js
+// node_modules/ajv/dist/vocabularies/applicator/properties.js
 var require_properties = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var validate_1 = require_validate();
@@ -15362,9 +15362,9 @@ var require_properties = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
+// node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
 var require_patternProperties = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -15411,19 +15411,19 @@ var require_patternProperties = __commonJS({
           }
         }
         function validateProperties(pat) {
-          gen.forIn("key", data, (key2) => {
-            gen.if((0, codegen_1._)`${(0, code_1.usePattern)(cxt, pat)}.test(${key2})`, () => {
+          gen.forIn("key", data, (key) => {
+            gen.if((0, codegen_1._)`${(0, code_1.usePattern)(cxt, pat)}.test(${key})`, () => {
               const alwaysValid = alwaysValidPatterns.includes(pat);
               if (!alwaysValid) {
                 cxt.subschema({
                   keyword: "patternProperties",
                   schemaProp: pat,
-                  dataProp: key2,
+                  dataProp: key,
                   dataPropType: util_2.Type.Str
                 }, valid);
               }
               if (it.opts.unevaluated && props !== true) {
-                gen.assign((0, codegen_1._)`${props}[${key2}]`, true);
+                gen.assign((0, codegen_1._)`${props}[${key}]`, true);
               } else if (!alwaysValid && !it.allErrors) {
                 gen.if((0, codegen_1.not)(valid), () => gen.break());
               }
@@ -15436,9 +15436,9 @@ var require_patternProperties = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/not.js
+// node_modules/ajv/dist/vocabularies/applicator/not.js
 var require_not = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/not.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/not.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -15467,9 +15467,9 @@ var require_not = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/anyOf.js
+// node_modules/ajv/dist/vocabularies/applicator/anyOf.js
 var require_anyOf = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -15484,9 +15484,9 @@ var require_anyOf = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/oneOf.js
+// node_modules/ajv/dist/vocabularies/applicator/oneOf.js
 var require_oneOf = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15542,9 +15542,9 @@ var require_oneOf = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/allOf.js
+// node_modules/ajv/dist/vocabularies/applicator/allOf.js
 var require_allOf = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -15569,9 +15569,9 @@ var require_allOf = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/if.js
+// node_modules/ajv/dist/vocabularies/applicator/if.js
 var require_if = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/if.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/if.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15638,9 +15638,9 @@ var require_if = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/thenElse.js
+// node_modules/ajv/dist/vocabularies/applicator/thenElse.js
 var require_thenElse = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -15656,9 +15656,9 @@ var require_thenElse = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/index.js
+// node_modules/ajv/dist/vocabularies/applicator/index.js
 var require_applicator = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/applicator/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var additionalItems_1 = require_additionalItems();
@@ -15704,9 +15704,9 @@ var require_applicator = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/format/format.js
+// node_modules/ajv/dist/vocabularies/format/format.js
 var require_format = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/format/format.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/format/format.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15794,9 +15794,9 @@ var require_format = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/format/index.js
+// node_modules/ajv/dist/vocabularies/format/index.js
 var require_format2 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/format/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/format/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var format_1 = require_format();
@@ -15805,9 +15805,9 @@ var require_format2 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/metadata.js
+// node_modules/ajv/dist/vocabularies/metadata.js
 var require_metadata = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/metadata.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/metadata.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.contentVocabulary = exports2.metadataVocabulary = void 0;
@@ -15828,9 +15828,9 @@ var require_metadata = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/draft7.js
+// node_modules/ajv/dist/vocabularies/draft7.js
 var require_draft7 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/draft7.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/draft7.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var core_1 = require_core2();
@@ -15850,9 +15850,9 @@ var require_draft7 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/discriminator/types.js
+// node_modules/ajv/dist/vocabularies/discriminator/types.js
 var require_types = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.DiscrError = void 0;
@@ -15864,9 +15864,9 @@ var require_types = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/discriminator/index.js
+// node_modules/ajv/dist/vocabularies/discriminator/index.js
 var require_discriminator = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15969,9 +15969,9 @@ var require_discriminator = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/refs/json-schema-draft-07.json
+// node_modules/ajv/dist/refs/json-schema-draft-07.json
 var require_json_schema_draft_07 = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports2, module2) {
+  "node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports2, module2) {
     module2.exports = {
       $schema: "http://json-schema.org/draft-07/schema#",
       $id: "http://json-schema.org/draft-07/schema#",
@@ -16126,9 +16126,9 @@ var require_json_schema_draft_07 = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/ajv.js
+// node_modules/ajv/dist/ajv.js
 var require_ajv = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv/dist/ajv.js"(exports2, module2) {
+  "node_modules/ajv/dist/ajv.js"(exports2, module2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.MissingRefError = exports2.ValidationError = exports2.CodeGen = exports2.Name = exports2.nil = exports2.stringify = exports2.str = exports2._ = exports2.KeywordCxt = exports2.Ajv = void 0;
@@ -16196,9 +16196,9 @@ var require_ajv = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv-formats/dist/formats.js
+// node_modules/ajv-formats/dist/formats.js
 var require_formats = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv-formats/dist/formats.js"(exports2) {
+  "node_modules/ajv-formats/dist/formats.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.formatNames = exports2.fastFormats = exports2.fullFormats = void 0;
@@ -16399,9 +16399,9 @@ var require_formats = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv-formats/dist/limit.js
+// node_modules/ajv-formats/dist/limit.js
 var require_limit = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv-formats/dist/limit.js"(exports2) {
+  "node_modules/ajv-formats/dist/limit.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.formatLimitDefinition = void 0;
@@ -16471,9 +16471,9 @@ var require_limit = __commonJS({
   }
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv-formats/dist/index.js
+// node_modules/ajv-formats/dist/index.js
 var require_dist = __commonJS({
-  "../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/ajv-formats/dist/index.js"(exports2, module2) {
+  "node_modules/ajv-formats/dist/index.js"(exports2, module2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var formats_1 = require_formats();
@@ -16519,5997 +16519,10 @@ __export(cli_exports, {
   runCli: () => runCli
 });
 module.exports = __toCommonJS(cli_exports);
-var import_node_child_process4 = require("node:child_process");
-var import_node_fs20 = require("node:fs");
-var import_node_path24 = require("node:path");
-var import_node_util2 = require("node:util");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/types.js
-var HOST_IDS = ["cursor", "claude-code", "codex", "chatgpt", "qoder", "antigravity", "workbuddy", "deepseek-harness", "vscode"];
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/antigravity.js
-var import_node_fs4 = require("node:fs");
-var import_node_path4 = require("node:path");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/files.js
-var import_node_child_process = require("node:child_process");
-var import_node_fs = require("node:fs");
-var import_node_path = require("node:path");
-function copyTree(from, to) {
-  (0, import_node_fs.mkdirSync)((0, import_node_path.dirname)(to), { recursive: true });
-  (0, import_node_fs.cpSync)(from, to, { recursive: true, filter: (source) => (0, import_node_path.basename)(source) !== ".DS_Store" });
-}
-function replaceFolder(from, to) {
-  if ((0, import_node_fs.existsSync)(to) && (0, import_node_fs.realpathSync)(from) === (0, import_node_fs.realpathSync)(to))
-    return;
-  (0, import_node_fs.rmSync)(to, { recursive: true, force: true });
-  copyTree(from, to);
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/layout.js
-var import_node_fs3 = require("node:fs");
-var import_node_path3 = require("node:path");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/json.js
-var import_node_fs2 = require("node:fs");
-var import_node_path2 = require("node:path");
-var import_node_util = require("node:util");
-var HostFileError = class extends Error {
-};
-function readJsonFile(file2) {
-  if (!(0, import_node_fs2.existsSync)(file2))
-    return { data: {}, exists: false, indent: 2, newline: true };
-  const text4 = (0, import_node_fs2.readFileSync)(file2, "utf8");
-  const format = { exists: true, indent: /^([ \t]+)\S/m.exec(text4)?.[1] ?? 2, newline: !text4.trim() || text4.endsWith("\n") };
-  if (!text4.trim())
-    return { data: {}, ...format };
-  let data;
-  try {
-    data = JSON.parse(text4);
-  } catch (error62) {
-    throw new HostFileError(`${file2} is not valid JSON and was left untouched: ${error62.message}`);
-  }
-  if (!data || typeof data !== "object" || Array.isArray(data)) {
-    throw new HostFileError(`${file2} does not hold a JSON object and was left untouched`);
-  }
-  return { data, ...format };
-}
-function formatJson(data, format = {}) {
-  return JSON.stringify(data, null, format.indent ?? 2) + (format.newline === false ? "" : "\n");
-}
-function writeFileAtomic(file2, text4, mode) {
-  (0, import_node_fs2.mkdirSync)((0, import_node_path2.dirname)(file2), { recursive: true });
-  let target = file2;
-  try {
-    target = (0, import_node_fs2.realpathSync)(file2);
-    mode = (0, import_node_fs2.statSync)(target).mode & 511;
-  } catch {
-  }
-  const temporary = `${target}.${process.pid}.${Date.now()}.tmp`;
-  (0, import_node_fs2.writeFileSync)(temporary, text4, mode === void 0 ? "utf8" : { encoding: "utf8", mode });
-  replaceFile(temporary, target);
-}
-function replaceFile(temporary, target, rename4 = import_node_fs2.renameSync, pause2 = sleepSync) {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      rename4(temporary, target);
-      return;
-    } catch (error62) {
-      const code = error62.code;
-      if (attempt >= 20 || code !== "EPERM" && code !== "EBUSY" && code !== "EACCES") {
-        (0, import_node_fs2.rmSync)(temporary, { force: true });
-        throw error62;
-      }
-      pause2(100);
-    }
-  }
-}
-function sleepSync(ms) {
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-}
-function editJsonFile(file2, change, options = {}) {
-  const document = readJsonFile(file2);
-  const before = structuredClone(document.data);
-  change(document.data);
-  if ((0, import_node_util.isDeepStrictEqual)(before, document.data))
-    return false;
-  writeFileAtomic(file2, formatJson(document.data, document), options.mode);
-  return true;
-}
-function steps(path) {
-  if (!path)
-    return [];
-  return path.split(".").flatMap((part) => {
-    const match = /^([^[\]]*)((?:\[\d+\])*)$/.exec(part);
-    if (!match)
-      throw new Error(`Not a path: ${path}`);
-    const indexes = [...match[2].matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1]));
-    return match[1] ? [match[1], ...indexes] : indexes;
-  });
-}
-function getPath(data, path) {
-  let value = data;
-  for (const step of steps(path)) {
-    if (value === null || typeof value !== "object")
-      return void 0;
-    value = value[step];
-  }
-  return value;
-}
-var sameJson = (a, b) => (0, import_node_util.isDeepStrictEqual)(a, b);
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/layout.js
-function listFiles(dir, base = dir) {
-  return (0, import_node_fs3.readdirSync)(dir, { withFileTypes: true }).flatMap((entry2) => {
-    const full = (0, import_node_path3.join)(dir, entry2.name);
-    return entry2.isDirectory() ? listFiles(full, base) : [(0, import_node_path3.relative)(base, full).split(import_node_path3.sep).join("/")];
-  });
-}
-var PackageCheck = class {
-  dir;
-  problems = [];
-  constructor(dir) {
-    this.dir = dir;
-  }
-  has(file2) {
-    return (0, import_node_fs3.existsSync)((0, import_node_path3.join)(this.dir, file2));
-  }
-  /** Reports a missing file or folder; returns whether it is there. */
-  need(file2, why = "") {
-    if (this.has(file2))
-      return true;
-    this.problems.push(`${file2} is missing${why ? ` (${why})` : ""}`);
-    return false;
-  }
-  text(file2) {
-    return this.need(file2) && (0, import_node_fs3.statSync)((0, import_node_path3.join)(this.dir, file2)).isFile() ? (0, import_node_fs3.readFileSync)((0, import_node_path3.join)(this.dir, file2), "utf8") : void 0;
-  }
-  /** A JSON object, or undefined after reporting why it could not be read. */
-  json(file2) {
-    const text4 = this.text(file2);
-    if (text4 === void 0)
-      return void 0;
-    try {
-      const data = JSON.parse(text4);
-      if (data && typeof data === "object" && !Array.isArray(data))
-        return data;
-      this.problems.push(`${file2} is not a JSON object`);
-    } catch (error62) {
-      this.problems.push(`${file2} is not valid JSON: ${error62.message}`);
-    }
-    return void 0;
-  }
-  /** Reads a manifest and reports the required paths it lacks. */
-  manifest(spec, file2 = spec.file) {
-    const data = this.json(file2);
-    if (data)
-      this.required(data, spec.required, file2);
-    return data;
-  }
-  required(data, paths, file2) {
-    for (const path of paths) {
-      const value = getPath(data, path);
-      if (value === void 0 || value === null || value === "")
-        this.problems.push(`${file2} has no "${path}"`);
-    }
-  }
-  /** Fields of a manifest that name a file or folder of the package: each must exist. */
-  paths(data, fields, file2, base = "") {
-    for (const field of fields) {
-      const value = data[field];
-      if (typeof value === "string")
-        this.need((0, import_node_path3.join)(base, value).split(import_node_path3.sep).join("/"), `${file2} "${field}"`);
-    }
-  }
-  /** Files named after the host's variable for the plugin folder (`${PLUGIN_ROOT}/bin/x.cjs`): each must exist. */
-  references(text4, variable, file2, base = "") {
-    const pattern = new RegExp(`\\$\\{${variable}\\}/([^"'\\s\\\\]+)`, "g");
-    for (const match of text4.matchAll(pattern))
-      this.need((0, import_node_path3.join)(base, match[1]).split(import_node_path3.sep).join("/"), `named in ${file2}`);
-  }
-};
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/antigravity.js
-var plugin = {
-  kind: "plugin",
-  file: "plugin.json",
-  format: "json",
-  at: "",
-  mirror: ["name", "displayName", "version", "description", "author", "homepage", "repository"],
-  required: ["name", "version", "description"]
-};
-var mcpConfig = {
-  kind: "mcp",
-  file: "mcp_config.json",
-  format: "json",
-  at: "",
-  mirror: [],
-  required: ["mcpServers"]
-};
-var sidecar = {
-  kind: "sidecar",
-  file: "sidecar.json",
-  format: "json",
-  at: "",
-  mirror: ["description"],
-  required: ["command", "args"]
-};
-var antigravityConfigDir = (machine) => machine.env?.ANTIGRAVITY_CONFIG_DIR || (0, import_node_path4.join)(machine.home, ".gemini", "config");
-var pluginDir = (machine, name) => (0, import_node_path4.join)(antigravityConfigDir(machine), "plugins", name);
-var antigravity = {
-  id: "antigravity",
-  name: "Google Antigravity",
-  manifests: [plugin, mcpConfig, sidecar],
-  mcp: {
-    format: "json",
-    key: "mcpServers",
-    userFile: (machine) => (0, import_node_path4.join)(antigravityConfigDir(machine), "mcp_config.json"),
-    projectFile: (project) => (0, import_node_path4.join)(project, ".gemini", "settings.json")
-  },
-  package: {
-    dir: pluginDir,
-    install(source, options) {
-      const check2 = new PackageCheck(source);
-      const name = check2.manifest(plugin)?.name;
-      if (typeof name !== "string")
-        throw new Error(`${source} is not an Antigravity plugin: ${check2.problems.join("; ")}`);
-      const dir = options.dir ?? pluginDir(options, name);
-      replaceFolder(source, dir);
-      return { host: "antigravity", status: "installed", dir };
-    },
-    uninstall(name, options) {
-      const dir = options.dir ?? pluginDir(options, name);
-      if (!(0, import_node_fs4.existsSync)(dir))
-        return { host: "antigravity", status: "absent", dir };
-      (0, import_node_fs4.rmSync)(dir, { recursive: true, force: true });
-      return { host: "antigravity", status: "removed", dir };
-    }
-  },
-  cli(machine) {
-    if (machine.platform === "darwin") {
-      const launcher2 = (0, import_node_path4.join)("Antigravity IDE.app", "Contents", "Resources", "app", "bin", "antigravity-ide");
-      return [(0, import_node_path4.join)("/Applications", launcher2), (0, import_node_path4.join)(machine.home, "Applications", launcher2), "antigravity-ide"];
-    }
-    if (machine.platform === "win32") {
-      const local2 = machine.env?.LOCALAPPDATA || (0, import_node_path4.join)(machine.home, "AppData", "Local");
-      return [(0, import_node_path4.join)(local2, "Programs", "Antigravity IDE", "bin", "antigravity-ide.cmd"), "antigravity-ide"];
-    }
-    return ["antigravity-ide"];
-  },
-  checkPackage(dir) {
-    const check2 = new PackageCheck(dir);
-    const manifest = check2.manifest(plugin);
-    if (manifest)
-      check2.paths(manifest, ["logo", "mcpConfig"], plugin.file);
-    const servers = check2.manifest(mcpConfig);
-    if (servers)
-      check2.references(JSON.stringify(servers), "PLUGIN_ROOT", mcpConfig.file);
-    const sidecars = (0, import_node_path4.join)(dir, "sidecars");
-    for (const name of (0, import_node_fs4.existsSync)(sidecars) ? (0, import_node_fs4.readdirSync)(sidecars) : []) {
-      if (!(0, import_node_fs4.statSync)((0, import_node_path4.join)(sidecars, name)).isDirectory())
-        continue;
-      const base = `sidecars/${name}`;
-      const data = check2.manifest(sidecar, `${base}/${sidecar.file}`);
-      const script = Array.isArray(data?.args) ? data.args[0] : void 0;
-      if (typeof script === "string")
-        check2.need(`${base}/${script}`, `run by ${base}/${sidecar.file}`);
-    }
-    return check2.problems;
-  }
-};
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/chatgpt.js
-var SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
-var FORBIDDEN = ["mcp.json", ".mcp.json", "hooks", "bin", ".codex-plugin"];
-var plugin2 = {
-  kind: "plugin",
-  file: "plugin.json",
-  format: "json",
-  at: "",
-  mirror: ["name", "version", "homepage", "repository"],
-  required: ["$schema", "name", "version", "description"]
-};
-var chatgpt = {
-  id: "chatgpt",
-  name: "ChatGPT",
-  manifests: [plugin2],
-  manual: "ChatGPT takes <slug>-chatgpt-plugin.zip uploaded on chatgpt.com/plugins (Add -> Upload plugin archive). Nothing is written on the machine.",
-  maxArchiveBytes: 2e7,
-  checkPackage(dir) {
-    const check2 = new PackageCheck(dir);
-    const data = check2.manifest(plugin2);
-    if (!data)
-      return check2.problems;
-    if (data.$schema !== SCHEMA)
-      check2.problems.push(`plugin.json "$schema" must be "${SCHEMA}"`);
-    for (const forbidden of FORBIDDEN) {
-      if (check2.has(forbidden))
-        check2.problems.push(`${forbidden} is forbidden in a ChatGPT universal plugin archive`);
-    }
-    const extensions = data.extensions;
-    const openai = extensions && typeof extensions === "object" && !Array.isArray(extensions) ? extensions["com.openai"] : void 0;
-    if (!openai || typeof openai !== "object" || Array.isArray(openai)) {
-      check2.problems.push('plugin.json has no "extensions.com.openai" object');
-      return check2.problems;
-    }
-    if (openai.requires_local_executor) {
-      check2.problems.push('plugin.json "requires_local_executor" must not be set on a ChatGPT universal plugin');
-    }
-    const face = openai.interface;
-    if (!face || typeof face !== "object" || Array.isArray(face)) {
-      check2.problems.push('plugin.json has no "extensions.com.openai.interface" object');
-      return check2.problems;
-    }
-    const ui = face;
-    check2.required(ui, ["displayName", "shortDescription", "longDescription", "developerName", "category", "websiteURL", "privacyPolicyURL", "logo", "composerIcon"], "plugin.json interface");
-    if (typeof ui.displayName === "string" && [...ui.displayName].length > 30) {
-      check2.problems.push(`plugin.json interface.displayName is ${[...ui.displayName].length} chars (OpenAI max 30)`);
-    }
-    if (typeof ui.shortDescription === "string" && [...ui.shortDescription].length > 30) {
-      check2.problems.push(`plugin.json interface.shortDescription is ${[...ui.shortDescription].length} chars (OpenAI max 30)`);
-    }
-    if (!Array.isArray(ui.defaultPrompt) || ui.defaultPrompt.length === 0 || ui.defaultPrompt.length > 3) {
-      check2.problems.push("plugin.json interface.defaultPrompt must have 1 to 3 prompts");
-    }
-    check2.paths(ui, ["logo", "composerIcon"], "plugin.json interface");
-    const slug = String(data.name);
-    const skillMd = check2.text(`skills/${slug}/SKILL.md`);
-    if (skillMd !== void 0 && /\$\{[A-Z0-9_]+\}/.test(skillMd)) {
-      check2.problems.push(`skills/${slug}/SKILL.md contains an unresolved template placeholder`);
-    }
-    const agentYaml = check2.text(`skills/${slug}/agents/openai.yaml`);
-    if (agentYaml !== void 0) {
-      if (!/\bCHAT\b/.test(agentYaml) || !/\bCODEX\b/.test(agentYaml)) {
-        check2.problems.push(`skills/${slug}/agents/openai.yaml must declare products CHAT and CODEX`);
-      }
-    }
-    return check2.problems;
-  }
-};
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/claude-code.js
-var import_node_path5 = require("node:path");
-var plugin3 = {
-  kind: "plugin",
-  file: ".claude-plugin/plugin.json",
-  format: "json",
-  at: "",
-  mirror: ["name", "displayName", "version", "description", "author", "homepage", "repository", "license", "keywords"],
-  required: ["name", "version", "description"]
-};
-var marketplace = {
-  kind: "marketplace",
-  file: ".claude-plugin/marketplace.json",
-  format: "json",
-  at: "plugins[0]",
-  mirror: ["name", "version", "description", "homepage", "repository", "keywords"],
-  repeat: { "metadata.version": "version", "metadata.description": "description" },
-  required: ["name", "owner.name", "plugins[0].name", "plugins[0].source"]
-};
-var claudeCode = {
-  id: "claude-code",
-  name: "Claude Code",
-  manifests: [plugin3, marketplace],
-  mcp: {
-    format: "json",
-    key: "mcpServers",
-    userFile: (machine) => (0, import_node_path5.join)(machine.home, ".claude.json"),
-    projectFile: (project) => (0, import_node_path5.join)(project, ".mcp.json"),
-    // Inkmap writes `type` into ~/.claude.json and its package test asserts it; the project file has none.
-    userEntry: { type: "stdio" }
-  },
-  manual: "Claude Code installs a plugin from a marketplace (`/plugin marketplace add <owner>/<repo>`, then `/plugin install <name>@<marketplace>`) or loads a folder with `claude --plugin-dir <dir>`; no product copies one into the home directory.",
-  cli: () => ["claude"],
-  checkPackage(dir) {
-    const check2 = new PackageCheck(dir);
-    const manifest = check2.manifest(plugin3);
-    if (manifest)
-      check2.paths(manifest, ["icon", "skills", "hooks", "mcpServers"], plugin3.file);
-    for (const file2 of [".mcp.json", "hooks/hooks.json"]) {
-      if (!check2.has(file2))
-        continue;
-      const data = check2.json(file2);
-      if (data)
-        check2.references(JSON.stringify(data), "CLAUDE_PLUGIN_ROOT", file2);
-    }
-    return check2.problems;
-  }
-};
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/codex.js
-var import_node_fs5 = require("node:fs");
-var import_node_path6 = require("node:path");
-var marketplace2 = {
-  kind: "marketplace",
-  file: ".agents/plugins/marketplace.json",
-  format: "json",
-  at: "plugins[0]",
-  mirror: ["name", "version", "description"],
-  required: ["name", "plugins[0].name", "plugins[0].source"]
-};
-var plugin4 = {
-  kind: "plugin",
-  file: ".codex-plugin/plugin.json",
-  format: "json",
-  at: "",
-  // The plugin has its own name (`inkmap-codex`) and wording in the only product that ships one.
-  mirror: ["version", "homepage", "repository"],
-  required: ["name", "version", "description"]
-};
-function marketplaceNames(root) {
-  const check2 = new PackageCheck(root);
-  const data = check2.manifest(marketplace2);
-  const source = getPath(data, "plugins[0].source");
-  const folder = typeof source === "string" ? source : getPath(data, "plugins[0].source.path");
-  if (!data || check2.problems.length || typeof folder !== "string") {
-    throw new Error(`${root} is not a Codex marketplace: ${check2.problems.join("; ") || "plugins[0].source names no folder"}`);
-  }
-  return { marketplace: String(data.name), plugin: String(getPath(data, "plugins[0].name")), folder };
-}
-function launcher(options) {
-  const { cli, run } = options;
-  if (!cli || !run)
-    throw new Error("Codex installs plugins through its own command: pass `cli` (the codex launcher) and `run`.");
-  return (args) => run(cli, args);
-}
-function marketplaceDir(options) {
-  if (!options.dir)
-    throw new Error("Codex has no folder of its own for plugins: pass `dir`, the folder the product keeps its marketplace in.");
-  return options.dir;
-}
-var codex = {
-  id: "codex",
-  name: "Codex",
-  manifests: [marketplace2, plugin4],
-  mcp: {
-    format: "toml",
-    key: "mcp_servers",
-    userFile: (machine) => (0, import_node_path6.join)(machine.home, ".codex", "config.toml"),
-    projectFile: (project) => (0, import_node_path6.join)(project, ".codex", "config.toml")
-  },
-  package: {
-    /** `source` is a marketplace folder: `.agents/plugins/marketplace.json` next to the plugin folder it names. */
-    install(source, options) {
-      const codexCli = launcher(options);
-      const names = marketplaceNames(source);
-      const dir = marketplaceDir(options);
-      (0, import_node_fs5.mkdirSync)(dir, { recursive: true });
-      const root = (0, import_node_fs5.realpathSync)(dir);
-      const target = (0, import_node_path6.resolve)(root, names.folder);
-      const rel = (0, import_node_path6.relative)(root, target);
-      if (rel.startsWith("..") || (0, import_node_path6.isAbsolute)(rel)) {
-        throw new Error(`Codex marketplace source "${names.folder}" points outside the marketplace folder`);
-      }
-      if ((0, import_node_fs5.realpathSync)(source) !== root) {
-        if (rel === "") {
-          for (const entry2 of (0, import_node_fs5.readdirSync)(root))
-            (0, import_node_fs5.rmSync)((0, import_node_path6.join)(root, entry2), { recursive: true, force: true });
-          copyTree(source, root);
-        } else {
-          for (const entry2 of [".agents", rel]) {
-            (0, import_node_fs5.rmSync)((0, import_node_path6.join)(root, entry2), { recursive: true, force: true });
-            copyTree((0, import_node_path6.join)(source, entry2), (0, import_node_path6.join)(root, entry2));
-          }
-        }
-      }
-      const listed = JSON.parse(codexCli(["plugin", "marketplace", "list", "--json"]));
-      if (!listed.marketplaces?.some((entry2) => entry2.name === names.marketplace))
-        codexCli(["plugin", "marketplace", "add", root]);
-      codexCli(["plugin", "add", `${names.plugin}@${names.marketplace}`]);
-      return { host: "codex", status: "installed", dir: root };
-    },
-    uninstall(_name, options) {
-      const dir = marketplaceDir(options);
-      if (!(0, import_node_fs5.existsSync)((0, import_node_path6.join)(dir, marketplace2.file)))
-        return { host: "codex", status: "absent", dir };
-      const names = marketplaceNames(dir);
-      if (options.cli && options.run) {
-        for (const args of [["plugin", "remove", `${names.plugin}@${names.marketplace}`], ["plugin", "marketplace", "remove", names.marketplace]]) {
-          try {
-            options.run(options.cli, args);
-          } catch {
-          }
-        }
-      }
-      (0, import_node_fs5.rmSync)(dir, { recursive: true, force: true });
-      return { host: "codex", status: "removed", dir };
-    }
-  },
-  cli(machine) {
-    if (machine.platform !== "darwin")
-      return ["codex"];
-    const bundled = "ChatGPT.app/Contents/Resources/codex-cli/bin/codex";
-    return ["codex", (0, import_node_path6.join)("/Applications", bundled), (0, import_node_path6.join)(machine.home, "Applications", bundled)];
-  },
-  /** `dir` is the plugin folder (the one a marketplace's `source` points at). */
-  checkPackage(dir) {
-    const check2 = new PackageCheck(dir);
-    const manifest = check2.manifest(plugin4);
-    if (!manifest)
-      return check2.problems;
-    check2.paths(manifest, ["mcpServers", "skills"], plugin4.file);
-    const face = manifest.interface;
-    if (face && typeof face === "object" && !Array.isArray(face))
-      check2.paths(face, ["logo", "composerIcon"], `${plugin4.file} interface`);
-    if (typeof manifest.mcpServers === "string" && check2.has(manifest.mcpServers)) {
-      const servers = check2.json(manifest.mcpServers);
-      if (servers)
-        check2.references(JSON.stringify(servers), "PLUGIN_ROOT", manifest.mcpServers);
-    }
-    return check2.problems;
-  }
-};
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/cursor.js
-var import_node_fs6 = require("node:fs");
-var import_node_path7 = require("node:path");
-var plugin5 = {
-  kind: "plugin",
-  file: ".cursor-plugin/plugin.json",
-  format: "json",
-  at: "",
-  mirror: ["name", "displayName", "version", "description", "author", "homepage", "repository", "license", "keywords"],
-  required: ["name", "version", "description"]
-};
-var cursorDir = (machine) => (0, import_node_path7.join)(machine.home, ".cursor");
-var pluginDir2 = (machine, name) => (0, import_node_path7.join)(cursorDir(machine), "plugins", "local", name);
-var cursor = {
-  id: "cursor",
-  name: "Cursor",
-  manifests: [plugin5],
-  mcp: {
-    format: "json",
-    key: "mcpServers",
-    userFile: (machine) => (0, import_node_path7.join)(cursorDir(machine), "mcp.json"),
-    projectFile: (project) => (0, import_node_path7.join)(project, ".cursor", "mcp.json")
-  },
-  package: {
-    dir: pluginDir2,
-    install(source, options) {
-      const check2 = new PackageCheck(source);
-      const name = check2.manifest(plugin5)?.name;
-      if (typeof name !== "string")
-        throw new Error(`${source} is not a Cursor plugin: ${check2.problems.join("; ")}`);
-      const dir = options.dir ?? pluginDir2(options, name);
-      replaceFolder(source, dir);
-      return { host: "cursor", status: "installed", dir };
-    },
-    uninstall(name, options) {
-      const dir = options.dir ?? pluginDir2(options, name);
-      if (!(0, import_node_fs6.existsSync)(dir))
-        return { host: "cursor", status: "absent", dir };
-      (0, import_node_fs6.rmSync)(dir, { recursive: true, force: true });
-      return { host: "cursor", status: "removed", dir };
-    }
-  },
-  cli(machine) {
-    if (machine.platform === "darwin") {
-      const launcher2 = "Cursor.app/Contents/Resources/app/bin/cursor";
-      return [(0, import_node_path7.join)("/Applications", launcher2), (0, import_node_path7.join)(machine.home, "Applications", launcher2), "cursor"];
-    }
-    if (machine.platform === "win32") {
-      const local2 = machine.env?.LOCALAPPDATA || (0, import_node_path7.join)(machine.home, "AppData", "Local");
-      return [(0, import_node_path7.join)(local2, "Programs", "cursor", "resources", "app", "bin", "cursor.cmd"), "cursor"];
-    }
-    return ["cursor"];
-  },
-  checkPackage(dir) {
-    const check2 = new PackageCheck(dir);
-    const manifest = check2.manifest(plugin5);
-    if (manifest)
-      check2.paths(manifest, ["logo", "skills", "rules", "commands", "mcpServers"], plugin5.file);
-    return check2.problems;
-  }
-};
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/deepseek-harness.js
-var import_node_fs7 = require("node:fs");
-var import_node_path8 = require("node:path");
-var packageJson = {
-  kind: "package",
-  file: "package.json",
-  format: "json",
-  at: "",
-  // The package is named `dsh-<product>`, so `name` is its own.
-  mirror: ["version", "description", "homepage"],
-  required: ["name", "version", "engines.dsh"]
-};
-var bundlePatch = {
-  kind: "patch",
-  file: "cordis.patch.yml",
-  format: "yaml",
-  at: "",
-  mirror: [],
-  required: []
-};
-var dshHome = (machine) => machine.env?.DSH_HOME || (0, import_node_path8.join)(machine.home, ".dsh");
-var dshProfileDir = (machine, profile = "desktop") => (0, import_node_path8.join)(dshHome(machine), "profiles", profile);
-var packageDir = (machine, name) => (0, import_node_path8.join)(dshProfileDir(machine), "node_modules", name);
-function listBundle(profile, name, listed) {
-  const file2 = (0, import_node_path8.join)(profile, "package.json");
-  if (!(0, import_node_fs7.existsSync)(file2))
-    return;
-  editJsonFile(file2, (data) => {
-    const bundles = getPath(data, "dsh.profile.bundles");
-    if (!Array.isArray(bundles))
-      return;
-    const at = bundles.indexOf(name);
-    if (listed && at < 0)
-      bundles.push(name);
-    if (!listed && at >= 0)
-      bundles.splice(at, 1);
-  });
-}
-var deepseekHarness = {
-  id: "deepseek-harness",
-  name: "DeepSeek Harness",
-  manifests: [packageJson, bundlePatch],
-  package: {
-    dir: packageDir,
-    /**
-     * `source` is the unpacked package. With the `dsh` launcher the host installs it itself; without, the package is
-     * copied into the desktop profile, which must already exist.
-     */
-    install(source, options) {
-      const check2 = new PackageCheck(source);
-      const manifest = check2.manifest(packageJson);
-      if (!manifest || check2.problems.length)
-        throw new Error(`${source} is not a Harness package: ${check2.problems.join("; ")}`);
-      const name = String(manifest.name);
-      const profile = dshProfileDir(options);
-      const dir = options.dir ?? packageDir(options, name);
-      if (options.cli && options.run)
-        options.run(options.cli, ["plugin", "--profile", "desktop", "add", (0, import_node_fs7.realpathSync)(source)]);
-      else if (options.dir || (0, import_node_fs7.existsSync)(profile))
-        replaceFolder(source, dir);
-      else
-        throw new Error(`DeepSeek Harness was not found: neither the dsh command nor ${profile}.`);
-      if (getPath(manifest, "dsh.bundle") !== void 0)
-        listBundle(profile, name, true);
-      return { host: "deepseek-harness", status: "installed", dir };
-    },
-    uninstall(name, options) {
-      const profile = dshProfileDir(options);
-      const dir = options.dir ?? packageDir(options, name);
-      const present = (0, import_node_fs7.existsSync)(dir);
-      if (options.cli && options.run && (0, import_node_fs7.existsSync)(profile)) {
-        try {
-          options.run(options.cli, ["plugin", "--profile", "desktop", "remove", name]);
-        } catch {
-        }
-      }
-      (0, import_node_fs7.rmSync)(dir, { recursive: true, force: true });
-      listBundle(profile, name, false);
-      return { host: "deepseek-harness", status: present ? "removed" : "absent", dir };
-    }
-  },
-  cli(machine) {
-    if (machine.platform === "darwin") {
-      const launcher2 = "DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh";
-      return ["dsh", (0, import_node_path8.join)("/Applications", launcher2), (0, import_node_path8.join)(machine.home, "Applications", launcher2)];
-    }
-    if (machine.platform === "win32") {
-      const local2 = machine.env?.LOCALAPPDATA || (0, import_node_path8.join)(machine.home, "AppData", "Local");
-      return ["dsh", (0, import_node_path8.join)(local2, "Programs", "DeepSeek Harness", "resources", "runtime", "cli", "bin", "dsh.cmd")];
-    }
-    return ["dsh"];
-  },
-  checkPackage(dir) {
-    const check2 = new PackageCheck(dir);
-    const manifest = check2.manifest(packageJson);
-    if (!manifest)
-      return check2.problems;
-    const exported = manifest.exports;
-    for (const entry2 of [".", "./client"]) {
-      const file2 = exported && typeof exported === "object" && !Array.isArray(exported) ? exported[entry2] : void 0;
-      if (typeof file2 !== "string")
-        check2.problems.push(`${packageJson.file} exports no "${entry2}"`);
-      else
-        check2.need(file2.replace(/^\.\//, ""), `${packageJson.file} exports "${entry2}"`);
-    }
-    const patch = getPath(manifest, "dsh.bundle.patch");
-    if (typeof patch === "string") {
-      const file2 = patch.replace(/^\.\//, "");
-      if (check2.need(file2, `${packageJson.file} "dsh.bundle.patch"`) && !(0, import_node_fs7.readFileSync)((0, import_node_path8.join)(dir, file2), "utf8").includes(`name: ${String(manifest.name)}`)) {
-        check2.problems.push(`${file2} does not insert the package "${String(manifest.name)}"`);
-      }
-    }
-    return check2.problems;
-  }
-};
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/qoder.js
-var plugin6 = {
-  kind: "plugin",
-  file: ".qoder-plugin/plugin.json",
-  format: "json",
-  at: "",
-  mirror: ["name", "displayName", "version", "description", "author", "homepage", "repository", "license", "keywords"],
-  required: ["name", "version", "description"]
-};
-var qoder = {
-  id: "qoder",
-  name: "Qoder",
-  manifests: [plugin6],
-  manual: "Qoder takes the plugin ZIP by hand: Extensions \u2192 Plugins \u2192 Add plugin \u2192 Upload Plugin. Nothing is written on the machine.",
-  checkPackage(dir) {
-    const check2 = new PackageCheck(dir);
-    const manifest = check2.manifest(plugin6);
-    const copy = check2.json("plugin.json");
-    if (manifest && copy && !sameJson(manifest, copy))
-      check2.problems.push(`plugin.json differs from ${plugin6.file}`);
-    if (manifest)
-      check2.paths(manifest, ["skills", "mcpServers"], plugin6.file);
-    return check2.problems;
-  }
-};
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/vscode.js
-var import_node_fs8 = require("node:fs");
-var import_node_path9 = require("node:path");
-var import_node_url = require("node:url");
-var packageJson2 = {
-  kind: "package",
-  file: "package.json",
-  format: "json",
-  at: "",
-  // Name, display name and description belong to the Marketplace listing (`%displayName%` and package.nls.json).
-  mirror: ["version"],
-  required: ["name", "publisher", "version", "engines.vscode", "main"]
-};
-var VSCODE_EDITORS = {
-  vscode: { name: "VS Code", dir: ".vscode", cli: "code", macApp: "Visual Studio Code.app", winDir: "Microsoft VS Code" },
-  cursor: { name: "Cursor", dir: ".cursor", cli: "cursor", macApp: "Cursor.app", winDir: "cursor" },
-  trae: { name: "Trae", dir: ".trae", cli: "trae", macApp: "Trae.app", winDir: "Trae" },
-  windsurf: { name: "Windsurf", dir: ".windsurf", cli: "windsurf", macApp: "Windsurf.app", winDir: "Windsurf" },
-  vscodium: { name: "VSCodium", dir: ".vscode-oss", cli: "codium", macApp: "VSCodium.app", winDir: "VSCodium" }
-};
-var extensionsDir = (machine, editor = "vscode") => (0, import_node_path9.join)(machine.home, VSCODE_EDITORS[editor].dir, "extensions");
-var isVersionOf = (entry2, id) => {
-  const prefix2 = `${id.toLowerCase()}-`;
-  return entry2.toLowerCase().startsWith(prefix2) && /^\d/.test(entry2.slice(prefix2.length));
-};
-function updateRegistry(extensions, id, entry2) {
-  const file2 = (0, import_node_path9.join)(extensions, "extensions.json");
-  const list2 = (0, import_node_fs8.existsSync)(file2) ? JSON.parse((0, import_node_fs8.readFileSync)(file2, "utf8")) : [];
-  if (!Array.isArray(list2))
-    return;
-  const others = list2.filter((item) => String(item?.identifier?.id ?? "").toLowerCase() !== id.toLowerCase());
-  if (!entry2 && others.length === list2.length)
-    return;
-  writeFileAtomic(file2, JSON.stringify(entry2 ? [...others, entry2] : others));
-}
-function clearObsolete(extensions, id) {
-  const file2 = (0, import_node_path9.join)(extensions, ".obsolete");
-  if (!(0, import_node_fs8.existsSync)(file2))
-    return;
-  const marks = JSON.parse((0, import_node_fs8.readFileSync)(file2, "utf8"));
-  const ours = Object.keys(marks).filter((key2) => isVersionOf(key2, id));
-  if (!ours.length)
-    return;
-  for (const key2 of ours)
-    delete marks[key2];
-  writeFileAtomic(file2, JSON.stringify(marks));
-}
-var extensionsRoot = (options) => options.dir ?? extensionsDir(options);
-var vscode = {
-  id: "vscode",
-  name: "VS Code",
-  manifests: [packageJson2],
-  package: {
-    /** `name` is the extension id with its version: `<publisher>.<name>-<version>`. */
-    dir: (machine, name) => (0, import_node_path9.join)(extensionsDir(machine), name),
-    /**
-     * `source` is the unpacked extension; `dir` is the `extensions` folder of another editor of the family. The folder
-     * is copied and registered the way the editor does it for a VSIX, so it loads at the next start.
-     */
-    install(source, options) {
-      const check2 = new PackageCheck(source);
-      const manifest = check2.manifest(packageJson2);
-      if (!manifest || check2.problems.length)
-        throw new Error(`${source} is not a VS Code extension: ${check2.problems.join("; ")}`);
-      const id = `${String(manifest.publisher)}.${String(manifest.name)}`;
-      const version2 = String(manifest.version);
-      const folder = `${id}-${version2}`;
-      const extensions = extensionsRoot(options);
-      const dir = (0, import_node_path9.join)(extensions, folder);
-      for (const entry2 of (0, import_node_fs8.existsSync)(extensions) ? (0, import_node_fs8.readdirSync)(extensions) : []) {
-        if (isVersionOf(entry2, id) && entry2 !== folder)
-          (0, import_node_fs8.rmSync)((0, import_node_path9.join)(extensions, entry2), { recursive: true, force: true });
-      }
-      replaceFolder(source, dir);
-      try {
-        clearObsolete(extensions, id);
-        const url2 = (0, import_node_url.pathToFileURL)(dir);
-        updateRegistry(extensions, id, {
-          identifier: { id },
-          version: version2,
-          location: { $mid: 1, fsPath: dir, external: url2.href, path: url2.pathname, scheme: "file" },
-          relativeLocation: folder,
-          metadata: { installedTimestamp: Date.now(), source: "vsix" }
-        });
-      } catch {
-      }
-      return { host: "vscode", status: "installed", dir };
-    },
-    /** `name` is the extension id, `<publisher>.<name>`: every installed version is removed. */
-    uninstall(name, options) {
-      const extensions = extensionsRoot(options);
-      const installed = (0, import_node_fs8.existsSync)(extensions) ? (0, import_node_fs8.readdirSync)(extensions).filter((entry2) => isVersionOf(entry2, name)) : [];
-      for (const entry2 of installed)
-        (0, import_node_fs8.rmSync)((0, import_node_path9.join)(extensions, entry2), { recursive: true, force: true });
-      try {
-        updateRegistry(extensions, name);
-      } catch {
-      }
-      return { host: "vscode", status: installed.length ? "removed" : "absent", dir: extensions };
-    }
-  },
-  cli: (machine) => editorCli(machine, "vscode"),
-  checkPackage(dir) {
-    const check2 = new PackageCheck(dir);
-    const manifest = check2.manifest(packageJson2);
-    if (manifest)
-      check2.paths(manifest, ["main", "browser", "icon"], packageJson2.file);
-    return check2.problems;
-  }
-};
-function editorCli(machine, editor) {
-  const { cli, macApp, winDir } = VSCODE_EDITORS[editor];
-  if (machine.platform === "darwin") {
-    const launcher2 = (0, import_node_path9.join)(macApp, "Contents", "Resources", "app", "bin", cli);
-    return [(0, import_node_path9.join)("/Applications", launcher2), (0, import_node_path9.join)(machine.home, "Applications", launcher2), cli];
-  }
-  if (machine.platform === "win32") {
-    const local2 = machine.env?.LOCALAPPDATA || (0, import_node_path9.join)(machine.home, "AppData", "Local");
-    const launcher2 = editor === "cursor" ? (0, import_node_path9.join)("cursor", "resources", "app", "bin", "cursor.cmd") : (0, import_node_path9.join)(winDir, "bin", `${cli}.cmd`);
-    const shared = machine.env?.ProgramFiles || "C:\\Program Files";
-    return [(0, import_node_path9.join)(local2, "Programs", launcher2), (0, import_node_path9.join)(shared, launcher2), cli];
-  }
-  return [cli];
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/workbuddy.js
-var pageManifest = {
-  kind: "manifest",
-  file: "manifest.json",
-  format: "json",
-  at: "",
-  // The page package has no version or description of its own.
-  mirror: [],
-  required: ["pages[0].id", "pages[0].entry"]
-};
-var workbuddy = {
-  id: "workbuddy",
-  name: "WorkBuddy",
-  manifests: [pageManifest],
-  manual: "WorkBuddy takes the ZIP as a web page package uploaded on the Buddy open platform (open.workbuddy.cn). Nothing is written on the machine.",
-  maxArchiveBytes: 2e7,
-  checkPackage(dir) {
-    const check2 = new PackageCheck(dir);
-    const data = check2.manifest(pageManifest);
-    if (!data)
-      return check2.problems;
-    if (!Array.isArray(data.pages))
-      return [...check2.problems, `${pageManifest.file} "pages" is not a list`];
-    const listed = /* @__PURE__ */ new Set([pageManifest.file]);
-    for (const page of data.pages) {
-      const files2 = [page.entry, ...Array.isArray(page.assets) ? page.assets : []];
-      for (const file2 of files2) {
-        if (typeof file2 !== "string")
-          check2.problems.push(`${pageManifest.file} page "${String(page.id)}" lists something that is not a path`);
-        else if (check2.need(file2, `listed for page "${String(page.id)}"`))
-          listed.add(file2);
-      }
-    }
-    for (const file2 of listFiles(dir)) {
-      if (!listed.has(file2))
-        check2.problems.push(`${file2} is not listed in ${pageManifest.file}`);
-    }
-    return check2.problems;
-  }
-};
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/index.js
-var HOSTS = {
-  cursor,
-  "claude-code": claudeCode,
-  codex,
-  chatgpt,
-  qoder,
-  antigravity,
-  workbuddy,
-  "deepseek-harness": deepseekHarness,
-  vscode
-};
-var isHostId = (id) => HOST_IDS.includes(id);
-function getHost(id) {
-  if (!isHostId(id))
-    throw new Error(`Unknown host "${id}". Known hosts: ${HOST_IDS.join(", ")}.`);
-  return HOSTS[id];
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/install.js
-var import_node_fs9 = require("node:fs");
-var import_node_os = require("node:os");
-var import_node_path10 = require("node:path");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/toml.js
-var bareKey = /^[A-Za-z0-9_-]+$/;
-var tomlKey = (name) => bareKey.test(name) ? name : JSON.stringify(name);
-var escapeRegExp = (text4) => text4.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-var markers = (name) => ({ start: `# --- ${name}:start ---`, end: `# --- ${name}:end ---` });
-function tomlServerBlock(table, server) {
-  const { start, end } = markers(server.name);
-  const lines = [start, `[${table}.${tomlKey(server.name)}]`, `command = ${JSON.stringify(server.command)}`];
-  lines.push(`args = [${(server.args ?? []).map((arg) => JSON.stringify(arg)).join(", ")}]`);
-  const env2 = Object.entries(server.env ?? {});
-  if (env2.length)
-    lines.push(`env = { ${env2.map(([name, value]) => `${tomlKey(name)} = ${JSON.stringify(value)}`).join(", ")} }`);
-  lines.push(end);
-  return lines.join("\n");
-}
-function findServer(text4, table, name, file2) {
-  const { start, end } = markers(name);
-  const from = text4.indexOf(start);
-  if (from >= 0) {
-    const close = text4.indexOf(end, from);
-    if (close < 0)
-      throw new HostFileError(`${file2} has "${start}" without "${end}" and was left untouched`);
-    return { from, to: close + end.length };
-  }
-  if (text4.includes(end))
-    throw new HostFileError(`${file2} has "${end}" without "${start}" and was left untouched`);
-  const names = `(?:${escapeRegExp(name)}|"${escapeRegExp(name)}"|'${escapeRegExp(name)}')`;
-  const own2 = new RegExp(`^[ \\t]*\\[${escapeRegExp(table)}\\.${names}(?:\\.[^\\]]+)?\\][ \\t]*(?:#.*)?$`);
-  const header = /^[ \t]*\[\[?[^[\]=,]+\]\]?[ \t]*(?:#.*)?$/;
-  let offset = 0;
-  let found;
-  for (const line of text4.split("\n")) {
-    const clean = line.endsWith("\r") ? line.slice(0, -1) : line;
-    const next = offset + line.length + 1;
-    if (own2.test(clean))
-      found = { from: found?.from ?? offset, to: next };
-    else if (found && header.test(clean))
-      break;
-    else if (found)
-      found.to = next;
-    offset = next;
-  }
-  if (!found)
-    return void 0;
-  const to = Math.min(found.to, text4.length);
-  return { from: found.from, to: found.from + text4.slice(found.from, to).trimEnd().length };
-}
-function keyParts(key2) {
-  const parts = [];
-  const part = /\s*(?:([A-Za-z0-9_-]+)|"((?:[^"\\]|\\.)*)"|'([^']*)')\s*(\.|$)/y;
-  let match;
-  while (part.lastIndex < key2.length && (match = part.exec(key2))) {
-    let name = match[1] ?? match[3];
-    if (name === void 0) {
-      try {
-        name = JSON.parse(`"${match[2]}"`);
-      } catch {
-        return void 0;
-      }
-    }
-    parts.push(name);
-    if (!match[4])
-      return part.lastIndex === key2.length ? parts : void 0;
-  }
-  return void 0;
-}
-function definedInline(text4, table, name) {
-  const target = [...keyParts(table) ?? [table], name];
-  let section = [];
-  for (const line of text4.split("\n")) {
-    const clean = line.trim();
-    const header = /^\[\[?\s*(.*?)\s*\]\]?\s*(?:#.*)?$/.exec(clean);
-    if (header) {
-      section = keyParts(header[1]) ?? [];
-      continue;
-    }
-    const assignment = /^((?:[A-Za-z0-9_.\s-]|"(?:[^"\\]|\\.)*"|'[^']*')+?)\s*=/.exec(clean);
-    if (!assignment)
-      continue;
-    const key2 = keyParts(assignment[1]);
-    if (!key2)
-      continue;
-    const full = [...section, ...key2];
-    const ownTable = target.every((part, i2) => section[i2] === part);
-    if (!ownTable && full.length >= target.length && target.every((part, i2) => full[i2] === part))
-      return clean;
-  }
-  return void 0;
-}
-function setTomlServer(text4, table, server, file2 = "the file") {
-  const block = tomlServerBlock(table, server);
-  const at = findServer(text4, table, server.name, file2);
-  if (at)
-    return text4.slice(0, at.from) + block + text4.slice(at.to);
-  const inline = definedInline(text4, table, server.name);
-  if (inline !== void 0) {
-    throw new HostFileError(`${file2} already defines "${server.name}" without a table of its own (${inline}) and was left untouched; remove that entry and connect again`);
-  }
-  return (text4.trimEnd() ? text4.trimEnd() + "\n\n" : "") + block + "\n";
-}
-function removeTomlServer(text4, table, name, file2 = "the file") {
-  const at = findServer(text4, table, name, file2);
-  if (!at)
-    return text4;
-  const before = text4.slice(0, at.from).trimEnd();
-  const after = text4.slice(at.to).replace(/^\s*\n/, "");
-  if (!before)
-    return after;
-  return after ? `${before}
-
-${after}` : `${before}
-`;
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-hosts/dist/install.js
-function thisMachine() {
-  return { home: (0, import_node_os.homedir)(), platform: process.platform, env: process.env };
-}
-var USER_FILE_MODE = 384;
-function serversOf(data, key2, file2) {
-  const servers = data[key2];
-  if (servers === void 0)
-    return void 0;
-  if (servers === null || typeof servers !== "object" || Array.isArray(servers)) {
-    throw new HostFileError(`${file2} has a "${key2}" that is not an object and was left untouched`);
-  }
-  return servers;
-}
-function mcpEntry(server, extra = {}) {
-  const entry2 = { ...extra, command: server.command, args: [...server.args ?? []] };
-  if (server.env && Object.keys(server.env).length)
-    entry2.env = { ...server.env };
-  return entry2;
-}
-function setMcpServer(spec, file2, server, options = {}) {
-  if (spec.format === "toml") {
-    const before = (0, import_node_fs9.existsSync)(file2) ? (0, import_node_fs9.readFileSync)(file2, "utf8") : "";
-    const after = setTomlServer(before, spec.key, server, file2);
-    if (after === before)
-      return false;
-    writeFileAtomic(file2, after, options.mode);
-    return true;
-  }
-  return editJsonFile(file2, (data) => {
-    const servers = serversOf(data, spec.key, file2) ?? {};
-    servers[server.name] = mcpEntry(server, options.entry);
-    data[spec.key] = servers;
-  }, options);
-}
-function removeMcpServer(spec, file2, name) {
-  if (!(0, import_node_fs9.existsSync)(file2))
-    return false;
-  if (spec.format === "toml") {
-    const before = (0, import_node_fs9.readFileSync)(file2, "utf8");
-    const after = removeTomlServer(before, spec.key, name, file2);
-    if (after === before)
-      return false;
-    writeFileAtomic(file2, after);
-    return true;
-  }
-  return editJsonFile(file2, (data) => {
-    const servers = serversOf(data, spec.key, file2);
-    if (servers)
-      delete servers[name];
-  });
-}
-function unsupported(hostId) {
-  const host = getHost(hostId);
-  const reason = host.manual ?? `${host.name} has no MCP server file a product writes; it takes a package (installPackage).`;
-  return { host: host.id, status: "unsupported", reason };
-}
-function connect(hostId, server, machine) {
-  const host = getHost(hostId);
-  if (!host.mcp)
-    return unsupported(hostId);
-  const file2 = host.mcp.userFile(machine);
-  const written = setMcpServer(host.mcp, file2, server, { entry: host.mcp.userEntry, mode: USER_FILE_MODE });
-  return { host: host.id, status: written ? "written" : "unchanged", file: file2 };
-}
-function disconnect(hostId, name, machine) {
-  const host = getHost(hostId);
-  if (!host.mcp)
-    return unsupported(hostId);
-  const file2 = host.mcp.userFile(machine);
-  return { host: host.id, status: removeMcpServer(host.mcp, file2, name) ? "removed" : "absent", file: file2 };
-}
-function installPackage(hostId, source, options) {
-  const host = getHost(hostId);
-  if (!host.package)
-    return { host: host.id, status: "manual", reason: host.manual };
-  return host.package.install(source, options);
-}
-function uninstallPackage(hostId, name, options) {
-  const host = getHost(hostId);
-  if (!host.package)
-    return { host: host.id, status: "manual", reason: host.manual };
-  return host.package.uninstall(name, options);
-}
-function isExecutableFile(file2) {
-  try {
-    return (0, import_node_fs9.statSync)(file2).isFile();
-  } catch {
-    return false;
-  }
-}
-function findCli(candidates, machine, accept) {
-  const extensions = machine.platform === "win32" ? ["", ".cmd", ".exe", ".bat"] : [""];
-  const rawPath = machine.env?.PATH ?? machine.env?.Path ?? "";
-  const sep3 = machine.platform === "win32" && rawPath.includes(";") ? ";" : import_node_path10.delimiter;
-  const folders = rawPath.split(sep3).filter(Boolean);
-  const onPath = (command) => folders.some((folder) => extensions.some((extension) => isExecutableFile((0, import_node_path10.join)(folder, command + extension))));
-  for (const candidate of candidates) {
-    const abs = (0, import_node_path10.isAbsolute)(candidate) || machine.platform === "win32" && import_node_path10.win32.isAbsolute(candidate);
-    if (abs ? isExecutableFile(candidate) : (accept ?? onPath)(candidate))
-      return candidate;
-  }
-  return void 0;
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-core/dist/new-version.js
-var HOWS = /* @__PURE__ */ new Set(["harness", "command", "market", "reinstall"]);
-function parseNewVersion(raw) {
-  const value = raw;
-  if (!value || typeof value.version !== "string" || !/^\d+\.\d+\.\d+$/.test(value.version) || !HOWS.has(value.how ?? ""))
-    return void 0;
-  if (value.how === "command" && typeof value.command !== "string")
-    return void 0;
-  return { version: value.version, how: value.how, ...typeof value.command === "string" && { command: value.command.slice(0, 200) } };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-core/dist/host-policy.js
-var NO_PURCHASE_HOSTS = /* @__PURE__ */ new Set(["codex", "chatgpt"]);
-var purchaseAllowed = (host) => !NO_PURCHASE_HOSTS.has((host ?? "").trim().toLowerCase());
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-core/dist/recommendation.js
-var record = (x2) => x2 !== null && typeof x2 === "object" && !Array.isArray(x2);
-var integer = (x2, lo, hi) => typeof x2 === "number" && Number.isInteger(x2) && x2 >= lo && x2 <= hi;
-var app = (x2) => typeof x2 === "string" && /^[a-z][a-z0-9-]{0,31}$/.test(x2);
-function parseTrace(raw) {
-  if (!record(raw) || !app(raw.source) || !integer(raw.revision, 1, 2147483647) || !integer(raw.pool, 1, 20) || typeof raw.probability !== "number" || !(raw.probability > 0 && raw.probability <= 1))
-    return;
-  const arm = raw.arm;
-  if (arm !== "control" && arm !== "holdout" && arm !== "ranked" && arm !== "explore")
-    return;
-  return { source: raw.source, revision: raw.revision, pool: raw.pool, probability: raw.probability, arm };
-}
-function parseRanking(raw, sanitize2) {
-  if (!record(raw) || !integer(raw.revision, 1, 2147483647) || !Array.isArray(raw.items) || raw.items.length > 10 || !integer(raw.control, 0, 100) || !integer(raw.holdout, 0, 100 - raw.control) || !integer(raw.explore, 0, 30) || typeof raw.experiment !== "string" || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(raw.experiment))
-    return;
-  const mode = raw.mode;
-  if (mode !== "hybrid" && mode !== "smart" && mode !== "manual" && mode !== "fixed")
-    return;
-  const items = [];
-  const targets = /* @__PURE__ */ new Set();
-  for (const row2 of raw.items) {
-    if (!record(row2))
-      continue;
-    const [item] = sanitize2([row2]);
-    if (!item || !item.id.startsWith("rr-") || !integer(item.priority, 1, 100) || !item.placements?.length || targets.has(item.app))
-      continue;
-    targets.add(item.app);
-    const related = Array.isArray(row2.related) ? row2.related.filter(app).slice(0, 100) : [];
-    const bonus = {};
-    if (record(row2.bonus))
-      for (const [k, v] of Object.entries(row2.bonus)) {
-        if (/^[a-z][a-z0-9_]{0,31}$/.test(k) && integer(v, -30, 30))
-          bonus[k] = v;
-      }
-    items.push({ ...item, related, bonus });
-  }
-  if (items.length)
-    return {
-      mode,
-      ...raw.telemetry === 1 && { telemetry: 1 },
-      revision: raw.revision,
-      experiment: raw.experiment,
-      control: raw.control,
-      holdout: raw.holdout,
-      explore: raw.explore,
-      items
-    };
-}
-function explainScore(item, mode, slot, recent, now, shows) {
-  const weight = item.priority ?? 0;
-  const adaptive = mode === "hybrid" || mode === "smart";
-  const peers = adaptive ? item.related.filter((key2) => recent[key2] > 0 && recent[key2] <= now && now - recent[key2] < 30 * 864e5).length : 0;
-  const interest = Math.min(24, peers * 8);
-  const learned = adaptive ? item.bonus[slot] ?? 0 : 0;
-  const fatigue = adaptive ? Math.min(30, shows * 12) : 0;
-  const score = weight * (mode === "smart" ? 0.35 : 1) + interest + learned - fatigue;
-  return { weight, interest, learned, fatigue, score };
-}
-function rankedScore(...args) {
-  return explainScore(...args).score;
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-core/dist/promo.js
-var PROMO_FLOORS = {
-  popupIntervalDays: 1,
-  inlineIntervalDays: 0.5,
-  maxPerSession: 1,
-  maxPerWeek: 3,
-  viewDelaySeconds: 5
-};
-var PROMO_RULES = {
-  minCompletedReviews: 3,
-  popupIntervalDays: { trial: 7, pro: 30 },
-  inlineIntervalDays: 1,
-  maxPerSession: 1,
-  maxPerWeek: 2,
-  viewDelaySeconds: 5,
-  quietDaysAfterInstall: 1,
-  maxShowsPerItem: 3
-};
-var REFERRAL_DAYS = 30;
-function emptyPromoState() {
-  return { lastShown: {}, items: {} };
-}
-var ID = /^[a-z0-9][a-z0-9_-]{0,63}$/;
-var APP = /^[a-z][a-z0-9-]{0,31}$/;
-var PLACEMENT = /^[a-z][a-z0-9_]{0,31}$/;
-var TOKEN = /^[A-Za-z0-9_-]{1,16}$/;
-var RATIO = /^[1-9]\d?:[1-9]\d?$/;
-var SITE_HOSTS = /* @__PURE__ */ new Set(["zhiyuanv.com", "www.zhiyuanv.com"]);
-var DATA_IMAGE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
-var RECENT_KEEP = 50;
-var finite = (value) => typeof value === "number" && Number.isFinite(value);
-function readPromoState(raw) {
-  const state = emptyPromoState();
-  if (!raw || typeof raw !== "object")
-    return state;
-  const record3 = raw;
-  if (record3.disabled === true)
-    state.disabled = true;
-  if (finite(record3.firstSeen) && record3.firstSeen > 0)
-    state.firstSeen = record3.firstSeen;
-  if (record3.apps && typeof record3.apps === "object") {
-    for (const [app2, on] of Object.entries(record3.apps)) {
-      if (APP.test(app2) && on === true)
-        (state.apps ??= {})[app2] = true;
-    }
-  }
-  if (record3.used && typeof record3.used === "object") {
-    for (const [app2, at] of Object.entries(record3.used)) {
-      if (APP.test(app2) && finite(at) && at > 0)
-        (state.used ??= {})[app2] = at;
-    }
-  }
-  if (record3.referrals && typeof record3.referrals === "object") {
-    for (const [app2, value] of Object.entries(record3.referrals)) {
-      const r = value;
-      if (!APP.test(app2) || !r || typeof r !== "object" || typeof r.campaign !== "string" || !ID.test(r.campaign) || !finite(r.at))
-        continue;
-      (state.referrals ??= {})[app2] = {
-        campaign: r.campaign,
-        at: r.at,
-        ...typeof r.requestId === "string" && /^[a-f0-9]{24}$/.test(r.requestId) && { requestId: r.requestId },
-        ...parseTrace(r.decision) && { decision: parseTrace(r.decision) },
-        ...typeof r.placement === "string" && PLACEMENT.test(r.placement) && { placement: r.placement },
-        ...finite(r.version) && { version: r.version },
-        ...typeof r.variant === "string" && TOKEN.test(r.variant) && { variant: r.variant },
-        ...typeof r.from === "string" && APP.test(r.from) && { from: r.from }
-      };
-    }
-  }
-  if (Array.isArray(record3.recent)) {
-    const recent = record3.recent.filter(finite).slice(-RECENT_KEEP);
-    if (recent.length)
-      state.recent = recent;
-  }
-  const last = record3.lastShown;
-  for (const form of ["popup", "inline"]) {
-    const at = last?.[form];
-    if (finite(at))
-      state.lastShown[form] = at;
-  }
-  const items = record3.items;
-  if (items && typeof items === "object") {
-    for (const [id, value] of Object.entries(items)) {
-      if (!ID.test(id) || !value || typeof value !== "object")
-        continue;
-      const v = value;
-      state.items[id] = {
-        shows: finite(v.shows) && v.shows > 0 ? Math.floor(v.shows) : 0,
-        ...finite(v.lastShown) && { lastShown: v.lastShown },
-        ...v.clicked === true && { clicked: true },
-        ...v.dismissed === true && { dismissed: true },
-        ...finite(v.dismissedAt) && { dismissedAt: v.dismissedAt },
-        ...finite(v.dismissals) && v.dismissals > 0 && { dismissals: Math.floor(v.dismissals) }
-      };
-    }
-  }
-  return state;
-}
-function isSiteUrl(raw) {
-  if (typeof raw !== "string" || raw.length > 500)
-    return false;
-  try {
-    const url2 = new URL(raw);
-    return url2.protocol === "https:" && SITE_HOSTS.has(url2.hostname) && !url2.username && !url2.password && !url2.port;
-  } catch {
-    return false;
-  }
-}
-function text(raw, max3) {
-  if (typeof raw !== "string")
-    return void 0;
-  const value = raw.replace(/\s+/g, " ").trim();
-  return value && value.length <= max3 ? value : void 0;
-}
-var date = (value) => typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : void 0;
-var inRange = (value, min2, max3) => finite(value) && value >= min2 && value <= max3;
-function image(raw) {
-  return typeof raw === "string" && (isSiteUrl(raw) || raw.length <= 4e5 && DATA_IMAGE.test(raw)) ? raw : void 0;
-}
-function list(raw, ok, max3) {
-  if (!Array.isArray(raw))
-    return void 0;
-  const out = raw.filter((v) => typeof v === "string" && ok(v)).slice(0, max3);
-  return out.length ? out : void 0;
-}
-function sanitizeAudience(raw) {
-  if (!raw || typeof raw !== "object")
-    return void 0;
-  const a = raw;
-  const out = {};
-  if (inRange(a.minCompleted, 0, 1e3))
-    out.minCompleted = Math.floor(a.minCompleted);
-  if (inRange(a.sinceInstallDays, 0, 3650))
-    out.sinceInstallDays = a.sinceInstallDays;
-  if (inRange(a.minUseDays, 0, 3650) && a.minUseDays > 0)
-    out.minUseDays = a.minUseDays;
-  const excluded = list(a.excludeInstalled, (v) => APP.test(v), 16);
-  if (excluded)
-    out.excludeInstalled = excluded;
-  return Object.keys(out).length ? out : void 0;
-}
-function sanitizeFrequency(raw) {
-  if (!raw || typeof raw !== "object")
-    return void 0;
-  const f = raw;
-  const out = {};
-  if (inRange(f.maxShows, 1, 20))
-    out.maxShows = Math.floor(f.maxShows);
-  if (inRange(f.minIntervalDays, 0, 3650))
-    out.minIntervalDays = f.minIntervalDays;
-  if (inRange(f.cooldownAfterDismissDays, 0, 3650))
-    out.cooldownAfterDismissDays = f.cooldownAfterDismissDays;
-  if (inRange(f.maxDismissals, 1, 10))
-    out.maxDismissals = Math.floor(f.maxDismissals);
-  if (typeof f.retireOnClick === "boolean")
-    out.retireOnClick = f.retireOnClick;
-  return Object.keys(out).length ? out : void 0;
-}
-function sanitizeVariant(raw) {
-  if (!raw || typeof raw !== "object")
-    return void 0;
-  const v = raw;
-  if (typeof v.id !== "string" || !TOKEN.test(v.id) || !inRange(v.weight, 1, 1e3))
-    return void 0;
-  const out = { id: v.id, weight: Math.floor(v.weight) };
-  const c = v.creative;
-  if (c && typeof c === "object") {
-    const creative = {};
-    const title = text(c.title, 80);
-    const body = text(c.body, 240);
-    const cta = text(c.cta, 40);
-    const img = image(c.image);
-    if (title)
-      creative.title = title;
-    if (body)
-      creative.body = body;
-    if (cta)
-      creative.cta = cta;
-    if (img)
-      creative.image = img;
-    if (typeof c.imageRatio === "string" && RATIO.test(c.imageRatio))
-      creative.imageRatio = c.imageRatio;
-    if (Object.keys(creative).length)
-      out.creative = creative;
-  }
-  return out;
-}
-function sanitizeExperiment(raw) {
-  if (!raw || typeof raw !== "object")
-    return void 0;
-  const e = raw;
-  if (typeof e.key !== "string" || !ID.test(e.key))
-    return void 0;
-  const out = { key: e.key };
-  if (inRange(e.holdoutPercent, 0, 50) && e.holdoutPercent > 0)
-    out.holdoutPercent = Math.floor(e.holdoutPercent);
-  if (Array.isArray(e.variants)) {
-    const variants = e.variants.slice(0, 6).map(sanitizeVariant).filter((v) => !!v);
-    if (variants.length)
-      out.variants = variants;
-  }
-  return out;
-}
-function sanitizePromoItems(raw) {
-  if (!Array.isArray(raw))
-    return [];
-  const items = [];
-  const seen = /* @__PURE__ */ new Set();
-  for (const entry2 of raw.slice(0, 20)) {
-    if (!entry2 || typeof entry2 !== "object")
-      continue;
-    const campaign = entry2;
-    const e = campaign.creative && typeof campaign.creative === "object" ? { ...campaign, ...campaign.creative } : campaign;
-    const title = text(e.title, 80);
-    const body = text(e.body, 240);
-    if (typeof e.id !== "string" || !ID.test(e.id) || seen.has(e.id))
-      continue;
-    if (typeof e.app !== "string" || !APP.test(e.app) || !title || !body || !isSiteUrl(e.url))
-      continue;
-    const cta = text(e.cta, 40);
-    const img = image(e.image);
-    const maxShows = inRange(e.maxShows, 1, 20) ? Math.floor(e.maxShows) : void 0;
-    const startsAt = date(e.startsAt);
-    const endsAt = date(e.endsAt);
-    const placements = list(e.placements, (v) => PLACEMENT.test(v), 8);
-    const forms = list(e.forms, (v) => v === "popup" || v === "inline", 2);
-    const audience = sanitizeAudience(e.audience);
-    const frequency = sanitizeFrequency(e.frequency);
-    const experiment = sanitizeExperiment(e.experiment);
-    seen.add(e.id);
-    items.push({
-      id: e.id,
-      app: e.app,
-      title,
-      body,
-      url: e.url,
-      ...typeof e.requestId === "string" && /^[a-f0-9]{24}$/.test(e.requestId) && { requestId: e.requestId },
-      ...cta && { cta },
-      ...img && { image: img },
-      ...img && typeof e.imageRatio === "string" && RATIO.test(e.imageRatio) && { imageRatio: e.imageRatio },
-      ...maxShows && { maxShows },
-      ...startsAt && { startsAt },
-      ...endsAt && { endsAt },
-      ...finite(e.version) && e.version >= 0 && { version: Math.floor(e.version) },
-      ...inRange(e.priority, -1e3, 1e3) && { priority: Math.floor(e.priority) },
-      ...placements && { placements },
-      ...forms && { forms },
-      ...(e.template === "card" || e.template === "banner" || e.template === "row") && { template: e.template },
-      ...audience && { audience },
-      ...frequency && { frequency },
-      ...experiment && { experiment }
-    });
-  }
-  return items;
-}
-function mergePromoRules(raw, base = PROMO_RULES) {
-  if (!raw || typeof raw !== "object")
-    return base;
-  const r = raw;
-  const num = (value, fallback, min2, max3) => typeof value === "number" && Number.isFinite(value) && value >= min2 && value <= max3 ? value : fallback;
-  const interval = r.popupIntervalDays;
-  const byTier = r.maxPerWeekByTier;
-  const weekByTier = { ...base.maxPerWeekByTier };
-  for (const tier of ["trial", "pro"]) {
-    const n = byTier?.[tier];
-    if (finite(n) && n >= 0 && n <= PROMO_FLOORS.maxPerWeek)
-      weekByTier[tier] = Math.floor(n);
-  }
-  return {
-    minCompletedReviews: Math.floor(num(r.minCompletedReviews, base.minCompletedReviews, 0, 1e3)),
-    popupIntervalDays: {
-      // A manifest can make popups rarer, and no more frequent than daily.
-      trial: num(interval?.trial, base.popupIntervalDays.trial, PROMO_FLOORS.popupIntervalDays, 3650),
-      pro: num(interval?.pro, base.popupIntervalDays.pro, PROMO_FLOORS.popupIntervalDays, 3650)
-    },
-    inlineIntervalDays: num(r.inlineIntervalDays, base.inlineIntervalDays, PROMO_FLOORS.inlineIntervalDays, 3650),
-    maxPerSession: Math.floor(num(r.maxPerSession, base.maxPerSession, 0, PROMO_FLOORS.maxPerSession)),
-    maxPerWeek: Math.floor(num(r.maxPerWeek, base.maxPerWeek, 0, PROMO_FLOORS.maxPerWeek)),
-    ...Object.keys(weekByTier).length && { maxPerWeekByTier: weekByTier },
-    viewDelaySeconds: Math.floor(num(r.viewDelaySeconds, base.viewDelaySeconds, PROMO_FLOORS.viewDelaySeconds, 120)),
-    quietDaysAfterInstall: num(r.quietDaysAfterInstall, base.quietDaysAfterInstall, 0, 3650),
-    maxShowsPerItem: Math.floor(num(r.maxShowsPerItem, base.maxShowsPerItem, 1, 20))
-  };
-}
-var MANIFEST_SCHEMA = 2;
-var MIN_TTL = 60;
-var MAX_TTL = 86400;
-function parsePromoManifest(raw) {
-  if (!raw || typeof raw !== "object")
-    return void 0;
-  const m = raw;
-  if (m.schema !== MANIFEST_SCHEMA)
-    return void 0;
-  const ttl = finite(m.ttlSeconds) ? Math.min(MAX_TTL, Math.max(MIN_TTL, Math.floor(m.ttlSeconds))) : 3600;
-  const enabled = m.enabled !== false;
-  const ranking = enabled && parseRanking(m.ranking, sanitizePromoItems);
-  return {
-    revision: typeof m.revision === "string" && m.revision.length <= 64 ? m.revision : "",
-    ttlSeconds: ttl,
-    enabled,
-    ...ranking && { ranking },
-    rules: mergePromoRules(m.policy),
-    items: enabled ? sanitizePromoItems(m.campaigns) : []
-  };
-}
-function promoHash(value) {
-  let h = 2166136261;
-  for (let i2 = 0; i2 < value.length; i2++) {
-    h ^= value.charCodeAt(i2);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-function assignExperiment(installId, experiment) {
-  if ((experiment.holdoutPercent ?? 0) > 0 && promoHash(`${installId}:${experiment.key}:holdout`) % 100 < experiment.holdoutPercent) {
-    return { held: true };
-  }
-  const variants = experiment.variants ?? [];
-  const total2 = variants.reduce((sum, v) => sum + v.weight, 0);
-  if (!variants.length || total2 <= 0)
-    return { held: false };
-  let at = promoHash(`${installId}:${experiment.key}:variant`) % total2;
-  for (const v of variants) {
-    if (at < v.weight)
-      return { held: false, variant: v.id };
-    at -= v.weight;
-  }
-  return { held: false };
-}
-var PROMO_DONE_PLACEMENT = "task_done";
-var PROMO_VIEW_PLACEMENT = "view_opened";
-var PROMO_WELCOME_PLACEMENT = "first_open";
-var PROMO_PAYWALL_PLACEMENT = "paywall";
-var PROMO_TOOLS_PLACEMENT = "tools_menu";
-function promoPlacementNames(placement) {
-  if (!placement)
-    return [];
-  return placement === PROMO_VIEW_PLACEMENT || placement === PROMO_WELCOME_PLACEMENT || placement === PROMO_PAYWALL_PLACEMENT || placement === PROMO_TOOLS_PLACEMENT || placement === PROMO_DONE_PLACEMENT ? [placement] : [placement, PROMO_DONE_PLACEMENT];
-}
-function promoViewWaitMs(rules, seenMs) {
-  const delayMs = Math.max(PROMO_FLOORS.viewDelaySeconds, rules?.viewDelaySeconds ?? 0) * 1e3;
-  return Math.max(0, Math.ceil(delayMs - Math.max(0, seenMs)));
-}
-function excludedInstallation(item, pick3) {
-  return item.audience?.excludeInstalled?.some((app2) => pick3.state.used?.[app2] !== void 0 || pick3.isInstalled(app2)) ?? false;
-}
-function eligible(item, pick3) {
-  const { rules, state, now } = pick3;
-  if (item.app === pick3.self || pick3.isInstalled(item.app) || state.apps?.[item.app])
-    return false;
-  if (excludedInstallation(item, pick3))
-    return false;
-  if (item.placements && !promoPlacementNames(pick3.placement).some((name) => item.placements.includes(name)))
-    return false;
-  if (!item.placements && (pick3.explicitPlacement || pick3.placement === PROMO_PAYWALL_PLACEMENT || pick3.placement === PROMO_VIEW_PLACEMENT || pick3.placement === PROMO_WELCOME_PLACEMENT))
-    return false;
-  if (item.forms && !item.forms.includes(pick3.form))
-    return false;
-  if (item.startsAt && Date.parse(item.startsAt) > now)
-    return false;
-  if (item.endsAt && Date.parse(item.endsAt) <= now)
-    return false;
-  if (pick3.placement === PROMO_WELCOME_PLACEMENT)
-    return !state.items[item.id] && !pick3.welcomed?.[item.app];
-  if (pick3.completed < (item.audience?.minCompleted ?? rules.minCompletedReviews))
-    return false;
-  const sinceInstall = item.audience?.sinceInstallDays;
-  if (sinceInstall && state.firstSeen !== void 0 && now - Math.min(state.firstSeen, now) < sinceInstall * DAY_MS)
-    return false;
-  const useDays = item.audience?.minUseDays;
-  if (useDays && (pick3.selfFirstSeen === void 0 || now - Math.min(pick3.selfFirstSeen, now) < useDays * DAY_MS))
-    return false;
-  const seen = state.items[item.id];
-  const f = item.frequency;
-  if (seen?.clicked && f?.retireOnClick !== false)
-    return false;
-  if (seen?.dismissed) {
-    const cooldown = f?.cooldownAfterDismissDays;
-    if (!cooldown || seen.dismissedAt === void 0 || now - Math.min(seen.dismissedAt, now) < cooldown * DAY_MS)
-      return false;
-    if (f?.maxDismissals && (seen.dismissals ?? 1) >= f.maxDismissals)
-      return false;
-  }
-  if ((seen?.shows ?? 0) >= (f?.maxShows ?? item.maxShows ?? rules.maxShowsPerItem))
-    return false;
-  if (f?.minIntervalDays && seen?.lastShown !== void 0 && now - Math.min(seen.lastShown, now) < f.minIntervalDays * DAY_MS)
-    return false;
-  return true;
-}
-function withVariant(item, variant, placement) {
-  const arm = variant ? item.experiment?.variants?.find((v) => v.id === variant) : void 0;
-  return {
-    ...item,
-    ...arm?.creative,
-    ...variant && { variant },
-    ...placement && { placement }
-  };
-}
-function paced(pick3) {
-  const { rules, state, now } = pick3;
-  if (state.firstSeen !== void 0 && now - Math.min(state.firstSeen, now) < rules.quietDaysAfterInstall * DAY_MS)
-    return true;
-  const week = (state.recent ?? []).filter((at) => now - Math.min(at, now) < 7 * DAY_MS).length;
-  if (week >= (rules.maxPerWeekByTier?.[pick3.tier] ?? rules.maxPerWeek))
-    return true;
-  const intervalDays = pick3.form === "popup" ? rules.popupIntervalDays[pick3.tier] : rules.inlineIntervalDays;
-  const last = state.lastShown[pick3.form];
-  return last !== void 0 && now - Math.min(last, now) < intervalDays * DAY_MS;
-}
-var shownToday = ({ state, now }) => (state.recent ?? []).some((at) => now - Math.min(at, now) < DAY_MS);
-function promoCohort(rank, installId) {
-  if (!installId)
-    return "unknown";
-  const bucket = promoHash(installId + ":" + rank.experiment + ":strategy") % 100;
-  return bucket < rank.holdout ? "holdout" : bucket < rank.holdout + rank.control ? "control" : "ranked";
-}
-function pickPromoDecision(pick3) {
-  const { rules, state } = pick3;
-  if (state.disabled)
-    return {};
-  if (pick3.shownThisSession >= rules.maxPerSession)
-    return {};
-  const welcome = pick3.placement === PROMO_WELCOME_PLACEMENT;
-  if (welcome ? shownToday(pick3) : paced(pick3))
-    return {};
-  const rank = pick3.ranking;
-  const slot = promoPlacementNames(pick3.placement).at(-1);
-  let control;
-  if (slot && rank && rank.items.some((i2) => i2.placements?.includes(slot))) {
-    const planned = rank.items.filter((i2) => i2.placements?.includes(slot)).sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
-    const pool = (rank.mode === "fixed" ? planned.slice(0, 1) : planned).filter((i2) => eligible(i2, pick3));
-    if (!pool.length)
-      return {};
-    pick3.onPool?.(pool.map((i2) => i2.id));
-    const cohort = promoCohort(rank, pick3.installId);
-    const trace = { source: pick3.self, revision: rank.revision, arm: "ranked", probability: 1, pool: pool.length };
-    if (cohort === "holdout") {
-      return { held: { ...pool[0], placement: pick3.placement, decision: { ...trace, arm: "holdout" } } };
-    }
-    if (cohort === "control") {
-      control = { ...trace, arm: "control" };
-    } else {
-      const score = (i2) => rankedScore(i2, rank.mode, slot, pick3.recentApps ?? {}, pick3.now, state.items[i2.id]?.shows ?? 0);
-      pool.sort((a, b) => score(b) - score(a));
-      const random = pick3.random ?? Math.random;
-      const epsilon = pool.length > 1 && (rank.mode === "smart" || rank.mode === "hybrid") ? rank.explore / 100 : 0;
-      const exploring = epsilon > 0 && random() < epsilon;
-      const selected = exploring ? Math.floor(random() * pool.length) : 0;
-      trace.arm = exploring ? "explore" : "ranked";
-      trace.probability = epsilon / pool.length + (selected === 0 ? 1 - epsilon : 0);
-      return { item: { ...pool[selected], placement: pick3.placement, decision: trace } };
-    }
-  }
-  const candidates = pick3.items.map((item, index) => ({ item, index })).filter(({ item }) => eligible(item, pick3)).sort((a, b) => (b.item.priority ?? 0) - (a.item.priority ?? 0) || (state.items[a.item.id]?.shows ?? 0) - (state.items[b.item.id]?.shows ?? 0) || (Date.parse(a.item.startsAt ?? "") || 0) - (Date.parse(b.item.startsAt ?? "") || 0) || a.index - b.index);
-  const base = candidates[0]?.item;
-  if (!base && control && rank)
-    return { held: { ...rank.items[0], decision: control, placement: pick3.placement } };
-  const chosen = control && base ? { ...base, decision: control } : base;
-  if (!chosen)
-    return {};
-  if (chosen.experiment && pick3.installId) {
-    const arm = assignExperiment(pick3.installId, welcome ? { ...chosen.experiment, holdoutPercent: 0 } : chosen.experiment);
-    if (arm.held)
-      return { held: withVariant(chosen, void 0, pick3.placement) };
-    return { item: withVariant(chosen, arm.variant, pick3.placement) };
-  }
-  return { item: withVariant(chosen, void 0, pick3.placement) };
-}
-function pickPromoTools(pick3) {
-  const { state, now } = pick3;
-  if (state.disabled)
-    return [];
-  const apps = /* @__PURE__ */ new Set();
-  const rank = pick3.ranking;
-  const tools = rank?.items.filter((i2) => i2.placements?.includes(PROMO_TOOLS_PLACEMENT)) ?? [];
-  let entries = pick3.items;
-  if (rank && tools.length) {
-    const list2 = tools.map((i2) => ({ ...i2, priority: rankedScore(i2, rank.mode, PROMO_TOOLS_PLACEMENT, pick3.recentApps ?? {}, pick3.now, 0) })).sort((a, b) => b.priority - a.priority);
-    entries = [...pick3.items.filter((i2) => i2.app === "zhiyuanv"), ...rank.mode === "fixed" ? list2.slice(0, 1) : list2];
-  }
-  const eligibleTools = entries.filter((item) => item.placements?.includes(PROMO_TOOLS_PLACEMENT) && item.app !== pick3.self && !pick3.isInstalled(item.app) && !state.apps?.[item.app] && !excludedInstallation(item, pick3) && !(item.startsAt && Date.parse(item.startsAt) > now) && !(item.endsAt && Date.parse(item.endsAt) <= now)).sort((a, b) => Number(b.app === "zhiyuanv") - Number(a.app === "zhiyuanv") || (b.priority ?? 0) - (a.priority ?? 0)).filter((item) => !apps.has(item.app) && apps.add(item.app));
-  pick3.onPool?.(eligibleTools.map((i2) => i2.id));
-  return eligibleTools.slice(0, 5).map((item) => withVariant(item, void 0, PROMO_TOOLS_PLACEMENT));
-}
-function applyPromoEvent(state, id, event, form, now, app2) {
-  const seen = state.items[id] ?? { shows: 0 };
-  switch (event) {
-    case "shown": {
-      const recent = [...(state.recent ?? []).filter((at) => now - Math.min(at, now) < 30 * DAY_MS), now].slice(-RECENT_KEEP);
-      return {
-        ...state,
-        recent,
-        lastShown: { ...state.lastShown, [form]: now },
-        items: { ...state.items, [id]: { ...seen, shows: seen.shows + 1, lastShown: now } }
-      };
-    }
-    case "clicked":
-      return { ...state, items: { ...state.items, [id]: { ...seen, clicked: true } } };
-    case "dismissed":
-      return { ...state, items: { ...state.items, [id]: closed(seen, now) } };
-    // An older page's "no more recommendations" silences the product it was shown for: they are not turned off at once.
-    case "dismissed_app":
-    case "opted_out":
-      return {
-        ...state,
-        ...app2 && APP.test(app2) && { apps: { ...state.apps, [app2]: true } },
-        items: { ...state.items, [id]: closed(seen, now) }
-      };
-    default:
-      return state;
-  }
-}
-function closed(seen, now) {
-  return { ...seen, dismissed: true, dismissedAt: now, dismissals: (seen.dismissals ?? (seen.dismissed ? 1 : 0)) + 1 };
-}
-function notePromoReferral(state, app2, referral) {
-  if (!APP.test(app2) || !ID.test(referral.campaign) || state.used?.[app2] !== void 0)
-    return state;
-  return { ...state, referrals: { ...state.referrals, [app2]: referral } };
-}
-function notePromoUse(state, app2, now) {
-  if (!APP.test(app2) || state.used?.[app2] !== void 0)
-    return { state };
-  const { [app2]: referral, ...rest } = state.referrals ?? {};
-  const next = { ...state, used: { ...state.used, [app2]: now } };
-  if (referral) {
-    if (Object.keys(rest).length)
-      next.referrals = rest;
-    else
-      delete next.referrals;
-  }
-  const fresh = referral && referral.at <= now && now - referral.at < REFERRAL_DAYS * DAY_MS;
-  return { state: next, ...fresh && { referral } };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-core/dist/products.generated.js
-var GENERATED_PRODUCTS = [
-  { id: "actioninbox", name: "ActionInbox", homeDir: ".actioninbox" },
-  { id: "aigccheck", name: "AigcCheck", homeDir: ".aigccheck" },
-  { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
-  { id: "batchdoc", name: "BatchDoc", homeDir: ".batchdoc" },
-  { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
-  { id: "briefcheck", name: "BriefCheck", homeDir: ".briefcheck" },
-  { id: "citefolio", name: "CiteFolio", homeDir: ".citefolio" },
-  { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
-  { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
-  { id: "collectcheck", name: "CollectCheck", homeDir: ".collectcheck" },
-  { id: "copyreg", name: "CopyReg", homeDir: ".copyreg" },
-  { id: "crosspost", name: "CrossPost", homeDir: ".crosspost" },
-  { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
-  { id: "dataproof", name: "DataProof", homeDir: ".dataproof" },
-  { id: "defensedeck", name: "DefenseDeck", homeDir: ".defensedeck" },
-  { id: "demoredo", name: "DemoRedo", homeDir: ".demoredo" },
-  { id: "diskradar", name: "DiskRadar", homeDir: ".diskradar" },
-  { id: "docpeek", name: "DocPeek", homeDir: ".docpeek" },
-  { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
-  { id: "dossierkit", name: "DossierKit", homeDir: ".dossierkit" },
-  { id: "dubquill", name: "DubQuill", homeDir: ".dubquill" },
-  { id: "exampress", name: "ExamPress", homeDir: ".exampress" },
-  { id: "figurebridge", name: "FigureBridge", homeDir: ".figurebridge" },
-  { id: "formulacheck", name: "FormulaCheck", homeDir: ".formulacheck" },
-  { id: "glotgrid", name: "GlotGrid", homeDir: ".glotgrid" },
-  { id: "gradenote", name: "GradeNote", homeDir: ".gradenote" },
-  { id: "grantbudget", name: "GrantBudget", homeDir: ".grantbudget" },
-  { id: "grantproof", name: "GrantProof", homeDir: ".grantproof" },
-  { id: "granttrack", name: "GrantTrack", homeDir: ".granttrack" },
-  { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
-  { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
-  { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
-  { id: "labreport", name: "LabReport", homeDir: ".labreport" },
-  { id: "lecturetrace", name: "LectureTrace", homeDir: ".lecturetrace" },
-  { id: "livegloss", name: "LiveGloss", homeDir: ".livegloss" },
-  { id: "mockmend", name: "MockMend", homeDir: ".mockmend" },
-  { id: "noterecall", name: "NoteHandoff", homeDir: ".noterecall" },
-  { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
-  { id: "paperlucid", name: "PaperLucid", homeDir: ".paperlucid" },
-  { id: "paperplot", name: "PaperPlot", homeDir: ".paperplot" },
-  { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
-  { id: "penprint", name: "PenPrint", homeDir: ".penprint" },
-  { id: "pixpeek", name: "PixPeek", homeDir: ".pixpeek" },
-  { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
-  { id: "planvas", name: "Planvas", homeDir: ".planvas" },
-  { id: "playpeek", name: "PlayPeek", homeDir: ".playpeek" },
-  { id: "postguard", name: "PostGuard", homeDir: ".postguard" },
-  { id: "projectdefense", name: "ProjectDefense", homeDir: ".projectdefense" },
-  { id: "promptwake", name: "PromptWake", homeDir: ".promptwake" },
-  { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
-  { id: "redmast", name: "RedMast", homeDir: ".redmast" },
-  { id: "repropack", name: "ReproPack", homeDir: ".repropack" },
-  { id: "researchmap", name: "ResearchMap", homeDir: ".researchmap" },
-  { id: "revisioncheck", name: "RevisionCheck", homeDir: ".revisioncheck" },
-  { id: "runwatch", name: "RunWatch", homeDir: ".runwatch" },
-  { id: "schemadock", name: "SchemaDock", homeDir: ".schemadock" },
-  { id: "scorelens", name: "ScoreLens", homeDir: ".scorelens" },
-  { id: "sheetforge", name: "SheetForge", homeDir: ".sheetforge" },
-  { id: "shipshield", name: "ShipShield", homeDir: ".shipshield" },
-  { id: "statproof", name: "StatProof", homeDir: ".statproof" },
-  { id: "subquill", name: "SubQuill", homeDir: ".subquill" },
-  { id: "thesisfit", name: "ThesisFit", homeDir: ".thesisfit" },
-  { id: "thesissync", name: "ThesisSync", homeDir: ".thesissync" },
-  { id: "tokenlid", name: "TokenLid", homeDir: ".tokenlid" },
-  { id: "toolscope", name: "ToolScope", homeDir: ".toolscope" },
-  { id: "tutorreply", name: "TutorReply", homeDir: ".tutorreply" },
-  { id: "undovault", name: "UndoVault", homeDir: ".undovault" },
-  { id: "warmpass", name: "WarmPass", homeDir: ".warmpass" },
-  { id: "welayout", name: "WeLayout", homeDir: ".welayout" },
-  { id: "wiredag", name: "WireDag", homeDir: ".wiredag" }
-];
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-core/dist/products.js
-var YUNFAN_PRODUCTS = GENERATED_PRODUCTS;
-function installedDirs(products = YUNFAN_PRODUCTS) {
-  return Object.fromEntries(products.map((product) => [product.id, product.homeDir]));
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-core/dist/feedback.js
-var VSCODE_EXTENSIONS = {
-  claimdiff: ["claimdiff", "claimdiff-vscode"],
-  planvas: ["planvas", "planvas"],
-  wiredag: ["wiredag", "wiredag-vscode"]
-};
-var OPEN_VSX_HOSTS = /* @__PURE__ */ new Set(["cursor", "windsurf", "trae", "qoder", "antigravity"]);
-function productStoreReviewUrl(productIdOrSlug, host) {
-  const slug = productIdOrSlug.trim().toLowerCase().replace(/-pro$/, "") || "inkmap";
-  const [publisher, extName] = VSCODE_EXTENSIONS[slug] ?? ["inkmap", `${slug}-vscode`];
-  const h = (host ?? "").trim().toLowerCase();
-  if (OPEN_VSX_HOSTS.has(h)) {
-    return `https://open-vsx.org/extension/${encodeURIComponent(publisher)}/${encodeURIComponent(extName)}/reviews`;
-  }
-  return `https://marketplace.visualstudio.com/items?itemName=${encodeURIComponent(`${publisher}.${extName}`)}&ssr=false#review-details`;
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-core/dist/pii.js
-var GAP = "\\s?(?:\u53F7\u7801|\u53F7|No\\.?|Number)?\\s*[:(\\[]?\\s*";
-var label = (words2, value) => new RegExp(`(?<=(?:${words2})${GAP})${value}`, "gi");
-var SEP = "[-\\s./\xB7_]{0,2}";
-var PLACE = "(?:(?!\u8D1F\u8D23|\u4F4D\u4E8E|\u53C2\u4E0E|\u7BA1\u7406|\u7B79\u5907|\u8FD0\u8425|\u5B8C\u6210)[\\u4E00-\\u9FFF]){2,20}";
-var ROOM = "(?:\\s?[\\u4E00-\\u9FFF]{2,8}(?=\\s?[\\dA-Za-z]{1,4}\\s?(?:\u5EA7|\u680B|\u5E62|\u53F7\u697C)))?(?:\\s?[\\dA-Za-z\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D\u4E03\u516B\u4E5D\u5341-]{1,6}\\s?(?:\u53F7\u697C|\u697C|\u5C42|\u5355\u5143|\u5E62|\u680B|\u5EA7|\u5BA4|\u53F7)?){0,4}";
-var RULES = [
-  ["\u8EAB\u4EFD\u8BC1", /(?<![0-9A-Za-z])[1-9]\d{5}[ -]?(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])[ -]?\d{3}[\dXx](?![0-9A-Za-z])/g],
-  ["\u8EAB\u4EFD\u8BC1", label("\u8EAB\u4EFD\u8BC1\u4EF6?|\u516C\u6C11\u8EAB\u4EFD|\u8BC1\u4EF6|ID ?Card", "[1-9]\\d{14}(?:\\d{2}[\\dXx])?(?![0-9A-Za-z])")],
-  ["\u62A4\u7167", label("\u62A4\u7167|\u901A\u884C\u8BC1|Passport", "[A-Z]{1,2}\\d{7,8}(?![0-9A-Za-z])")],
-  ["\u8EAB\u4EFD\u8BC1", label("\u519B\u5B98\u8BC1|\u58EB\u5175\u8BC1|\u8B66\u5B98\u8BC1", "[\\u4E00-\\u9FFF]{0,3}\u5B57?\u7B2C?\\d{6,10}\u53F7?(?!\\d)")],
-  ["\u8D26\u53F7", label("\u8D26\u53F7|\u5E10\u53F7|\u8D26\u6237|\u5E10\u6237|\u5361\u53F7|\u94F6\u884C\u5361|Account", "\\d(?:[ -]?\\d){9,24}(?!\\d)")],
-  ["\u8D26\u53F7", /(?<![\d.])(?:62|4\d|5[1-5])\d{2}([ -])\d{4}\1\d{4}\1\d{4}(?:\1\d{1,3})?(?!\d)/g],
-  ["\u90AE\u7BB1", /[A-Za-z0-9._%+-]+\s?(?:@|\(at\)|\[at\]) ?(?:\n ?)?[A-Za-z0-9-]+(?: ?(?:[.\u3002]|\(dot\)|\[dot\]) ?[A-Za-z0-9-]+)*(?:[.\u3002]| ?(?:\(dot\)|\[dot\]) ?)[A-Za-z]{2,}/gi],
-  ["\u90AE\u7BB1", /[A-Za-z0-9._%+-]+ at [A-Za-z0-9-]+(?: dot [A-Za-z0-9-]+)* dot (?:com|net|org|edu|gov|cn|io|me|co|info|hk|tw|uk|de|jp|sg)(?![A-Za-z])/gi],
-  ["\u90AE\u7BB1", label("\u90AE\u7BB1|\u90AE\u4EF6|E-?mail", "[A-Za-z0-9._%+-]+(?: [A-Za-z0-9._%+-]+)* ?@ ?[A-Za-z0-9-]+(?: ?\\. ?[A-Za-z0-9-]+)+")],
-  ["\u624B\u673A", new RegExp(`(?<![\\d.])(?:\\(?\\+?(?:00)?86\\)?${SEP})?1[3-9]\\d(?:${SEP}\\d{4}${SEP}\\d{4}|${SEP}\\d{3}${SEP}\\d{5}|(?:[-\\s./_]\\d{2}){4})(?!\\d|\\.\\d)`, "g")],
-  ["\u7535\u8BDD", /(?<![0-9A-Za-z]|[0-9A-Za-z][-_/]|\d,)\(?0\d{2,3}\)?[-\s]?\d{3,4}[-\s]?\d{4}(?:\s*(?:转|分机|ext\.?|-)\s*\d{1,6})?(?!\d)/gi],
-  ["\u7535\u8BDD", /(?<![0-9A-Za-z])\([2-9]\d{2}\)[ -]?\d{3}[ -.]\d{4}(?!\d)/g],
-  ["\u7535\u8BDD", /(?<![0-9A-Za-z+:.])\+\(?[1-9][\d\s().-]{6,16}\d(?!\d)/g],
-  ["\u5FAE\u4FE1", label("\u5FAE\u4FE1|WeChat|VX", "(?=[A-Za-z0-9_-]*[0-9_])[A-Za-z][A-Za-z0-9_-]{5,19}(?![A-Za-z0-9_-])")],
-  ["\u5FAE\u4FE1", /(?<=(?:微\s?信\s?号?|WeChat|VX|(?<![A-Za-z])wx)\s*[:(]\s*)[A-Za-z0-9_-]{5,20}(?![A-Za-z0-9_-])/gi],
-  ["QQ", label("(?<![A-Za-z])QQ", "[1-9]\\d{4,11}(?!\\d)")],
-  ["\u4F4F\u5740", /(?<=(?:家庭住址|现住址|现居住地|居住地址|通讯地址|联系地址|收件地址|住址|(?<![\u4E00-\u9FFF])地址|(?<![A-Za-z] ?)Address)\s*:\s*)(?!https?:|www\.|[^|;\n]*@)[^|;\n]{4,60}?(?=\s*(?:[|;\n]|\s{2,}|$|(?:电话|手机|邮箱|邮编|E-?mail|Phone|Tel)))/gi],
-  ["\u4F4F\u5740", new RegExp(`${PLACE}(?:\u8DEF|\u8857|\u9053|\u5DF7|\u5F04|\u80E1\u540C|\u5C0F\u533A|\u82D1|\u82B1\u56ED|\u6751|\u5BB6\u56ED|\u516C\u5BD3|\u65B0\u6751)\\s?\\d{1,5}\\s?(?:\u53F7\u697C|\u53F7|\u5F04|\u5E62|\u680B)(?!\u95E8?\u5E97|\u4ED3|\u7EBF|\u673A|\u697C\u5C42|\u9879\u76EE)${ROOM}`, "g")],
-  ["\u4F4F\u5740", /(?<![0-9A-Za-z])\d{1,5} (?:[NSEW]\.? )?[A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+){0,2} (?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Court|Ct)\b\.?(?:,? (?:Apt|Suite|Unit|#)\.? ?\w{1,6})?(?:, [A-Z][A-Za-z ]{1,25}, [A-Z]{2} \d{5})?/g],
-  ["\u4F4F\u5740", /(?<![A-Za-z])P\.? ?O\.? Box \d{1,6}/gi]
-];
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-core/dist/ai-label.js
-var TOOL = "(?:AIGC|AI|\u4EBA\u5DE5\u667A\u80FD|\u5927\u8BED\u8A00\u6A21\u578B|\u5927\u6A21\u578B|\u751F\u6210\u5F0F|\u667A\u80FD\u52A9\u624B|DeepSeek|Chat ?GPT|GPT|\u8C46\u5305|Kimi|\u901A\u4E49\u5343\u95EE|\u901A\u4E49|\u5343\u95EE|Qwen|\u6587\u5FC3\u4E00\u8A00|\u6587\u5C0F\u8A00|\u5143\u5B9D|\u6DF7\u5143|\u667A\u8C31\u6E05\u8A00|ChatGLM|Claude|Gemini|Copilot|\u8BAF\u98DE\u661F\u706B|\u661F\u706B|\u5373\u68A6|\u53EF\u7075|Midjourney|Stable ?Diffusion|Grok|MiniMax|\u6D77\u87BA)";
-var MAKE = "(?:\u751F\u6210|\u5408\u6210|\u8F85\u52A9|\u534F\u52A9|\u521B\u4F5C|\u64B0\u5199|\u5199\u4F5C|\u5236\u4F5C|\u7ED8\u5236|\u6DA6\u8272|\u6539\u5199|\u7FFB\u8BD1|\u6821\u5BF9)";
-var THING = "(?:\u6587|\u8BBA\u6587|\u6587\u7AE0|\u5185\u5BB9|\u7BC7|\u56FE|\u6BB5|\u62A5\u544A|\u7A3F\u4EF6|\u7A3F|\u4F5C\u54C1|\u89C6\u9891|\u97F3\u9891|\u56FE\u7247|\u56FE\u50CF|\u63D2\u56FE|\u914D\u56FE|\u5C01\u9762|\u6587\u5B57|\u6587\u6848|\u6458\u8981|\u8BD1\u6587)";
-var SELF = `(?:[\u672C\u8BE5\u6B64]${THING}|(?:\u4EE5\u4E0A|\u4EE5\u4E0B|\u4E0A\u8FF0|\u4E0B\u8FF0|\u6587\u4E2D|\u90E8\u5206|\u5168\u90E8)${THING}|(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u89C6\u9891|\u97F3\u9891|\u914D\u56FE|\u63D2\u56FE|\u5C01\u9762|\u6587\u6848))`;
-var NOT_NOUN = "(?!\u7684)";
-var LABELS = [
-  // 本文由 AI 辅助生成、部分内容由 DeepSeek 润色、该图片由人工智能合成
-  `${SELF}(?:\u4E2D|\u91CC)?(?:\u5747|\u90FD|\u5168\u90E8|\u90E8\u5206|\u4E3B\u8981|\u7CFB|\u662F|\u4E3A)*(?:\u7531|\u7ECF)[^\u3002\uFF01\uFF1F\\n]{0,12}?${TOOL}[^\u3002\uFF01\uFF1F\\n]{0,10}?${MAKE}${NOT_NOUN}`,
-  // 本论文使用 ChatGPT 进行了语言润色、本文借助豆包翻译
-  `\u672C(?:\u6587|\u8BBA\u6587|\u62A5\u544A|\u7A3F)(?:\u5728[^\u3002\uFF01\uFF1F\\n]{0,12})?(?:\u4F7F\u7528|\u501F\u52A9|\u5229\u7528|\u91C7\u7528|\u901A\u8FC7)\u4E86?[^\u3002\uFF01\uFF1F\\n]{0,8}?${TOOL}[^\u3002\uFF01\uFF1F\\n]{0,14}?(?:\u8F85\u52A9|\u534F\u52A9|\u6DA6\u8272|\u6539\u5199|\u7FFB\u8BD1|\u6821\u5BF9|\u64B0\u5199|\u5199\u4F5C)${NOT_NOUN}`,
-  // 作者在写作过程中使用了 DeepSeek；声明：撰写时借助了生成式人工智能
-  `(?:\u4F5C\u8005|\u672C\u4EBA|\u7B14\u8005|\u6211\u4EEC|\u6211|\u672C\u6587|\u672C\u8BBA\u6587|\u58F0\u660E[\uFF1A:\uFF0C,]?)[^\u3002\uFF01\uFF1F\\n]{0,16}?(?:\u5199\u4F5C|\u64B0\u5199|\u884C\u6587|\u6210\u6587|\u5199\u7A3F|\u8BBA\u6587\u51C6\u5907)[^\u3002\uFF01\uFF1F\\n]{0,10}?(?:\u4F7F\u7528|\u501F\u52A9|\u5229\u7528|\u91C7\u7528)[^\u3002\uFF01\uFF1F\\n]{0,16}?${TOOL}`,
-  // 句首或整句：由豆包 AI 生成
-  `(?<=^|[\u3002\uFF01\uFF1F\uFF1B;\\n\uFF08(\u3010\\[])\\s*[\u7531\u7ECF][^\u3002\uFF01\uFF1F\uFF0C,\\n]{0,6}?${TOOL}[^\u3002\uFF01\uFF1F\uFF0C,\\n]{0,8}?${MAKE}(?=\\s*(?:$|[\u3002\uFF01\uFF1F\uFF1B;\uFF0C,\\n\uFF09)\u3011\\]]))`,
-  // 括号里：（AI生成）【内容由 AI 生成】
-  `[\uFF08(\u3010\\[]\\s*(?:[^\uFF08()\uFF09\u3010\u3011\\[\\]\\n]{0,8}[\u7531\u7ECF])?\\s*${TOOL}\\s*(?:\u5DE5\u5177|\u6A21\u578B)?(?:\u8F85\u52A9|\u534F\u52A9)?(?:\u751F\u6210|\u5408\u6210|\u521B\u4F5C|\u5236\u4F5C|\u7ED8\u5236|\u5199\u4F5C|\u6DA6\u8272|\u7FFB\u8BD1)(?:\u5408\u6210)?(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u4F5C\u54C1)?[^\uFF08()\uFF09\u3010\u3011\\[\\]\\n]{0,10}[\uFF09)\u3011\\]]`,
-  // 整段只有标识：AI生成；人工智能生成合成内容，仅供参考
-  `^[\\s*_>#]*${TOOL}\\s*(?:\u8F85\u52A9|\u534F\u52A9)?(?:\u751F\u6210|\u5408\u6210|\u521B\u4F5C|\u5236\u4F5C)(?:\u5408\u6210)?(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u89C6\u9891|\u97F3\u9891|\u4F5C\u54C1)?(?:[\uFF0C,\u3001\\s]*(?:\u4EC5\u4F9B\u53C2\u8003|\u8BF7\u6CE8\u610F\u7504\u522B|\u8BF7\u4ED4\u7EC6\u7504\u522B|\u6CE8\u610F\u7504\u522B|\u8BF7\u8C28\u614E\u53C2\u8003))?[\\s*_\u3002.\uFF01!]*$`,
-  // 一段写完的声明：人工智能使用声明：……
-  `^[\\s*_>#\u3010\\[]*[^\u3002\uFF01\uFF1F\uFF1A:\\n]{0,12}?${TOOL}[^\u3002\uFF01\uFF1F\uFF1A:\\n]{0,10}?(?:\u4F7F\u7528\u58F0\u660E|\u4F7F\u7528\u8BF4\u660E|\u4F7F\u7528\u60C5\u51B5\u8BF4\u660E|\u4F7F\u7528\u62AB\u9732|\u8F85\u52A9\u58F0\u660E|\u7684\u58F0\u660E|\u6807\u8BC6)[\u3011\\]*_\\s]*[\uFF1A:]`
-].map((source) => new RegExp(source, "giu"));
-var NAMES_AI = new RegExp(TOOL, "iu");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-core/dist/paper.js
-var CAPTION = new RegExp("^\\s*(?:\u7EED?[\u56FE\u8868]|\u9644[\u56FE\u8868]|Fig(?:ure|\\.)?|Table|Tab\\.?)\\s*[A-Za-z]?\\d+(?:\\s*[-\u2014\u2013.\uFF0E]\\s*\\d+)*(?=[\\s\\u3000:\uFF1A.\u3001\uFF08(]|\\p{Script=Han}|$)", "iu");
-var CITATIONS = new RegExp(`${/\[\d[\d\s,，、–—~-]*\]|［\d[\d\s,，、–—~-]*］|〔\d[\d\s,，、–—~-]*〕/.source}`, "gu");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-core/dist/index.js
-var YUNFAN_BILLING_ORIGIN = "https://zhiyuanv.com";
-function isLoopbackOrigin(origin) {
-  return /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$/.test(origin);
-}
-function billingFlowUrl(raw, origin, mode, legacy = false) {
-  if (typeof raw !== "string")
-    throw new Error("Invalid Yunfan account link.");
-  const url2 = new URL(raw);
-  const base = mode === "restore" && !legacy ? "login" : "checkout";
-  const local2 = isLoopbackOrigin(origin);
-  if (url2.protocol !== "https:" || !local2 && url2.origin !== origin || url2.username || url2.password || url2.search || url2.hash || !new RegExp(`^/billing/${base}/[0-9a-f]{32}$`).test(url2.pathname)) {
-    throw new Error("Invalid Yunfan account link.");
-  }
-  return url2.href;
-}
-var DAY_MS = 24 * 60 * 60 * 1e3;
-function trialMs(config3) {
-  return config3.trialDays * DAY_MS;
-}
-function trialDeadline(config3, start) {
-  if (config3.trialPeriod !== "month")
-    return start + trialMs(config3);
-  const end = new Date(start);
-  const day2 = end.getDate();
-  end.setMonth(end.getMonth() + 2, 0);
-  end.setDate(Math.min(day2, end.getDate()));
-  return end.getTime();
-}
-function hasAccess(state, now = Date.now()) {
-  return state.pro || (state.trialUntil ?? 0) > now || state.freeQuota?.activeAllowed === true;
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/locale.js
-var import_node_child_process2 = require("node:child_process");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/context.js
-var env = (kit, name) => `${kit.config.envPrefix}_${name}`;
-async function storageStamp(storage) {
-  try {
-    return await (storage.stamp ? storage.stamp() : storage.read()) ?? "";
-  } catch {
-    return "";
-  }
-}
-function createServiceContext(kit, storage, getOrigin, options) {
-  const ctx = {
-    kit,
-    // The service's own writes move the stamp along, so only another process's writes look like a change.
-    storage: {
-      read: () => storage.read(),
-      async write(value) {
-        ++ctx.ownWrites;
-        try {
-          await storage.write(value);
-          ctx.sessionStamp = await storageStamp(storage);
-        } finally {
-          --ctx.ownWrites;
-        }
-      },
-      ...storage.stamp && { stamp: () => storage.stamp() },
-      ...storage.temporary && { temporary: () => storage.temporary() }
-    },
-    getOrigin,
-    loginOnly: options.loginOnly,
-    waitPollMs: options.waitPollMs,
-    reviewPrompt: options.reviewPrompt,
-    noTrial: options.noTrial,
-    codeOnlyEmail: options.codeOnlyEmail,
-    appleIap: options.appleIap,
-    listeners: /* @__PURE__ */ new Set(),
-    current: { pro: false },
-    ownsAll: false,
-    pieces: [],
-    appleTx: void 0,
-    hydrated: void 0,
-    trial: void 0,
-    trialTimer: void 0,
-    timer: void 0,
-    telemetryTimer: void 0,
-    installIdPromise: void 0,
-    sentAppOpen: false,
-    detectedHost: options.host,
-    pendingEvents: /* @__PURE__ */ new Map(),
-    reviewDue: false,
-    reviewCounting: Promise.resolve(),
-    lastCheck: 0,
-    retryAfter: 0,
-    fastPollUntil: 0,
-    flowCreation: void 0,
-    disposed: false,
-    generation: 0,
-    connection: void 0,
-    activeOrigin: void 0,
-    pendingWrite: Promise.resolve(),
-    pendingCheckout: void 0,
-    cachedOrder: void 0,
-    waiting: [],
-    waitTimer: void 0,
-    waitRound: 0,
-    lastSignIn: void 0,
-    pendingAppleBind: void 0,
-    sessionStamp: void 0,
-    ownWrites: 0
-  };
-  return ctx;
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/locale.js
-var ZH_LOCALE_RE = /^zh(?:[-_.]|$)/i;
-var EN_LOCALE_RE = /^en(?:[-_.]|$)/i;
-var DOMESTIC_TIME_ZONE = /^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Beijing)|PRC)$/i;
-var posixLocale = (env2) => (env2.LC_ALL || env2.LC_MESSAGES || env2.LANG || "").trim();
-var ZH_HANT_RE = /^zh[-_](?:hant|tw|hk|mo)(?:[-_.]|$)/i;
-var domesticRule = (kit) => {
-  const simplifiedOnly = kit.config.traditionalChineseIsOverseas === true;
-  return (locale) => ZH_LOCALE_RE.test(locale.trim()) && !(simplifiedOnly && ZH_HANT_RE.test(locale.trim()));
-};
-function parseAppleLanguageList(output2) {
-  const body = /^\s*\(([\s\S]*?)\)\s*$/.exec(output2)?.[1];
-  if (!body)
-    return [];
-  const list2 = [];
-  const re = /"([^"]+)"|([^\s,)]+)/g;
-  let m;
-  while ((m = re.exec(body)) !== null) {
-    const val = (m[1] ?? m[2] ?? "").trim();
-    if (val)
-      list2.push(val);
-  }
-  return list2;
-}
-function parseWindowsLanguages(output2) {
-  const raw = /Languages\s+REG_\w+\s+(.+)/i.exec(output2)?.[1];
-  if (!raw)
-    return [];
-  return raw.split(/\\0|\0|[\s,;]+/).map((s) => s.trim()).filter(Boolean);
-}
-function hasZhPosixEnv(envMap, isZh) {
-  const langList = (envMap.LANGUAGE || "").split(":").map((s) => s.trim()).filter(Boolean);
-  if (langList.some(isZh))
-    return true;
-  return isZh(posixLocale(envMap));
-}
-function systemLocaleProbe() {
-  let timeZone = "";
-  let intlLocale = "";
-  try {
-    const options = Intl.DateTimeFormat().resolvedOptions();
-    timeZone = options.timeZone || "";
-    intlLocale = options.locale || "";
-  } catch {
-  }
-  return {
-    platform: process.platform,
-    env: process.env,
-    timeZone,
-    intlLocale,
-    run: (command, args) => (0, import_node_child_process2.execFileSync)(command, args, { encoding: "utf8", timeout: 800, windowsHide: true, stdio: ["ignore", "pipe", "ignore"] })
-  };
-}
-function resolveOsLocale(kit, probe) {
-  const explicit = (probe.env[env(kit, "LOCALE")] || "").trim();
-  if (ZH_LOCALE_RE.test(explicit))
-    return "zh";
-  if (EN_LOCALE_RE.test(explicit))
-    return "en";
-  const isZh = domesticRule(kit);
-  if (DOMESTIC_TIME_ZONE.test(probe.timeZone))
-    return "zh";
-  if (probe.platform === "darwin") {
-    try {
-      const output2 = probe.run("defaults", ["read", "-g", "AppleLanguages"]);
-      return parseAppleLanguageList(output2).some(isZh) ? "zh" : "en";
-    } catch {
-      return hasZhPosixEnv(probe.env, isZh) ? "zh" : "en";
-    }
-  }
-  if (probe.platform === "win32") {
-    let foundAny = false;
-    try {
-      const langs = parseWindowsLanguages(probe.run("reg", ["query", "HKCU\\Control Panel\\International\\User Profile", "/v", "Languages"]));
-      if (langs.length > 0) {
-        foundAny = true;
-        if (langs.some(isZh))
-          return "zh";
-      }
-    } catch {
-    }
-    try {
-      const output2 = probe.run("reg", ["query", "HKCU\\Control Panel\\International", "/v", "LocaleName"]);
-      const localeName = /LocaleName\s+REG_\w+\s+(\S+)/i.exec(output2)?.[1] ?? "";
-      if (localeName) {
-        foundAny = true;
-        if (isZh(localeName))
-          return "zh";
-      }
-    } catch {
-    }
-    if (foundAny)
-      return "en";
-    return isZh(probe.intlLocale) ? "zh" : "en";
-  }
-  return hasZhPosixEnv(probe.env, isZh) ? "zh" : "en";
-}
-function detectOsLocale(kit) {
-  const explicit = (process.env[env(kit, "LOCALE")] || "").trim();
-  if (ZH_LOCALE_RE.test(explicit))
-    return "zh";
-  if (EN_LOCALE_RE.test(explicit))
-    return "en";
-  return kit.cachedOsLocale ??= resolveOsLocale(kit, systemLocaleProbe());
-}
-function clientLocale(kit, _uiLocaleHint) {
-  return detectOsLocale(kit);
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/free-uses.js
-var import_node_crypto = require("node:crypto");
-var import_promises = require("node:fs/promises");
-var import_node_os2 = require("node:os");
-var import_node_path11 = require("node:path");
-var FREE_USES = 5;
-var FREE_USE_ACTIVE_MS = 2 * 60 * 6e4;
-function useKey(...parts) {
-  return (0, import_node_crypto.createHash)("sha256").update(JSON.stringify(parts.map((part) => part ?? null))).digest("hex").slice(0, 32);
-}
-function sanitize(raw, now) {
-  const value = raw && typeof raw === "object" ? raw : {};
-  const used = typeof value.used === "number" && Number.isSafeInteger(value.used) && value.used > 0 ? value.used : 0;
-  const active = (Array.isArray(value.active) ? value.active : []).filter((item) => typeof item?.key === "string" && typeof item.at === "number" && item.at <= now + 6e4 && now - item.at < FREE_USE_ACTIVE_MS);
-  return { used: Math.max(used, active.length), active };
-}
-function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now = Date.now, onUse, onDenied }) {
-  const listeners = /* @__PURE__ */ new Set();
-  let deniedAt = -Infinity;
-  const denied = () => {
-    if (now() - deniedAt >= 6e4) {
-      deniedAt = now();
-      onDenied?.();
-    }
-    return false;
-  };
-  let memory2;
-  let queue = Promise.resolve();
-  const total2 = () => {
-    const raw = process.env[`${envPrefix}_FREE_USES`]?.trim();
-    const value = raw ? Number(raw) : configured;
-    return Number.isInteger(value) && value >= 0 ? Math.min(value, configured) : configured;
-  };
-  const paths = () => {
-    let user = "user";
-    try {
-      user = String((0, import_node_os2.userInfo)().uid);
-    } catch {
-    }
-    const home2 = process.env[`${envPrefix}_HOME`] || (0, import_node_path11.join)((0, import_node_os2.homedir)(), homeDir);
-    return [(0, import_node_path11.join)(home2, "free-uses.json"), (0, import_node_path11.join)((0, import_node_os2.tmpdir)(), `${envPrefix.toLowerCase()}-free-uses-${user}-${useKey(home2).slice(0, 8)}.json`)];
-  };
-  async function read2() {
-    let best = sanitize(memory2, now());
-    for (const path of paths()) {
-      try {
-        const found = sanitize(JSON.parse(await (0, import_promises.readFile)(path, "utf8")), now());
-        if (found.used > best.used || found.used === best.used && found.active.length >= best.active.length)
-          best = found;
-      } catch {
-      }
-    }
-    return best;
-  }
-  async function write(data) {
-    memory2 = data;
-    for (const path of paths()) {
-      const temporary = `${path}.${(0, import_node_crypto.randomUUID)()}`;
-      try {
-        await (0, import_promises.mkdir)((0, import_node_path11.dirname)(path), { recursive: true, mode: 448 });
-        await (0, import_promises.writeFile)(temporary, JSON.stringify(data), { mode: 384 });
-        await (0, import_promises.rename)(temporary, path);
-        return;
-      } catch {
-        await (0, import_promises.rm)(temporary, { force: true }).catch(() => {
-        });
-      }
-    }
-  }
-  function serial(work) {
-    const next = queue.then(work, work);
-    queue = next.catch(() => {
-    });
-    return next;
-  }
-  return {
-    state: () => serial(async () => {
-      const { used, active } = await read2();
-      const all = total2();
-      const remaining = Math.max(0, all - used);
-      return { total: all, used: Math.min(used, all), remaining, activeAllowed: all > 0 && (remaining > 0 || active.length > 0) };
-    }),
-    allow: (key2) => serial(async () => {
-      const all = total2();
-      if (all <= 0)
-        return denied();
-      const data = await read2();
-      const at = now();
-      const current = key2 === void 0 ? data.active.reduce((a, b) => a && a.at > b.at ? a : b, void 0) : data.active.find((item) => item.key === key2);
-      if (current) {
-        current.at = at;
-        await write(data);
-        return true;
-      }
-      if (data.used >= all)
-        return denied();
-      if (key2 === void 0)
-        return true;
-      data.used += 1;
-      data.active.push({ key: key2, at });
-      await write(data);
-      onUse?.();
-      for (const listener of [...listeners])
-        listener();
-      return true;
-    }),
-    onChange(listener) {
-      listeners.add(listener);
-      return () => void listeners.delete(listener);
-    }
-  };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/api.js
-var import_node_http = require("node:http");
-var import_node_https = require("node:https");
-var import_node_fs10 = require("node:fs");
-var import_node_os3 = require("node:os");
-var import_node_path12 = require("node:path");
-var api = (path) => path;
-function billingOrigin(kit, raw) {
-  if (!raw)
-    throw new Error(`${kit.config.appName} checkout is not configured.`);
-  const url2 = new URL(raw);
-  if (url2.protocol !== "https:" && !isLoopbackOrigin(url2.origin) || url2.origin !== raw.replace(/\/$/, "")) {
-    throw new Error(`${kit.config.appName} checkout requires an HTTPS origin.`);
-  }
-  return url2.origin;
-}
-function mergeCookies(existing, response) {
-  const map2 = /* @__PURE__ */ new Map();
-  if (existing) {
-    for (const pair of existing.split(/;\s*/)) {
-      const eq = pair.indexOf("=");
-      if (eq > 0)
-        map2.set(pair.slice(0, eq).trim(), pair.slice(eq + 1).trim());
-    }
-  }
-  const headers = response.headers;
-  const rawList = typeof headers.getSetCookie === "function" ? headers.getSetCookie() : response.headers.get("set-cookie") ? [response.headers.get("set-cookie")] : [];
-  for (const raw of rawList) {
-    const first = raw.split(";")[0]?.trim() ?? "";
-    const eq = first.indexOf("=");
-    if (eq > 0)
-      map2.set(first.slice(0, eq).trim(), first.slice(eq + 1).trim());
-  }
-  return map2.size ? [...map2.entries()].map(([k, v]) => `${k}=${v}`).join("; ") : void 0;
-}
-var internalComputer = () => (0, import_node_fs10.existsSync)((0, import_node_path12.join)(process.env.YUNFAN_HOME || (0, import_node_path12.join)((0, import_node_os3.homedir)(), ".yunfan"), "internal"));
-function editionHeaders(kit, loc) {
-  const language = loc === "en" ? kit.config.language?.() : void 0;
-  return { [kit.config.localeHeader]: loc, ...language && /^[A-Za-z-]{2,10}$/.test(language) && { "x-yunfan-language": language }, ...internalComputer() && { "x-yunfan-internal": "1" } };
-}
-function resolveEditionLocale(kit, localeHint, paymentLocale) {
-  return paymentLocale === "zh" || paymentLocale === "en" ? paymentLocale : clientLocale(kit, localeHint);
-}
-async function createCheckoutFlow(kit, origin, existingToken, existingCookie, localeHint, paymentLocale) {
-  const loc = resolveEditionLocale(kit, localeHint, paymentLocale);
-  const response = await fetch(origin + api("/billing/v1/connections"), {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      ...editionHeaders(kit, loc),
-      ...existingToken && { authorization: "Bearer " + existingToken },
-      ...existingCookie && { cookie: existingCookie }
-    },
-    redirect: "error",
-    body: JSON.stringify({ product: kit.config.id, mode: "buy", locale: loc }),
-    signal: AbortSignal.timeout(8e3)
-  });
-  if (!response.ok)
-    throw new Error("Unable to start the checkout flow.");
-  const cookie = mergeCookies(existingCookie, response);
-  const data = await response.json();
-  const url2 = billingFlowUrl(data.url, origin, "buy", false);
-  if (typeof data.token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(data.token)) {
-    throw new Error(`Invalid ${kit.config.appName} checkout response.`);
-  }
-  return { origin, url: url2, token: data.token, locale: loc, ...cookie && { cookie } };
-}
-function accountLinkRequest(kit, origin, path, body, loc, existingToken) {
-  const url2 = `/billing/v1/${path}`;
-  return fetch(origin + url2, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      ...editionHeaders(kit, loc),
-      ...existingToken && { authorization: "Bearer " + existingToken }
-    },
-    redirect: "error",
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(8e3)
-  });
-}
-function checkoutPost(kit, checkoutUrl, action, origin, body, token, cookie, localeHint, paymentLocale) {
-  const loc = resolveEditionLocale(kit, localeHint, paymentLocale);
-  const link2 = new URL(checkoutUrl);
-  const local2 = isLoopbackOrigin(origin);
-  return fetch((local2 ? origin + link2.pathname : checkoutUrl) + "/" + action, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      ...editionHeaders(kit, loc),
-      origin: local2 ? link2.origin : origin,
-      ...token && { authorization: "Bearer " + token },
-      ...cookie && { cookie }
-    },
-    redirect: "error",
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(12e3)
-  });
-}
-function phoneRequest(ctx, origin, action, phone, code, localeHint, options) {
-  const isEmail = phone.includes("@");
-  const locale = clientLocale(ctx.kit, localeHint);
-  const url2 = `/billing/v1/phone-sign-in/${action}`;
-  const wxTx = options?.wechatTransactionId?.trim();
-  const body = {
-    product: ctx.kit.config.id,
-    phone,
-    ...isEmail && { email: phone, locale },
-    ...action === "send" && (ctx.codeOnlyEmail || options?.forceCodeOnly) && { codeOnly: true },
-    ...action === "verify" && wxTx && { wechatTransactionId: wxTx },
-    code
-  };
-  return fetch(origin + url2, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      ...editionHeaders(ctx.kit, locale),
-      "accept-language": locale === "zh" ? "zh-CN,zh;q=0.9" : "en-US,en;q=0.9",
-      ...action === "verify" && options?.existingToken && { authorization: "Bearer " + options.existingToken }
-    },
-    redirect: "error",
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(12e3)
-  });
-}
-async function bindApplePurchaseToToken(ctx, origin, token, tx) {
-  if (!ctx.appleIap || !tx.transactionId || !tx.signedTransactionInfo)
-    return false;
-  try {
-    const res = await fetch(origin + api("/billing/v1/apple-iap/verify"), {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: "Bearer " + token },
-      redirect: "error",
-      body: JSON.stringify({
-        product: ctx.kit.config.id,
-        apple_product_id: ctx.appleIap.productId,
-        transaction_id: tx.transactionId,
-        original_transaction_id: tx.originalTransactionId ?? tx.transactionId,
-        signed_transaction_info: tx.signedTransactionInfo,
-        environment: tx.environment ?? "Production"
-      }),
-      signal: AbortSignal.timeout(8e3)
-    });
-    if (!res.ok)
-      return false;
-    const data = await res.json().catch(() => null);
-    return data?.active === true && data?.entitlement === ctx.kit.config.entitlement;
-  } catch {
-    return false;
-  }
-}
-function entitlement(origin, token) {
-  return fetch(origin + api("/billing/v1/entitlement"), {
-    headers: { authorization: "Bearer " + token },
-    redirect: "error",
-    signal: AbortSignal.timeout(5e3)
-  });
-}
-function releaseEntitlement(origin, token) {
-  return fetch(origin + api("/billing/v1/entitlement"), {
-    method: "DELETE",
-    headers: { authorization: "Bearer " + token },
-    redirect: "error",
-    signal: AbortSignal.timeout(5e3)
-  });
-}
-function cancelSubscriptionRequest(origin, token) {
-  return fetch(origin + api("/billing/v1/subscription/cancel"), {
-    method: "POST",
-    headers: { authorization: "Bearer " + token },
-    redirect: "error",
-    signal: AbortSignal.timeout(15e3)
-  });
-}
-function refundOrderRequest(origin, token) {
-  return fetch(origin + api("/billing/v1/refund"), {
-    method: "POST",
-    headers: { authorization: "Bearer " + token },
-    redirect: "error",
-    signal: AbortSignal.timeout(15e3)
-  });
-}
-function fetchProductsRequest(origin) {
-  return fetch(origin + api("/billing/v1/products"), {
-    redirect: "error",
-    signal: AbortSignal.timeout(2500)
-  });
-}
-function telemetryLastRequest(origin, payload, timeoutMs) {
-  return new Promise((resolve5) => {
-    const url2 = new URL(origin + api("/billing/v1/telemetry"));
-    const body = JSON.stringify(payload);
-    const request = (url2.protocol === "https:" ? import_node_https.request : import_node_http.request)(url2, { method: "POST", headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body) } }, (response) => {
-      response.resume();
-      response.on("end", done);
-    });
-    const timer = setTimeout(done, timeoutMs);
-    function done() {
-      clearTimeout(timer);
-      request.destroy();
-      resolve5();
-    }
-    request.on("error", done);
-    request.end(body);
-  });
-}
-function telemetryRequest(origin, payload) {
-  return fetch(origin + api("/billing/v1/telemetry"), {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    redirect: "error",
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(5e3)
-  });
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/telemetry.js
-var import_node_os6 = require("node:os");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/storage.js
-var import_promises2 = require("node:fs/promises");
-var import_node_crypto2 = require("node:crypto");
-var import_node_os4 = require("node:os");
-var import_node_path13 = require("node:path");
-var home = (kit) => process.env[env(kit, "HOME")] || (0, import_node_path13.join)((0, import_node_os4.homedir)(), kit.config.homeDir);
-async function atomicCreateIfMissing(path, initialContent) {
-  return (await createIfMissing(path, initialContent)).value;
-}
-async function createIfMissing(path, initialContent) {
-  try {
-    return { value: await (0, import_promises2.readFile)(path, "utf8"), created: false };
-  } catch (error62) {
-    if (error62.code !== "ENOENT")
-      throw error62;
-    await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
-    const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
-    let created = true;
-    try {
-      await (0, import_promises2.writeFile)(temporary, initialContent, { mode: 384, flag: "wx" });
-      await (0, import_promises2.link)(temporary, path).catch(async (err2) => {
-        if (err2.code === "EEXIST") {
-          created = false;
-          return;
-        }
-        if (err2.code === "EPERM" || err2.code === "ENOSYS" || err2.code === "EXDEV") {
-          await (0, import_promises2.rename)(temporary, path);
-          return;
-        }
-        throw err2;
-      });
-    } finally {
-      await (0, import_promises2.rm)(temporary, { force: true }).catch(() => {
-      });
-    }
-    return { value: await (0, import_promises2.readFile)(path, "utf8"), created };
-  }
-}
-var reviewUsagePath = (kit) => (0, import_node_path13.join)(home(kit), "review-prompt");
-var feedbackMarkerPath = (kit) => (0, import_node_path13.join)(home(kit), "has-feedback");
-async function hasFeedbackMarker(kit) {
-  try {
-    await (0, import_promises2.stat)(feedbackMarkerPath(kit));
-    return true;
-  } catch {
-    return false;
-  }
-}
-async function markFeedbackSubmitted(kit) {
-  try {
-    const path = feedbackMarkerPath(kit);
-    await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
-    await (0, import_promises2.writeFile)(path, "1", { mode: 384 });
-  } catch {
-  }
-}
-async function readReviewUsage(kit) {
-  const count2 = (value) => typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : 0;
-  try {
-    const raw = JSON.parse(await (0, import_promises2.readFile)(reviewUsagePath(kit), "utf8"));
-    return { opens: count2(raw.opens), edits: count2(raw.edits), done: raw.done === true };
-  } catch {
-    return { opens: 0, edits: 0, done: false };
-  }
-}
-async function writeReviewUsage(kit, usage) {
-  const path = reviewUsagePath(kit);
-  await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
-  const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
-  await (0, import_promises2.writeFile)(temporary, JSON.stringify(usage), { mode: 384 });
-  await (0, import_promises2.rename)(temporary, path);
-}
-async function localInstallId(kit) {
-  const path = (0, import_node_path13.join)(home(kit), "install-id");
-  const generated = "inst_" + (0, import_node_crypto2.randomUUID)().replace(/-/g, "").slice(0, 24);
-  const value = (await atomicCreateIfMissing(path, generated)).trim();
-  return /^[A-Za-z0-9_:-]{8,64}$/.test(value) ? value : void 0;
-}
-var shortHash = (text4) => (0, import_node_crypto2.createHash)("sha256").update(text4).digest("hex").slice(0, 12);
-function sessionFallbackDir(kit, path) {
-  let user = "user";
-  try {
-    user = String(process.getuid?.() ?? (0, import_node_os4.userInfo)().username).replace(/[^\w.-]/g, "_") || user;
-  } catch {
-  }
-  return (0, import_node_path13.join)((0, import_node_os4.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-session-${user}-${shortHash(path)}`);
-}
-async function isPrivate(target, kind) {
-  const found = await (0, import_promises2.lstat)(target).catch(() => void 0);
-  if (!found || !(kind === "directory" ? found.isDirectory() : found.isFile()))
-    return false;
-  return !process.getuid || found.uid === process.getuid() && (found.mode & 63) === 0;
-}
-async function replaceFile2(path, content) {
-  const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
-  try {
-    await (0, import_promises2.writeFile)(temporary, content, { mode: 384, flag: "wx" });
-    await (0, import_promises2.rename)(temporary, path).catch(async (error62) => {
-      if (process.platform !== "win32")
-        throw error62;
-      await new Promise((resolve5) => setTimeout(resolve5, 50));
-      await (0, import_promises2.rename)(temporary, path);
-    });
-  } finally {
-    await (0, import_promises2.rm)(temporary, { force: true }).catch(() => {
-    });
-  }
-}
-var tokenOf = (text4) => {
-  try {
-    return JSON.parse(text4 || "{}").token;
-  } catch {
-    return void 0;
-  }
-};
-function fileSessionStorage(kit, path = (0, import_node_path13.join)(home(kit), "billing-session")) {
-  const fallbackDir = sessionFallbackDir(kit, path);
-  const fallback = (0, import_node_path13.join)(fallbackDir, "billing-session");
-  const readText = (file2) => (0, import_promises2.readFile)(file2, "utf8").then((s) => s.trim(), () => void 0);
-  let temporary = false;
-  async function latest() {
-    const memory2 = kit.sessionMemory.get(path);
-    const main = await (0, import_promises2.stat)(path).catch(() => void 0);
-    const spare = await isPrivate(fallbackDir, "directory") && await isPrivate(fallback, "file") ? await (0, import_promises2.stat)(fallback).catch(() => void 0) : void 0;
-    const mainAt = main?.mtimeMs ?? -1;
-    const spareAt = spare?.mtimeMs ?? -1;
-    if (memory2 && memory2.at >= Math.max(mainAt, spareAt))
-      return { value: memory2.value, temporary: true };
-    if (spare && spareAt >= mainAt)
-      return { value: await readText(fallback) || void 0, temporary: true };
-    return { value: await readText(path) || void 0, temporary: false };
-  }
-  async function unsaved(value, elsewhere) {
-    const token = tokenOf(value);
-    return elsewhere && token !== void 0 && token !== tokenOf(await readText(path));
-  }
-  return {
-    async read() {
-      const found = await latest();
-      temporary = await unsaved(found.value, found.temporary);
-      return found.value;
-    },
-    // Every write renames a new file into place, so the inode changes even when time and size do not.
-    async stamp() {
-      const of = (file2) => (0, import_promises2.stat)(file2).then((s) => `${s.ino}:${s.mtimeMs}:${s.size}`, () => "");
-      const memory2 = kit.sessionMemory.get(path);
-      const parts = [await of(path), await of(fallback), memory2 ? `${memory2.at}:${memory2.count}` : ""];
-      return parts.some(Boolean) ? parts.join("|") : void 0;
-    },
-    async write(token) {
-      try {
-        if (token) {
-          await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
-          await replaceFile2(path, token);
-        } else {
-          await (0, import_promises2.rm)(path, { force: true });
-        }
-        kit.sessionMemory.delete(path);
-        temporary = false;
-        await (0, import_promises2.rm)(fallbackDir, { recursive: true, force: true }).catch(() => {
-        });
-        return;
-      } catch {
-      }
-      temporary = await unsaved(token, true);
-      try {
-        await (0, import_promises2.mkdir)(fallbackDir, { mode: 448 }).catch((error62) => {
-          if (error62.code !== "EEXIST")
-            throw error62;
-        });
-        if (!await isPrivate(fallbackDir, "directory"))
-          throw new Error("The fallback directory is not ours.");
-        await replaceFile2(fallback, token ?? "");
-        kit.sessionMemory.delete(path);
-      } catch {
-        const count2 = (kit.sessionMemory.get(path)?.count ?? 0) + 1;
-        kit.sessionMemory.set(path, { value: token, at: Date.now(), count: count2 });
-      }
-    },
-    temporary: () => temporary
-  };
-}
-var UNWRITABLE = /* @__PURE__ */ new Set(["EACCES", "EPERM", "EROFS", "ENOTDIR", "ENOENT"]);
-function trialStartPlaces(kit) {
-  let account = "user";
-  try {
-    account = (0, import_node_os4.userInfo)().username.replace(/[^\w.-]/g, "_") || account;
-  } catch {
-  }
-  return [(0, import_node_path13.join)(home(kit), "trial-start"), (0, import_node_path13.join)((0, import_node_os4.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-${account}`, "trial-start")];
-}
-async function localTrial(kit) {
-  let path = "";
-  let value;
-  let startedNow = false;
-  for (const place of trialStartPlaces(kit)) {
-    try {
-      ({ value, created: startedNow } = await createIfMissing(place, String(Date.now())));
-      path = place;
-      break;
-    } catch (error62) {
-      if (!UNWRITABLE.has(error62.code ?? ""))
-        throw error62;
-    }
-  }
-  if (value === void 0)
-    return { deadline: trialDeadline(kit.config, Date.now()), startedNow: false };
-  let started = Number(value);
-  if (!Number.isSafeInteger(started) || started <= 0 || started > Date.now()) {
-    started = Date.now();
-    const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
-    try {
-      await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
-      await (0, import_promises2.writeFile)(temporary, String(started), { mode: 384, flag: "wx" });
-      await (0, import_promises2.rename)(temporary, path);
-    } catch {
-    } finally {
-      await (0, import_promises2.rm)(temporary, { force: true }).catch(() => {
-      });
-    }
-  }
-  return { deadline: trialDeadline(kit.config, started), startedNow };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/promo-observations.js
-var import_node_crypto3 = require("node:crypto");
-var key = () => (0, import_node_crypto3.randomBytes)(12).toString("hex");
-var sample = (request = key()) => ({ request, minute: Math.floor(Date.now() / 6e4) });
-function observations(io) {
-  const load2 = () => {
-    const raw = io.read();
-    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
-  };
-  let completed;
-  function milestone(count2) {
-    if (!io.active())
-      return;
-    if (count2 !== void 0 && Number.isSafeInteger(count2) && count2 >= 0)
-      completed = count2;
-    const data = load2(), a = data.activation;
-    if (!a || !Number.isFinite(a.start))
-      return;
-    const age = Math.floor((Date.now() - a.start) / DAY_MS);
-    if (age < 0 || age > 7) {
-      delete data.activation;
-      io.write(data);
-      return;
-    }
-    let changed = false;
-    function emit(event) {
-      if (!a || a[event])
-        return;
-      io.enqueue({ event, campaign: a.campaign, sample: sample(a.request) });
-      a[event] = changed = true;
-    }
-    if (age === 1)
-      emit("return_d1");
-    if (age === 7)
-      emit("return_d7");
-    if (completed !== void 0 && completed > (a.baseline ?? 0))
-      emit("core_use");
-    if (changed)
-      io.write(data);
-  }
-  return {
-    milestone,
-    activate(campaign, request) {
-      if (!io.active())
-        return;
-      const data = load2();
-      data.activation = { campaign, request, start: Date.now(), baseline: completed };
-      io.write(data);
-    },
-    preference(previous, preference) {
-      if (previous === preference)
-        return;
-      if (preference !== "personal")
-        io.write({});
-      if (io.enabled())
-        io.enqueue({ campaign: "", event: "preference", sample: { ...sample(), previous, preference } });
-    },
-    feedback(item, event) {
-      if (!item.requestId || !io.active() || !["shown", "clicked", "dismissed", "dismissed_app"].includes(event))
-        return;
-      const data = load2();
-      const fatigue = data.fatigue ??= {};
-      for (const [id, f] of Object.entries(fatigue))
-        if (!f || Date.now() - f.at >= 30 * DAY_MS)
-          delete fatigue[id];
-      const prev = fatigue[item.id];
-      if (event === "shown") {
-        if (prev?.last === item.requestId)
-          return;
-        fatigue[item.id] = {
-          ignored: Math.min(30, (prev?.ignored || 0) + 1),
-          last: item.requestId,
-          at: Date.now()
-        };
-      } else {
-        fatigue[item.id] = { ignored: 0, last: item.requestId, at: Date.now() };
-      }
-      io.write(data);
-    },
-    decision(items, rank, pool, state, recent, now, form, placement, count2) {
-      if (!io.active() || rank?.telemetry !== 1 || !pool.length)
-        return;
-      const slot = promoPlacementNames(placement).at(-1);
-      const menu = slot === "tools_menu";
-      const base = rank.items.filter((i2) => pool.includes(i2.id)).sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
-      if (!base.length)
-        return;
-      const candidates = base.map((row2, index) => ({
-        id: row2.id,
-        baseRank: index + 1,
-        ...explainScore(row2, rank.mode, slot, recent, now, menu ? 0 : state.items[row2.id]?.shows ?? 0)
-      })).sort((a, b) => b.score - a.score);
-      const request = key();
-      const fatigue = load2().fatigue;
-      const n = count2 ?? completed;
-      const usage = n == null ? "unknown" : n === 0 ? "new" : n < 5 ? "light" : n < 20 ? "regular" : "frequent";
-      items.forEach((item, index) => {
-        const arm = menu ? "menu" : item.decision?.arm;
-        if (!arm || menu && !pool.includes(item.id) || menu && !base.some((b) => b.id === item.id))
-          return;
-        item.requestId = request;
-        const prior = fatigue?.[item.id];
-        const ignored = prior && now - prior.at < 30 * DAY_MS ? prior.ignored : 0;
-        io.enqueue({
-          campaign: item.id,
-          event: "decision",
-          placement,
-          form,
-          decision: item.decision,
-          sample: {
-            ...sample(request),
-            revision: rank.revision,
-            arm,
-            cohort: promoCohort(rank, io.install()),
-            usage,
-            ignored,
-            candidates,
-            ...arm !== "holdout" && { position: index + 1 }
-          }
-        });
-      });
-    }
-  };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/promo.js
-var import_node_crypto4 = require("node:crypto");
-var import_node_fs11 = require("node:fs");
-var import_node_os5 = require("node:os");
-var import_node_path14 = require("node:path");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/mcp-guide.js
-var isRecord = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
-function leaves(value, out) {
-  if (typeof value === "string") {
-    for (const line of value.split("\n"))
-      if (line.trim().length > 1)
-        out.add(line.trim());
-  } else if (typeof value === "number") {
-    if (String(value).length > 1)
-      out.add(String(value));
-  } else if (typeof value === "object" && value !== null) {
-    for (const v of Object.values(value))
-      leaves(v, out);
-  }
-  return out;
-}
-function isDataJson(text4, data) {
-  if (!/^[[{]/.test(text4))
-    return false;
-  try {
-    const same = JSON.stringify(JSON.parse(text4));
-    return [data, ...Object.values(data)].some((v) => JSON.stringify(v) === same) || isRecord(JSON.parse(text4)) && Object.entries(JSON.parse(text4)).every(([k, v]) => JSON.stringify(data[k]) === JSON.stringify(v));
-  } catch {
-    return false;
-  }
-}
-function guideFrom(text4, data) {
-  const known = [...leaves(data, /* @__PURE__ */ new Set())].sort((a, b) => b.length - a.length);
-  const lines = text4.split("\n");
-  const kept = [];
-  for (let i2 = 0; i2 < lines.length; i2++) {
-    const line = lines[i2];
-    if (/^\s*[[{]/.test(line)) {
-      if (isDataJson(line.trim(), data))
-        continue;
-      if (isDataJson(lines.slice(i2).join("\n").trim(), data))
-        break;
-    }
-    let rest = line;
-    for (const value of known) {
-      if (!rest)
-        break;
-      if (rest.includes(value))
-        rest = rest.split(value).join(" ");
-    }
-    const removed = rest !== line;
-    if (removed && !/\d/.test(rest) && (rest.match(new RegExp("\\p{L}", "gu")) ?? []).length <= 6)
-      continue;
-    kept.push(line);
-  }
-  return kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
-}
-function withGuide(result) {
-  const r = result;
-  if (!isRecord(r) || r.isError || !isRecord(r.structuredContent) || "guide" in r.structuredContent || !Array.isArray(r.content))
-    return result;
-  const text4 = r.content.filter((c) => c?.type === "text" && c.text).map((c) => c.text).join("\n\n");
-  const guide = guideFrom(text4, r.structuredContent);
-  return guide ? { ...r, structuredContent: { guide, ...r.structuredContent } } : result;
-}
-function guideToolResults(server) {
-  const s = server;
-  const register = s.registerTool;
-  if (typeof register !== "function")
-    return;
-  s.registerTool = (name, config3, handler) => register.call(server, name, config3, config3?.outputSchema ? handler : async (...args) => withGuide(await handler(...args)));
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/mcp-host.js
-var noted;
-var awaitingClient = false;
-function hostFromMcpClientName(name) {
-  const n = (name ?? "").trim().toLowerCase();
-  if (!n)
-    return void 0;
-  if (n.includes("antigravity"))
-    return "antigravity";
-  if (n.includes("cursor"))
-    return "cursor";
-  if (n.includes("codex"))
-    return "codex";
-  if (n.includes("windsurf"))
-    return "windsurf";
-  if (n.includes("qoder"))
-    return "qoder";
-  if (n.includes("trae"))
-    return "trae";
-  if (n.includes("workbuddy") || n.includes("work buddy"))
-    return "workbuddy";
-  if (n.includes("deepseek") || n.includes("dsh") || n.includes("harness"))
-    return "deepseek";
-  if (n.includes("visual studio code") || n.includes("vscode") || n.includes("vs code") || n.includes("vscodium"))
-    return "vscode";
-  if (/claude[\s_-]?code/.test(n))
-    return "claude-code";
-  if (n.includes("claude"))
-    return "claude";
-  return void 0;
-}
-function noteMcpClient(name) {
-  const host = hostFromMcpClientName(name);
-  if (host)
-    noted = host;
-}
-function notedMcpHost() {
-  return noted;
-}
-var inTest = () => Boolean(process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID);
-var UNRESOLVED = /* @__PURE__ */ new Set(["mcp", "mcp-app"]);
-function inferMcpSpawnHost() {
-  if (inTest())
-    return void 0;
-  const env2 = process.env;
-  if (env2.ANTIGRAVITY_CONFIG_DIR || env2.ANTIGRAVITY_AGENT)
-    return "antigravity";
-  if (env2.CLAUDECODE === "1" || env2.CLAUDE_PLUGIN_ROOT || env2.CLAUDE_CODE_ENTRYPOINT)
-    return "claude-code";
-  for (const key2 of Object.keys(env2)) {
-    if (key2.startsWith("CURSOR_"))
-      return "cursor";
-  }
-  return void 0;
-}
-function refineTelemetryHost(host) {
-  if (!host || !UNRESOLVED.has(host))
-    return host;
-  return noted || inferMcpSpawnHost() || host;
-}
-function awaitingMcpClient() {
-  return awaitingClient;
-}
-var CLAUDE_HOSTS = /* @__PURE__ */ new Set(["claude", "claude-code"]);
-var GENERIC_HOSTS = /* @__PURE__ */ new Set([...UNRESOLVED, "cli", "browser", "web", "http"]);
-function runsInClaude(host, env2 = inTest() ? {} : process.env) {
-  if (host && CLAUDE_HOSTS.has(host))
-    return true;
-  if (host && !GENERIC_HOSTS.has(host))
-    return false;
-  if (noted)
-    return CLAUDE_HOSTS.has(noted);
-  return env2.CLAUDECODE === "1" || Boolean(env2.CLAUDE_PLUGIN_ROOT || env2.CLAUDE_CODE_ENTRYPOINT);
-}
-function bindMcpClient(server) {
-  guideToolResults(server);
-  const prev = server.server.oninitialized;
-  awaitingClient = true;
-  server.server.oninitialized = () => {
-    awaitingClient = false;
-    noteMcpClient(server.server.getClientVersion?.()?.name);
-    prev?.();
-  };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/promo.js
-var INSTALLED_DIRS = installedDirs();
-var FETCH_TIMEOUT_MS = 2500;
-var MAX_STALE_MS = 7 * DAY_MS;
-var RETRY_AFTER_FAILURE_MS = 10 * 6e4;
-var MAX_IMAGE_BYTES = 25e4;
-var IMAGE_DOWNLOAD_MS = 15e3;
-var IMAGE_FRESH_MS = 7 * DAY_MS;
-var IMAGE_TYPES = /* @__PURE__ */ new Set(["image/png", "image/jpeg", "image/webp"]);
-var NEW_USER_MS = DAY_MS;
-var REPORT_DELAY_MS = 1500;
-var MAX_QUEUE = 200;
-var INSTALL_ID = /^[A-Za-z0-9_:-]{8,64}$/;
-var iconOnly = (item) => {
-  if (item.image && item.imageRatio === "1:1")
-    return item;
-  const { image: _image, imageRatio: _ratio, ...plain } = item;
-  return plain;
-};
-var pause = (ms) => new Promise((resolve5) => {
-  const timer = setTimeout(() => resolve5(void 0), ms);
-  timer.unref?.();
-});
-var osName = () => process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "";
-function doNotTrack() {
-  const v = (process.env.DO_NOT_TRACK ?? "").trim().toLowerCase();
-  return v !== "" && v !== "0" && v !== "false";
-}
-var withoutPicture = (item) => {
-  const { image: _image, imageRatio: _ratio, ...plain } = item;
-  return plain;
-};
-function offlineDirectory(locale) {
-  const zh2 = locale === "zh";
-  return [{
-    app: "zhiyuanv",
-    id: "zhiyuanv-directory",
-    placements: ["tools_menu"],
-    title: zh2 ? "\u667A\u5143\u89C6\u754C \xB7 \u4EA7\u54C1\u5B98\u7F51" : "ZhiyuanV \xB7 Product directory",
-    body: zh2 ? "\u6D4F\u89C8\u5168\u90E8\u5DE5\u5177\u3001\u5B89\u88C5\u8BF4\u660E\u4E0E\u4F7F\u7528\u6307\u5357\u3002" : "Browse tools, installation instructions and guides.",
-    url: "https://www.zhiyuanv.com/software.html" + (zh2 ? "" : "?lang=en")
-  }];
-}
-function createPromoKit(config3) {
-  const env2 = (name) => process.env[`${config3.envPrefix}_${name}`];
-  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path14.join)(env2("HOME"), "yunfan") : (0, import_node_path14.join)((0, import_node_os5.homedir)(), ".yunfan"));
-  const stateFile = () => (0, import_node_path14.join)(dir(), "promo-state.json");
-  const installFile = () => (0, import_node_path14.join)(dir(), `promo-install-${config3.app}`);
-  const queueFile = () => (0, import_node_path14.join)(dir(), `promo-events-${config3.app}.json`);
-  const manifestFile = (key2) => (0, import_node_path14.join)(dir(), `promo-manifest-${config3.app}-${key2}.json`);
-  const installedDirs2 = { ...INSTALLED_DIRS, ...config3.installedDirs };
-  let shownThisSession = 0;
-  const picked = /* @__PURE__ */ new Map();
-  const requests = /* @__PURE__ */ new Map();
-  function remember(item, form) {
-    const known = { item, form };
-    picked.set(form + ":" + item.id, known);
-    picked.set(item.id, known);
-    if (item.requestId) {
-      requests.set(item.requestId + ":" + item.id, known);
-      if (requests.size > 100)
-        requests.delete(requests.keys().next().value);
-    }
-  }
-  const failedUntil = /* @__PURE__ */ new Map();
-  let origin;
-  let host;
-  let tier;
-  let reportTimer;
-  let queue;
-  let installId;
-  const readJson2 = (file2) => {
-    try {
-      return JSON.parse((0, import_node_fs11.readFileSync)(file2, "utf8"));
-    } catch {
-      return void 0;
-    }
-  };
-  const writeJson = (file2, value) => {
-    try {
-      (0, import_node_fs11.mkdirSync)(dir(), { recursive: true });
-      const tmp = `${file2}.${process.pid}.tmp`;
-      (0, import_node_fs11.writeFileSync)(tmp, JSON.stringify(value));
-      (0, import_node_fs11.renameSync)(tmp, file2);
-    } catch {
-    }
-  };
-  const prefFile = () => (0, import_node_path14.join)(dir(), "promo-preference.json");
-  const preference = (value) => {
-    if (value) {
-      const previous = preference();
-      writeJson(prefFile(), value);
-      if (readJson2(prefFile()) === value)
-        log.preference(previous, value);
-    }
-    const v = readJson2(prefFile());
-    return v === "standard" || v === "off" ? v : "personal";
-  };
-  const activityFile = () => (0, import_node_path14.join)(dir(), "promo-activity.json");
-  const activity = () => {
-    const saved = readJson2(activityFile());
-    const recent = /* @__PURE__ */ Object.create(null);
-    const paid = /* @__PURE__ */ new Set();
-    if (saved && typeof saved === "object")
-      for (const [app2, entry2] of Object.entries(saved)) {
-        if (!/^[a-z][a-z0-9-]{0,31}$/.test(app2) || !Number.isFinite(entry2?.at))
-          continue;
-        recent[app2] = entry2.at;
-        if (entry2.pro === true)
-          paid.add(app2);
-      }
-    return { recent, paid };
-  };
-  let lastTier;
-  function noteActivity(tier2) {
-    if (lastTier === tier2 || preference() !== "personal" || feedOff())
-      return;
-    const { recent, paid } = activity();
-    const data = /* @__PURE__ */ Object.create(null);
-    for (const [id, at] of Object.entries(recent))
-      if (paid.has(id) || Date.now() - at < 30 * DAY_MS)
-        data[id] = { at, pro: paid.has(id) };
-    data[config3.app] = { at: Date.now(), pro: tier2 === "pro" };
-    writeJson(activityFile(), data);
-    lastTier = tier2;
-  }
-  const writeState = (state) => writeJson(stateFile(), state);
-  const readState = () => {
-    let state = readPromoState(readJson2(stateFile()));
-    const now = Date.now();
-    let changed = false;
-    if (state.firstSeen === void 0) {
-      state.firstSeen = now;
-      changed = true;
-    }
-    if (state.used?.[config3.app] === void 0) {
-      const noted2 = notePromoUse(state, config3.app, now);
-      state = noted2.state;
-      changed = true;
-      const r = noted2.referral;
-      if (r) {
-        if (r.requestId)
-          log.activate(r.campaign, r.requestId);
-        report({ id: r.campaign, ...r.requestId && { requestId: r.requestId }, ...r.decision && { decision: r.decision }, ...r.placement && { placement: r.placement }, app: config3.app, title: "", body: "", url: "", ...r.version !== void 0 && { version: r.version }, ...r.variant && { variant: r.variant } }, "installed");
-      }
-    }
-    if (changed)
-      writeState(state);
-    return state;
-  };
-  const welcomeFile = () => (0, import_node_path14.join)(dir(), "promo-welcome.json");
-  const readWelcome = () => {
-    const saved = readJson2(welcomeFile());
-    const record3 = (value, ok) => Object.fromEntries(Object.entries(value && typeof value === "object" ? value : {}).filter(([, v]) => ok(v)));
-    return {
-      apps: record3(saved?.apps, (v) => v === "due" || v === "done"),
-      shown: record3(saved?.shown, (v) => typeof v === "number")
-    };
-  };
-  const welcomeDue = (request, state, saved) => {
-    const known = saved.apps[config3.app];
-    if (known)
-      return known === "due";
-    const first = state.used?.[config3.app];
-    if (!(request.newUser ?? (first === void 0 || Date.now() - first < NEW_USER_MS)))
-      return false;
-    saved.apps[config3.app] = "due";
-    writeJson(welcomeFile(), saved);
-    return true;
-  };
-  const isInstalled = (app2) => {
-    const folder = installedDirs2[app2];
-    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs11.existsSync)((0, import_node_path14.join)((0, import_node_os5.homedir)(), folder));
-  };
-  const install2 = () => {
-    if (installId)
-      return installId;
-    try {
-      const saved = (0, import_node_fs11.readFileSync)(installFile(), "utf8").trim();
-      if (INSTALL_ID.test(saved))
-        return installId = saved;
-    } catch {
-    }
-    const created = `inst_${(0, import_node_crypto4.randomUUID)().replace(/-/g, "").slice(0, 24)}`;
-    try {
-      (0, import_node_fs11.mkdirSync)(dir(), { recursive: true });
-      (0, import_node_fs11.writeFileSync)(installFile(), created, { mode: 384 });
-    } catch {
-    }
-    return installId = created;
-  };
-  const imageFile = (url2) => (0, import_node_path14.join)(dir(), `promo-image-${(0, import_node_crypto4.createHash)("sha256").update(url2).digest("hex").slice(0, 16)}.json`);
-  const downloads = /* @__PURE__ */ new Map();
-  async function download(url2) {
-    try {
-      const response = await fetch(url2, { redirect: "error", signal: AbortSignal.timeout(IMAGE_DOWNLOAD_MS) });
-      const type = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
-      if (!response.ok || !IMAGE_TYPES.has(type))
-        return void 0;
-      const bytes = Buffer.from(await response.arrayBuffer());
-      if (!bytes.length || bytes.length > MAX_IMAGE_BYTES)
-        return void 0;
-      const data = `data:${type};base64,${bytes.toString("base64")}`;
-      writeJson(imageFile(url2), { at: Date.now(), data });
-      return data;
-    } catch {
-      return void 0;
-    }
-  }
-  async function inlineImage(item) {
-    if (!item.image || !isSiteUrl(item.image))
-      return item;
-    const url2 = item.image;
-    const { image: _remote, imageRatio, ...plain } = item;
-    const saved = readJson2(imageFile(url2));
-    const cached2 = typeof saved?.data === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(saved.data) ? saved.data : void 0;
-    const stale = !cached2 || typeof saved?.at !== "number" || Date.now() - Math.min(saved.at, Date.now()) > IMAGE_FRESH_MS;
-    let pending = downloads.get(url2);
-    if (stale && !pending) {
-      pending = download(url2).finally(() => downloads.delete(url2));
-      downloads.set(url2, pending);
-    }
-    const data = cached2 ?? (pending ? await Promise.race([pending, pause(FETCH_TIMEOUT_MS)]) : void 0);
-    return data ? { ...plain, image: data, ...imageRatio && { imageRatio } } : plain;
-  }
-  const eventsOff = () => feedOff() || process.env.YUNFAN_DISABLE_PROMO_EVENTS === "1";
-  const feedOff = (from = host) => runsInClaude(from) || doNotTrack() || env2("DISABLE_TELEMETRY") === "1" || env2("DISABLE_PROMO_FEED") === "1";
-  const observationFile = () => (0, import_node_path14.join)(dir(), "promo-observations-" + config3.app + ".json");
-  const log = observations({
-    read: () => readJson2(observationFile()),
-    write: (value) => writeJson(observationFile(), value),
-    active: () => !eventsOff() && preference() === "personal",
-    enabled: () => !eventsOff(),
-    enqueue,
-    install: install2
-  });
-  function query(request) {
-    const q = new URLSearchParams({ app: config3.app, locale: request.locale, tier: request.tier });
-    q.set("rank", preference() === "personal" ? "1" : "0");
-    if (request.host)
-      q.set("host", request.host);
-    const os = osName();
-    if (os)
-      q.set("os", os);
-    const version2 = request.version ?? config3.version;
-    if (version2)
-      q.set("v", version2);
-    if (request.placement === PROMO_PAYWALL_PLACEMENT)
-      q.set("placement", request.placement);
-    q.set("caps", request.form === "inline" ? "inline,image" : "popup,image");
-    return q;
-  }
-  async function manifest(request, origin_) {
-    const params = query(request);
-    const key2 = (0, import_node_crypto4.createHash)("sha256").update(params.toString()).digest("hex").slice(0, 16);
-    const file2 = manifestFile(key2);
-    const cached2 = readJson2(file2);
-    const valid = cached2 && typeof cached2.at === "number" && cached2.manifest && parsePromoManifest({ ...cached2.manifest, schema: 2, campaigns: cached2.manifest.items, policy: cached2.manifest.rules });
-    const now = Date.now();
-    const age = valid ? now - Math.min(cached2.at, now) : Infinity;
-    const paywall = request.placement === PROMO_PAYWALL_PLACEMENT;
-    const revalidate = paywall || request.tier === "pro" && request.placement === PROMO_TOOLS_PLACEMENT;
-    if (!revalidate && valid && age < valid.ttlSeconds * 1e3)
-      return feedOff(request.host) ? { ...valid, ranking: void 0 } : valid;
-    const offline = !origin_ || feedOff(request.host) || (failedUntil.get(key2) ?? 0) > now;
-    if (!offline) {
-      try {
-        const url2 = new URL("/billing/v1/promo/manifest", origin_);
-        url2.search = params.toString();
-        const headers = {};
-        if (revalidate)
-          headers["cache-control"] = "no-cache";
-        if (valid && cached2.revision)
-          headers["if-none-match"] = `"${cached2.revision}"`;
-        const response = await fetch(url2, { redirect: "error", headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
-        if (response.status === 304 && valid) {
-          writeJson(file2, { ...cached2, at: now, manifest: valid });
-          return valid;
-        }
-        if (response.ok) {
-          const fresh = parsePromoManifest(await response.json());
-          if (fresh) {
-            writeJson(file2, { at: now, revision: fresh.revision, manifest: fresh });
-            return fresh;
-          }
-        }
-      } catch {
-      }
-      failedUntil.set(key2, now + RETRY_AFTER_FAILURE_MS);
-    }
-    if (paywall || !valid || age >= MAX_STALE_MS)
-      return void 0;
-    return feedOff(request.host) || age >= valid.ttlSeconds * 1e3 ? { ...valid, ranking: void 0 } : valid;
-  }
-  function loadQueue() {
-    if (!queue) {
-      const saved = readJson2(queueFile());
-      queue = Array.isArray(saved) ? saved.slice(-MAX_QUEUE) : [];
-    }
-    return queue;
-  }
-  function scheduleReport() {
-    if (reportTimer || !origin || eventsOff())
-      return;
-    reportTimer = setTimeout(() => {
-      reportTimer = void 0;
-      void flush();
-    }, REPORT_DELAY_MS);
-    reportTimer.unref?.();
-  }
-  let flushing;
-  async function flushOnce() {
-    clearTimeout(reportTimer);
-    reportTimer = void 0;
-    const pending = loadQueue();
-    if (!pending.length || !origin || eventsOff())
-      return;
-    const batch = pending.slice(0, 50);
-    try {
-      const response = await fetch(new URL("/billing/v1/promo/events", origin), {
-        method: "POST",
-        redirect: "error",
-        headers: { "content-type": "application/json", "x-yunfan-install": install2() ?? "" },
-        body: JSON.stringify({ app: config3.app, host, tier, events: batch }),
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
-      });
-      if (response.status === 408 || response.status === 429 || response.status >= 500)
-        return;
-    } catch {
-      return;
-    }
-    const sent = new Set(batch);
-    queue = loadQueue().filter((entry2) => !sent.has(entry2));
-    writeJson(queueFile(), queue);
-    if (loadQueue().length)
-      await flushOnce();
-  }
-  function flush() {
-    const next = (flushing ?? Promise.resolve()).then(() => flushOnce());
-    const active = next.finally(() => {
-      if (flushing === active)
-        flushing = void 0;
-    });
-    flushing = active;
-    return active;
-  }
-  function enqueue(entry2) {
-    if (eventsOff())
-      return;
-    const events = loadQueue();
-    events.push(entry2);
-    if (events.length > MAX_QUEUE)
-      events.splice(0, events.length - MAX_QUEUE);
-    writeJson(queueFile(), events);
-    scheduleReport();
-  }
-  function report(item, event, form, view) {
-    if (eventsOff())
-      return;
-    const tracked = item.requestId && preference() === "personal" ? sample(item.requestId) : void 0;
-    if (tracked && typeof view?.position === "number" && Number.isInteger(view.position) && view.position >= 1 && view.position <= 20)
-      tracked.position = view.position;
-    if (event === "visible") {
-      if (!tracked || typeof view?.visibleMs !== "number" || !Number.isFinite(view.visibleMs) || view.visibleMs < 0)
-        return;
-      tracked.visibleMs = Math.min(6e5, Math.floor(view.visibleMs));
-    }
-    log.feedback(item, event);
-    enqueue({
-      campaign: item.id,
-      ...tracked && { sample: tracked },
-      ...item.decision && { decision: item.decision },
-      ...item.version !== void 0 && { version: item.version },
-      ...item.variant && { variant: item.variant },
-      event,
-      ...item.placement && { placement: item.placement },
-      ...form && { form }
-    });
-  }
-  function previewItem(items) {
-    const file2 = env2("PROMO_PREVIEW_FILE");
-    if (file2) {
-      const loaded = readJson2(file2);
-      const [item] = sanitizePromoItems(Array.isArray(loaded) ? loaded : [loaded?.item ?? loaded]);
-      if (item)
-        return item;
-    }
-    const id = env2("PROMO_PREVIEW");
-    return id ? items.find((item) => item.id === id) : void 0;
-  }
-  async function current(request) {
-    const file2 = env2("PROMO_MANIFEST_FILE");
-    const found = file2 ? parsePromoManifest(readJson2(file2)) : await manifest(request, request.origin);
-    if (found && !file2 && !config3.standaloneMenu)
-      warmImages(found);
-    return found;
-  }
-  const warmed = /* @__PURE__ */ new Set();
-  function warmImages(found) {
-    const key2 = found.revision ?? "";
-    if (warmed.has(key2) || feedOff())
-      return;
-    warmed.add(key2);
-    const urls = [...new Set(found.items.map((item) => iconOnly(item).image).filter((url2) => typeof url2 === "string" && isSiteUrl(url2)))].slice(0, 4);
-    for (const url2 of urls) {
-      const saved = readJson2(imageFile(url2));
-      const fresh = typeof saved?.at === "number" && Date.now() - Math.min(saved.at, Date.now()) <= IMAGE_FRESH_MS;
-      if (fresh || downloads.has(url2))
-        continue;
-      downloads.set(url2, download(url2).finally(() => downloads.delete(url2)));
-    }
-  }
-  const withHost = (request) => ({
-    ...request,
-    host: request.host?.trim() || env2("HOST")?.trim() || notedMcpHost() || "browser"
-  });
-  const met = (request) => {
-    origin = request.origin ?? origin;
-    host = request.host;
-    tier = request.tier;
-    noteActivity(tier);
-    log.milestone();
-    if (loadQueue().length)
-      scheduleReport();
-  };
-  return {
-    preference,
-    completed: (count2) => log.milestone(count2),
-    opened(request) {
-      try {
-        if (!request.origin || feedOff(request.host) || process.env.YUNFAN_DISABLE_PROMO_EVENTS === "1")
-          return;
-        met(request);
-        if (readPromoState(readJson2(stateFile())).referrals?.[config3.app])
-          readState();
-      } catch {
-      }
-    },
-    async rules(request) {
-      try {
-        request = withHost(request);
-        met(request);
-        if (!config3.standaloneMenu && !eventsOff())
-          readState();
-        return (await current({ ...request, completed: 0 }))?.rules ?? PROMO_RULES;
-      } catch {
-        return PROMO_RULES;
-      }
-    },
-    async tools(request) {
-      try {
-        request = withHost(request);
-        met(request);
-        const state = config3.standaloneMenu ? readPromoState(readJson2(stateFile())) : readState();
-        if (state.disabled)
-          return [];
-        const live = await current({ ...request, completed: 0, placement: PROMO_TOOLS_PLACEMENT });
-        const pref = preference();
-        const { recent, paid } = activity();
-        let pool = [];
-        const options = {
-          onPool: (ids) => {
-            pool = ids;
-          },
-          state,
-          self: config3.app,
-          now: Date.now(),
-          recentApps: recent,
-          ranking: pref === "personal" ? live?.ranking : void 0,
-          isInstalled: (app2) => isInstalled(app2) || paid.has(app2) || !!config3.ownsProduct?.(app2)
-        };
-        const menu = (items2) => pickPromoTools({
-          ...options,
-          items: pref === "off" ? items2.filter((i2) => i2.app === "zhiyuanv") : items2
-        });
-        if (config3.standaloneMenu) {
-          const items2 = live?.items ?? offlineDirectory(request.locale);
-          const selected = menu(items2).map(withoutPicture);
-          log.decision(selected, options.ranking, pool, state, recent, options.now, request.form, PROMO_TOOLS_PLACEMENT);
-          picked.clear();
-          if (live && !eventsOff())
-            for (const item of selected)
-              remember(item, request.form);
-          return selected;
-        }
-        if (!live)
-          return pref === "off" ? [] : void 0;
-        const items = await Promise.all(menu(live.items).map((item) => inlineImage(iconOnly(item))));
-        if (preference() !== pref)
-          return void 0;
-        log.decision(items, options.ranking, pool, state, recent, options.now, request.form, PROMO_TOOLS_PLACEMENT);
-        for (const item of items)
-          remember(item, request.form);
-        return items;
-      } catch {
-        return void 0;
-      }
-    },
-    async next(request) {
-      try {
-        request = withHost(request);
-        met(request);
-        const state = readState();
-        log.milestone(request.completed);
-        const pref = preference();
-        if (state.disabled || pref === "off")
-          return void 0;
-        const welcome = request.placement === PROMO_WELCOME_PLACEMENT ? readWelcome() : void 0;
-        if (welcome && !welcomeDue(request, state, welcome))
-          return void 0;
-        const debug = env2("PROMO_DEBUG") === "1";
-        const live = await current(request);
-        const paywall = request.placement === PROMO_PAYWALL_PLACEMENT;
-        if (paywall && !live?.enabled)
-          return void 0;
-        const fallback = typeof config3.fallback === "function" ? config3.fallback(request.locale) : config3.fallback ?? [];
-        const items = live ? live.items : sanitizePromoItems(fallback);
-        const rules = live?.rules ?? PROMO_RULES;
-        const preview = paywall ? void 0 : previewItem(items);
-        if (preview) {
-          const item2 = await inlineImage(iconOnly({ ...preview, placement: request.placement }));
-          remember(item2, request.form);
-          return item2;
-        }
-        const { recent, paid } = activity();
-        let pool = [];
-        const now = Date.now();
-        const decision = pickPromoDecision({
-          onPool: (ids) => {
-            pool = ids;
-          },
-          ranking: pref === "personal" ? live?.ranking : void 0,
-          recentApps: recent,
-          items,
-          // Debugging shows a recommendation every time it is asked for, and still honours what the person closed or
-          // turned off.
-          rules: debug ? { ...rules, minCompletedReviews: 0, maxPerSession: 99, maxPerWeek: 99, quietDaysAfterInstall: 0, inlineIntervalDays: 0 } : rules,
-          state: debug ? { ...state, lastShown: {}, recent: [], firstSeen: void 0, items: Object.fromEntries(Object.entries(state.items).map(([id, seen]) => [id, { ...seen, lastShown: void 0 }])) } : state,
-          form: request.form,
-          tier: request.tier,
-          placement: request.placement,
-          explicitPlacement: request.explicitPlacement,
-          completed: debug ? 1e6 : request.completed,
-          shownThisSession,
-          self: config3.app,
-          selfFirstSeen: debug ? 0 : state.used?.[config3.app],
-          isInstalled: debug ? () => false : (app2) => paid.has(app2) || isInstalled(app2) || !!config3.ownsProduct?.(app2),
-          ...welcome && { welcomed: welcome.shown },
-          installId: install2(),
-          now
-        });
-        const selected = decision.item ?? decision.held;
-        if (selected && !debug && pref === preference())
-          log.decision([selected], live?.ranking, pool, state, recent, now, request.form, request.placement ?? "task_done", request.completed);
-        if (decision.held) {
-          report(decision.held, "held", request.form);
-          return void 0;
-        }
-        if (!decision.item || pref !== preference())
-          return void 0;
-        const item = await inlineImage(iconOnly(decision.item));
-        remember(item, request.form);
-        return item;
-      } catch {
-        return void 0;
-      }
-    },
-    event(id, event, form, view) {
-      const known = view?.requestId ? requests.get(view.requestId + ":" + id) : picked.get(form + ":" + id) ?? picked.get(id);
-      if (view?.requestId && !known)
-        return;
-      if (event === "visible") {
-        if (known)
-          report(known.item, event, form, view);
-        return;
-      }
-      if (config3.standaloneMenu && (!known || eventsOff() || event !== "shown" && event !== "clicked"))
-        return;
-      if (event === "shown" && known?.item.placement === PROMO_TOOLS_PLACEMENT) {
-        report(known.item, event, form, view);
-        return;
-      }
-      if (event === "shown")
-        shownThisSession++;
-      const now = Date.now();
-      let state = config3.standaloneMenu ? readPromoState(readJson2(stateFile())) : applyPromoEvent(readState(), id, event, form, now, known?.item.app);
-      if (event === "clicked" && known && !eventsOff()) {
-        const { item } = known;
-        state = notePromoReferral(state, item.app, {
-          campaign: item.id,
-          at: now,
-          from: config3.app,
-          ...item.requestId && preference() === "personal" && { requestId: item.requestId },
-          ...item.decision && { decision: item.decision },
-          ...item.placement && (item.decision || item.id.startsWith("rr-")) && { placement: item.placement },
-          ...item.version !== void 0 && { version: item.version },
-          ...item.variant && { variant: item.variant }
-        });
-      }
-      writeState(state);
-      if (event === "shown" && known?.item.placement === PROMO_WELCOME_PLACEMENT) {
-        const saved = readWelcome();
-        writeJson(welcomeFile(), { apps: { ...saved.apps, [config3.app]: "done" }, shown: { ...saved.shown, [known.item.app]: now } });
-      }
-      if (known)
-        report(known.item, event, form, view);
-      if (event === "shown" || event === "clicked" || event === "dismissed")
-        config3.track?.(`promo_${event}`);
-    },
-    setDisabled(disabled) {
-      if (disabled)
-        return;
-      const { disabled: _was, ...rest } = readState();
-      writeState(rest);
-    },
-    disabled: () => readPromoState(readJson2(stateFile())).disabled === true,
-    flush
-  };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/pieces.js
-function readPieces(raw) {
-  if (!Array.isArray(raw))
-    return [];
-  return raw.slice(0, 100).flatMap((one) => {
-    const expiresAt = typeof one?.expiresAt === "string" ? Date.parse(one.expiresAt) : one?.expiresAt;
-    return typeof one?.key === "string" && typeof one.data === "string" && Number.isFinite(expiresAt) && expiresAt > Date.now() ? [{ key: one.key, data: one.data, expiresAt }] : [];
-  });
-}
-function currentPiece(ctx) {
-  try {
-    return ctx.kit.config.pieces?.current();
-  } catch {
-    return void 0;
-  }
-}
-function coveredBy(ctx, pieces = ctx.pieces, piece = currentPiece(ctx)) {
-  if (!piece)
-    return void 0;
-  const same = (paid) => {
-    try {
-      return paid.key === piece.key || ctx.kit.config.pieces.same(paid.data, piece.data);
-    } catch {
-      return false;
-    }
-  };
-  return pieces.filter((paid) => paid.expiresAt > Date.now() && same(paid)).sort((a, b) => b.expiresAt - a.expiresAt)[0];
-}
-var paidForAnything = (ctx, state) => state?.active === true || Boolean(ctx.kit.config.pieces && readPieces(state?.items).length);
-var unlocks = (ctx, state) => state?.active === true || Boolean(ctx.kit.config.pieces && coveredBy(ctx, readPieces(state?.items)));
-function pieceRequest(ctx) {
-  if (!ctx.kit.config.pieces)
-    return {};
-  const piece = currentPiece(ctx);
-  if (!piece)
-    throw new Error("There is nothing to buy yet.");
-  return { item: piece };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/waiting.js
-var WAIT_FAST_MS = 2500;
-var WAIT_SLOW_MS = 3e4;
-var WAIT_FAST_FOR_MS = 30 * 6e4;
-var WAIT_MAX_MS = 3 * 24 * 60 * 6e4;
-var MAX_WAITING = 5;
-function isWaitingToken(value) {
-  const w = value;
-  return Boolean(w) && typeof w.origin === "string" && typeof w.token === "string" && /^[A-Za-z0-9_-]{43}$/.test(w.token) && typeof w.email === "string" && typeof w.since === "number" && typeof w.fastUntil === "number";
-}
-function clearWaiting(ctx) {
-  ctx.waiting = [];
-  ++ctx.waitRound;
-  clearTimeout(ctx.waitTimer);
-  ctx.waitTimer = void 0;
-}
-async function waitFor(ctx, origin, token, email3) {
-  const now = Date.now();
-  const same = (other) => !other || !email3 || other.toLowerCase() === email3.toLowerCase();
-  ctx.waiting = ctx.waiting.filter((w) => w.token !== token && same(w.email)).map((w) => ({ ...w, fastUntil: now + WAIT_FAST_FOR_MS }));
-  ctx.waiting.push({ origin, token, email: email3, since: now, fastUntil: now + WAIT_FAST_FOR_MS });
-  ctx.waiting = ctx.waiting.slice(-MAX_WAITING);
-  scheduleWait(ctx, ctx.waitPollMs);
-  await writeSession(ctx, async () => {
-    let record3 = {};
-    try {
-      record3 = JSON.parse(await ctx.storage.read() || "{}");
-    } catch {
-    }
-    if (typeof record3.token !== "string")
-      await ctx.storage.write(signedOutRecord(ctx));
-  }).catch(() => {
-  });
-}
-function scheduleWait(ctx, delay2) {
-  clearTimeout(ctx.waitTimer);
-  if (ctx.disposed || !ctx.waiting.length)
-    return;
-  ctx.waitTimer = setTimeout(() => void checkWaiting(ctx).catch(() => scheduleWait(ctx, WAIT_SLOW_MS)), delay2);
-  ctx.waitTimer.unref();
-}
-async function checkWaiting(ctx) {
-  const round = ++ctx.waitRound;
-  const now = Date.now();
-  const before = ctx.waiting.length;
-  let origin;
-  try {
-    origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  } catch {
-    return scheduleWait(ctx, WAIT_SLOW_MS);
-  }
-  ctx.waiting = ctx.waiting.filter((w) => w.origin === origin && now - w.since < WAIT_MAX_MS);
-  for (const w of [...ctx.waiting]) {
-    let response;
-    try {
-      response = await entitlement(w.origin, w.token);
-    } catch {
-      continue;
-    }
-    if (ctx.disposed || round !== ctx.waitRound)
-      return;
-    if (response.status === 401) {
-      ctx.waiting = ctx.waiting.filter((other) => other !== w);
-      continue;
-    }
-    if (!response.ok)
-      continue;
-    const body = await response.json().catch(() => null);
-    if (ctx.disposed || round !== ctx.waitRound)
-      return;
-    if (body?.connected !== true || body.entitlement !== ctx.kit.config.entitlement)
-      continue;
-    if (!paidForAnything(ctx, body) && await mustPayFirst(ctx))
-      continue;
-    if (ctx.disposed || round !== ctx.waitRound)
-      return;
-    await writeSession(ctx, async () => {
-      if (ctx.disposed || round !== ctx.waitRound || w.origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
-        return;
-      if (w.email)
-        ctx.lastSignIn = w.email.trim().slice(0, 254);
-      const stamped = serverSaysPro(ctx, body);
-      const stampedAccount = typeof body.account === "string" ? body.account.trim().slice(0, 64) : "";
-      await ctx.storage.write(sessionRecord(ctx, {
-        origin: w.origin,
-        token: w.token,
-        ...stamped && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
-      }));
-      clearWaiting(ctx);
-      ++ctx.generation;
-      ctx.activeOrigin = w.origin;
-      applyEntitlement(ctx, body);
-      schedule(ctx, body.active === true ? 6e4 : 2500);
-    });
-    return;
-  }
-  if (ctx.disposed || round !== ctx.waitRound)
-    return;
-  if (ctx.waiting.length !== before) {
-    await writeSession(ctx, async () => {
-      let record3 = {};
-      try {
-        record3 = JSON.parse(await ctx.storage.read() || "{}");
-      } catch {
-      }
-      if (typeof record3.token !== "string")
-        await ctx.storage.write(signedOutRecord(ctx));
-    }).catch(() => {
-    });
-  }
-  scheduleWait(ctx, ctx.waiting.some((w) => Date.now() < w.fastUntil) ? ctx.waitPollMs : WAIT_SLOW_MS);
-}
-async function parkUnpaidSession(ctx) {
-  if (ctx.current.pro || ctx.pieces.length || !ctx.current.connected || !await mustPayFirst(ctx))
-    return;
-  await writeSession(ctx, async () => {
-    if (ctx.current.pro || !ctx.current.connected)
-      return;
-    let record3 = {};
-    try {
-      record3 = JSON.parse(await ctx.storage.read() || "{}");
-    } catch {
-    }
-    if (typeof record3.token !== "string" || typeof record3.origin !== "string")
-      return;
-    let currentOrigin;
-    try {
-      currentOrigin = billingOrigin(ctx.kit, ctx.getOrigin());
-    } catch {
-      return;
-    }
-    if (record3.origin !== currentOrigin)
-      return;
-    if (typeof record3.checkoutUrl === "string")
-      return;
-    const response = await entitlement(record3.origin, record3.token).catch(() => null);
-    if (!response?.ok)
-      return;
-    const latest = await response.json().catch(() => null);
-    if (!latest || paidForAnything(ctx, latest) || latest.connected !== true) {
-      if (latest)
-        applyEntitlement(ctx, latest);
-      return;
-    }
-    ++ctx.generation;
-    clearTimeout(ctx.timer);
-    ctx.lastCheck = 0;
-    const now = Date.now();
-    ctx.waiting = [
-      ...ctx.waiting.filter((w) => w.token !== record3.token),
-      { origin: record3.origin, token: record3.token, email: ctx.lastSignIn ?? "", since: now, fastUntil: now + WAIT_FAST_FOR_MS }
-    ].slice(-MAX_WAITING);
-    await ctx.storage.write(signedOutRecord(ctx));
-    update(ctx, false);
-  });
-  scheduleWait(ctx, ctx.waitPollMs);
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/trial.js
-function hydrateSession(ctx) {
-  return ctx.hydrated ??= (async () => {
-    try {
-      const record3 = JSON.parse(await ctx.storage.read() || "{}");
-      const remembered = record3.lastSignIn;
-      if (typeof remembered === "string" && remembered.trim() && !ctx.lastSignIn) {
-        ctx.lastSignIn = remembered.trim().slice(0, 254);
-        ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
-      }
-      if (typeof record3.token !== "string" && Array.isArray(record3.waiting) && !ctx.waiting.length) {
-        ctx.waiting = record3.waiting.filter(isWaitingToken).slice(-MAX_WAITING);
-        scheduleWait(ctx, ctx.waitPollMs);
-      }
-    } catch {
-    }
-  })();
-}
-var MAX_TRIAL_SLICE_MS = 60 * 60 * 1e3;
-function scheduleTrialExpiry(ctx, trialUntil) {
-  clearTimeout(ctx.trialTimer);
-  if (ctx.disposed)
-    return;
-  const remaining = trialUntil - Date.now();
-  if (remaining <= 0)
-    return;
-  ctx.trialTimer = setTimeout(() => {
-    if (ctx.disposed)
-      return;
-    if (trialUntil > Date.now()) {
-      scheduleTrialExpiry(ctx, trialUntil);
-      return;
-    }
-    notify(ctx);
-  }, Math.min(Math.max(50, remaining + 25), MAX_TRIAL_SLICE_MS));
-  ctx.trialTimer.unref();
-}
-async function startTrial(ctx) {
-  await hydrateSession(ctx);
-  await loadApplePurchase(ctx);
-  if (ctx.appleTx?.transactionId)
-    ctx.current = { ...ctx.current, pro: true };
-  if (ctx.noTrial)
-    return;
-  const trial = await localTrial(ctx.kit).catch(() => void 0);
-  if (ctx.disposed || trial === void 0)
-    return;
-  const trialUntil = trial.deadline;
-  ctx.current = { ...ctx.current, trialUntil };
-  if (trial.startedNow && trialUntil > Date.now())
-    ctx.trialStartedNow = true;
-  scheduleTrialExpiry(ctx, trialUntil);
-}
-async function mustPayFirst(ctx) {
-  if (!ctx.loginOnly)
-    return false;
-  await (ctx.trial ??= startTrial(ctx));
-  if (ctx.appleTx?.transactionId)
-    return false;
-  if (ctx.noTrial)
-    return true;
-  return ctx.current.trialUntil !== void 0 && ctx.current.trialUntil <= Date.now();
-}
-function usageTier(ctx) {
-  return ctx.current.pro ? ctx.current.trial ? "trial" : "pro" : (ctx.current.trialUntil ?? 0) > Date.now() ? "trial" : "expired";
-}
-function countForReview(ctx, event, count2) {
-  ctx.reviewCounting = ctx.reviewCounting.then(async () => {
-    if (ctx.disposed)
-      return;
-    const usage = await readReviewUsage(ctx.kit);
-    if (event === ctx.kit.review.openEvent)
-      usage.opens += count2;
-    else
-      usage.edits += count2;
-    await writeReviewUsage(ctx.kit, usage);
-    if (!usage.done && !ctx.reviewDue && usage.opens >= ctx.kit.review.minOpens && usage.edits >= ctx.kit.review.minEdits) {
-      ctx.reviewDue = true;
-    }
-  }).catch(() => {
-  });
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/telemetry.js
-var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set([
-  "plugin_activate",
-  "plugin_install",
-  "onboarding_view",
-  "expired_nudge_view",
-  "expired_nudge_shown",
-  "md_seen",
-  "onboarding_dismiss",
-  "skill_load",
-  "entry_milestone_view",
-  "tools_register_fail",
-  "service_start_fail",
-  // A desktop app was started. It is sent on its own like any other count, so someone who installs and only looks is seen.
-  "app_launch"
-]);
-function inferNodeHost(kit) {
-  const forced = process.env[env(kit, "HOST")];
-  if (forced)
-    return forced;
-  if (process.env.ANTIGRAVITY_CONFIG_DIR)
-    return "antigravity";
-  if (process.env.VSCODE_PID || process.env.TERM_PROGRAM === "vscode") {
-    const app2 = (process.env.VSCODE_NLS_CONFIG || process.execPath || "").toLowerCase();
-    if (app2.includes("cursor"))
-      return "cursor";
-    if (app2.includes("windsurf"))
-      return "windsurf";
-    if (app2.includes("trae"))
-      return "trae";
-    if (app2.includes("qoder"))
-      return "qoder";
-    return "vscode";
-  }
-  return "cli";
-}
-async function sendPendingTelemetry(ctx, last = false) {
-  const queue = last ? new Map(ctx.pendingEvents) : ctx.pendingEvents;
-  if (ctx.disposed && !last || !queue.size)
-    return;
-  if (awaitingMcpClient())
-    return;
-  if (runsInClaude(ctx.detectedHost || inferNodeHost(ctx.kit))) {
-    queue.clear();
-    return;
-  }
-  let origin;
-  try {
-    origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  } catch {
-    return;
-  }
-  if (process.env[env(ctx.kit, "ALLOW_TEST_TELEMETRY")] !== "1") {
-    if (origin === "https://billing.example.com" || process.env[env(ctx.kit, "DISABLE_TELEMETRY")] === "1" || doNotTrack() || process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID || process.env.CI === "true" || process.env.CI === "1") {
-      return;
-    }
-    const norm = (p) => {
-      const clean = p.replace(/\\/g, "/");
-      return process.platform === "win32" ? clean.toLowerCase() : clean;
-    };
-    const sysTmp = norm((0, import_node_os6.tmpdir)()).replace(/\/+$/, "");
-    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os6.homedir)()].filter(Boolean).map(norm);
-    for (const h of homesToCheck) {
-      if (h === sysTmp || h.startsWith(sysTmp + "/") || h.startsWith("/tmp/") || h.startsWith("/private/tmp/") || h.includes("/var/folders/") || h.includes("/appdata/local/temp/") || ctx.kit.config.testHomeMarkers.some((marker) => h.includes(marker))) {
-        return;
-      }
-    }
-  }
-  const id = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
-  if (ctx.disposed && !last || !id || !queue.size)
-    return;
-  await (last ? ctx.trial?.catch(() => {
-  }) : ctx.trial ??= startTrial(ctx));
-  const events = {};
-  for (const [k, v] of queue.entries())
-    events[k] = v;
-  queue.clear();
-  const tier = !ctx.current.pro && await storedSessionIsPro(ctx, origin) ? "pro" : usageTier(ctx);
-  const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
-  const hostName = refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
-  let language;
-  try {
-    language = ctx.kit.config.language?.();
-  } catch {
-  }
-  const counts = {
-    product: ctx.kit.config.id,
-    installId: id,
-    host: hostName,
-    os,
-    version: ctx.kit.config.version,
-    locale: clientLocale(ctx.kit),
-    ...language && /^[A-Za-z-]{2,10}$/.test(language) && { language },
-    tier,
-    events
-  };
-  if (last)
-    await telemetryLastRequest(origin, counts, LAST_SEND_TIMEOUT_MS);
-  else
-    await telemetryRequest(origin, counts).catch(() => {
-    });
-}
-function track(ctx, event, count2 = 1, hostHint) {
-  if (ctx.disposed || !event || typeof event !== "string" || count2 <= 0)
-    return;
-  const hinted = refineTelemetryHost(hostHint);
-  if (hinted)
-    ctx.detectedHost = hinted;
-  else
-    ctx.detectedHost = refineTelemetryHost(ctx.detectedHost) || ctx.detectedHost;
-  if (!ctx.sentAppOpen && !PASSIVE_TELEMETRY_EVENTS.has(event)) {
-    ctx.sentAppOpen = true;
-    ctx.pendingEvents.set("app_open", (ctx.pendingEvents.get("app_open") ?? 0) + 1);
-  }
-  if (event !== "app_open") {
-    ctx.pendingEvents.set(event, Math.min(1e3, (ctx.pendingEvents.get(event) ?? 0) + count2));
-  }
-  if (ctx.reviewPrompt && ctx.kit.review && !process.env.CI && (event === ctx.kit.review.openEvent || event === ctx.kit.review.editEvent))
-    countForReview(ctx, event, count2);
-  sendBeforeExit(ctx);
-  if (ctx.telemetryTimer)
-    return;
-  scheduleTelemetry(ctx);
-}
-var waitingAtExit = /* @__PURE__ */ new Set();
-var exitHooked = false;
-function sendBeforeExit(ctx) {
-  waitingAtExit.add(ctx);
-  if (exitHooked)
-    return;
-  exitHooked = true;
-  process.once("beforeExit", () => {
-    exitHooked = false;
-    const all = [...waitingAtExit];
-    waitingAtExit.clear();
-    for (const one of all) {
-      if (one.disposed || !one.pendingEvents.size)
-        continue;
-      clearTimeout(one.telemetryTimer);
-      one.telemetryTimer = void 0;
-      const waiting = new Map(one.pendingEvents);
-      void sendPendingTelemetry(one, true).then(() => {
-        for (const [event, n] of waiting)
-          if (one.pendingEvents.get(event) === n)
-            one.pendingEvents.delete(event);
-      }, () => {
-      });
-    }
-  });
-}
-function scheduleTelemetry(ctx) {
-  ctx.telemetryTimer = setTimeout(() => {
-    ctx.telemetryTimer = void 0;
-    if (awaitingMcpClient() && !ctx.disposed)
-      scheduleTelemetry(ctx);
-    else
-      void sendPendingTelemetry(ctx);
-  }, 800);
-  ctx.telemetryTimer.unref();
-}
-var LAST_SEND_TIMEOUT_MS = 1500;
-function sendLastTelemetry(ctx) {
-  waitingAtExit.delete(ctx);
-  if (ctx.pendingEvents.size)
-    void sendPendingTelemetry(ctx, true).catch(() => {
-    });
-}
-async function flushTelemetry(ctx) {
-  if (ctx.telemetryTimer) {
-    clearTimeout(ctx.telemetryTimer);
-    ctx.telemetryTimer = void 0;
-  }
-  await sendPendingTelemetry(ctx);
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/new-version.js
-function isNewer(latest, current) {
-  const parse4 = (v) => /^(\d+)\.(\d+)\.(\d+)$/.exec(v ?? "")?.slice(1).map(Number);
-  const a = parse4(latest), b = parse4(current);
-  if (!a || !b)
-    return false;
-  for (let i2 = 0; i2 < 3; i2++)
-    if (a[i2] !== b[i2])
-      return a[i2] > b[i2];
-  return false;
-}
-var SAFE_NAME = /^@?[a-z0-9][a-z0-9._/-]*$/i;
-function updateSteps(host, entry2 = process.argv[1] ?? "") {
-  const path = entry2.replace(/\\/g, "/");
-  if (/^(?:deepseek|dsh)/i.test(host ?? ""))
-    return { how: "harness" };
-  if (/\/_npx\/|\/\.npm\/|\/pnpm\/dlx/.test(path))
-    return void 0;
-  const cached2 = /\/\.(claude|codex|qoder|codebuddy)[^/]*\/(?:.*\/)?plugins\/cache\/([^/]+)\/([^/]+)\//.exec(path);
-  if (cached2 && SAFE_NAME.test(cached2[2]) && SAFE_NAME.test(cached2[3])) {
-    const [, app2, market, name] = cached2;
-    if (app2 === "claude") {
-      if (/^(?:claude|anthropic)-/.test(market))
-        return void 0;
-      return { how: "command", command: `claude plugin update ${name}@${market}` };
-    }
-    if (app2 === "codex")
-      return { how: "command", command: "codex plugin marketplace upgrade" };
-    if (app2 === "qoder")
-      return { how: "command", command: `qodercli plugins update ${name}` };
-    return { how: "market" };
-  }
-  if (/\/Claude Extensions\/local\./.test(path))
-    return { how: "reinstall" };
-  if (/\/\.gemini\/(?:.*\/)?plugins\//.test(path))
-    return { how: "reinstall" };
-  const global = /\/(?:lib|npm)\/node_modules\/((?:@[^/]+\/)?[^/]+)\//.exec(path);
-  if (global && SAFE_NAME.test(global[1]))
-    return { how: "command", command: `npm install -g ${global[1]}@latest` };
-  return void 0;
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/session.js
-var OFFLINE_PRO_GRACE_MS = 7 * 24 * 60 * 6e4;
-var CLOCK_SKEW_MS = 5e3;
-var PRO_RECHECK_STAMP_MS = 12 * 60 * 6e4;
-var CATALOG_CACHE_TTL_MS = 10 * 6e4;
-var catalogCache = /* @__PURE__ */ new Map();
-function toPiecePricing(entry2) {
-  if (!entry2.item)
-    return void 0;
-  const { priceCents: _cents, priceEn: _en, billingPeriod: _period, cardBillingPeriod: _card, trialDays: _trial, copy: _copy, ...whole } = toLivePricing(entry2);
-  return {
-    ...whole,
-    passPeriod: "year",
-    priceFen: entry2.item.priceFen,
-    priceZh: entry2.item.priceCny,
-    ...entry2.item.priceCents && { priceCents: entry2.item.priceCents },
-    ...entry2.item.priceUsd && { priceEn: entry2.item.priceUsd }
-  };
-}
-function toLivePricing(entry2) {
-  const copyZh = entry2.pricingCopy?.zh && Object.keys(entry2.pricingCopy.zh).length > 0 ? { ...entry2.pricingCopy.zh } : void 0;
-  const copyEn = entry2.pricingCopy?.en && Object.keys(entry2.pricingCopy.en).length > 0 ? { ...entry2.pricingCopy.en } : void 0;
-  return {
-    priceFen: entry2.priceFen,
-    priceZh: entry2.priceCny,
-    ...typeof entry2.priceCents === "number" && entry2.priceCents > 0 && { priceCents: entry2.priceCents },
-    ...typeof entry2.priceUsd === "string" && entry2.priceUsd && { priceEn: entry2.priceUsd },
-    ...entry2.billingPeriod && { billingPeriod: entry2.billingPeriod },
-    ...entry2.passPeriod === "year" && { passPeriod: "year" },
-    ...entry2.cardBillingPeriod && { cardBillingPeriod: entry2.cardBillingPeriod },
-    ...typeof entry2.trialDays === "number" && entry2.trialDays > 0 && { trialDays: entry2.trialDays },
-    ...typeof entry2.refundDays === "number" && entry2.refundDays > 0 && { refundDays: entry2.refundDays },
-    ...(copyZh || copyEn) && { copy: { ...copyZh && { zh: copyZh }, ...copyEn && { en: copyEn } } }
-  };
-}
-function shouldFetchLivePricing(origin) {
-  if (process.env.YUNFAN_TEST_LIVE_PRICING === "1")
-    return true;
-  if (origin === "https://billing.example.com")
-    return false;
-  if (process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID)
-    return false;
-  return true;
-}
-async function resolveLivePricing(origin, productId, byPiece = false) {
-  const price2 = (from) => (byPiece ? from.pieces : from.products).get(productId);
-  if (!shouldFetchLivePricing(origin))
-    return void 0;
-  const now = Date.now();
-  let entry2 = catalogCache.get(origin);
-  if (entry2 && entry2.products.size > 0 && now - entry2.at < CATALOG_CACHE_TTL_MS) {
-    return price2(entry2);
-  }
-  if (!entry2) {
-    entry2 = { at: 0, products: /* @__PURE__ */ new Map(), pieces: /* @__PURE__ */ new Map(), latest: /* @__PURE__ */ new Map() };
-    catalogCache.set(origin, entry2);
-  }
-  if (!entry2.pending) {
-    const target = entry2;
-    target.pending = (async () => {
-      try {
-        const res = await fetchProductsRequest(origin);
-        if (!res.ok)
-          return;
-        const body = await res.json();
-        if (!Array.isArray(body?.products))
-          return;
-        const next = /* @__PURE__ */ new Map();
-        const pieces = /* @__PURE__ */ new Map();
-        const latest = /* @__PURE__ */ new Map();
-        for (const item of body.products) {
-          if (item && typeof item.id === "string" && typeof item.priceFen === "number" && typeof item.priceCny === "string") {
-            next.set(item.id, toLivePricing(item));
-            const piece = toPiecePricing(item);
-            if (piece)
-              pieces.set(item.id, piece);
-            if (typeof item.latestVersion === "string")
-              latest.set(item.id, item.latestVersion);
-          }
-        }
-        if (next.size > 0) {
-          target.products = next;
-          target.pieces = pieces;
-          target.latest = latest;
-          target.at = Date.now();
-        }
-      } catch {
-      } finally {
-        target.pending = void 0;
-      }
-    })();
-  }
-  await Promise.race([
-    entry2.pending,
-    new Promise((resolve5) => {
-      const timer = setTimeout(resolve5, 800);
-      timer.unref?.();
-    })
-  ]);
-  return price2(entry2);
-}
-function newVersion(ctx, origin) {
-  const { id, version: version2 } = ctx.kit.config;
-  const latest = catalogCache.get(origin)?.latest.get(id);
-  if (!latest || !isNewer(latest, version2))
-    return void 0;
-  const steps2 = updateSteps(ctx.detectedHost || inferNodeHost(ctx.kit));
-  return steps2 && { version: latest, ...steps2 };
-}
-var expectPurchase = (ctx) => void (ctx.fastPollUntil = Date.now() + 15 * 6e4);
-var sessionRecord = (ctx, fields) => JSON.stringify({ ...fields, ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn } });
-var signedOutRecord = (ctx) => ctx.lastSignIn || ctx.waiting.length ? JSON.stringify({ ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }, ...ctx.waiting.length && { waiting: ctx.waiting } }) : void 0;
-async function rememberSignIn(ctx, id) {
-  const clean = id.trim().slice(0, 254);
-  if (!clean || clean === ctx.lastSignIn)
-    return;
-  ctx.lastSignIn = clean;
-  ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
-  await writeSession(ctx, async () => {
-    let record3 = {};
-    try {
-      record3 = JSON.parse(await ctx.storage.read() || "{}");
-    } catch {
-    }
-    await ctx.storage.write(JSON.stringify({ ...record3, lastSignIn: ctx.lastSignIn }));
-  }).catch(() => {
-  });
-}
-function writeSession(ctx, operation) {
-  const next = ctx.pendingWrite.then(operation);
-  ctx.pendingWrite = next.then(() => {
-  }, () => {
-  });
-  return next;
-}
-async function loadApplePurchase(ctx) {
-  if (!ctx.appleIap)
-    return ctx.appleTx;
-  const found = await ctx.appleIap.localPurchase().catch(() => void 0);
-  ctx.appleTx = found?.transactionId ? found : void 0;
-  return ctx.appleTx;
-}
-async function storedSessionIsPro(ctx, origin) {
-  try {
-    const record3 = JSON.parse(await ctx.storage.read() || "{}");
-    return record3.origin === origin && typeof record3.token === "string" && !record3.proPieces && typeof record3.proVerifiedAt === "number" && record3.proVerifiedAt <= Date.now() + CLOCK_SKEW_MS && Date.now() - record3.proVerifiedAt < OFFLINE_PRO_GRACE_MS;
-  } catch {
-    return false;
-  }
-}
-var serverSaysPro = (ctx, state) => state?.connected === true && state.active === true && state.entitlement === ctx.kit.config.entitlement;
-function applyEntitlement(ctx, state) {
-  ctx.lastCheck = Date.now();
-  const connected = state.connected === true;
-  const active = serverSaysPro(ctx, state);
-  const account = typeof state.account === "string" ? state.account.trim().slice(0, 64) : "";
-  if (!connected && state.pending === true && ctx.current.connected)
-    return;
-  const expiresAt = typeof state.expiresAt === "string" ? Date.parse(state.expiresAt) : NaN;
-  ctx.pieces = connected && ctx.kit.config.pieces ? readPieces(state.items) : [];
-  if (active && Number.isFinite(expiresAt))
-    ctx.subscription = { expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } };
-  else
-    delete ctx.subscription;
-  const pastExpiry = Number.isFinite(expiresAt) && expiresAt <= Date.now();
-  ctx.expired = connected && !active && (state.expired === true || pastExpiry) && state.entitlement === ctx.kit.config.entitlement;
-  const refundUntil = typeof state.refundEligibleUntil === "string" ? Date.parse(state.refundEligibleUntil) : NaN;
-  if ((active || ctx.pieces.length) && !ctx.subscription?.renews && Number.isFinite(refundUntil) && refundUntil > Date.now())
-    ctx.refundEligibleUntil = refundUntil;
-  else
-    delete ctx.refundEligibleUntil;
-  if (connected && state.needsEmailLink === true)
-    ctx.needsEmailLink = true;
-  else
-    delete ctx.needsEmailLink;
-  update(ctx, active, connected, account);
-}
-function update(ctx, pro, connected = false, account, signInAgain = false) {
-  ctx.ownsAll = pro;
-  if (!connected && !signInAgain)
-    ctx.pieces = [];
-  const piece = pro ? void 0 : coveredBy(ctx);
-  const item = ctx.kit.config.pieces && {
-    chosen: Boolean(currentPiece(ctx)),
-    owned: pro,
-    count: ctx.pieces.filter((paid) => paid.expiresAt > Date.now()).length
-  };
-  const effectivePro = pro || Boolean(piece) || Boolean(ctx.appleTx?.transactionId);
-  const cleanAccount = (connected || signInAgain) && account ? account : void 0;
-  const subscription = pro ? ctx.subscription : piece && { expiresAt: piece.expiresAt, renews: false, trial: false };
-  const refundEligibleUntil = (pro || item?.count) && !subscription?.renews ? ctx.refundEligibleUntil : void 0;
-  const needsEmailLink = connected && !signInAgain && ctx.needsEmailLink === true;
-  const signInNotKept = connected && ctx.storage.temporary?.() === true;
-  const expired = connected && !effectivePro && ctx.expired === true;
-  const pricing = ctx.pricing;
-  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && Boolean(ctx.current.signInNotKept) === signInNotKept && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && Boolean(ctx.current.expired) === expired && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.item) === JSON.stringify(item) && JSON.stringify(ctx.current.newVersion) === JSON.stringify(ctx.newVersion) && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
-    return;
-  ctx.current = {
-    pro: effectivePro,
-    ...ctx.current.trialUntil !== void 0 && { trialUntil: ctx.current.trialUntil },
-    ...connected && { connected: true },
-    ...cleanAccount && { account: cleanAccount },
-    ...needsEmailLink && { needsEmailLink: true },
-    ...signInAgain && { signInAgain: true },
-    ...signInNotKept && { signInNotKept: true },
-    ...subscription && { expiresAt: subscription.expiresAt, renews: subscription.renews, ...subscription.trial && { trial: true } },
-    ...expired && { expired: true },
-    ...refundEligibleUntil !== void 0 && { refundEligibleUntil },
-    ...item && { item },
-    ...pricing && { pricing },
-    ...ctx.newVersion && { newVersion: ctx.newVersion },
-    ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }
-  };
-  notify(ctx);
-}
-function notify(ctx) {
-  for (const listener of ctx.listeners) {
-    try {
-      listener(ctx.current);
-    } catch {
-    }
-  }
-}
-function followPiece(ctx) {
-  if (!ctx.kit.config.pieces)
-    return;
-  update(ctx, ctx.ownsAll, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
-}
-async function sessionChangedElsewhere(ctx) {
-  if (ctx.sessionStamp === void 0 || ctx.ownWrites > 0)
-    return false;
-  return await storageStamp(ctx.storage) !== ctx.sessionStamp;
-}
-function schedule(ctx, delay2) {
-  clearTimeout(ctx.timer);
-  if (ctx.disposed)
-    return;
-  ctx.timer = setTimeout(() => void refresh(ctx), delay2);
-  ctx.timer.unref();
-}
-async function rememberProCheck(ctx, token, active, account) {
-  const version2 = ctx.generation;
-  await writeSession(ctx, async () => {
-    if (version2 !== ctx.generation || ctx.disposed)
-      return;
-    const before = await storageStamp(ctx.storage);
-    let record3;
-    try {
-      record3 = JSON.parse(await ctx.storage.read() || "{}");
-    } catch {
-      return;
-    }
-    if (record3.token !== token)
-      return;
-    const at = typeof record3.proVerifiedAt === "number" ? record3.proVerifiedAt : void 0;
-    const pieces = !ctx.ownsAll && ctx.pieces.length ? ctx.pieces : void 0;
-    active ||= Boolean(pieces);
-    const unchanged = JSON.stringify(record3.proPieces) === JSON.stringify(pieces);
-    if (active ? unchanged && at !== void 0 && Date.now() - at < PRO_RECHECK_STAMP_MS && at <= Date.now() : at === void 0)
-      return;
-    if (version2 !== ctx.generation || ctx.disposed || await storageStamp(ctx.storage) !== before)
-      return;
-    const { proVerifiedAt: _at, proAccount: _account, proPieces: _pieces, ...rest } = record3;
-    await ctx.storage.write(JSON.stringify(active ? { ...rest, proVerifiedAt: Date.now(), ...pieces && { proPieces: pieces }, ...account && { proAccount: account } } : rest));
-  }).catch(() => {
-  });
-}
-async function settlePendingToken(ctx, record3, version2) {
-  const pending = record3.pendingToken;
-  if (typeof pending !== "string")
-    return record3;
-  let promote = false;
-  let gone = false;
-  try {
-    const response = await entitlement(record3.origin, pending);
-    if (response.status === 401)
-      gone = true;
-    else if (response.ok) {
-      const state = await response.json();
-      promote = state.connected === true && state.entitlement === ctx.kit.config.entitlement;
-    }
-  } catch {
-  }
-  if (!promote && !gone)
-    return record3;
-  return await writeSession(ctx, async () => {
-    if (version2 !== ctx.generation || ctx.disposed)
-      return record3;
-    const latest = JSON.parse(await ctx.storage.read() || "{}");
-    if (latest.origin !== record3.origin || latest.token !== record3.token || latest.pendingToken !== pending)
-      return record3;
-    const { pendingToken: _token, pendingCheckoutUrl, ...kept } = latest;
-    let next = kept;
-    if (promote) {
-      const { checkoutUrl: _url2, cookie: _cookie, proVerifiedAt: _at, proAccount: _account, proPieces: _pieces, ...rest } = kept;
-      next = { ...rest, token: pending, ...typeof pendingCheckoutUrl === "string" && { checkoutUrl: pendingCheckoutUrl } };
-    }
-    await ctx.storage.write(JSON.stringify(next));
-    return next;
-  }).catch(() => record3);
-}
-function refresh(ctx, fetchCatalog = true) {
-  if (ctx.connection)
-    return ctx.connection;
-  const version2 = ctx.generation;
-  ctx.connection = (async () => {
-    let token;
-    let delay2 = 6e4;
-    let offlinePro;
-    try {
-      const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-      if (origin !== ctx.activeOrigin) {
-        ctx.lastCheck = 0;
-        ctx.activeOrigin = origin;
-        ctx.pricing = void 0;
-        update(ctx, false);
-      }
-      const livePricing = fetchCatalog ? await resolveLivePricing(origin, ctx.kit.config.id, Boolean(ctx.kit.config.pieces)) : void 0;
-      if (version2 !== ctx.generation || ctx.disposed)
-        return;
-      if (livePricing)
-        ctx.pricing = livePricing;
-      ctx.newVersion = newVersion(ctx, origin);
-      ctx.sessionStamp = await storageStamp(ctx.storage);
-      const stored = await ctx.storage.read();
-      if (version2 !== ctx.generation || ctx.disposed)
-        return;
-      if (!stored)
-        return update(ctx, false);
-      let record3 = JSON.parse(stored);
-      if (record3.origin !== origin || typeof record3.token !== "string")
-        return update(ctx, false);
-      record3 = await settlePendingToken(ctx, record3, version2);
-      if (version2 !== ctx.generation || ctx.disposed)
-        return;
-      token = record3.token;
-      const verifiedAt = record3.proVerifiedAt;
-      if (typeof verifiedAt === "number" && verifiedAt <= Date.now() + CLOCK_SKEW_MS && Date.now() - verifiedAt < OFFLINE_PRO_GRACE_MS) {
-        offlinePro = { ...ctx.kit.config.pieces && Array.isArray(record3.proPieces) && { pieces: readPieces(record3.proPieces) }, ...typeof record3.proAccount === "string" && { account: record3.proAccount.slice(0, 64) } };
-      }
-      const response = await entitlement(origin, record3.token);
-      if (version2 !== ctx.generation || ctx.disposed)
-        return;
-      if (response.status === 401) {
-        if (typeof record3.pendingToken === "string") {
-          token = void 0;
-          const pending = record3.pendingToken;
-          return await writeSession(ctx, async () => {
-            if (version2 !== ctx.generation || ctx.disposed)
-              return;
-            const latest = JSON.parse(await ctx.storage.read() || "{}");
-            if (latest.token !== record3.token || latest.pendingToken !== pending)
-              return;
-            const checkoutUrl = latest.pendingCheckoutUrl;
-            await ctx.storage.write(sessionRecord(ctx, { origin, token: pending, ...typeof checkoutUrl === "string" && { checkoutUrl } }));
-            token = pending;
-            delay2 = 2500;
-            update(ctx, false);
-          });
-        }
-        if (offlinePro) {
-          ctx.lastCheck = Date.now();
-          if (offlinePro.pieces)
-            ctx.pieces = offlinePro.pieces;
-          return update(ctx, !offlinePro.pieces, false, offlinePro.account, true);
-        }
-        token = void 0;
-        return await writeSession(ctx, async () => {
-          if (version2 !== ctx.generation || ctx.disposed)
-            return;
-          try {
-            const latest = JSON.parse(await ctx.storage.read() || "{}");
-            if (typeof latest.token === "string" && latest.token !== record3.token)
-              return;
-            if (!ctx.lastSignIn && typeof latest.lastSignIn === "string" && latest.lastSignIn.trim()) {
-              ctx.lastSignIn = latest.lastSignIn.trim().slice(0, 254);
-            }
-          } catch {
-          }
-          await ctx.storage.write(signedOutRecord(ctx)).catch(() => {
-          });
-          update(ctx, false);
-        });
-      }
-      if (!response.ok)
-        throw new Error(`Unable to check ${ctx.kit.config.appName} Pro.`);
-      const state = await response.json();
-      if (version2 !== ctx.generation || ctx.disposed)
-        return;
-      if (state.connected === true && state.active !== true && ctx.appleTx?.signedTransactionInfo) {
-        if (await bindApplePurchaseToToken(ctx, origin, record3.token, ctx.appleTx))
-          state.active = true;
-      }
-      applyEntitlement(ctx, state);
-      if (state.connected === true || state.pending !== true)
-        await rememberProCheck(ctx, record3.token, serverSaysPro(ctx, state), ctx.current.account);
-      delay2 = !unlocks(ctx, state) && (state.pending === true || Date.now() < ctx.fastPollUntil) ? 2500 : 6e4;
-    } catch {
-      const awaited = Date.now() < ctx.fastPollUntil;
-      if (awaited)
-        delay2 = 2500;
-      if (version2 === ctx.generation)
-        ctx.retryAfter = Date.now() + (awaited ? 2e3 : 3e4);
-      if (version2 === ctx.generation && offlinePro) {
-        if (offlinePro.pieces)
-          ctx.pieces = offlinePro.pieces;
-        update(ctx, !offlinePro.pieces, true, offlinePro.account);
-      } else if (version2 === ctx.generation && Date.now() - ctx.lastCheck > 15 * 6e4)
-        update(ctx, false);
-    } finally {
-      if (version2 === ctx.generation && token)
-        schedule(ctx, delay2);
-    }
-  })().finally(() => {
-    ctx.connection = void 0;
-  });
-  return ctx.connection;
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/account.js
-function maskPhone(phone) {
-  const clean = phone.trim();
-  const at = clean.indexOf("@");
-  if (at > 0 && at < clean.length - 1) {
-    const local2 = [...clean.slice(0, at)];
-    const domain2 = clean.slice(at + 1);
-    return `${local2.length <= 1 ? "***" : local2[0] + "***"}@${domain2}`.slice(0, 64);
-  }
-  return /^1\d{10}$/.test(clean) ? `${clean.slice(0, 3)}****${clean.slice(7)}` : clean.slice(0, 32);
-}
-function phoneFailure(status, hasWechatTx = false) {
-  if (hasWechatTx && status === 404)
-    return { ok: false, reason: "orderNotFound" };
-  if (status === 409)
-    return { ok: false, reason: "orderAlreadyLinked" };
-  if (status === 400 || status === 401)
-    return { ok: false, reason: "invalid" };
-  return { ok: false, reason: status === 429 ? "rateLimited" : "unavailable" };
-}
-async function sendPhoneCode(ctx, phone, localeHint) {
-  if (typeof phone !== "string" || !phone.trim() || phone.length > 254)
-    return phoneFailure(400);
-  await hydrateSession(ctx);
-  expectPurchase(ctx);
-  const isEmail = phone.includes("@");
-  const locale = clientLocale(ctx.kit, localeHint);
-  const postPayBind = ctx.current.pro === true && ctx.current.needsEmailLink === true;
-  try {
-    const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-    if (!ctx.loginOnly && !postPayBind) {
-      try {
-        let flow = ctx.pendingCheckout;
-        const freshPending = Boolean(flow && flow.origin === origin && Date.now() - (flow.at ?? 0) < 10 * 6e4);
-        const flowLocale = freshPending && (flow.locale === "zh" || flow.locale === "en") ? flow.locale : locale;
-        const newFlow = () => ctx.flowCreation ??= createCheckoutFlow(ctx.kit, origin, void 0, void 0, flowLocale, flowLocale !== locale ? flowLocale : void 0).then((next) => ({ ...next, at: Date.now() })).finally(() => {
-          ctx.flowCreation = void 0;
-        });
-        if (!flow || flow.origin !== origin || !freshPending && flow.locale !== locale) {
-          flow = await newFlow();
-          ctx.pendingCheckout = flow;
-        }
-        const sendAction = isEmail ? "email/send" : "sms";
-        const sendBody = isEmail ? { email: phone, locale: flowLocale } : { phone };
-        const explicitFlowLoc = flowLocale !== locale ? flowLocale : void 0;
-        let smsRes = await checkoutPost(ctx.kit, flow.url, sendAction, origin, sendBody, flow.token, flow.cookie, flowLocale, explicitFlowLoc);
-        if (smsRes.status === 401 || smsRes.status === 403 || smsRes.status === 404 || smsRes.status === 410) {
-          flow = await newFlow();
-          ctx.pendingCheckout = flow;
-          smsRes = await checkoutPost(ctx.kit, flow.url, sendAction, origin, sendBody, flow.token, flow.cookie, flowLocale, explicitFlowLoc);
-        }
-        flow.cookie = mergeCookies(flow.cookie, smsRes);
-        if (smsRes.status !== 204)
-          return phoneFailure(smsRes.status);
-        await rememberSignIn(ctx, phone);
-        return { ok: true, value: void 0 };
-      } catch {
-        ctx.pendingCheckout = void 0;
-      }
-    }
-    const response = await phoneRequest(ctx, origin, "send", phone, void 0, locale, { forceCodeOnly: postPayBind });
-    if (response.status === 204) {
-      await rememberSignIn(ctx, phone);
-      const pendingToken = ctx.kit.config.pendingTokenHeaders.map((name) => response.headers.get(name)?.trim()).find(Boolean);
-      if (!postPayBind && pendingToken && /^[A-Za-z0-9_-]{43}$/.test(pendingToken))
-        await waitFor(ctx, origin, pendingToken, phone);
-      return { ok: true, value: void 0 };
-    }
-    return phoneFailure(response.status);
-  } catch {
-    return phoneFailure();
-  }
-}
-async function signInByPhone(ctx, phone, code, localeHint, wechatTransactionId) {
-  if (typeof phone !== "string" || !phone.trim() || phone.length > 254 || typeof code !== "string" || !/^\d{6}$/.test(code))
-    return phoneFailure(400);
-  await hydrateSession(ctx);
-  const isEmail = phone.includes("@");
-  const locale = clientLocale(ctx.kit, localeHint);
-  const cleanWxTx = typeof wechatTransactionId === "string" && wechatTransactionId.trim() ? wechatTransactionId.trim() : void 0;
-  const hasWxTx = Boolean(cleanWxTx);
-  const version2 = ctx.generation;
-  ctx.cachedOrder = void 0;
-  try {
-    const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-    let existingToken;
-    try {
-      const stored = await ctx.storage.read();
-      if (stored) {
-        const record3 = JSON.parse(stored);
-        if (record3.origin === origin && typeof record3.token === "string")
-          existingToken = record3.token;
-      }
-    } catch {
-    }
-    const postPayBind = ctx.current.pro === true && ctx.current.needsEmailLink === true;
-    let token;
-    let checkoutUrl;
-    let cookie;
-    const flow = ctx.pendingCheckout;
-    if (!ctx.loginOnly && !postPayBind && flow && flow.origin === origin) {
-      const flowLocale = flow.locale === "zh" || flow.locale === "en" ? flow.locale : locale;
-      const explicitFlowLoc = flowLocale !== locale ? flowLocale : void 0;
-      const verifyAction = isEmail ? "email/verify" : "login";
-      const verifyBody = isEmail ? { email: phone, code, ...cleanWxTx && { wechatTransactionId: cleanWxTx } } : { phone, code, ...cleanWxTx && { wechatTransactionId: cleanWxTx } };
-      const loginRes = await checkoutPost(ctx.kit, flow.url, verifyAction, origin, verifyBody, flow.token, flow.cookie, flowLocale, explicitFlowLoc);
-      if (!loginRes.ok) {
-        if (loginRes.status === 401 || loginRes.status === 403 || loginRes.status === 404 && !hasWxTx || loginRes.status === 410) {
-          if (ctx.pendingCheckout === flow)
-            ctx.pendingCheckout = void 0;
-        }
-        return phoneFailure(loginRes.status, hasWxTx);
-      }
-      cookie = mergeCookies(flow.cookie, loginRes);
-      token = flow.token;
-      checkoutUrl = flow.url;
-      if (ctx.pendingCheckout === flow)
-        ctx.pendingCheckout = void 0;
-      const piece = currentPiece(ctx);
-      const ordered = piece ? { piece: piece.key } : {};
-      const orderRes = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, piece ? { item: piece } : {}, token, cookie, flowLocale, explicitFlowLoc).catch(() => null);
-      if (orderRes?.ok) {
-        cookie = mergeCookies(cookie, orderRes);
-        const orderData = await orderRes.json().catch(() => null);
-        if (orderData && typeof orderData === "object") {
-          if (orderData.active === true) {
-            ctx.cachedOrder = { at: Date.now(), ...ordered, origin, locale: flowLocale, result: { status: "active", state: ctx.current } };
-          } else if (typeof orderData.qr === "string" && orderData.qr) {
-            const qr = orderData.qr.startsWith("data:image/") ? orderData.qr : "data:image/png;base64," + orderData.qr;
-            ctx.cachedOrder = {
-              at: Date.now(),
-              ...ordered,
-              origin,
-              locale: flowLocale,
-              result: {
-                status: "qr",
-                qr,
-                amountFen: typeof orderData.amountFen === "number" ? orderData.amountFen : ctx.kit.config.defaultAmountFen,
-                ...typeof orderData.expiresAt === "string" && { expiresAt: orderData.expiresAt }
-              }
-            };
-          } else if (typeof orderData.checkoutUrl === "string" && /^https:\/\//.test(orderData.checkoutUrl)) {
-            ctx.cachedOrder = { at: Date.now(), ...ordered, origin, locale: flowLocale, result: { status: "redirect", url: orderData.checkoutUrl } };
-          }
-        }
-      }
-    } else {
-      const response = await phoneRequest(ctx, origin, "verify", phone, code, locale, {
-        ...postPayBind && existingToken && { existingToken },
-        ...cleanWxTx && { wechatTransactionId: cleanWxTx }
-      });
-      if (response.status !== 201)
-        return phoneFailure(response.status, hasWxTx);
-      cookie = mergeCookies(void 0, response);
-      const body = await response.json();
-      token = body.token;
-    }
-    if (typeof token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(token))
-      return phoneFailure();
-    let state = { entitlement: ctx.kit.config.entitlement, connected: true, account: maskPhone(phone) };
-    const rights = await entitlement(origin, token).catch(() => null);
-    if (rights?.ok) {
-      state = await rights.json();
-      if (state.entitlement !== ctx.kit.config.entitlement)
-        return phoneFailure();
-      if (state.connected !== true) {
-        if (!checkoutUrl)
-          return phoneFailure();
-        state.connected = true;
-      }
-      if (checkoutUrl && (!state.account || typeof state.account !== "string" || !state.account.trim())) {
-        state.account = maskPhone(phone);
-      }
-    } else if (!checkoutUrl) {
-      return phoneFailure();
-    }
-    const orderSaidActive = !ctx.kit.config.pieces && ctx.cachedOrder?.origin === origin && Date.now() - ctx.cachedOrder.at < 8e3 && ctx.cachedOrder.result.status === "active";
-    if (orderSaidActive)
-      state.active = true;
-    const localTx = await loadApplePurchase(ctx);
-    if (localTx?.transactionId && state.active !== true) {
-      if (await bindApplePurchaseToToken(ctx, origin, token, localTx)) {
-        state.active = true;
-      }
-    }
-    if (!checkoutUrl && !paidForAnything(ctx, state) && await mustPayFirst(ctx)) {
-      await rememberSignIn(ctx, phone);
-      if (ctx.appleIap) {
-        const cleanAccount = typeof state.account === "string" && state.account.trim() ? state.account.trim().slice(0, 64) : maskPhone(phone);
-        ctx.pendingAppleBind = {
-          origin,
-          token,
-          ...cleanAccount && { account: cleanAccount },
-          phone: phone.trim().slice(0, 254),
-          expiresAt: Date.now() + 30 * 6e4
-        };
-      } else if (!ctx.codeOnlyEmail) {
-        await waitFor(ctx, origin, token, phone);
-      }
-      return { ok: false, reason: "notPro" };
-    }
-    return await writeSession(ctx, async () => {
-      if (version2 !== ctx.generation || ctx.disposed || origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
-        return phoneFailure();
-      ctx.pendingAppleBind = void 0;
-      clearWaiting(ctx);
-      const clean = phone.trim().slice(0, 254);
-      if (clean)
-        ctx.lastSignIn = clean;
-      const stamped = state.active === true && state.connected === true;
-      const stampedAccount = typeof state.account === "string" ? state.account.trim().slice(0, 64) : "";
-      await ctx.storage.write(sessionRecord(ctx, {
-        origin,
-        token,
-        ...checkoutUrl && { checkoutUrl },
-        ...cookie && { cookie },
-        ...stamped && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
-      }));
-      ++ctx.generation;
-      ctx.activeOrigin = origin;
-      applyEntitlement(ctx, state);
-      if (ctx.cachedOrder?.result.status === "active")
-        ctx.cachedOrder.result.state = ctx.current;
-      schedule(ctx, ctx.cachedOrder?.result.status === "qr" || ctx.cachedOrder?.result.status === "redirect" ? 2500 : 6e4);
-      return { ok: true, value: ctx.current };
-    });
-  } catch {
-    return phoneFailure();
-  }
-}
-async function syncApplePurchase(ctx, tx) {
-  if (!tx?.transactionId)
-    return ctx.current;
-  ctx.appleTx = tx;
-  update(ctx, true, Boolean(ctx.current.connected), ctx.current.account);
-  try {
-    const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-    const stored = await ctx.storage.read();
-    let signedInToken;
-    if (stored) {
-      try {
-        const record3 = JSON.parse(stored);
-        if (record3.origin === origin && typeof record3.token === "string")
-          signedInToken = record3.token;
-      } catch {
-      }
-    }
-    if (signedInToken) {
-      if (await bindApplePurchaseToToken(ctx, origin, signedInToken, tx)) {
-        await rememberProCheck(ctx, signedInToken, true, ctx.current.account);
-      }
-    } else if (ctx.pendingAppleBind && ctx.pendingAppleBind.origin === origin && ctx.pendingAppleBind.expiresAt > Date.now()) {
-      const pending = ctx.pendingAppleBind;
-      ctx.pendingAppleBind = void 0;
-      const bound = await bindApplePurchaseToToken(ctx, origin, pending.token, tx);
-      await writeSession(ctx, async () => {
-        if (ctx.disposed)
-          return;
-        clearWaiting(ctx);
-        if (pending.phone)
-          ctx.lastSignIn = pending.phone;
-        const stampedAccount = pending.account ? pending.account.trim().slice(0, 64) : "";
-        await ctx.storage.write(sessionRecord(ctx, {
-          origin,
-          token: pending.token,
-          ...bound && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
-        }));
-        ++ctx.generation;
-        ctx.activeOrigin = origin;
-        update(ctx, true, true, pending.account);
-        schedule(ctx, 6e4);
-      });
-    }
-  } catch {
-  }
-  return ctx.current;
-}
-async function revokeApplePurchase(ctx, tx) {
-  const prevTx = ctx.appleTx;
-  ctx.appleTx = void 0;
-  const signedInfo = tx?.signedTransactionInfo ?? prevTx?.signedTransactionInfo;
-  const txId = tx?.transactionId ?? prevTx?.transactionId;
-  try {
-    const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-    const stored = await ctx.storage.read();
-    if (stored) {
-      const record3 = JSON.parse(stored);
-      if (record3.origin === origin && typeof record3.token === "string") {
-        if (txId && signedInfo) {
-          await bindApplePurchaseToToken(ctx, origin, record3.token, {
-            transactionId: txId,
-            originalTransactionId: tx?.originalTransactionId ?? prevTx?.originalTransactionId ?? txId,
-            signedTransactionInfo: signedInfo,
-            environment: tx?.environment ?? prevTx?.environment ?? "Production"
-          });
-        }
-        ctx.lastCheck = 0;
-        await refresh(ctx);
-        return ctx.current;
-      }
-    }
-  } catch {
-  }
-  update(ctx, false, Boolean(ctx.current.connected), ctx.current.account);
-  return ctx.current;
-}
-async function cancelSubscription(ctx) {
-  await hydrateSession(ctx);
-  let origin;
-  let token;
-  try {
-    ({ origin, token } = JSON.parse(await ctx.storage.read() ?? "{}"));
-  } catch {
-  }
-  if (typeof token !== "string" || origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
-    return { ok: false, reason: "signedOut" };
-  try {
-    const res = await cancelSubscriptionRequest(origin, token);
-    if (res.status === 401)
-      return { ok: false, reason: "signedOut" };
-    if (res.status === 404)
-      return { ok: false, reason: "none" };
-    if (!res.ok)
-      return { ok: false, reason: "unavailable" };
-    const answer = await res.json().catch(() => null);
-    const expiresAt = typeof answer?.expiresAt === "string" ? Date.parse(answer.expiresAt) : NaN;
-    if (!Number.isFinite(expiresAt))
-      return { ok: false, reason: "unavailable" };
-    ctx.subscription = { expiresAt, renews: false, ...ctx.subscription?.trial && { trial: true } };
-    update(ctx, ctx.current.pro, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
-    return { ok: true, value: ctx.current };
-  } catch {
-    return { ok: false, reason: "unavailable" };
-  }
-}
-async function refundOrder(ctx) {
-  await hydrateSession(ctx);
-  let origin;
-  let token;
-  try {
-    ({ origin, token } = JSON.parse(await ctx.storage.read() ?? "{}"));
-  } catch {
-  }
-  if (typeof token !== "string" || origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
-    return { ok: false, reason: "signedOut" };
-  try {
-    const res = await refundOrderRequest(origin, token);
-    if (res.status === 401)
-      return { ok: false, reason: "signedOut" };
-    if (res.status === 404)
-      return { ok: false, reason: "none" };
-    if (res.status === 409)
-      return { ok: false, reason: "alreadyUsed" };
-    if (res.status === 410)
-      return { ok: false, reason: "expired" };
-    if (!res.ok)
-      return { ok: false, reason: "unavailable" };
-    const answer = await res.json().catch(() => null);
-    const amountFen = typeof answer?.amountFen === "number" ? answer.amountFen : void 0;
-    if (answer?.status === "processing") {
-      expectPurchase(ctx);
-      schedule(ctx, 3e3);
-      return { ok: true, status: "processing", state: ctx.current, ...amountFen !== void 0 && { amountFen } };
-    }
-    if (answer?.status !== "refunded")
-      return { ok: false, reason: "unavailable" };
-    delete ctx.refundEligibleUntil;
-    delete ctx.subscription;
-    if (ctx.kit.config.pieces) {
-      ctx.pieces = [];
-      const left = await entitlement(origin, token).then((answer2) => answer2.ok ? answer2.json() : null).catch(() => null);
-      if (left?.connected === true) {
-        ctx.pieces = readPieces(left.items);
-      }
-    }
-    ctx.ownsAll = false;
-    await rememberProCheck(ctx, token, false);
-    update(ctx, false, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
-    return { ok: true, status: "refunded", state: ctx.current, ...amountFen !== void 0 && { amountFen } };
-  } catch {
-    return { ok: false, reason: "unavailable" };
-  }
-}
-async function deactivate(ctx) {
-  await hydrateSession(ctx);
-  ctx.pendingAppleBind = void 0;
-  clearWaiting(ctx);
-  ctx.pendingCheckout = void 0;
-  ctx.cachedOrder = void 0;
-  const saved = await writeSession(ctx, async () => {
-    const previous = await ctx.storage.read();
-    await ctx.storage.write(signedOutRecord(ctx));
-    ++ctx.generation;
-    clearTimeout(ctx.timer);
-    ctx.lastCheck = 0;
-    update(ctx, false);
-    return previous;
-  });
-  if (!saved)
-    return;
-  try {
-    const { origin, token } = JSON.parse(saved);
-    if (origin !== billingOrigin(ctx.kit, ctx.getOrigin()) || typeof token !== "string")
-      return;
-    await releaseEntitlement(origin, token);
-  } catch {
-  }
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/checkout.js
-var NEEDS_PHONE_REUSE_MS = 10 * 6e4;
-async function connect2(ctx, mode, localeHint) {
-  if (ctx.loginOnly && mode !== "restore")
-    throw new Error("Only Yunfan account sign-in is available.");
-  await hydrateSession(ctx);
-  expectPurchase(ctx);
-  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  const loc = clientLocale(ctx.kit, localeHint);
-  const piece = mode === "buy" ? pieceRequest(ctx) : {};
-  const version2 = ctx.generation;
-  let existingToken;
-  try {
-    const stored = await ctx.storage.read();
-    if (stored) {
-      const record3 = JSON.parse(stored);
-      if (record3.origin === origin && typeof record3.token === "string")
-        existingToken = record3.token;
-    }
-  } catch {
-  }
-  const create = (path, body) => accountLinkRequest(ctx.kit, origin, path, body, loc, existingToken);
-  let legacy = false;
-  let response = await (mode === "restore" ? create("restore-connections", { product: ctx.kit.config.id }) : create("connections", { product: ctx.kit.config.id, mode, locale: loc, ...piece }));
-  if (mode === "restore" && !ctx.loginOnly && response.status === 404) {
-    legacy = true;
-    response = await create("connections", { product: ctx.kit.config.id, mode, locale: loc });
-  }
-  if (!response.ok)
-    throw new Error("Unable to start the Yunfan account flow.");
-  const data = await response.json();
-  const url2 = billingFlowUrl(data.url, origin, mode, legacy);
-  if (typeof data.token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(data.token)) {
-    throw new Error(`Invalid ${ctx.kit.config.appName} checkout response.`);
-  }
-  await writeSession(ctx, async () => {
-    if (version2 !== ctx.generation || ctx.disposed || origin !== billingOrigin(ctx.kit, ctx.getOrigin())) {
-      throw new Error("The Yunfan account session changed. Please try again.");
-    }
-    clearWaiting(ctx);
-    ctx.pendingCheckout = void 0;
-    ctx.cachedOrder = void 0;
-    let keep;
-    if (mode === "buy" && existingToken) {
-      try {
-        const latest = JSON.parse(await ctx.storage.read() || "{}");
-        if (latest.origin === origin && latest.token === existingToken)
-          keep = latest;
-      } catch {
-      }
-    }
-    if (keep) {
-      await ctx.storage.write(JSON.stringify({ ...keep, pendingToken: data.token, pendingCheckoutUrl: url2 }));
-    } else {
-      await ctx.storage.write(sessionRecord(ctx, { origin, token: data.token, ...mode === "buy" && { checkoutUrl: url2 } }));
-    }
-    ++ctx.generation;
-    ctx.lastCheck = 0;
-    if (!keep && (mode !== "buy" || !ctx.current.connected))
-      update(ctx, false);
-    schedule(ctx, 1e3);
-  });
-  return url2;
-}
-async function orderPro(ctx, localeHint, options) {
-  if (ctx.loginOnly)
-    throw new Error("Only Yunfan account sign-in is available.");
-  await hydrateSession(ctx);
-  expectPurchase(ctx);
-  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  const paymentLocale = options?.paymentLocale === "zh" || options?.paymentLocale === "en" ? options.paymentLocale : void 0;
-  const loc = paymentLocale ?? clientLocale(ctx.kit, localeHint);
-  const piece = pieceRequest(ctx);
-  if (ctx.cachedOrder && ctx.cachedOrder.piece === piece.item?.key && ctx.cachedOrder.origin === origin && ctx.cachedOrder.locale === loc && Date.now() - ctx.cachedOrder.at < 8e3) {
-    const hit = ctx.cachedOrder.result;
-    ctx.cachedOrder = void 0;
-    if (ctx.current.pro)
-      return { status: "active", state: ctx.current };
-    schedule(ctx, hit.status === "qr" || hit.status === "redirect" ? 2500 : 6e4);
-    return hit;
-  }
-  const version2 = ctx.generation;
-  let record3;
-  try {
-    const stored = await ctx.storage.read();
-    if (stored)
-      record3 = JSON.parse(stored);
-  } catch {
-  }
-  if (record3?.origin === origin && typeof record3.token === "string") {
-    const rights = await entitlement(origin, record3.token).catch(() => null);
-    if (rights?.ok) {
-      const ent = await rights.json().catch(() => null);
-      if (ent && unlocks(ctx, ent)) {
-        applyEntitlement(ctx, ent);
-        if (serverSaysPro(ctx, ent) || ctx.pieces.length)
-          await rememberProCheck(ctx, record3.token, serverSaysPro(ctx, ent), ctx.current.account);
-        schedule(ctx, 6e4);
-        return { status: "active", state: ctx.current };
-      }
-    }
-  }
-  const requestOrder = async (checkoutUrl, token, cookie, persist) => {
-    const res = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, { ...options?.prepared && { prepared: true }, ...piece }, token, cookie, localeHint, paymentLocale);
-    if (res.status === 401 || res.status === 403 || res.status === 404 || res.status === 410)
-      return null;
-    if (!res.ok)
-      throw new Error("Unable to load WeChat Pay QR code.");
-    const nextCookie = mergeCookies(cookie, res);
-    const data = await res.json();
-    if (persist || nextCookie !== cookie) {
-      await writeSession(ctx, async () => {
-        if (version2 !== ctx.generation || ctx.disposed || origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
-          return;
-        await ctx.storage.write(sessionRecord(ctx, { origin, token, checkoutUrl, ...nextCookie && { cookie: nextCookie } }));
-        if (persist) {
-          ++ctx.generation;
-          ctx.lastCheck = 0;
-        }
-      });
-    }
-    if (data.active === true) {
-      const rights = await entitlement(origin, token).catch(() => null);
-      if (rights?.ok) {
-        const ent = await rights.json();
-        applyEntitlement(ctx, ent);
-        if (serverSaysPro(ctx, ent) || ctx.pieces.length)
-          await rememberProCheck(ctx, token, serverSaysPro(ctx, ent), ctx.current.account);
-      } else if (piece.item) {
-        ctx.pieces = [...ctx.pieces, { ...piece.item, expiresAt: Date.now() + 24 * 60 * 6e4 }];
-        update(ctx, false, true, ctx.current.account);
-      } else
-        update(ctx, true, true, ctx.current.account);
-      schedule(ctx, 6e4);
-      return { status: "active", state: ctx.current };
-    }
-    if (typeof data.qr === "string" && data.qr) {
-      schedule(ctx, 4e3);
-      const qr = data.qr.startsWith("data:image/") ? data.qr : "data:image/png;base64," + data.qr;
-      return {
-        status: "qr",
-        qr,
-        amountFen: typeof data.amountFen === "number" ? data.amountFen : ctx.kit.config.defaultAmountFen,
-        ...typeof data.expiresAt === "string" && { expiresAt: data.expiresAt }
-      };
-    }
-    if (typeof data.checkoutUrl === "string" && /^https:\/\//.test(data.checkoutUrl)) {
-      schedule(ctx, 4e3);
-      return { status: "redirect", url: data.checkoutUrl };
-    }
-    throw new Error(`Invalid ${ctx.kit.config.appName} checkout response.`);
-  };
-  const existingCookie = record3?.origin === origin && typeof record3.cookie === "string" ? record3.cookie : void 0;
-  if (record3?.origin === origin && typeof record3.checkoutUrl === "string" && typeof record3.token === "string") {
-    const existing = await requestOrder(record3.checkoutUrl, record3.token, existingCookie, false);
-    if (existing) {
-      const mismatchedMethod = Boolean(paymentLocale) && (loc === "zh" ? existing.status === "redirect" : existing.status === "qr");
-      if (!mismatchedMethod)
-        return existing;
-    }
-  }
-  const existingToken = record3?.origin === origin && typeof record3.token === "string" ? record3.token : void 0;
-  const waiting = ctx.pendingCheckout;
-  if (waiting && waiting.origin === origin && waiting.locale === loc && waiting.forToken === existingToken && Date.now() - (waiting.at ?? 0) < NEEDS_PHONE_REUSE_MS) {
-    return { status: "needsPhone" };
-  }
-  const flow = await createCheckoutFlow(ctx.kit, origin, existingToken, existingCookie, localeHint, paymentLocale);
-  const ordered = await requestOrder(flow.url, flow.token, flow.cookie, true);
-  if (ordered)
-    return ordered;
-  ctx.pendingCheckout = { ...flow, at: Date.now(), ...existingToken && { forToken: existingToken } };
-  return { status: "needsPhone" };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/feedback.js
-var FeedbackServiceError = class extends Error {
-  status;
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-};
-var api2 = (path) => path;
-var TICKET_ID = /^fb_[0-9a-f]{24,32}$/;
-async function readStoredToken(ctx, origin) {
-  await hydrateSession(ctx);
-  try {
-    const stored = await ctx.storage.read();
-    if (!stored)
-      return void 0;
-    const record3 = JSON.parse(stored);
-    if (record3.origin === origin && typeof record3.token === "string" && /^[A-Za-z0-9_-]{43}$/.test(record3.token)) {
-      return record3.token;
-    }
-  } catch {
-  }
-  return void 0;
-}
-async function feedbackHeaders(ctx, origin, hostHint) {
-  const token = await readStoredToken(ctx, origin);
-  const installId = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
-  const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
-  const hostName = refineTelemetryHost(hostHint) || refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
-  const locale = clientLocale(ctx.kit);
-  return {
-    [ctx.kit.config.localeHeader]: locale,
-    "x-yunfan-host": hostName,
-    "x-yunfan-os": os,
-    "x-yunfan-version": ctx.kit.config.version,
-    ...installId && { "x-yunfan-install": installId },
-    ...token && { authorization: "Bearer " + token }
-  };
-}
-async function parseFeedbackResponse(res, fallbackError) {
-  const body = await res.json().catch(() => null);
-  if (!res.ok) {
-    const msg = body && typeof body.error === "string" ? body.error : fallbackError;
-    throw new FeedbackServiceError(res.status, msg);
-  }
-  return body;
-}
-function normalizeTicket(raw) {
-  return {
-    id: raw.id,
-    product: raw.product,
-    status: raw.status === "closed" ? "closed" : "open",
-    category: raw.category || "bug",
-    content: raw.content,
-    imageCount: raw.imageCount,
-    unread: raw.unread === true,
-    ...typeof raw.lastReply === "string" && raw.lastReply && { lastReply: raw.lastReply },
-    createdAt: raw.createdAt,
-    updatedAt: raw.updatedAt,
-    ...Array.isArray(raw.messages) && {
-      messages: raw.messages.map((m) => ({
-        id: m.id,
-        senderType: m.senderType === "support" ? "support" : "user",
-        senderName: m.senderName,
-        content: m.content,
-        images: Array.isArray(m.images) ? m.images.filter((u) => typeof u === "string") : [],
-        createdAt: m.createdAt
-      }))
-    }
-  };
-}
-function storeReviewUrl(ctx, hostHint) {
-  const hostName = refineTelemetryHost(hostHint) || refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
-  return productStoreReviewUrl(ctx.kit.config.id, hostName);
-}
-async function listFeedback(ctx, hostHint, live = false) {
-  if (!live && !await hasFeedbackMarker(ctx.kit)) {
-    return { items: [], unreadCount: 0, reviewUrl: storeReviewUrl(ctx, hostHint) };
-  }
-  let origin;
-  try {
-    origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  } catch {
-    return { items: [], unreadCount: 0, reviewUrl: storeReviewUrl(ctx, hostHint) };
-  }
-  const headers = await feedbackHeaders(ctx, origin, hostHint);
-  const url2 = `${origin}${api2("/billing/v1/feedback")}?product=${encodeURIComponent(ctx.kit.config.id)}`;
-  const res = await fetch(url2, { headers, redirect: "error", signal: AbortSignal.timeout(8e3) });
-  const data = await parseFeedbackResponse(res, "Unable to load feedback.");
-  if (Array.isArray(data.items) && data.items.length > 0) {
-    await markFeedbackSubmitted(ctx.kit);
-  }
-  return {
-    items: Array.isArray(data.items) ? data.items.map((t) => normalizeTicket({ ...t, messages: [] })) : [],
-    unreadCount: typeof data.unreadCount === "number" && data.unreadCount > 0 ? data.unreadCount : 0,
-    reviewUrl: storeReviewUrl(ctx, hostHint)
-  };
-}
-async function getFeedback(ctx, id, hostHint) {
-  if (!TICKET_ID.test(id))
-    throw new FeedbackServiceError(404, "Feedback ticket not found.");
-  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  const headers = await feedbackHeaders(ctx, origin, hostHint);
-  const res = await fetch(`${origin}/billing/v1/feedback/${encodeURIComponent(id)}`, {
-    headers,
-    redirect: "error",
-    signal: AbortSignal.timeout(8e3)
-  });
-  return normalizeTicket(await parseFeedbackResponse(res, "Unable to load feedback thread."));
-}
-async function submitFeedback(ctx, input2, hostHint) {
-  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  await (ctx.trial ??= startTrial(ctx));
-  const headers = await feedbackHeaders(ctx, origin, hostHint);
-  const payload = {
-    product: ctx.kit.config.id,
-    category: input2.category ?? "bug",
-    content: typeof input2.content === "string" ? input2.content : "",
-    ...typeof input2.contact === "string" && input2.contact.trim() && { contact: input2.contact.trim() },
-    tier: usageTier(ctx),
-    ...Array.isArray(input2.images) && input2.images.length > 0 && {
-      images: input2.images.map((img) => ({ data: img.data, ...img.mimeType && { mimeType: img.mimeType } }))
-    }
-  };
-  const res = await fetch(origin + api2("/billing/v1/feedback"), {
-    method: "POST",
-    headers: { ...headers, "content-type": "application/json" },
-    redirect: "error",
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(2e4)
-  });
-  const created = normalizeTicket(await parseFeedbackResponse(res, "Unable to submit feedback."));
-  await markFeedbackSubmitted(ctx.kit);
-  return created;
-}
-async function replyFeedback(ctx, id, input2, hostHint) {
-  if (!TICKET_ID.test(id))
-    throw new FeedbackServiceError(404, "Feedback ticket not found.");
-  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  const headers = await feedbackHeaders(ctx, origin, hostHint);
-  const payload = {
-    content: typeof input2.content === "string" ? input2.content : "",
-    ...Array.isArray(input2.images) && input2.images.length > 0 && {
-      images: input2.images.map((img) => ({ data: img.data, ...img.mimeType && { mimeType: img.mimeType } }))
-    }
-  };
-  const res = await fetch(`${origin}/billing/v1/feedback/${encodeURIComponent(id)}/messages`, {
-    method: "POST",
-    headers: { ...headers, "content-type": "application/json" },
-    redirect: "error",
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(2e4)
-  });
-  return normalizeTicket(await parseFeedbackResponse(res, "Unable to send reply."));
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/license/kit.js
-function createLicenseKit(config3) {
-  const kit = {
-    config: { localeHeader: "x-yunfan-locale", pendingTokenHeaders: ["x-yunfan-pending-token"], ...config3 },
-    review: config3.review,
-    cachedOsLocale: void 0,
-    sessionMemory: /* @__PURE__ */ new Map()
-  };
-  const live = /* @__PURE__ */ new Set();
-  const asked = (ctx) => {
-    if (ctx.disposed)
-      return;
-    live.delete(ctx);
-    live.add(ctx);
-  };
-  const count2 = (event) => {
-    const ctx = [...live].at(-1);
-    if (ctx)
-      track(ctx, event);
-  };
-  function licenseService(storage, getOrigin, { loginOnly = false, host: defaultHost = "", waitPollMs = WAIT_FAST_MS, reviewPrompt = true, noTrial = false, codeOnlyEmail = false, appleIap } = {}) {
-    const ctx = createServiceContext(kit, storage, getOrigin, {
-      loginOnly,
-      host: defaultHost,
-      waitPollMs,
-      reviewPrompt,
-      noTrial,
-      codeOnlyEmail,
-      appleIap
-    });
-    asked(ctx);
-    const service = {
-      async state(options) {
-        asked(ctx);
-        await (ctx.trial ??= startTrial(ctx));
-        const interval = !ctx.current.pro && Date.now() < ctx.fastPollUntil ? 2e3 : 6e4;
-        if (await sessionChangedElsewhere(ctx)) {
-          ctx.lastCheck = 0;
-          ctx.retryAfter = 0;
-        }
-        if (Date.now() - ctx.lastCheck >= interval && Date.now() >= ctx.retryAfter)
-          await refresh(ctx, options?.fetchCatalog !== false);
-        followPiece(ctx);
-        await parkUnpaidSession(ctx);
-        await ctx.reviewCounting;
-        if (options?.forUi && ctx.reviewDue && hasAccess(ctx.current)) {
-          ctx.reviewDue = false;
-          const usage = await readReviewUsage(kit).catch(() => void 0);
-          if (usage && !usage.done) {
-            await writeReviewUsage(kit, { ...usage, done: true }).catch(() => {
-            });
-            return { ...ctx.current, reviewPrompt: true };
-          }
-        }
-        return ctx.current;
-      },
-      connect: (mode, localeHint) => connect2(ctx, mode, localeHint),
-      orderPro: (localeHint, options) => orderPro(ctx, localeHint, options),
-      sendPhoneCode: (phone, localeHint) => sendPhoneCode(ctx, phone, localeHint),
-      signInByPhone: (phone, code, localeHint, wechatTransactionId) => signInByPhone(ctx, phone, code, localeHint, wechatTransactionId),
-      ...appleIap && {
-        syncApplePurchase: (tx) => syncApplePurchase(ctx, tx),
-        revokeApplePurchase: (tx) => revokeApplePurchase(ctx, tx)
-      },
-      cancelSubscription: () => cancelSubscription(ctx),
-      refundOrder: () => refundOrder(ctx),
-      ...config3.pieces && {
-        async covers(piece) {
-          await service.state();
-          return ctx.ownsAll || Boolean(ctx.appleTx?.transactionId) || Boolean(coveredBy(ctx, ctx.pieces, piece));
-        }
-      },
-      deactivate: () => deactivate(ctx),
-      trialStartedNow: () => ctx.trialStartedNow === true,
-      onChange(listener) {
-        ctx.listeners.add(listener);
-        return () => ctx.listeners.delete(listener);
-      },
-      track: (event, count3, hostHint) => track(ctx, event, count3, hostHint),
-      flushTelemetry: () => flushTelemetry(ctx),
-      listFeedback: (hostHint, live2) => listFeedback(ctx, hostHint, live2),
-      getFeedback: (id, hostHint) => getFeedback(ctx, id, hostHint),
-      submitFeedback: (input2, hostHint) => submitFeedback(ctx, input2, hostHint),
-      replyFeedback: (id, input2, hostHint) => replyFeedback(ctx, id, input2, hostHint),
-      storeReviewUrl: (hostHint) => storeReviewUrl(ctx, hostHint),
-      dispose() {
-        ctx.disposed = true;
-        live.delete(ctx);
-        clearWaiting(ctx);
-        clearTimeout(ctx.trialTimer);
-        clearTimeout(ctx.timer);
-        clearTimeout(ctx.telemetryTimer);
-        sendLastTelemetry(ctx);
-        ctx.pendingEvents.clear();
-        ctx.listeners.clear();
-      }
-    };
-    return service;
-  }
-  return {
-    licenseService,
-    fileSessionStorage: (path) => fileSessionStorage(kit, path),
-    resolveOsLocale: (probe) => resolveOsLocale(kit, probe),
-    detectOsLocale: () => detectOsLocale(kit),
-    freeUses: (total2) => createFreeUses({
-      envPrefix: config3.envPrefix,
-      homeDir: config3.homeDir,
-      ...total2 !== void 0 && { total: total2 },
-      onUse: () => count2("free_use"),
-      onDenied: () => count2("free_use_denied")
-    })
-  };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/promo-ask.js
-var promoFormOf = (value) => value === "inline" ? "inline" : "popup";
-async function answerPromoAsk(context, ask) {
-  try {
-    const { kit, tier, locale, host, origin } = context;
-    if (ask.tools === true)
-      return { item: null, tools: await kit.tools({ form: "inline", tier, locale, host, origin }) };
-    const placement = typeof ask.placement === "string" ? ask.placement : context.placements[0];
-    const paywall = placement === PROMO_PAYWALL_PLACEMENT;
-    if (paywall && tier !== "trial")
-      return { item: null };
-    if (placement === void 0 || !paywall && placement !== PROMO_WELCOME_PLACEMENT && !context.placements.includes(placement))
-      return { item: null };
-    if (context.welcome && !await context.welcome(placement))
-      return { item: null };
-    const form = paywall ? "inline" : context.form ?? promoFormOf(ask.form);
-    if (placement === PROMO_VIEW_PLACEMENT && typeof ask.seenMs === "number" && Number.isFinite(ask.seenMs)) {
-      const retryInMs = promoViewWaitMs(await kit.rules?.({ form, tier, locale, host, origin }), ask.seenMs);
-      if (retryInMs > 0)
-        return { item: null, retryInMs };
-    }
-    const item = await kit.next({
-      form,
-      tier,
-      completed: await context.completed(),
-      locale,
-      placement,
-      host,
-      origin,
-      ...context.explicitPlacement && { explicitPlacement: true },
-      ...context.newUser !== void 0 && { newUser: context.newUser }
-    });
-    return { item: item ?? null };
-  } catch {
-    return { item: null };
-  }
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/account-routes.js
-var DEFAULT_MAX_BODY = 64 * 1024;
-var FEEDBACK_MAX_BODY = 3 * 1024 * 1024;
-var LOOPBACK_HOST = /^(?:127\.0\.0\.1|localhost|\[::1\])(?::[0-9]+)?$/;
-var HINT = /^[A-Za-z0-9._-]{1,64}$/;
-var TRACK_EVENT = /^[a-z][a-z0-9_]{0,39}$/;
-var PROMO_ID = /^[a-z0-9][a-z0-9_-]{0,63}$/;
-var FEEDBACK_ITEM_GET = /^feedback\/(fb_[0-9a-f]{24,32})$/;
-var FEEDBACK_ITEM_REPLY = /^feedback\/(fb_[0-9a-f]{24,32})\/messages$/;
-var FEEDBACK_CATEGORIES = /* @__PURE__ */ new Set(["bug", "feature", "billing", "ux", "other"]);
-var PROMO_EVENTS = /* @__PURE__ */ new Set(["visible", "shown", "clicked", "dismissed", "dismissed_app", "opted_out"]);
-var GET_PATHS = /* @__PURE__ */ new Set(["state", "events", "feedback", "feedback-thread"]);
-var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "subscription-cancel", "refund-order", "track", "feedback", "feedback-reply", "review-open"]);
-var PROMO_PATHS = /* @__PURE__ */ new Set(["promo", "promo-tools", "promo-event", "promo-off", "promo-preference"]);
-var Refusal = class extends Error {
-  status;
-  body;
-  constructor(status, message, body) {
-    super(message);
-    this.status = status;
-    this.body = body;
-  }
-};
-function copyLivePricing(raw) {
-  if (!raw || typeof raw.priceFen !== "number" || typeof raw.priceZh !== "string")
-    return void 0;
-  const copyMap = (src) => {
-    if (!src || typeof src !== "object")
-      return void 0;
-    const out = {};
-    for (const [k, v] of Object.entries(src)) {
-      if (typeof v === "string")
-        out[k] = v;
-    }
-    return Object.keys(out).length ? out : void 0;
-  };
-  const zh2 = copyMap(raw.copy?.zh);
-  const en = copyMap(raw.copy?.en);
-  return {
-    priceFen: raw.priceFen,
-    priceZh: raw.priceZh,
-    ...typeof raw.priceCents === "number" && { priceCents: raw.priceCents },
-    ...typeof raw.priceEn === "string" && { priceEn: raw.priceEn },
-    ...(raw.billingPeriod === "month" || raw.billingPeriod === "year") && { billingPeriod: raw.billingPeriod },
-    ...raw.passPeriod === "year" && { passPeriod: "year" },
-    ...raw.cardBillingPeriod && { cardBillingPeriod: raw.cardBillingPeriod },
-    ...typeof raw.trialDays === "number" && { trialDays: raw.trialDays },
-    ...typeof raw.refundDays === "number" && { refundDays: raw.refundDays },
-    ...(zh2 || en) && { copy: { ...zh2 && { zh: zh2 }, ...en && { en } } }
-  };
-}
-function stateFields(state) {
-  const opens = typeof state.usage?.opens === "number" && Number.isSafeInteger(state.usage.opens) && state.usage.opens > 0 ? state.usage.opens : 0;
-  const edits = typeof state.usage?.edits === "number" && Number.isSafeInteger(state.usage.edits) && state.usage.edits > 0 ? state.usage.edits : 0;
-  const pricing = copyLivePricing(state.pricing);
-  const newVersion2 = parseNewVersion(state.newVersion);
-  const fq = state.freeQuota;
-  const freeQuota = fq && typeof fq.total === "number" && fq.total > 0 && typeof fq.used === "number" && typeof fq.remaining === "number" ? { total: fq.total, used: fq.used, remaining: fq.remaining, activeAllowed: fq.activeAllowed === true, ...fq.rulesChanged === true && { rulesChanged: true } } : void 0;
-  return {
-    pro: state.pro === true,
-    ...typeof state.trialUntil === "number" && { trialUntil: state.trialUntil },
-    ...typeof state.connected === "boolean" && { connected: state.connected },
-    ...typeof state.account === "string" && { account: state.account },
-    ...state.needsEmailLink === true && { needsEmailLink: true },
-    ...freeQuota && { freeQuota },
-    ...typeof state.lastSignIn === "string" && { lastSignIn: state.lastSignIn },
-    ...state.signInAgain === true && { signInAgain: true },
-    ...state.signInNotKept === true && { signInNotKept: true },
-    ...typeof state.expiresAt === "number" && Number.isFinite(state.expiresAt) && { expiresAt: state.expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } },
-    ...state.expired === true && { expired: true },
-    ...typeof state.refundEligibleUntil === "number" && Number.isFinite(state.refundEligibleUntil) && { refundEligibleUntil: state.refundEligibleUntil },
-    ...state.item && { item: { chosen: state.item.chosen === true, owned: state.item.owned === true, count: Number(state.item.count) || 0 } },
-    ...pricing && { pricing },
-    ...newVersion2 && { newVersion: newVersion2 },
-    ...state.reviewPrompt === true && { reviewPrompt: true },
-    ...(opens > 0 || edits > 0) && { usage: { opens, edits } }
-  };
-}
-var text2 = (value) => typeof value === "string" ? value : "";
-var hint = (value) => value && HINT.test(value) ? value : void 0;
-function parseFeedbackAttachments(raw) {
-  if (raw === void 0)
-    return void 0;
-  if (!Array.isArray(raw) || raw.length > 4)
-    throw new Refusal(400, "At most 4 images may be attached.");
-  return raw.map((item) => {
-    if (!item || typeof item !== "object" || typeof item.data !== "string") {
-      throw new Refusal(400, "Invalid image attachment.");
-    }
-    const mime = item.mimeType;
-    return { data: item.data, ...typeof mime === "string" && mime && { mimeType: mime } };
-  });
-}
-function send(res, status, body, extra = {}) {
-  if (res.headersSent) {
-    res.end();
-    return;
-  }
-  res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra });
-  res.end(JSON.stringify(body));
-}
-function readBody(req, limit) {
-  return new Promise((resolve5, reject) => {
-    const tooLarge = () => {
-      req.resume();
-      reject(new Refusal(413, "The request is too large."));
-    };
-    if (Number(req.headers["content-length"]) > limit)
-      return tooLarge();
-    const chunks = [];
-    let size = 0;
-    let over = false;
-    req.on("data", (chunk) => {
-      if (over)
-        return;
-      size += chunk.length;
-      if (size > limit) {
-        over = true;
-        chunks.length = 0;
-        tooLarge();
-      } else
-        chunks.push(chunk);
-    });
-    req.on("end", () => {
-      if (over)
-        return;
-      const raw = Buffer.concat(chunks).toString("utf8");
-      try {
-        const parsed2 = raw.trim() ? JSON.parse(raw) : {};
-        if (!parsed2 || typeof parsed2 !== "object" || Array.isArray(parsed2))
-          throw new Error("not an object");
-        resolve5(parsed2);
-      } catch {
-        reject(new Refusal(400, "The request body must be a JSON object."));
-      }
-    });
-    req.on("error", reject);
-  });
-}
-function createAccountRoutes(options) {
-  const prefix2 = options.prefix ?? "/api/account/";
-  if (!prefix2.startsWith("/") || !prefix2.endsWith("/"))
-    throw new Error("The account routes' prefix must start and end with a slash.");
-  const maxBody = options.maxBodyBytes ?? DEFAULT_MAX_BODY;
-  const promo = options.promo;
-  let warmedAt = 0;
-  const WARM_EVERY_MS = 10 * 6e4;
-  const streams = /* @__PURE__ */ new Map();
-  const present = async (state, binding, request) => {
-    const shown = options.present ? await options.present(state, binding, request) : state;
-    return stateFields(options.freeUses && !hasAccess(shown) ? { ...shown, freeQuota: await options.freeUses.state() } : shown);
-  };
-  function hostAllowed(req) {
-    const host = (req.headers.host ?? "").toLowerCase();
-    return LOOPBACK_HOST.test(host) || host !== "" && options.allowHost?.(host) === true ? host : void 0;
-  }
-  function fromOwnPage2(req, host, write) {
-    const origin = req.headers.origin;
-    const own2 = origin === `http://${host}` || !LOOPBACK_HOST.test(host) && origin === `https://${host}`;
-    if (write)
-      return own2 && /^application\/json(?:\s*;|$)/i.test(req.headers["content-type"] ?? "");
-    return (origin === void 0 || own2) && req.headers["sec-fetch-site"] !== "cross-site";
-  }
-  function service(binding) {
-    if (!binding.service)
-      throw new Refusal(503, "The account service is unavailable.");
-    return binding.service;
-  }
-  function openStream(request, res, binding) {
-    if (request.req.destroyed || res.destroyed || res.writableEnded)
-      return;
-    res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store", connection: "keep-alive" });
-    res.write(": connected\n\n");
-    const push = (state) => {
-      void present(state, binding, request).then((shown) => {
-        if (streams.has(res))
-          res.write(`event: license
-data: ${JSON.stringify(shown)}
-
-`);
-      }).catch(() => {
-      });
-    };
-    const stopLicense = binding.service?.onChange(push);
-    const stopUses = options.freeUses?.onChange(() => void binding.service?.state().then(push, () => {
-    }));
-    const stop = () => {
-      stopLicense?.();
-      stopUses?.();
-    };
-    streams.set(res, stop);
-    const cleanup = () => {
-      if (!streams.delete(res))
-        return;
-      stop();
-    };
-    request.req.on("close", cleanup);
-    res.on("close", cleanup);
-  }
-  async function orderAnswer(result, binding, request) {
-    switch (result.status) {
-      case "qr":
-        return { status: "qr", qr: result.qr, amountFen: result.amountFen, ...typeof result.expiresAt === "string" && { expiresAt: result.expiresAt } };
-      case "active":
-        return { status: "active", state: await present(result.state, binding, request) };
-      case "redirect":
-        return { status: "redirect", url: result.url };
-      default:
-        return { status: "needsPhone" };
-    }
-  }
-  async function post(path, body, binding, request) {
-    const locale = typeof body.locale === "string" ? [body.locale] : [];
-    switch (path) {
-      case "checkout": {
-        const mode = body.mode;
-        if (mode !== "buy" && mode !== "restore")
-          throw new Refusal(400, "invalid checkout mode");
-        if (mode === "buy" && binding.account !== "purchase")
-          throw new Refusal(403, "Buying is not available here; sign in to restore Pro.");
-        const url2 = await service(binding).connect(mode, ...locale);
-        let opened = false;
-        if (body.open === true && options.openUrl && /^https:\/\//i.test(url2)) {
-          try {
-            await options.openUrl(url2);
-            opened = true;
-          } catch {
-          }
-        }
-        return { url: url2, ...opened && { opened: true } };
-      }
-      case "order-pro": {
-        if (binding.account !== "purchase")
-          throw new Refusal(403, "Paying in the panel is not available here.");
-        const license = service(binding);
-        if (typeof license.orderPro !== "function")
-          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
-        const paymentLocale = body.paymentLocale === "zh" || body.paymentLocale === "en" ? body.paymentLocale : void 0;
-        const orderOpts = body.prepared === true || paymentLocale ? { ...body.prepared === true && { prepared: true }, ...paymentLocale && { paymentLocale } } : void 0;
-        const order = orderOpts ? license.orderPro(locale[0], orderOpts) : license.orderPro(...locale);
-        return { result: await orderAnswer(await order, binding, request) };
-      }
-      case "phone-send": {
-        const license = service(binding);
-        if (typeof license.sendPhoneCode !== "function")
-          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
-        const result = await license.sendPhoneCode(text2(body.phone), ...locale);
-        const answer = result.ok ? { ok: true, value: void 0 } : { ok: false, reason: result.reason };
-        return { result: answer };
-      }
-      case "phone-verify": {
-        const license = service(binding);
-        if (typeof license.signInByPhone !== "function")
-          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
-        const wxTx = typeof body.wechatTransactionId === "string" && body.wechatTransactionId.trim() ? body.wechatTransactionId.trim() : void 0;
-        const result = wxTx ? await license.signInByPhone(text2(body.phone), text2(body.code), locale[0], wxTx) : await license.signInByPhone(text2(body.phone), text2(body.code), ...locale);
-        const answer = result.ok ? { ok: true, value: await present(result.value, binding, request) } : { ok: false, reason: result.reason };
-        return { result: answer };
-      }
-      case "subscription-cancel": {
-        const license = service(binding);
-        if (typeof license.cancelSubscription !== "function")
-          throw new Refusal(501, "not supported", { error: "not supported" });
-        const result = await license.cancelSubscription();
-        return { result: result.ok ? { ok: true, value: await present(result.value, binding, request) } : result };
-      }
-      case "refund-order": {
-        const license = service(binding);
-        if (typeof license.refundOrder !== "function")
-          throw new Refusal(501, "not supported", { error: "not supported" });
-        const result = await license.refundOrder();
-        return { result: result.ok ? { ...result, state: await present(result.state, binding, request) } : result };
-      }
-      case "signout": {
-        const license = service(binding);
-        await license.deactivate();
-        return present(await license.state(), binding, request);
-      }
-      case "track": {
-        const event = text2(body.event);
-        if (TRACK_EVENT.test(event) && options.trackingAllowed?.(binding, request) !== false)
-          binding.service?.track?.(event);
-        return {};
-      }
-      case "review-open": {
-        const license = service(binding);
-        if (typeof license.storeReviewUrl !== "function")
-          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
-        const url2 = license.storeReviewUrl(binding.host);
-        let opened = false;
-        if (body.open === true && options.openUrl && /^https:\/\//i.test(url2)) {
-          try {
-            await options.openUrl(url2);
-            opened = true;
-          } catch {
-          }
-        }
-        return { url: url2, ...opened && { opened: true } };
-      }
-      case "feedback": {
-        const license = service(binding);
-        if (typeof license.submitFeedback !== "function")
-          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
-        const rawCat = text2(body.category).trim().toLowerCase();
-        const category = rawCat && FEEDBACK_CATEGORIES.has(rawCat) ? rawCat : "bug";
-        const images = parseFeedbackAttachments(body.images);
-        const ticket = await license.submitFeedback({
-          category,
-          content: text2(body.content),
-          ...typeof body.contact === "string" && { contact: body.contact },
-          ...images && { images }
-        }, binding.host);
-        return { ticket };
-      }
-      case "promo":
-      case "promo-tools": {
-        const tools = path === "promo-tools";
-        if (!binding.service || promo.enabled && !await promo.enabled(binding, request, tools ? void 0 : text2(body.placement) || void 0))
-          return tools ? { tools: [] } : { item: null };
-        const state = await present(await binding.service.state(), binding, request);
-        if (!tools && body.placement === "paywall" && (binding.account !== "purchase" || state.pro))
-          return { item: null };
-        if (tools && promo.kit.completed) {
-          try {
-            promo.kit.completed(await promo.completed(binding, request));
-          } catch {
-          }
-        }
-        const reply = await answerPromoAsk({
-          kit: promo.kit,
-          placements: promo.placements,
-          tier: state.pro && !state.trial ? "pro" : "trial",
-          completed: () => promo.completed(binding, request),
-          locale: promo.locale(),
-          host: binding.host,
-          origin: promo.origin(),
-          ...binding.account === "restore" && { form: "inline" }
-        }, tools ? { tools: true } : { form: body.form, placement: body.placement, seenMs: body.seenMs });
-        return tools ? { tools: reply.tools ?? [] } : { item: reply.item, ...reply.retryInMs && { retryInMs: reply.retryInMs } };
-      }
-      case "promo-preference": {
-        if (!promo.kit.preference)
-          throw new Refusal(501, "not supported", { error: "not supported" });
-        const v = body.value;
-        if (v !== void 0 && v !== "personal" && v !== "standard" && v !== "off")
-          throw new Refusal(400, "invalid preference", { error: "invalid preference" });
-        return { value: promo.kit.preference(v) };
-      }
-      case "promo-event": {
-        const id = text2(body.id);
-        const event = text2(body.event);
-        if (PROMO_ID.test(id) && PROMO_EVENTS.has(event))
-          promo.kit.event(id, event, promoFormOf(body.form), ...body.view && typeof body.view === "object" ? [body.view] : []);
-        return {};
-      }
-      default:
-        promo.kit.setDisabled(true);
-        return {};
-    }
-  }
-  return {
-    async handle(req, res, url2 = new URL(req.url ?? "/", "http://localhost")) {
-      if (!url2.pathname.startsWith(prefix2))
-        return false;
-      try {
-        const host = hostAllowed(req);
-        if (host === void 0)
-          throw new Refusal(403, "forbidden");
-        const path = url2.pathname.slice(prefix2.length);
-        const fbGetMatch = FEEDBACK_ITEM_GET.exec(path);
-        const fbReplyMatch = FEEDBACK_ITEM_REPLY.exec(path);
-        const canGet = GET_PATHS.has(path) || Boolean(fbGetMatch);
-        const canPost = POST_PATHS.has(path) || Boolean(fbReplyMatch) || Boolean(promo && PROMO_PATHS.has(path));
-        if (!canGet && !canPost)
-          throw new Refusal(404, "not found");
-        if (req.method === "GET" && !canGet || req.method === "POST" && !canPost || req.method !== "GET" && req.method !== "POST") {
-          const allow = canGet && canPost ? "GET, POST" : canGet ? "GET" : "POST";
-          send(res, 405, { error: "method not allowed" }, { allow });
-          return true;
-        }
-        const method = req.method;
-        if (!fromOwnPage2(req, host, method === "POST"))
-          throw new Refusal(403, "forbidden");
-        if (options.authorize && !await options.authorize(req, url2))
-          throw new Refusal(401, "unauthorized");
-        const request = {
-          req,
-          url: url2,
-          ...hint(url2.searchParams.get("host")) && { host: hint(url2.searchParams.get("host")) },
-          ...hint(url2.searchParams.get("account")) && { account: hint(url2.searchParams.get("account")) }
-        };
-        const isFeedbackUpload = path === "feedback" || path === "feedback-reply" || Boolean(fbReplyMatch);
-        const bodyLimit = isFeedbackUpload ? Math.max(maxBody, FEEDBACK_MAX_BODY) : maxBody;
-        const body = method === "POST" ? await readBody(req, bodyLimit) : {};
-        const binding = await options.resolve(request);
-        if (path === "events") {
-          openStream(request, res, binding);
-          return true;
-        }
-        if (path === "state") {
-          const state = binding.service ? await binding.service.state({ forUi: true }) : { pro: false };
-          const shown = await present(state, binding, request);
-          send(res, 200, shown);
-          if (promo && binding.service && Date.now() - warmedAt > WARM_EVERY_MS && (!promo.enabled || await promo.enabled(binding, request))) {
-            warmedAt = Date.now();
-            void promo.kit.rules?.({ form: "popup", tier: shown.pro && !shown.trial ? "pro" : "trial", locale: promo.locale(), host: binding.host, origin: promo.origin() }).catch(() => {
-            });
-          }
-          return true;
-        }
-        if (path === "feedback" && method === "GET") {
-          if (!binding.service || typeof binding.service.listFeedback !== "function") {
-            send(res, 200, { items: [], unreadCount: 0 });
-            return true;
-          }
-          const live = url2.searchParams.get("live") === "1";
-          send(res, 200, await binding.service.listFeedback(binding.host, live));
-          return true;
-        }
-        if (fbGetMatch || path === "feedback-thread") {
-          const license = service(binding);
-          if (typeof license.getFeedback !== "function")
-            throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
-          const ticketId = fbGetMatch ? fbGetMatch[1] : text2(url2.searchParams.get("id"));
-          send(res, 200, { ticket: await license.getFeedback(ticketId, binding.host) });
-          return true;
-        }
-        if (fbReplyMatch || path === "feedback-reply") {
-          const license = service(binding);
-          if (typeof license.replyFeedback !== "function")
-            throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
-          const ticketId = fbReplyMatch ? fbReplyMatch[1] : text2(body.id);
-          const images = parseFeedbackAttachments(body.images);
-          const ticket = await license.replyFeedback(ticketId, {
-            content: text2(body.content),
-            ...images && { images }
-          }, binding.host);
-          send(res, 200, { ticket });
-          return true;
-        }
-        send(res, 200, await post(path, body, binding, request));
-      } catch (error62) {
-        if (error62 instanceof Refusal) {
-          send(res, error62.status, error62.body ?? { error: error62.message }, error62.status === 413 ? { connection: "close" } : {});
-        } else if (error62 instanceof FeedbackServiceError) {
-          send(res, error62.status, { error: error62.message });
-        } else {
-          send(res, 500, { error: error62 instanceof Error ? error62.message : String(error62) });
-        }
-      }
-      return true;
-    },
-    close() {
-      for (const [res, stop] of streams) {
-        stop();
-        res.end();
-      }
-      streams.clear();
-    }
-  };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/usage.js
-var import_node_fs12 = require("node:fs");
-var import_node_os7 = require("node:os");
-var import_node_path15 = require("node:path");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/demo.js
-var import_node_crypto5 = require("node:crypto");
-function canonical(value) {
-  if (typeof value === "string")
-    return value.replace(/\r\n?/g, "\n");
-  if (Array.isArray(value))
-    return value.map((item) => item === void 0 ? null : canonical(item));
-  if (value && typeof value === "object") {
-    const out = {};
-    for (const key2 of Object.keys(value).sort()) {
-      const item = value[key2];
-      if (item !== void 0)
-        out[key2] = canonical(item);
-    }
-    return out;
-  }
-  return value;
-}
-function canonicalDemoJson(value) {
-  return JSON.stringify(canonical(value)) ?? "null";
-}
-function builtInDemos(demos, options = {}) {
-  const normalize = options.normalize ?? ((input2) => input2);
-  const digestOf = (input2) => (0, import_node_crypto5.createHash)("sha256").update(canonicalDemoJson(normalize(input2)), "utf8").digest();
-  const held = /* @__PURE__ */ new Map();
-  for (const [id, input2] of Object.entries(demos)) {
-    held.set(id, { json: JSON.stringify(input2), digest: digestOf(input2) });
-  }
-  const has = (id) => typeof id === "string" && held.has(id);
-  return {
-    ids: [...held.keys()],
-    has,
-    get(id) {
-      return has(id) ? JSON.parse(held.get(id).json) : void 0;
-    },
-    match(input2) {
-      if (input2 === void 0 || input2 === null)
-        return void 0;
-      let digest;
-      try {
-        digest = digestOf(input2);
-      } catch {
-        return void 0;
-      }
-      for (const [id, demo] of held) {
-        if ((0, import_node_crypto5.timingSafeEqual)(digest, demo.digest))
-          return id;
-      }
-      return void 0;
-    }
-  };
-}
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/viewer-account.js
-var import_promises3 = require("node:fs/promises");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/use-scope.js
-var import_node_fs13 = require("node:fs");
-var import_node_os8 = require("node:os");
-var import_node_path16 = require("node:path");
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/stop.js
-var import_promises4 = require("node:timers/promises");
-var import_node_crypto6 = require("node:crypto");
-var import_node_fs14 = require("node:fs");
-var import_node_http2 = require("node:http");
-var import_node_net = require("node:net");
-var import_node_path17 = require("node:path");
-var STOP_FRESH_MS = 3 * 6e4;
-
-// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-node/dist/open-url.js
-var import_node_child_process3 = require("node:child_process");
-
-// src/account.ts
-var PROMO_PLACEMENTS = ["sheet_exported", "view_opened"];
-function createAccount(product) {
-  const sold = product.sold;
-  if (!sold) return void 0;
-  const env2 = (name) => process.env[`${product.envPrefix}_${name}`];
-  const origin = () => env2("BILLING_ORIGIN") || YUNFAN_BILLING_ORIGIN;
-  const kit = createLicenseKit({
-    ...sold.config,
-    version: product.version,
-    envPrefix: product.envPrefix,
-    defaultAmountFen: sold.price.fen,
-    // 主目录路径里带这些片段的算测试环境，不上报匿名使用计数
-    testHomeMarkers: [`/temp/${product.slug}`, `${product.slug}-test-`]
-  });
-  const services = /* @__PURE__ */ new Map();
-  function service(mode, host) {
-    const key2 = `${mode}:${host}`;
-    let found = services.get(key2);
-    if (!found) {
-      found = kit.licenseService(kit.fileSessionStorage(), origin, { loginOnly: mode === "restore", host });
-      services.set(key2, found);
-    }
-    return found;
-  }
-  function bind(hostHint, accountHint) {
-    const host = (hostHint || env2("HOST") || notedMcpHost() || "browser").trim().toLowerCase() || "browser";
-    const mode = accountHint === "restore" || !purchaseAllowed(host) ? "restore" : "purchase";
-    return { service: service(mode, host), account: mode, host };
-  }
-  return {
-    sold,
-    origin,
-    locale: kit.detectOsLocale,
-    bind,
-    async allowed() {
-      return hasAccess(await bind().service.state());
-    },
-    promo(completed) {
-      let asked;
-      return {
-        kit: createPromoKit({
-          app: product.slug,
-          envPrefix: product.envPrefix,
-          version: product.version,
-          track: (event) => asked?.track?.(event)
-        }),
-        placements: PROMO_PLACEMENTS,
-        origin,
-        locale: kit.detectOsLocale,
-        completed,
-        enabled(binding) {
-          asked = binding.service;
-          return true;
-        }
-      };
-    },
-    dispose() {
-      for (const one of services.values()) one.dispose();
-      services.clear();
-    }
-  };
-}
 
 // src/core/tabular-io.ts
-var import_node_fs15 = require("node:fs");
-var import_node_path18 = require("node:path");
+var import_node_fs = require("node:fs");
+var import_node_path = require("node:path");
 
 // src/core/delimited.ts
 var import_papaparse = __toESM(require_papaparse(), 1);
@@ -22733,18 +16746,18 @@ var isLabel = (v) => isText(v) && !isNumeral(v) && parseDateLike(v) === null || 
 var NOTE_ROW_RE = /^[（(]?\s*(?:注|备注|附注|说明|数据来源|资料来源|来源|制表|单位|notes?|sources?|\*)\s*[)）]?\s*(?:\d+\s*)?[:：.、．]?/i;
 var TOTAL_ROW_RE = /^(?:合\s*计|总\s*计|小\s*计|共\s*计|grand\s+total|sub-?total|total)\s*[:：]?$/i;
 function guessHeader(rows) {
-  const sample2 = rows.slice(0, 200);
-  const counts = sample2.map(filled);
+  const sample = rows.slice(0, 200);
+  const counts = sample.map(filled);
   const tally = /* @__PURE__ */ new Map();
   for (const n of counts) tally.set(n, (tally.get(n) ?? 0) + 1);
   let modal = [...tally.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0] ?? 0;
-  if (modal <= 1) modal = Math.max(1, ...sample2.slice(0, 60).filter((r) => r.cells.filter(isLabel).length === filled(r)).map(filled).filter((n) => n >= 3));
+  if (modal <= 1) modal = Math.max(1, ...sample.slice(0, 60).filter((r) => r.cells.filter(isLabel).length === filled(r)).map(filled).filter((n) => n >= 3));
   if (modal <= 1 || counts[0] >= modal - (modal > 3 ? 1 : 0)) return 0;
-  for (let i2 = 0; i2 < Math.min(sample2.length, 60); i2++) {
+  for (let i2 = 0; i2 < Math.min(sample.length, 60); i2++) {
     if (counts[i2] < 2 || counts[i2] <= modal * 0.5) continue;
-    const labels = sample2[i2].cells.filter(isLabel).length;
+    const labels = sample[i2].cells.filter(isLabel).length;
     if (labels >= counts[i2] * (modal > 3 ? 0.5 : 1)) return i2;
-    const above = sample2[i2 - 1];
+    const above = sample[i2 - 1];
     return above && filled(above) >= 2 && above.cells.filter(isLabel).length === filled(above) ? i2 - 1 : 0;
   }
   return 0;
@@ -22943,6 +16956,8 @@ function parseDelimitedText(text4, delimiter2, name = "dataset", options = {}) {
   const offset = declared ? 1 : 0;
   const grid = result.data.map((cells2, i2) => ({ index: i2 + offset, cells: cells2 }));
   const table = layOutTable(grid, options);
+  const expected = result.data[table.headerRow - 1]?.length ?? 0;
+  const short2 = result.data.findIndex((r, i2) => i2 >= table.headerRow && r.length < expected && r.some((v) => v.trim()));
   for (const column2 of table.columns) {
     const values = coerceColumn(table.rows.map((r) => r[column2] ?? null));
     table.rows.forEach((r, i2) => {
@@ -22960,6 +16975,7 @@ function parseDelimitedText(text4, delimiter2, name = "dataset", options = {}) {
   return {
     name,
     format,
+    ...short2 >= 0 && { shortRow: { row: short2 + 1 + offset, columns: result.data[short2].length, expected } },
     columns: table.columns,
     rows: table.rows,
     ...used !== "," && used !== "	" && { delimiter: used },
@@ -22985,24 +17001,24 @@ var SAMPLE = 256 * 1024;
 function decodeAs(bytes, encoding) {
   return new TextDecoder(encoding).decode(bytes);
 }
-function utf16WithoutBom(sample2) {
+function utf16WithoutBom(sample) {
   let even = 0;
   let odd = 0;
-  for (let i2 = 0; i2 < sample2.length; i2++) if (sample2[i2] === 0) i2 % 2 ? odd++ : even++;
-  const half = sample2.length / 2;
+  for (let i2 = 0; i2 < sample.length; i2++) if (sample[i2] === 0) i2 % 2 ? odd++ : even++;
+  const half = sample.length / 2;
   if (odd > half * 0.3 && even < odd / 10) return "utf-16le";
   if (even > half * 0.3 && odd < even / 10) return "utf-16be";
   return void 0;
 }
-function looksLikeGbk(sample2) {
+function looksLikeGbk(sample) {
   let pairs = 0;
   let gb2312 = 0;
   let common = 0;
   let upper = 0;
-  for (let i2 = 0; i2 < sample2.length - 1; i2++) {
-    const lead = sample2[i2];
+  for (let i2 = 0; i2 < sample.length - 1; i2++) {
+    const lead = sample[i2];
     if (lead < 128) continue;
-    const trail = sample2[i2 + 1];
+    const trail = sample[i2 + 1];
     if (lead === 128 || lead === 255 || trail < 48 || trail === 127 || trail === 255) return "no";
     pairs++;
     if (trail >= 161 && (lead >= 161 && lead <= 163 || lead >= 176 && lead <= 247)) gb2312++;
@@ -23017,8 +17033,8 @@ function decodeText(bytes) {
   if (bytes[0] === 239 && bytes[1] === 187 && bytes[2] === 191) return { text: decodeAs(bytes, "utf-8"), encoding: "utf-8" };
   if (bytes[0] === 255 && bytes[1] === 254) return { text: decodeAs(bytes, "utf-16le"), encoding: "utf-16le" };
   if (bytes[0] === 254 && bytes[1] === 255) return { text: decodeAs(bytes, "utf-16be"), encoding: "utf-16be" };
-  const sample2 = bytes.subarray(0, SAMPLE);
-  const wide = utf16WithoutBom(sample2);
+  const sample = bytes.subarray(0, SAMPLE);
+  const wide = utf16WithoutBom(sample);
   if (wide) return { text: decodeAs(bytes, wide), encoding: wide };
   const utf8 = decodeAs(bytes, "utf-8");
   let broken = 0;
@@ -23029,8 +17045,14 @@ function decodeText(bytes) {
     else if (code > 127) beyondAscii++;
   }
   if (broken === 0 || broken * 50 < beyondAscii) return { text: utf8, encoding: "utf-8" };
-  const gbk = looksLikeGbk(sample2);
-  const guesses = gbk === "yes" ? [] : (0, import_chardet.analyse)(sample2);
+  try {
+    const text4 = new TextDecoder("big5", { fatal: true }).decode(sample);
+    if (/[額幣價錢臺灣臺數稱時間購進單貨總類區號編稅報餘帳結體資記筆發產]/u.test(text4) && (text4.match(/[一-鿿]/gu)?.length ?? 0) >= 2 && /[一-鿿]{2}/u.test(text4) && looksLikeGbk(sample) === "no")
+      return { text: decodeAs(bytes, "big5"), encoding: "big5" };
+  } catch {
+  }
+  const gbk = looksLikeGbk(sample);
+  const guesses = gbk === "yes" ? [] : (0, import_chardet.analyse)(sample);
   if (gbk === "yes" || gbk === "maybe" && guesses[0]?.name !== "EUC-KR") return { text: decodeAs(bytes, "gb18030"), encoding: "gb18030" };
   for (const { name } of guesses) {
     try {
@@ -23162,7 +17184,7 @@ function additiveColumns(ds, explicit) {
   });
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/fflate/esm/index.mjs
+// node_modules/fflate/esm/index.mjs
 var import_module = require("module");
 var require2 = (0, import_module.createRequire)("/");
 var _a;
@@ -24191,7 +18213,7 @@ function unzipSync(data, opts) {
   return files2;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/numfmt/dist/index.js
+// node_modules/numfmt/dist/index.js
 var codeToLocale = Object.freeze({
   1078: "af",
   1052: "sq",
@@ -26664,22 +20686,22 @@ var LRUCache = class {
   constructor(maxSize) {
     this.maxSize = maxSize;
   }
-  get(key2) {
-    const value = this.entries.get(key2);
+  get(key) {
+    const value = this.entries.get(key);
     if (value !== void 0) {
-      this.entries.delete(key2);
-      this.entries.set(key2, value);
+      this.entries.delete(key);
+      this.entries.set(key, value);
     }
     return value;
   }
-  set(key2, value) {
-    this.entries.delete(key2);
-    this.entries.set(key2, value);
+  set(key, value) {
+    this.entries.delete(key);
+    this.entries.set(key, value);
     if (this.entries.size > this.maxSize) this.entries.delete(this.entries.keys().next().value);
   }
-  getOrSet(key2, callback) {
-    const value = this.entries.has(key2) ? this.entries.get(key2) : callback(key2);
-    this.set(key2, value);
+  getOrSet(key, callback) {
+    const value = this.entries.has(key) ? this.entries.get(key) : callback(key);
+    this.set(key, value);
     return value;
   }
 };
@@ -27254,9 +21276,9 @@ var maybeAddMinus = (part) => {
 };
 var clonePart = (part, prefixToken) => {
   const r = {};
-  for (const key2 in part) {
-    const val = part[key2];
-    r[key2] = Array.isArray(val) ? [...val] : val;
+  for (const key in part) {
+    const val = part[key];
+    r[key] = Array.isArray(val) ? [...val] : val;
   }
   if (prefixToken && r.tokens) r.tokens.unshift(prefixToken);
   r.generated = true;
@@ -27574,7 +21596,7 @@ function getFormatDateInfo(pattern) {
 // src/core/xlsx.ts
 var import_saxes = __toESM(require_saxes(), 1);
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/d3-array/dist/d3-array.mjs
+// node_modules/d3-array/dist/d3-array.mjs
 function ascending(a, b) {
   return a == null || b == null ? NaN : a < b ? -1 : a > b ? 1 : a >= b ? 0 : NaN;
 }
@@ -28003,7 +22025,7 @@ function shuffler(random) {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@borgar/fx/dist/lib-22194fd9.js
+// node_modules/@borgar/fx/dist/lib-22194fd9.js
 var OPERATOR = "operator";
 var OPERATOR_TRIM = "operator-trim";
 var BOOLEAN = "bool";
@@ -29268,9 +23290,9 @@ var refPartsTree = {};
 function packList(f, node2) {
   if (f.length) {
     const keys = Array.isArray(f[0]) ? f[0] : [f[0]];
-    for (const key2 of keys) {
-      if (!node2[key2]) node2[key2] = {};
-      packList(f.slice(1), node2[key2]);
+    for (const key of keys) {
+      if (!node2[key]) node2[key] = {};
+      packList(f.slice(1), node2[key]);
     }
   } else node2[END$1] = true;
 }
@@ -29327,14 +23349,14 @@ var matcher = (tokens2, currNode, anchorIndex, rootType, xlsx = false, boundName
         }
       }
     }
-    let key2 = token.type;
+    let key = token.type;
     if (token.type === "operator") {
       if (value === "!") inPrefix = true;
-      key2 = value;
+      key = value;
     }
-    if (key2 === "range" && !value.includes(":")) key2 = REF_CELL;
-    if (!(key2 in node2)) break;
-    node2 = node2[key2];
+    if (key === "range" && !value.includes(":")) key = REF_CELL;
+    if (!(key in node2)) break;
+    node2 = node2[key];
     i2 += 1;
   }
   return best;
@@ -30867,12 +24889,12 @@ function moveFormula(formula, map2) {
     const range = parseA1Range(token.value);
     if (!range) return null;
     const next = { ...range };
-    for (const [key2, axis, edge] of [["top", "row", "start"], ["bottom", "row", "end"], ["left", "col", "start"], ["right", "col", "end"]]) {
-      const at = range[key2];
+    for (const [key, axis, edge] of [["top", "row", "start"], ["bottom", "row", "end"], ["left", "col", "start"], ["right", "col", "end"]]) {
+      const at = range[key];
       if (at === null || at === void 0) continue;
       const moved = map2[axis](at, edge);
       if (moved === void 0) return null;
-      next[key2] = moved;
+      next[key] = moved;
     }
     if ((next.top ?? 0) > (next.bottom ?? Infinity) || (next.left ?? 0) > (next.right ?? Infinity)) return null;
     out += stringifyA1Ref({ range: next });
@@ -31043,7 +25065,7 @@ function readXml(data, handlers) {
   if (handlers.close) parser.on("closetag", (tag) => handlers.close(local(tag.name)));
   parser.write(new TextDecoder(encoding).decode(data)).close();
 }
-var attr = (attrs, name) => attrs[name] ?? Object.entries(attrs).find(([key2]) => local(key2) === name)?.[1];
+var attr = (attrs, name) => attrs[name] ?? Object.entries(attrs).find(([key]) => local(key) === name)?.[1];
 var unescapeOoxml = (s) => (s.includes("_x") ? s.replace(/_x([0-9a-f]{4})_/gi, (_, hex3) => String.fromCharCode(Number.parseInt(hex3, 16))) : s).replace(/\r\n?/g, "\n");
 var isOn = (v) => v !== void 0 && v !== "0" && v !== "false";
 function columnIndex(letters) {
@@ -31179,6 +25201,7 @@ function parseXlsxBytes(bytes, options = {}) {
   if (workbook) {
     readXml(workbook, {
       open(name, a) {
+        if (name === "externalReference") throw new InputError("externalWorkbook", "Cannot resolve external workbook links offline. Remove the external links or supply a standalone workbook.");
         if (name === "workbookPr") date1904 = isOn(a.date1904);
         if (name !== "sheet") return;
         const rel = relations.get(attr(a, "id") ?? "");
@@ -31189,8 +25212,8 @@ function parseXlsxBytes(bytes, options = {}) {
     });
   }
   if (sheets.length === 0) {
-    for (const key2 of [...entries.keys()].sort((a, b) => a.localeCompare(b, "en", { numeric: true }))) {
-      if (/(?:^|\/)worksheets\/[^/]+\.xml$/i.test(key2)) sheets.push({ name: key2.split("/").pop().replace(/\.xml$/i, ""), path: key2, hidden: false });
+    for (const key of [...entries.keys()].sort((a, b) => a.localeCompare(b, "en", { numeric: true }))) {
+      if (/(?:^|\/)worksheets\/[^/]+\.xml$/i.test(key)) sheets.push({ name: key.split("/").pop().replace(/\.xml$/i, ""), path: key, hidden: false });
     }
   }
   if (sheets.length === 0) throw new InputError("notXlsx", "Invalid .xlsx workbook: no worksheet found in it.");
@@ -31320,6 +25343,7 @@ function parseXlsxBytes(bytes, options = {}) {
     format: "xlsx",
     sheetName: chosen.name,
     sheetNames: sheets.map((s) => s.name),
+    ...visible.length > 1 && { visibleSheets: visible.map((s) => s.name) },
     columns: table.columns,
     rows: table.rows,
     ...table.headerRow > 1 || table.headerRow === 0 && table.rows.length > 0 ? { headerRow: table.headerRow } : {},
@@ -31559,8 +25583,8 @@ function parseJsonlText(text4, name = "dataset") {
   const columns = normalizeColumns(keys);
   const rows = records.map((rec) => {
     const out = {};
-    keys.forEach((key2, i2) => {
-      const val = rec[key2];
+    keys.forEach((key, i2) => {
+      const val = rec[key];
       out[columns[i2]] = val === void 0 || val === null ? null : typeof val === "string" || typeof val === "number" || typeof val === "boolean" ? val : JSON.stringify(val);
     });
     return out;
@@ -31627,7 +25651,7 @@ function serializeMarkdownTable(dataset) {
 function detectTabularFormat(input2) {
   if (input2.format && input2.format !== "auto") return input2.format;
   if (input2.bytes || input2.base64) return "xlsx";
-  const ext = input2.filePath ? (0, import_node_path18.extname)(input2.filePath).toLowerCase() : "";
+  const ext = input2.filePath ? (0, import_node_path.extname)(input2.filePath).toLowerCase() : "";
   if (/^\.xl(?:s|t)[xm]$/.test(ext)) return "xlsx";
   if (ext === ".tsv") return "tsv";
   if (ext === ".jsonl" || ext === ".ndjson" || ext === ".json") return "jsonl";
@@ -31694,8 +25718,8 @@ function parseTable(input2) {
     return parseText(input2.content, { ...input2, filePath: void 0 }, name);
   }
   if (!input2.filePath) throw new InputError("noInput", "Tabular input requires content, filePath, bytes, or base64");
-  if (!(0, import_node_fs15.existsSync)(input2.filePath) || !(0, import_node_fs15.statSync)(input2.filePath).isFile()) throw new InputError("fileNotFound", `File not found: ${input2.filePath}`, { file: input2.filePath });
-  return parseBytes((0, import_node_fs15.readFileSync)(input2.filePath), input2, name);
+  if (!(0, import_node_fs.existsSync)(input2.filePath) || !(0, import_node_fs.statSync)(input2.filePath).isFile()) throw new InputError("fileNotFound", `File not found: ${input2.filePath}`, { file: input2.filePath });
+  return parseBytes((0, import_node_fs.readFileSync)(input2.filePath), input2, name);
 }
 var META = {
   xlsx: { ext: ".xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
@@ -31707,8 +25731,8 @@ var META = {
 function exportTable(dataset, format, options = {}) {
   const save = (data) => {
     if (!options.outputPath) return {};
-    (0, import_node_fs15.mkdirSync)((0, import_node_path18.dirname)(options.outputPath), { recursive: true });
-    (0, import_node_fs15.writeFileSync)(options.outputPath, data);
+    (0, import_node_fs.mkdirSync)((0, import_node_path.dirname)(options.outputPath), { recursive: true });
+    (0, import_node_fs.writeFileSync)(options.outputPath, data);
     return { writtenPath: options.outputPath };
   };
   const { ext, mime } = META[format];
@@ -31724,6 +25748,5783 @@ _Exported locally with [SheetForge](https://www.zhiyuanv.com/sheetforge.html) \u
 ` : baseText;
   const file2 = format === "csv" && /[^\u0000-\u007f]/.test(text4) ? `\uFEFF${text4}` : text4;
   return { ...common, text: text4, byteLength: Buffer.byteLength(file2, "utf8"), formulaCount: 0, ...save(file2) };
+}
+
+// src/cli.ts
+var import_node_child_process4 = require("node:child_process");
+var import_node_fs20 = require("node:fs");
+var import_node_path24 = require("node:path");
+var import_node_util2 = require("node:util");
+
+// ../../packages/kit-hosts/dist/types.js
+var HOST_IDS = ["cursor", "claude-code", "codex", "chatgpt", "qoder", "antigravity", "workbuddy", "deepseek-harness", "vscode"];
+
+// ../../packages/kit-hosts/dist/hosts/antigravity.js
+var import_node_fs5 = require("node:fs");
+var import_node_path5 = require("node:path");
+
+// ../../packages/kit-hosts/dist/files.js
+var import_node_child_process = require("node:child_process");
+var import_node_fs2 = require("node:fs");
+var import_node_path2 = require("node:path");
+function copyTree(from, to) {
+  (0, import_node_fs2.mkdirSync)((0, import_node_path2.dirname)(to), { recursive: true });
+  (0, import_node_fs2.cpSync)(from, to, { recursive: true, filter: (source) => (0, import_node_path2.basename)(source) !== ".DS_Store" });
+}
+function replaceFolder(from, to) {
+  if ((0, import_node_fs2.existsSync)(to) && (0, import_node_fs2.realpathSync)(from) === (0, import_node_fs2.realpathSync)(to))
+    return;
+  (0, import_node_fs2.rmSync)(to, { recursive: true, force: true });
+  copyTree(from, to);
+}
+
+// ../../packages/kit-hosts/dist/layout.js
+var import_node_fs4 = require("node:fs");
+var import_node_path4 = require("node:path");
+
+// ../../packages/kit-hosts/dist/json.js
+var import_node_fs3 = require("node:fs");
+var import_node_path3 = require("node:path");
+var import_node_util = require("node:util");
+var HostFileError = class extends Error {
+};
+function readJsonFile(file2) {
+  if (!(0, import_node_fs3.existsSync)(file2))
+    return { data: {}, exists: false, indent: 2, newline: true };
+  const text4 = (0, import_node_fs3.readFileSync)(file2, "utf8");
+  const format = { exists: true, indent: /^([ \t]+)\S/m.exec(text4)?.[1] ?? 2, newline: !text4.trim() || text4.endsWith("\n") };
+  if (!text4.trim())
+    return { data: {}, ...format };
+  let data;
+  try {
+    data = JSON.parse(text4);
+  } catch (error62) {
+    throw new HostFileError(`${file2} is not valid JSON and was left untouched: ${error62.message}`);
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new HostFileError(`${file2} does not hold a JSON object and was left untouched`);
+  }
+  return { data, ...format };
+}
+function formatJson(data, format = {}) {
+  return JSON.stringify(data, null, format.indent ?? 2) + (format.newline === false ? "" : "\n");
+}
+function writeFileAtomic(file2, text4, mode) {
+  (0, import_node_fs3.mkdirSync)((0, import_node_path3.dirname)(file2), { recursive: true });
+  let target = file2;
+  try {
+    target = (0, import_node_fs3.realpathSync)(file2);
+    mode = (0, import_node_fs3.statSync)(target).mode & 511;
+  } catch {
+  }
+  const temporary = `${target}.${process.pid}.${Date.now()}.tmp`;
+  (0, import_node_fs3.writeFileSync)(temporary, text4, mode === void 0 ? "utf8" : { encoding: "utf8", mode });
+  replaceFile(temporary, target);
+}
+function replaceFile(temporary, target, rename4 = import_node_fs3.renameSync, pause2 = sleepSync) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      rename4(temporary, target);
+      return;
+    } catch (error62) {
+      const code = error62.code;
+      if (attempt >= 20 || code !== "EPERM" && code !== "EBUSY" && code !== "EACCES") {
+        (0, import_node_fs3.rmSync)(temporary, { force: true });
+        throw error62;
+      }
+      pause2(100);
+    }
+  }
+}
+function sleepSync(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+function editJsonFile(file2, change, options = {}) {
+  const document = readJsonFile(file2);
+  const before = structuredClone(document.data);
+  change(document.data);
+  if ((0, import_node_util.isDeepStrictEqual)(before, document.data))
+    return false;
+  writeFileAtomic(file2, formatJson(document.data, document), options.mode);
+  return true;
+}
+function steps(path) {
+  if (!path)
+    return [];
+  return path.split(".").flatMap((part) => {
+    const match = /^([^[\]]*)((?:\[\d+\])*)$/.exec(part);
+    if (!match)
+      throw new Error(`Not a path: ${path}`);
+    const indexes = [...match[2].matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1]));
+    return match[1] ? [match[1], ...indexes] : indexes;
+  });
+}
+function getPath(data, path) {
+  let value = data;
+  for (const step of steps(path)) {
+    if (value === null || typeof value !== "object")
+      return void 0;
+    value = value[step];
+  }
+  return value;
+}
+var sameJson = (a, b) => (0, import_node_util.isDeepStrictEqual)(a, b);
+
+// ../../packages/kit-hosts/dist/layout.js
+function listFiles(dir, base = dir) {
+  return (0, import_node_fs4.readdirSync)(dir, { withFileTypes: true }).flatMap((entry2) => {
+    const full = (0, import_node_path4.join)(dir, entry2.name);
+    return entry2.isDirectory() ? listFiles(full, base) : [(0, import_node_path4.relative)(base, full).split(import_node_path4.sep).join("/")];
+  });
+}
+var PackageCheck = class {
+  dir;
+  problems = [];
+  constructor(dir) {
+    this.dir = dir;
+  }
+  has(file2) {
+    return (0, import_node_fs4.existsSync)((0, import_node_path4.join)(this.dir, file2));
+  }
+  /** Reports a missing file or folder; returns whether it is there. */
+  need(file2, why = "") {
+    if (this.has(file2))
+      return true;
+    this.problems.push(`${file2} is missing${why ? ` (${why})` : ""}`);
+    return false;
+  }
+  text(file2) {
+    return this.need(file2) && (0, import_node_fs4.statSync)((0, import_node_path4.join)(this.dir, file2)).isFile() ? (0, import_node_fs4.readFileSync)((0, import_node_path4.join)(this.dir, file2), "utf8") : void 0;
+  }
+  /** A JSON object, or undefined after reporting why it could not be read. */
+  json(file2) {
+    const text4 = this.text(file2);
+    if (text4 === void 0)
+      return void 0;
+    try {
+      const data = JSON.parse(text4);
+      if (data && typeof data === "object" && !Array.isArray(data))
+        return data;
+      this.problems.push(`${file2} is not a JSON object`);
+    } catch (error62) {
+      this.problems.push(`${file2} is not valid JSON: ${error62.message}`);
+    }
+    return void 0;
+  }
+  /** Reads a manifest and reports the required paths it lacks. */
+  manifest(spec, file2 = spec.file) {
+    const data = this.json(file2);
+    if (data)
+      this.required(data, spec.required, file2);
+    return data;
+  }
+  required(data, paths, file2) {
+    for (const path of paths) {
+      const value = getPath(data, path);
+      if (value === void 0 || value === null || value === "")
+        this.problems.push(`${file2} has no "${path}"`);
+    }
+  }
+  /** Fields of a manifest that name a file or folder of the package: each must exist. */
+  paths(data, fields, file2, base = "") {
+    for (const field of fields) {
+      const value = data[field];
+      if (typeof value === "string")
+        this.need((0, import_node_path4.join)(base, value).split(import_node_path4.sep).join("/"), `${file2} "${field}"`);
+    }
+  }
+  /** Files named after the host's variable for the plugin folder (`${PLUGIN_ROOT}/bin/x.cjs`): each must exist. */
+  references(text4, variable, file2, base = "") {
+    const pattern = new RegExp(`\\$\\{${variable}\\}/([^"'\\s\\\\]+)`, "g");
+    for (const match of text4.matchAll(pattern))
+      this.need((0, import_node_path4.join)(base, match[1]).split(import_node_path4.sep).join("/"), `named in ${file2}`);
+  }
+};
+
+// ../../packages/kit-hosts/dist/hosts/antigravity.js
+var plugin = {
+  kind: "plugin",
+  file: "plugin.json",
+  format: "json",
+  at: "",
+  mirror: ["name", "displayName", "version", "description", "author", "homepage", "repository"],
+  required: ["name", "version", "description"]
+};
+var mcpConfig = {
+  kind: "mcp",
+  file: "mcp_config.json",
+  format: "json",
+  at: "",
+  mirror: [],
+  required: ["mcpServers"]
+};
+var sidecar = {
+  kind: "sidecar",
+  file: "sidecar.json",
+  format: "json",
+  at: "",
+  mirror: ["description"],
+  required: ["command", "args"]
+};
+var antigravityConfigDir = (machine) => machine.env?.ANTIGRAVITY_CONFIG_DIR || (0, import_node_path5.join)(machine.home, ".gemini", "config");
+var pluginDir = (machine, name) => (0, import_node_path5.join)(antigravityConfigDir(machine), "plugins", name);
+var antigravity = {
+  id: "antigravity",
+  name: "Google Antigravity",
+  manifests: [plugin, mcpConfig, sidecar],
+  mcp: {
+    format: "json",
+    key: "mcpServers",
+    userFile: (machine) => (0, import_node_path5.join)(antigravityConfigDir(machine), "mcp_config.json"),
+    projectFile: (project) => (0, import_node_path5.join)(project, ".gemini", "settings.json")
+  },
+  package: {
+    dir: pluginDir,
+    install(source, options) {
+      const check2 = new PackageCheck(source);
+      const name = check2.manifest(plugin)?.name;
+      if (typeof name !== "string")
+        throw new Error(`${source} is not an Antigravity plugin: ${check2.problems.join("; ")}`);
+      const dir = options.dir ?? pluginDir(options, name);
+      replaceFolder(source, dir);
+      return { host: "antigravity", status: "installed", dir };
+    },
+    uninstall(name, options) {
+      const dir = options.dir ?? pluginDir(options, name);
+      if (!(0, import_node_fs5.existsSync)(dir))
+        return { host: "antigravity", status: "absent", dir };
+      (0, import_node_fs5.rmSync)(dir, { recursive: true, force: true });
+      return { host: "antigravity", status: "removed", dir };
+    }
+  },
+  cli(machine) {
+    if (machine.platform === "darwin") {
+      const launcher2 = (0, import_node_path5.join)("Antigravity IDE.app", "Contents", "Resources", "app", "bin", "antigravity-ide");
+      return [(0, import_node_path5.join)("/Applications", launcher2), (0, import_node_path5.join)(machine.home, "Applications", launcher2), "antigravity-ide"];
+    }
+    if (machine.platform === "win32") {
+      const local2 = machine.env?.LOCALAPPDATA || (0, import_node_path5.join)(machine.home, "AppData", "Local");
+      return [(0, import_node_path5.join)(local2, "Programs", "Antigravity IDE", "bin", "antigravity-ide.cmd"), "antigravity-ide"];
+    }
+    return ["antigravity-ide"];
+  },
+  checkPackage(dir) {
+    const check2 = new PackageCheck(dir);
+    const manifest = check2.manifest(plugin);
+    if (manifest)
+      check2.paths(manifest, ["logo", "mcpConfig"], plugin.file);
+    const servers = check2.manifest(mcpConfig);
+    if (servers)
+      check2.references(JSON.stringify(servers), "PLUGIN_ROOT", mcpConfig.file);
+    const sidecars = (0, import_node_path5.join)(dir, "sidecars");
+    for (const name of (0, import_node_fs5.existsSync)(sidecars) ? (0, import_node_fs5.readdirSync)(sidecars) : []) {
+      if (!(0, import_node_fs5.statSync)((0, import_node_path5.join)(sidecars, name)).isDirectory())
+        continue;
+      const base = `sidecars/${name}`;
+      const data = check2.manifest(sidecar, `${base}/${sidecar.file}`);
+      const script = Array.isArray(data?.args) ? data.args[0] : void 0;
+      if (typeof script === "string")
+        check2.need(`${base}/${script}`, `run by ${base}/${sidecar.file}`);
+    }
+    return check2.problems;
+  }
+};
+
+// ../../packages/kit-hosts/dist/hosts/chatgpt.js
+var SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
+var FORBIDDEN = ["mcp.json", ".mcp.json", "hooks", "bin", ".codex-plugin"];
+var plugin2 = {
+  kind: "plugin",
+  file: "plugin.json",
+  format: "json",
+  at: "",
+  mirror: ["name", "version", "homepage", "repository"],
+  required: ["$schema", "name", "version", "description"]
+};
+var chatgpt = {
+  id: "chatgpt",
+  name: "ChatGPT",
+  manifests: [plugin2],
+  manual: "ChatGPT takes <slug>-chatgpt-plugin.zip uploaded on chatgpt.com/plugins (Add -> Upload plugin archive). Nothing is written on the machine.",
+  maxArchiveBytes: 2e7,
+  checkPackage(dir) {
+    const check2 = new PackageCheck(dir);
+    const data = check2.manifest(plugin2);
+    if (!data)
+      return check2.problems;
+    if (data.$schema !== SCHEMA)
+      check2.problems.push(`plugin.json "$schema" must be "${SCHEMA}"`);
+    for (const forbidden of FORBIDDEN) {
+      if (check2.has(forbidden))
+        check2.problems.push(`${forbidden} is forbidden in a ChatGPT universal plugin archive`);
+    }
+    const extensions = data.extensions;
+    const openai = extensions && typeof extensions === "object" && !Array.isArray(extensions) ? extensions["com.openai"] : void 0;
+    if (!openai || typeof openai !== "object" || Array.isArray(openai)) {
+      check2.problems.push('plugin.json has no "extensions.com.openai" object');
+      return check2.problems;
+    }
+    if (openai.requires_local_executor) {
+      check2.problems.push('plugin.json "requires_local_executor" must not be set on a ChatGPT universal plugin');
+    }
+    const face = openai.interface;
+    if (!face || typeof face !== "object" || Array.isArray(face)) {
+      check2.problems.push('plugin.json has no "extensions.com.openai.interface" object');
+      return check2.problems;
+    }
+    const ui = face;
+    check2.required(ui, ["displayName", "shortDescription", "longDescription", "developerName", "category", "websiteURL", "privacyPolicyURL", "logo", "composerIcon"], "plugin.json interface");
+    if (typeof ui.displayName === "string" && [...ui.displayName].length > 30) {
+      check2.problems.push(`plugin.json interface.displayName is ${[...ui.displayName].length} chars (OpenAI max 30)`);
+    }
+    if (typeof ui.shortDescription === "string" && [...ui.shortDescription].length > 30) {
+      check2.problems.push(`plugin.json interface.shortDescription is ${[...ui.shortDescription].length} chars (OpenAI max 30)`);
+    }
+    if (!Array.isArray(ui.defaultPrompt) || ui.defaultPrompt.length === 0 || ui.defaultPrompt.length > 3) {
+      check2.problems.push("plugin.json interface.defaultPrompt must have 1 to 3 prompts");
+    }
+    check2.paths(ui, ["logo", "composerIcon"], "plugin.json interface");
+    const slug = String(data.name);
+    const skillMd = check2.text(`skills/${slug}/SKILL.md`);
+    if (skillMd !== void 0 && /\$\{[A-Z0-9_]+\}/.test(skillMd)) {
+      check2.problems.push(`skills/${slug}/SKILL.md contains an unresolved template placeholder`);
+    }
+    const agentYaml = check2.text(`skills/${slug}/agents/openai.yaml`);
+    if (agentYaml !== void 0) {
+      if (!/\bCHAT\b/.test(agentYaml) || !/\bCODEX\b/.test(agentYaml)) {
+        check2.problems.push(`skills/${slug}/agents/openai.yaml must declare products CHAT and CODEX`);
+      }
+    }
+    return check2.problems;
+  }
+};
+
+// ../../packages/kit-hosts/dist/hosts/claude-code.js
+var import_node_path6 = require("node:path");
+var plugin3 = {
+  kind: "plugin",
+  file: ".claude-plugin/plugin.json",
+  format: "json",
+  at: "",
+  mirror: ["name", "displayName", "version", "description", "author", "homepage", "repository", "license", "keywords"],
+  required: ["name", "version", "description"]
+};
+var marketplace = {
+  kind: "marketplace",
+  file: ".claude-plugin/marketplace.json",
+  format: "json",
+  at: "plugins[0]",
+  mirror: ["name", "version", "description", "homepage", "repository", "keywords"],
+  repeat: { "metadata.version": "version", "metadata.description": "description" },
+  required: ["name", "owner.name", "plugins[0].name", "plugins[0].source"]
+};
+var claudeCode = {
+  id: "claude-code",
+  name: "Claude Code",
+  manifests: [plugin3, marketplace],
+  mcp: {
+    format: "json",
+    key: "mcpServers",
+    userFile: (machine) => (0, import_node_path6.join)(machine.home, ".claude.json"),
+    projectFile: (project) => (0, import_node_path6.join)(project, ".mcp.json"),
+    // Inkmap writes `type` into ~/.claude.json and its package test asserts it; the project file has none.
+    userEntry: { type: "stdio" }
+  },
+  manual: "Claude Code installs a plugin from a marketplace (`/plugin marketplace add <owner>/<repo>`, then `/plugin install <name>@<marketplace>`) or loads a folder with `claude --plugin-dir <dir>`; no product copies one into the home directory.",
+  cli: () => ["claude"],
+  checkPackage(dir) {
+    const check2 = new PackageCheck(dir);
+    const manifest = check2.manifest(plugin3);
+    if (manifest)
+      check2.paths(manifest, ["icon", "skills", "hooks", "mcpServers"], plugin3.file);
+    for (const file2 of [".mcp.json", "hooks/hooks.json"]) {
+      if (!check2.has(file2))
+        continue;
+      const data = check2.json(file2);
+      if (data)
+        check2.references(JSON.stringify(data), "CLAUDE_PLUGIN_ROOT", file2);
+    }
+    return check2.problems;
+  }
+};
+
+// ../../packages/kit-hosts/dist/hosts/codex.js
+var import_node_fs6 = require("node:fs");
+var import_node_path7 = require("node:path");
+var marketplace2 = {
+  kind: "marketplace",
+  file: ".agents/plugins/marketplace.json",
+  format: "json",
+  at: "plugins[0]",
+  mirror: ["name", "version", "description"],
+  required: ["name", "plugins[0].name", "plugins[0].source"]
+};
+var plugin4 = {
+  kind: "plugin",
+  file: ".codex-plugin/plugin.json",
+  format: "json",
+  at: "",
+  // The plugin has its own name (`inkmap-codex`) and wording in the only product that ships one.
+  mirror: ["version", "homepage", "repository"],
+  required: ["name", "version", "description"]
+};
+function marketplaceNames(root) {
+  const check2 = new PackageCheck(root);
+  const data = check2.manifest(marketplace2);
+  const source = getPath(data, "plugins[0].source");
+  const folder = typeof source === "string" ? source : getPath(data, "plugins[0].source.path");
+  if (!data || check2.problems.length || typeof folder !== "string") {
+    throw new Error(`${root} is not a Codex marketplace: ${check2.problems.join("; ") || "plugins[0].source names no folder"}`);
+  }
+  return { marketplace: String(data.name), plugin: String(getPath(data, "plugins[0].name")), folder };
+}
+function launcher(options) {
+  const { cli, run } = options;
+  if (!cli || !run)
+    throw new Error("Codex installs plugins through its own command: pass `cli` (the codex launcher) and `run`.");
+  return (args) => run(cli, args);
+}
+function marketplaceDir(options) {
+  if (!options.dir)
+    throw new Error("Codex has no folder of its own for plugins: pass `dir`, the folder the product keeps its marketplace in.");
+  return options.dir;
+}
+var codex = {
+  id: "codex",
+  name: "Codex",
+  manifests: [marketplace2, plugin4],
+  mcp: {
+    format: "toml",
+    key: "mcp_servers",
+    userFile: (machine) => (0, import_node_path7.join)(machine.home, ".codex", "config.toml"),
+    projectFile: (project) => (0, import_node_path7.join)(project, ".codex", "config.toml")
+  },
+  package: {
+    /** `source` is a marketplace folder: `.agents/plugins/marketplace.json` next to the plugin folder it names. */
+    install(source, options) {
+      const codexCli = launcher(options);
+      const names = marketplaceNames(source);
+      const dir = marketplaceDir(options);
+      (0, import_node_fs6.mkdirSync)(dir, { recursive: true });
+      const root = (0, import_node_fs6.realpathSync)(dir);
+      const target = (0, import_node_path7.resolve)(root, names.folder);
+      const rel = (0, import_node_path7.relative)(root, target);
+      if (rel.startsWith("..") || (0, import_node_path7.isAbsolute)(rel)) {
+        throw new Error(`Codex marketplace source "${names.folder}" points outside the marketplace folder`);
+      }
+      if ((0, import_node_fs6.realpathSync)(source) !== root) {
+        if (rel === "") {
+          for (const entry2 of (0, import_node_fs6.readdirSync)(root))
+            (0, import_node_fs6.rmSync)((0, import_node_path7.join)(root, entry2), { recursive: true, force: true });
+          copyTree(source, root);
+        } else {
+          for (const entry2 of [".agents", rel]) {
+            (0, import_node_fs6.rmSync)((0, import_node_path7.join)(root, entry2), { recursive: true, force: true });
+            copyTree((0, import_node_path7.join)(source, entry2), (0, import_node_path7.join)(root, entry2));
+          }
+        }
+      }
+      const listed = JSON.parse(codexCli(["plugin", "marketplace", "list", "--json"]));
+      if (!listed.marketplaces?.some((entry2) => entry2.name === names.marketplace))
+        codexCli(["plugin", "marketplace", "add", root]);
+      codexCli(["plugin", "add", `${names.plugin}@${names.marketplace}`]);
+      return { host: "codex", status: "installed", dir: root };
+    },
+    uninstall(_name, options) {
+      const dir = marketplaceDir(options);
+      if (!(0, import_node_fs6.existsSync)((0, import_node_path7.join)(dir, marketplace2.file)))
+        return { host: "codex", status: "absent", dir };
+      const names = marketplaceNames(dir);
+      if (options.cli && options.run) {
+        for (const args of [["plugin", "remove", `${names.plugin}@${names.marketplace}`], ["plugin", "marketplace", "remove", names.marketplace]]) {
+          try {
+            options.run(options.cli, args);
+          } catch {
+          }
+        }
+      }
+      (0, import_node_fs6.rmSync)(dir, { recursive: true, force: true });
+      return { host: "codex", status: "removed", dir };
+    }
+  },
+  cli(machine) {
+    if (machine.platform !== "darwin")
+      return ["codex"];
+    const bundled = "ChatGPT.app/Contents/Resources/codex-cli/bin/codex";
+    return ["codex", (0, import_node_path7.join)("/Applications", bundled), (0, import_node_path7.join)(machine.home, "Applications", bundled)];
+  },
+  /** `dir` is the plugin folder (the one a marketplace's `source` points at). */
+  checkPackage(dir) {
+    const check2 = new PackageCheck(dir);
+    const manifest = check2.manifest(plugin4);
+    if (!manifest)
+      return check2.problems;
+    check2.paths(manifest, ["mcpServers", "skills"], plugin4.file);
+    const face = manifest.interface;
+    if (face && typeof face === "object" && !Array.isArray(face))
+      check2.paths(face, ["logo", "composerIcon"], `${plugin4.file} interface`);
+    if (typeof manifest.mcpServers === "string" && check2.has(manifest.mcpServers)) {
+      const servers = check2.json(manifest.mcpServers);
+      if (servers)
+        check2.references(JSON.stringify(servers), "PLUGIN_ROOT", manifest.mcpServers);
+    }
+    return check2.problems;
+  }
+};
+
+// ../../packages/kit-hosts/dist/hosts/cursor.js
+var import_node_fs7 = require("node:fs");
+var import_node_path8 = require("node:path");
+var plugin5 = {
+  kind: "plugin",
+  file: ".cursor-plugin/plugin.json",
+  format: "json",
+  at: "",
+  mirror: ["name", "displayName", "version", "description", "author", "homepage", "repository", "license", "keywords"],
+  required: ["name", "version", "description"]
+};
+var cursorDir = (machine) => (0, import_node_path8.join)(machine.home, ".cursor");
+var pluginDir2 = (machine, name) => (0, import_node_path8.join)(cursorDir(machine), "plugins", "local", name);
+var cursor = {
+  id: "cursor",
+  name: "Cursor",
+  manifests: [plugin5],
+  mcp: {
+    format: "json",
+    key: "mcpServers",
+    userFile: (machine) => (0, import_node_path8.join)(cursorDir(machine), "mcp.json"),
+    projectFile: (project) => (0, import_node_path8.join)(project, ".cursor", "mcp.json")
+  },
+  package: {
+    dir: pluginDir2,
+    install(source, options) {
+      const check2 = new PackageCheck(source);
+      const name = check2.manifest(plugin5)?.name;
+      if (typeof name !== "string")
+        throw new Error(`${source} is not a Cursor plugin: ${check2.problems.join("; ")}`);
+      const dir = options.dir ?? pluginDir2(options, name);
+      replaceFolder(source, dir);
+      return { host: "cursor", status: "installed", dir };
+    },
+    uninstall(name, options) {
+      const dir = options.dir ?? pluginDir2(options, name);
+      if (!(0, import_node_fs7.existsSync)(dir))
+        return { host: "cursor", status: "absent", dir };
+      (0, import_node_fs7.rmSync)(dir, { recursive: true, force: true });
+      return { host: "cursor", status: "removed", dir };
+    }
+  },
+  cli(machine) {
+    if (machine.platform === "darwin") {
+      const launcher2 = "Cursor.app/Contents/Resources/app/bin/cursor";
+      return [(0, import_node_path8.join)("/Applications", launcher2), (0, import_node_path8.join)(machine.home, "Applications", launcher2), "cursor"];
+    }
+    if (machine.platform === "win32") {
+      const local2 = machine.env?.LOCALAPPDATA || (0, import_node_path8.join)(machine.home, "AppData", "Local");
+      return [(0, import_node_path8.join)(local2, "Programs", "cursor", "resources", "app", "bin", "cursor.cmd"), "cursor"];
+    }
+    return ["cursor"];
+  },
+  checkPackage(dir) {
+    const check2 = new PackageCheck(dir);
+    const manifest = check2.manifest(plugin5);
+    if (manifest)
+      check2.paths(manifest, ["logo", "skills", "rules", "commands", "mcpServers"], plugin5.file);
+    return check2.problems;
+  }
+};
+
+// ../../packages/kit-hosts/dist/hosts/deepseek-harness.js
+var import_node_fs8 = require("node:fs");
+var import_node_path9 = require("node:path");
+var packageJson = {
+  kind: "package",
+  file: "package.json",
+  format: "json",
+  at: "",
+  // The package is named `dsh-<product>`, so `name` is its own.
+  mirror: ["version", "description", "homepage"],
+  required: ["name", "version", "engines.dsh"]
+};
+var bundlePatch = {
+  kind: "patch",
+  file: "cordis.patch.yml",
+  format: "yaml",
+  at: "",
+  mirror: [],
+  required: []
+};
+var dshHome = (machine) => machine.env?.DSH_HOME || (0, import_node_path9.join)(machine.home, ".dsh");
+var dshProfileDir = (machine, profile = "desktop") => (0, import_node_path9.join)(dshHome(machine), "profiles", profile);
+var packageDir = (machine, name) => (0, import_node_path9.join)(dshProfileDir(machine), "node_modules", name);
+function listBundle(profile, name, listed) {
+  const file2 = (0, import_node_path9.join)(profile, "package.json");
+  if (!(0, import_node_fs8.existsSync)(file2))
+    return;
+  editJsonFile(file2, (data) => {
+    const bundles = getPath(data, "dsh.profile.bundles");
+    if (!Array.isArray(bundles))
+      return;
+    const at = bundles.indexOf(name);
+    if (listed && at < 0)
+      bundles.push(name);
+    if (!listed && at >= 0)
+      bundles.splice(at, 1);
+  });
+}
+var deepseekHarness = {
+  id: "deepseek-harness",
+  name: "DeepSeek Harness",
+  manifests: [packageJson, bundlePatch],
+  package: {
+    dir: packageDir,
+    /**
+     * `source` is the unpacked package. With the `dsh` launcher the host installs it itself; without, the package is
+     * copied into the desktop profile, which must already exist.
+     */
+    install(source, options) {
+      const check2 = new PackageCheck(source);
+      const manifest = check2.manifest(packageJson);
+      if (!manifest || check2.problems.length)
+        throw new Error(`${source} is not a Harness package: ${check2.problems.join("; ")}`);
+      const name = String(manifest.name);
+      const profile = dshProfileDir(options);
+      const dir = options.dir ?? packageDir(options, name);
+      if (options.cli && options.run)
+        options.run(options.cli, ["plugin", "--profile", "desktop", "add", (0, import_node_fs8.realpathSync)(source)]);
+      else if (options.dir || (0, import_node_fs8.existsSync)(profile))
+        replaceFolder(source, dir);
+      else
+        throw new Error(`DeepSeek Harness was not found: neither the dsh command nor ${profile}.`);
+      if (getPath(manifest, "dsh.bundle") !== void 0)
+        listBundle(profile, name, true);
+      return { host: "deepseek-harness", status: "installed", dir };
+    },
+    uninstall(name, options) {
+      const profile = dshProfileDir(options);
+      const dir = options.dir ?? packageDir(options, name);
+      const present = (0, import_node_fs8.existsSync)(dir);
+      if (options.cli && options.run && (0, import_node_fs8.existsSync)(profile)) {
+        try {
+          options.run(options.cli, ["plugin", "--profile", "desktop", "remove", name]);
+        } catch {
+        }
+      }
+      (0, import_node_fs8.rmSync)(dir, { recursive: true, force: true });
+      listBundle(profile, name, false);
+      return { host: "deepseek-harness", status: present ? "removed" : "absent", dir };
+    }
+  },
+  cli(machine) {
+    if (machine.platform === "darwin") {
+      const launcher2 = "DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh";
+      return ["dsh", (0, import_node_path9.join)("/Applications", launcher2), (0, import_node_path9.join)(machine.home, "Applications", launcher2)];
+    }
+    if (machine.platform === "win32") {
+      const local2 = machine.env?.LOCALAPPDATA || (0, import_node_path9.join)(machine.home, "AppData", "Local");
+      return ["dsh", (0, import_node_path9.join)(local2, "Programs", "DeepSeek Harness", "resources", "runtime", "cli", "bin", "dsh.cmd")];
+    }
+    return ["dsh"];
+  },
+  checkPackage(dir) {
+    const check2 = new PackageCheck(dir);
+    const manifest = check2.manifest(packageJson);
+    if (!manifest)
+      return check2.problems;
+    const exported = manifest.exports;
+    for (const entry2 of [".", "./client"]) {
+      const file2 = exported && typeof exported === "object" && !Array.isArray(exported) ? exported[entry2] : void 0;
+      if (typeof file2 !== "string")
+        check2.problems.push(`${packageJson.file} exports no "${entry2}"`);
+      else
+        check2.need(file2.replace(/^\.\//, ""), `${packageJson.file} exports "${entry2}"`);
+    }
+    const patch = getPath(manifest, "dsh.bundle.patch");
+    if (typeof patch === "string") {
+      const file2 = patch.replace(/^\.\//, "");
+      if (check2.need(file2, `${packageJson.file} "dsh.bundle.patch"`) && !(0, import_node_fs8.readFileSync)((0, import_node_path9.join)(dir, file2), "utf8").includes(`name: ${String(manifest.name)}`)) {
+        check2.problems.push(`${file2} does not insert the package "${String(manifest.name)}"`);
+      }
+    }
+    return check2.problems;
+  }
+};
+
+// ../../packages/kit-hosts/dist/hosts/qoder.js
+var plugin6 = {
+  kind: "plugin",
+  file: ".qoder-plugin/plugin.json",
+  format: "json",
+  at: "",
+  mirror: ["name", "displayName", "version", "description", "author", "homepage", "repository", "license", "keywords"],
+  required: ["name", "version", "description"]
+};
+var qoder = {
+  id: "qoder",
+  name: "Qoder",
+  manifests: [plugin6],
+  manual: "Qoder takes the plugin ZIP by hand: Extensions \u2192 Plugins \u2192 Add plugin \u2192 Upload Plugin. Nothing is written on the machine.",
+  checkPackage(dir) {
+    const check2 = new PackageCheck(dir);
+    const manifest = check2.manifest(plugin6);
+    const copy = check2.json("plugin.json");
+    if (manifest && copy && !sameJson(manifest, copy))
+      check2.problems.push(`plugin.json differs from ${plugin6.file}`);
+    if (manifest)
+      check2.paths(manifest, ["skills", "mcpServers"], plugin6.file);
+    return check2.problems;
+  }
+};
+
+// ../../packages/kit-hosts/dist/hosts/vscode.js
+var import_node_fs9 = require("node:fs");
+var import_node_path10 = require("node:path");
+var import_node_url = require("node:url");
+var packageJson2 = {
+  kind: "package",
+  file: "package.json",
+  format: "json",
+  at: "",
+  // Name, display name and description belong to the Marketplace listing (`%displayName%` and package.nls.json).
+  mirror: ["version"],
+  required: ["name", "publisher", "version", "engines.vscode", "main"]
+};
+var VSCODE_EDITORS = {
+  vscode: { name: "VS Code", dir: ".vscode", cli: "code", macApp: "Visual Studio Code.app", winDir: "Microsoft VS Code" },
+  cursor: { name: "Cursor", dir: ".cursor", cli: "cursor", macApp: "Cursor.app", winDir: "cursor" },
+  trae: { name: "Trae", dir: ".trae", cli: "trae", macApp: "Trae.app", winDir: "Trae" },
+  windsurf: { name: "Windsurf", dir: ".windsurf", cli: "windsurf", macApp: "Windsurf.app", winDir: "Windsurf" },
+  vscodium: { name: "VSCodium", dir: ".vscode-oss", cli: "codium", macApp: "VSCodium.app", winDir: "VSCodium" }
+};
+var extensionsDir = (machine, editor = "vscode") => (0, import_node_path10.join)(machine.home, VSCODE_EDITORS[editor].dir, "extensions");
+var isVersionOf = (entry2, id) => {
+  const prefix2 = `${id.toLowerCase()}-`;
+  return entry2.toLowerCase().startsWith(prefix2) && /^\d/.test(entry2.slice(prefix2.length));
+};
+function updateRegistry(extensions, id, entry2) {
+  const file2 = (0, import_node_path10.join)(extensions, "extensions.json");
+  const list2 = (0, import_node_fs9.existsSync)(file2) ? JSON.parse((0, import_node_fs9.readFileSync)(file2, "utf8")) : [];
+  if (!Array.isArray(list2))
+    return;
+  const others = list2.filter((item) => String(item?.identifier?.id ?? "").toLowerCase() !== id.toLowerCase());
+  if (!entry2 && others.length === list2.length)
+    return;
+  writeFileAtomic(file2, JSON.stringify(entry2 ? [...others, entry2] : others));
+}
+function clearObsolete(extensions, id) {
+  const file2 = (0, import_node_path10.join)(extensions, ".obsolete");
+  if (!(0, import_node_fs9.existsSync)(file2))
+    return;
+  const marks = JSON.parse((0, import_node_fs9.readFileSync)(file2, "utf8"));
+  const ours = Object.keys(marks).filter((key) => isVersionOf(key, id));
+  if (!ours.length)
+    return;
+  for (const key of ours)
+    delete marks[key];
+  writeFileAtomic(file2, JSON.stringify(marks));
+}
+var extensionsRoot = (options) => options.dir ?? extensionsDir(options);
+var vscode = {
+  id: "vscode",
+  name: "VS Code",
+  manifests: [packageJson2],
+  package: {
+    /** `name` is the extension id with its version: `<publisher>.<name>-<version>`. */
+    dir: (machine, name) => (0, import_node_path10.join)(extensionsDir(machine), name),
+    /**
+     * `source` is the unpacked extension; `dir` is the `extensions` folder of another editor of the family. The folder
+     * is copied and registered the way the editor does it for a VSIX, so it loads at the next start.
+     */
+    install(source, options) {
+      const check2 = new PackageCheck(source);
+      const manifest = check2.manifest(packageJson2);
+      if (!manifest || check2.problems.length)
+        throw new Error(`${source} is not a VS Code extension: ${check2.problems.join("; ")}`);
+      const id = `${String(manifest.publisher)}.${String(manifest.name)}`;
+      const version2 = String(manifest.version);
+      const folder = `${id}-${version2}`;
+      const extensions = extensionsRoot(options);
+      const dir = (0, import_node_path10.join)(extensions, folder);
+      for (const entry2 of (0, import_node_fs9.existsSync)(extensions) ? (0, import_node_fs9.readdirSync)(extensions) : []) {
+        if (isVersionOf(entry2, id) && entry2 !== folder)
+          (0, import_node_fs9.rmSync)((0, import_node_path10.join)(extensions, entry2), { recursive: true, force: true });
+      }
+      replaceFolder(source, dir);
+      try {
+        clearObsolete(extensions, id);
+        const url2 = (0, import_node_url.pathToFileURL)(dir);
+        updateRegistry(extensions, id, {
+          identifier: { id },
+          version: version2,
+          location: { $mid: 1, fsPath: dir, external: url2.href, path: url2.pathname, scheme: "file" },
+          relativeLocation: folder,
+          metadata: { installedTimestamp: Date.now(), source: "vsix" }
+        });
+      } catch {
+      }
+      return { host: "vscode", status: "installed", dir };
+    },
+    /** `name` is the extension id, `<publisher>.<name>`: every installed version is removed. */
+    uninstall(name, options) {
+      const extensions = extensionsRoot(options);
+      const installed = (0, import_node_fs9.existsSync)(extensions) ? (0, import_node_fs9.readdirSync)(extensions).filter((entry2) => isVersionOf(entry2, name)) : [];
+      for (const entry2 of installed)
+        (0, import_node_fs9.rmSync)((0, import_node_path10.join)(extensions, entry2), { recursive: true, force: true });
+      try {
+        updateRegistry(extensions, name);
+      } catch {
+      }
+      return { host: "vscode", status: installed.length ? "removed" : "absent", dir: extensions };
+    }
+  },
+  cli: (machine) => editorCli(machine, "vscode"),
+  checkPackage(dir) {
+    const check2 = new PackageCheck(dir);
+    const manifest = check2.manifest(packageJson2);
+    if (manifest)
+      check2.paths(manifest, ["main", "browser", "icon"], packageJson2.file);
+    return check2.problems;
+  }
+};
+function editorCli(machine, editor) {
+  const { cli, macApp, winDir } = VSCODE_EDITORS[editor];
+  if (machine.platform === "darwin") {
+    const launcher2 = (0, import_node_path10.join)(macApp, "Contents", "Resources", "app", "bin", cli);
+    return [(0, import_node_path10.join)("/Applications", launcher2), (0, import_node_path10.join)(machine.home, "Applications", launcher2), cli];
+  }
+  if (machine.platform === "win32") {
+    const local2 = machine.env?.LOCALAPPDATA || (0, import_node_path10.join)(machine.home, "AppData", "Local");
+    const launcher2 = editor === "cursor" ? (0, import_node_path10.join)("cursor", "resources", "app", "bin", "cursor.cmd") : (0, import_node_path10.join)(winDir, "bin", `${cli}.cmd`);
+    const shared = machine.env?.ProgramFiles || "C:\\Program Files";
+    return [(0, import_node_path10.join)(local2, "Programs", launcher2), (0, import_node_path10.join)(shared, launcher2), cli];
+  }
+  return [cli];
+}
+
+// ../../packages/kit-hosts/dist/hosts/workbuddy.js
+var pageManifest = {
+  kind: "manifest",
+  file: "manifest.json",
+  format: "json",
+  at: "",
+  // The page package has no version or description of its own.
+  mirror: [],
+  required: ["pages[0].id", "pages[0].entry"]
+};
+var workbuddy = {
+  id: "workbuddy",
+  name: "WorkBuddy",
+  manifests: [pageManifest],
+  manual: "WorkBuddy takes the ZIP as a web page package uploaded on the Buddy open platform (open.workbuddy.cn). Nothing is written on the machine.",
+  maxArchiveBytes: 2e7,
+  checkPackage(dir) {
+    const check2 = new PackageCheck(dir);
+    const data = check2.manifest(pageManifest);
+    if (!data)
+      return check2.problems;
+    if (!Array.isArray(data.pages))
+      return [...check2.problems, `${pageManifest.file} "pages" is not a list`];
+    const listed = /* @__PURE__ */ new Set([pageManifest.file]);
+    for (const page of data.pages) {
+      const files2 = [page.entry, ...Array.isArray(page.assets) ? page.assets : []];
+      for (const file2 of files2) {
+        if (typeof file2 !== "string")
+          check2.problems.push(`${pageManifest.file} page "${String(page.id)}" lists something that is not a path`);
+        else if (check2.need(file2, `listed for page "${String(page.id)}"`))
+          listed.add(file2);
+      }
+    }
+    for (const file2 of listFiles(dir)) {
+      if (!listed.has(file2))
+        check2.problems.push(`${file2} is not listed in ${pageManifest.file}`);
+    }
+    return check2.problems;
+  }
+};
+
+// ../../packages/kit-hosts/dist/hosts/index.js
+var HOSTS = {
+  cursor,
+  "claude-code": claudeCode,
+  codex,
+  chatgpt,
+  qoder,
+  antigravity,
+  workbuddy,
+  "deepseek-harness": deepseekHarness,
+  vscode
+};
+var isHostId = (id) => HOST_IDS.includes(id);
+function getHost(id) {
+  if (!isHostId(id))
+    throw new Error(`Unknown host "${id}". Known hosts: ${HOST_IDS.join(", ")}.`);
+  return HOSTS[id];
+}
+
+// ../../packages/kit-hosts/dist/install.js
+var import_node_fs10 = require("node:fs");
+var import_node_os = require("node:os");
+var import_node_path11 = require("node:path");
+
+// ../../packages/kit-hosts/dist/toml.js
+var bareKey = /^[A-Za-z0-9_-]+$/;
+var tomlKey = (name) => bareKey.test(name) ? name : JSON.stringify(name);
+var escapeRegExp = (text4) => text4.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+var markers = (name) => ({ start: `# --- ${name}:start ---`, end: `# --- ${name}:end ---` });
+function tomlServerBlock(table, server) {
+  const { start, end } = markers(server.name);
+  const lines = [start, `[${table}.${tomlKey(server.name)}]`, `command = ${JSON.stringify(server.command)}`];
+  lines.push(`args = [${(server.args ?? []).map((arg) => JSON.stringify(arg)).join(", ")}]`);
+  const env2 = Object.entries(server.env ?? {});
+  if (env2.length)
+    lines.push(`env = { ${env2.map(([name, value]) => `${tomlKey(name)} = ${JSON.stringify(value)}`).join(", ")} }`);
+  lines.push(end);
+  return lines.join("\n");
+}
+function findServer(text4, table, name, file2) {
+  const { start, end } = markers(name);
+  const from = text4.indexOf(start);
+  if (from >= 0) {
+    const close = text4.indexOf(end, from);
+    if (close < 0)
+      throw new HostFileError(`${file2} has "${start}" without "${end}" and was left untouched`);
+    return { from, to: close + end.length };
+  }
+  if (text4.includes(end))
+    throw new HostFileError(`${file2} has "${end}" without "${start}" and was left untouched`);
+  const names = `(?:${escapeRegExp(name)}|"${escapeRegExp(name)}"|'${escapeRegExp(name)}')`;
+  const own2 = new RegExp(`^[ \\t]*\\[${escapeRegExp(table)}\\.${names}(?:\\.[^\\]]+)?\\][ \\t]*(?:#.*)?$`);
+  const header = /^[ \t]*\[\[?[^[\]=,]+\]\]?[ \t]*(?:#.*)?$/;
+  let offset = 0;
+  let found;
+  for (const line of text4.split("\n")) {
+    const clean = line.endsWith("\r") ? line.slice(0, -1) : line;
+    const next = offset + line.length + 1;
+    if (own2.test(clean))
+      found = { from: found?.from ?? offset, to: next };
+    else if (found && header.test(clean))
+      break;
+    else if (found)
+      found.to = next;
+    offset = next;
+  }
+  if (!found)
+    return void 0;
+  const to = Math.min(found.to, text4.length);
+  return { from: found.from, to: found.from + text4.slice(found.from, to).trimEnd().length };
+}
+function keyParts(key) {
+  const parts = [];
+  const part = /\s*(?:([A-Za-z0-9_-]+)|"((?:[^"\\]|\\.)*)"|'([^']*)')\s*(\.|$)/y;
+  let match;
+  while (part.lastIndex < key.length && (match = part.exec(key))) {
+    let name = match[1] ?? match[3];
+    if (name === void 0) {
+      try {
+        name = JSON.parse(`"${match[2]}"`);
+      } catch {
+        return void 0;
+      }
+    }
+    parts.push(name);
+    if (!match[4])
+      return part.lastIndex === key.length ? parts : void 0;
+  }
+  return void 0;
+}
+function definedInline(text4, table, name) {
+  const target = [...keyParts(table) ?? [table], name];
+  let section = [];
+  for (const line of text4.split("\n")) {
+    const clean = line.trim();
+    const header = /^\[\[?\s*(.*?)\s*\]\]?\s*(?:#.*)?$/.exec(clean);
+    if (header) {
+      section = keyParts(header[1]) ?? [];
+      continue;
+    }
+    const assignment = /^((?:[A-Za-z0-9_.\s-]|"(?:[^"\\]|\\.)*"|'[^']*')+?)\s*=/.exec(clean);
+    if (!assignment)
+      continue;
+    const key = keyParts(assignment[1]);
+    if (!key)
+      continue;
+    const full = [...section, ...key];
+    const ownTable = target.every((part, i2) => section[i2] === part);
+    if (!ownTable && full.length >= target.length && target.every((part, i2) => full[i2] === part))
+      return clean;
+  }
+  return void 0;
+}
+function setTomlServer(text4, table, server, file2 = "the file") {
+  const block = tomlServerBlock(table, server);
+  const at = findServer(text4, table, server.name, file2);
+  if (at)
+    return text4.slice(0, at.from) + block + text4.slice(at.to);
+  const inline = definedInline(text4, table, server.name);
+  if (inline !== void 0) {
+    throw new HostFileError(`${file2} already defines "${server.name}" without a table of its own (${inline}) and was left untouched; remove that entry and connect again`);
+  }
+  return (text4.trimEnd() ? text4.trimEnd() + "\n\n" : "") + block + "\n";
+}
+function removeTomlServer(text4, table, name, file2 = "the file") {
+  const at = findServer(text4, table, name, file2);
+  if (!at)
+    return text4;
+  const before = text4.slice(0, at.from).trimEnd();
+  const after = text4.slice(at.to).replace(/^\s*\n/, "");
+  if (!before)
+    return after;
+  return after ? `${before}
+
+${after}` : `${before}
+`;
+}
+
+// ../../packages/kit-hosts/dist/install.js
+function thisMachine() {
+  return { home: (0, import_node_os.homedir)(), platform: process.platform, env: process.env };
+}
+var USER_FILE_MODE = 384;
+function serversOf(data, key, file2) {
+  const servers = data[key];
+  if (servers === void 0)
+    return void 0;
+  if (servers === null || typeof servers !== "object" || Array.isArray(servers)) {
+    throw new HostFileError(`${file2} has a "${key}" that is not an object and was left untouched`);
+  }
+  return servers;
+}
+function mcpEntry(server, extra = {}) {
+  const entry2 = { ...extra, command: server.command, args: [...server.args ?? []] };
+  if (server.env && Object.keys(server.env).length)
+    entry2.env = { ...server.env };
+  return entry2;
+}
+function setMcpServer(spec, file2, server, options = {}) {
+  if (spec.format === "toml") {
+    const before = (0, import_node_fs10.existsSync)(file2) ? (0, import_node_fs10.readFileSync)(file2, "utf8") : "";
+    const after = setTomlServer(before, spec.key, server, file2);
+    if (after === before)
+      return false;
+    writeFileAtomic(file2, after, options.mode);
+    return true;
+  }
+  return editJsonFile(file2, (data) => {
+    const servers = serversOf(data, spec.key, file2) ?? {};
+    servers[server.name] = mcpEntry(server, options.entry);
+    data[spec.key] = servers;
+  }, options);
+}
+function removeMcpServer(spec, file2, name) {
+  if (!(0, import_node_fs10.existsSync)(file2))
+    return false;
+  if (spec.format === "toml") {
+    const before = (0, import_node_fs10.readFileSync)(file2, "utf8");
+    const after = removeTomlServer(before, spec.key, name, file2);
+    if (after === before)
+      return false;
+    writeFileAtomic(file2, after);
+    return true;
+  }
+  return editJsonFile(file2, (data) => {
+    const servers = serversOf(data, spec.key, file2);
+    if (servers)
+      delete servers[name];
+  });
+}
+function unsupported(hostId) {
+  const host = getHost(hostId);
+  const reason = host.manual ?? `${host.name} has no MCP server file a product writes; it takes a package (installPackage).`;
+  return { host: host.id, status: "unsupported", reason };
+}
+function connect(hostId, server, machine) {
+  const host = getHost(hostId);
+  if (!host.mcp)
+    return unsupported(hostId);
+  const file2 = host.mcp.userFile(machine);
+  const written = setMcpServer(host.mcp, file2, server, { entry: host.mcp.userEntry, mode: USER_FILE_MODE });
+  return { host: host.id, status: written ? "written" : "unchanged", file: file2 };
+}
+function disconnect(hostId, name, machine) {
+  const host = getHost(hostId);
+  if (!host.mcp)
+    return unsupported(hostId);
+  const file2 = host.mcp.userFile(machine);
+  return { host: host.id, status: removeMcpServer(host.mcp, file2, name) ? "removed" : "absent", file: file2 };
+}
+function installPackage(hostId, source, options) {
+  const host = getHost(hostId);
+  if (!host.package)
+    return { host: host.id, status: "manual", reason: host.manual };
+  return host.package.install(source, options);
+}
+function uninstallPackage(hostId, name, options) {
+  const host = getHost(hostId);
+  if (!host.package)
+    return { host: host.id, status: "manual", reason: host.manual };
+  return host.package.uninstall(name, options);
+}
+function isExecutableFile(file2) {
+  try {
+    return (0, import_node_fs10.statSync)(file2).isFile();
+  } catch {
+    return false;
+  }
+}
+function findCli(candidates, machine, accept) {
+  const extensions = machine.platform === "win32" ? ["", ".cmd", ".exe", ".bat"] : [""];
+  const rawPath = machine.env?.PATH ?? machine.env?.Path ?? "";
+  const sep3 = machine.platform === "win32" && rawPath.includes(";") ? ";" : import_node_path11.delimiter;
+  const folders = rawPath.split(sep3).filter(Boolean);
+  const onPath = (command) => folders.some((folder) => extensions.some((extension) => isExecutableFile((0, import_node_path11.join)(folder, command + extension))));
+  for (const candidate of candidates) {
+    const abs = (0, import_node_path11.isAbsolute)(candidate) || machine.platform === "win32" && import_node_path11.win32.isAbsolute(candidate);
+    if (abs ? isExecutableFile(candidate) : (accept ?? onPath)(candidate))
+      return candidate;
+  }
+  return void 0;
+}
+
+// ../../packages/kit-core/dist/new-version.js
+var HOWS = /* @__PURE__ */ new Set(["harness", "command", "market", "reinstall"]);
+function parseNewVersion(raw) {
+  const value = raw;
+  if (!value || typeof value.version !== "string" || !/^\d+\.\d+\.\d+$/.test(value.version) || !HOWS.has(value.how ?? ""))
+    return void 0;
+  if (value.how === "command" && typeof value.command !== "string")
+    return void 0;
+  return { version: value.version, how: value.how, ...typeof value.command === "string" && { command: value.command.slice(0, 200) } };
+}
+
+// ../../packages/kit-core/dist/host-policy.js
+var NO_PURCHASE_HOSTS = /* @__PURE__ */ new Set(["codex", "chatgpt"]);
+var purchaseAllowed = (host) => !NO_PURCHASE_HOSTS.has((host ?? "").trim().toLowerCase());
+
+// ../../packages/kit-core/dist/recommendation.js
+var record = (x2) => x2 !== null && typeof x2 === "object" && !Array.isArray(x2);
+var integer = (x2, lo, hi) => typeof x2 === "number" && Number.isInteger(x2) && x2 >= lo && x2 <= hi;
+var app = (x2) => typeof x2 === "string" && /^[a-z][a-z0-9-]{0,31}$/.test(x2);
+function parseTrace(raw) {
+  if (!record(raw) || !app(raw.source) || !integer(raw.revision, 1, 2147483647) || !integer(raw.pool, 1, 20) || typeof raw.probability !== "number" || !(raw.probability > 0 && raw.probability <= 1))
+    return;
+  const arm = raw.arm;
+  if (arm !== "control" && arm !== "holdout" && arm !== "ranked" && arm !== "explore")
+    return;
+  return { source: raw.source, revision: raw.revision, pool: raw.pool, probability: raw.probability, arm };
+}
+function parseRanking(raw, sanitize2) {
+  if (!record(raw) || !integer(raw.revision, 1, 2147483647) || !Array.isArray(raw.items) || raw.items.length > 10 || !integer(raw.control, 0, 100) || !integer(raw.holdout, 0, 100 - raw.control) || !integer(raw.explore, 0, 30) || typeof raw.experiment !== "string" || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(raw.experiment))
+    return;
+  const mode = raw.mode;
+  if (mode !== "hybrid" && mode !== "smart" && mode !== "manual" && mode !== "fixed")
+    return;
+  const items = [];
+  const targets = /* @__PURE__ */ new Set();
+  for (const row2 of raw.items) {
+    if (!record(row2))
+      continue;
+    const [item] = sanitize2([row2]);
+    if (!item || !item.id.startsWith("rr-") || !integer(item.priority, 1, 100) || !item.placements?.length || targets.has(item.app))
+      continue;
+    targets.add(item.app);
+    const related = Array.isArray(row2.related) ? row2.related.filter(app).slice(0, 100) : [];
+    const bonus = {};
+    if (record(row2.bonus))
+      for (const [k, v] of Object.entries(row2.bonus)) {
+        if (/^[a-z][a-z0-9_]{0,31}$/.test(k) && integer(v, -30, 30))
+          bonus[k] = v;
+      }
+    items.push({ ...item, related, bonus });
+  }
+  if (items.length)
+    return {
+      mode,
+      revision: raw.revision,
+      experiment: raw.experiment,
+      control: raw.control,
+      holdout: raw.holdout,
+      explore: raw.explore,
+      items
+    };
+}
+function rankedScore(item, mode, slot, recent, now, shows) {
+  const weight = item.priority ?? 0;
+  if (mode === "fixed" || mode === "manual")
+    return weight;
+  const peers = item.related.filter((key) => recent[key] > 0 && recent[key] <= now && now - recent[key] < 30 * 864e5).length;
+  return weight * (mode === "smart" ? 0.35 : 1) + Math.min(24, peers * 8) + (item.bonus[slot] ?? 0) - Math.min(30, shows * 12);
+}
+
+// ../../packages/kit-core/dist/promo.js
+var PROMO_FLOORS = {
+  popupIntervalDays: 1,
+  inlineIntervalDays: 0.5,
+  maxPerSession: 1,
+  maxPerWeek: 3,
+  viewDelaySeconds: 5
+};
+var PROMO_RULES = {
+  minCompletedReviews: 3,
+  popupIntervalDays: { trial: 7, pro: 30 },
+  inlineIntervalDays: 1,
+  maxPerSession: 1,
+  maxPerWeek: 2,
+  viewDelaySeconds: 5,
+  quietDaysAfterInstall: 1,
+  maxShowsPerItem: 3
+};
+var REFERRAL_DAYS = 30;
+function emptyPromoState() {
+  return { lastShown: {}, items: {} };
+}
+var ID = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+var APP = /^[a-z][a-z0-9-]{0,31}$/;
+var PLACEMENT = /^[a-z][a-z0-9_]{0,31}$/;
+var TOKEN = /^[A-Za-z0-9_-]{1,16}$/;
+var RATIO = /^[1-9]\d?:[1-9]\d?$/;
+var SITE_HOSTS = /* @__PURE__ */ new Set(["zhiyuanv.com", "www.zhiyuanv.com"]);
+var DATA_IMAGE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+var RECENT_KEEP = 50;
+var finite = (value) => typeof value === "number" && Number.isFinite(value);
+function readPromoState(raw) {
+  const state = emptyPromoState();
+  if (!raw || typeof raw !== "object")
+    return state;
+  const record3 = raw;
+  if (record3.disabled === true)
+    state.disabled = true;
+  if (finite(record3.firstSeen) && record3.firstSeen > 0)
+    state.firstSeen = record3.firstSeen;
+  if (record3.apps && typeof record3.apps === "object") {
+    for (const [app2, on] of Object.entries(record3.apps)) {
+      if (APP.test(app2) && on === true)
+        (state.apps ??= {})[app2] = true;
+    }
+  }
+  if (record3.used && typeof record3.used === "object") {
+    for (const [app2, at] of Object.entries(record3.used)) {
+      if (APP.test(app2) && finite(at) && at > 0)
+        (state.used ??= {})[app2] = at;
+    }
+  }
+  if (record3.referrals && typeof record3.referrals === "object") {
+    for (const [app2, value] of Object.entries(record3.referrals)) {
+      const r = value;
+      if (!APP.test(app2) || !r || typeof r !== "object" || typeof r.campaign !== "string" || !ID.test(r.campaign) || !finite(r.at))
+        continue;
+      (state.referrals ??= {})[app2] = {
+        campaign: r.campaign,
+        at: r.at,
+        ...parseTrace(r.decision) && { decision: parseTrace(r.decision) },
+        ...typeof r.placement === "string" && PLACEMENT.test(r.placement) && { placement: r.placement },
+        ...finite(r.version) && { version: r.version },
+        ...typeof r.variant === "string" && TOKEN.test(r.variant) && { variant: r.variant },
+        ...typeof r.from === "string" && APP.test(r.from) && { from: r.from }
+      };
+    }
+  }
+  if (Array.isArray(record3.recent)) {
+    const recent = record3.recent.filter(finite).slice(-RECENT_KEEP);
+    if (recent.length)
+      state.recent = recent;
+  }
+  const last = record3.lastShown;
+  for (const form of ["popup", "inline"]) {
+    const at = last?.[form];
+    if (finite(at))
+      state.lastShown[form] = at;
+  }
+  const items = record3.items;
+  if (items && typeof items === "object") {
+    for (const [id, value] of Object.entries(items)) {
+      if (!ID.test(id) || !value || typeof value !== "object")
+        continue;
+      const v = value;
+      state.items[id] = {
+        shows: finite(v.shows) && v.shows > 0 ? Math.floor(v.shows) : 0,
+        ...finite(v.lastShown) && { lastShown: v.lastShown },
+        ...v.clicked === true && { clicked: true },
+        ...v.dismissed === true && { dismissed: true },
+        ...finite(v.dismissedAt) && { dismissedAt: v.dismissedAt },
+        ...finite(v.dismissals) && v.dismissals > 0 && { dismissals: Math.floor(v.dismissals) }
+      };
+    }
+  }
+  return state;
+}
+function isSiteUrl(raw) {
+  if (typeof raw !== "string" || raw.length > 500)
+    return false;
+  try {
+    const url2 = new URL(raw);
+    return url2.protocol === "https:" && SITE_HOSTS.has(url2.hostname) && !url2.username && !url2.password && !url2.port;
+  } catch {
+    return false;
+  }
+}
+function text(raw, max3) {
+  if (typeof raw !== "string")
+    return void 0;
+  const value = raw.replace(/\s+/g, " ").trim();
+  return value && value.length <= max3 ? value : void 0;
+}
+var date = (value) => typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : void 0;
+var inRange = (value, min2, max3) => finite(value) && value >= min2 && value <= max3;
+function image(raw) {
+  return typeof raw === "string" && (isSiteUrl(raw) || raw.length <= 4e5 && DATA_IMAGE.test(raw)) ? raw : void 0;
+}
+function list(raw, ok, max3) {
+  if (!Array.isArray(raw))
+    return void 0;
+  const out = raw.filter((v) => typeof v === "string" && ok(v)).slice(0, max3);
+  return out.length ? out : void 0;
+}
+function sanitizeAudience(raw) {
+  if (!raw || typeof raw !== "object")
+    return void 0;
+  const a = raw;
+  const out = {};
+  if (inRange(a.minCompleted, 0, 1e3))
+    out.minCompleted = Math.floor(a.minCompleted);
+  if (inRange(a.sinceInstallDays, 0, 3650))
+    out.sinceInstallDays = a.sinceInstallDays;
+  if (inRange(a.minUseDays, 0, 3650) && a.minUseDays > 0)
+    out.minUseDays = a.minUseDays;
+  const excluded = list(a.excludeInstalled, (v) => APP.test(v), 16);
+  if (excluded)
+    out.excludeInstalled = excluded;
+  return Object.keys(out).length ? out : void 0;
+}
+function sanitizeFrequency(raw) {
+  if (!raw || typeof raw !== "object")
+    return void 0;
+  const f = raw;
+  const out = {};
+  if (inRange(f.maxShows, 1, 20))
+    out.maxShows = Math.floor(f.maxShows);
+  if (inRange(f.minIntervalDays, 0, 3650))
+    out.minIntervalDays = f.minIntervalDays;
+  if (inRange(f.cooldownAfterDismissDays, 0, 3650))
+    out.cooldownAfterDismissDays = f.cooldownAfterDismissDays;
+  if (inRange(f.maxDismissals, 1, 10))
+    out.maxDismissals = Math.floor(f.maxDismissals);
+  if (typeof f.retireOnClick === "boolean")
+    out.retireOnClick = f.retireOnClick;
+  return Object.keys(out).length ? out : void 0;
+}
+function sanitizeVariant(raw) {
+  if (!raw || typeof raw !== "object")
+    return void 0;
+  const v = raw;
+  if (typeof v.id !== "string" || !TOKEN.test(v.id) || !inRange(v.weight, 1, 1e3))
+    return void 0;
+  const out = { id: v.id, weight: Math.floor(v.weight) };
+  const c = v.creative;
+  if (c && typeof c === "object") {
+    const creative = {};
+    const title = text(c.title, 80);
+    const body = text(c.body, 240);
+    const cta = text(c.cta, 40);
+    const img = image(c.image);
+    if (title)
+      creative.title = title;
+    if (body)
+      creative.body = body;
+    if (cta)
+      creative.cta = cta;
+    if (img)
+      creative.image = img;
+    if (typeof c.imageRatio === "string" && RATIO.test(c.imageRatio))
+      creative.imageRatio = c.imageRatio;
+    if (Object.keys(creative).length)
+      out.creative = creative;
+  }
+  return out;
+}
+function sanitizeExperiment(raw) {
+  if (!raw || typeof raw !== "object")
+    return void 0;
+  const e = raw;
+  if (typeof e.key !== "string" || !ID.test(e.key))
+    return void 0;
+  const out = { key: e.key };
+  if (inRange(e.holdoutPercent, 0, 50) && e.holdoutPercent > 0)
+    out.holdoutPercent = Math.floor(e.holdoutPercent);
+  if (Array.isArray(e.variants)) {
+    const variants = e.variants.slice(0, 6).map(sanitizeVariant).filter((v) => !!v);
+    if (variants.length)
+      out.variants = variants;
+  }
+  return out;
+}
+function sanitizePromoItems(raw) {
+  if (!Array.isArray(raw))
+    return [];
+  const items = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const entry2 of raw.slice(0, 20)) {
+    if (!entry2 || typeof entry2 !== "object")
+      continue;
+    const campaign = entry2;
+    const e = campaign.creative && typeof campaign.creative === "object" ? { ...campaign, ...campaign.creative } : campaign;
+    const title = text(e.title, 80);
+    const body = text(e.body, 240);
+    if (typeof e.id !== "string" || !ID.test(e.id) || seen.has(e.id))
+      continue;
+    if (typeof e.app !== "string" || !APP.test(e.app) || !title || !body || !isSiteUrl(e.url))
+      continue;
+    const cta = text(e.cta, 40);
+    const img = image(e.image);
+    const maxShows = inRange(e.maxShows, 1, 20) ? Math.floor(e.maxShows) : void 0;
+    const startsAt = date(e.startsAt);
+    const endsAt = date(e.endsAt);
+    const placements = list(e.placements, (v) => PLACEMENT.test(v), 8);
+    const forms = list(e.forms, (v) => v === "popup" || v === "inline", 2);
+    const audience = sanitizeAudience(e.audience);
+    const frequency = sanitizeFrequency(e.frequency);
+    const experiment = sanitizeExperiment(e.experiment);
+    seen.add(e.id);
+    items.push({
+      id: e.id,
+      app: e.app,
+      title,
+      body,
+      url: e.url,
+      ...cta && { cta },
+      ...img && { image: img },
+      ...img && typeof e.imageRatio === "string" && RATIO.test(e.imageRatio) && { imageRatio: e.imageRatio },
+      ...maxShows && { maxShows },
+      ...startsAt && { startsAt },
+      ...endsAt && { endsAt },
+      ...finite(e.version) && e.version >= 0 && { version: Math.floor(e.version) },
+      ...inRange(e.priority, -1e3, 1e3) && { priority: Math.floor(e.priority) },
+      ...placements && { placements },
+      ...forms && { forms },
+      ...(e.template === "card" || e.template === "banner" || e.template === "row") && { template: e.template },
+      ...audience && { audience },
+      ...frequency && { frequency },
+      ...experiment && { experiment }
+    });
+  }
+  return items;
+}
+function mergePromoRules(raw, base = PROMO_RULES) {
+  if (!raw || typeof raw !== "object")
+    return base;
+  const r = raw;
+  const num = (value, fallback, min2, max3) => typeof value === "number" && Number.isFinite(value) && value >= min2 && value <= max3 ? value : fallback;
+  const interval = r.popupIntervalDays;
+  const byTier = r.maxPerWeekByTier;
+  const weekByTier = { ...base.maxPerWeekByTier };
+  for (const tier of ["trial", "pro"]) {
+    const n = byTier?.[tier];
+    if (finite(n) && n >= 0 && n <= PROMO_FLOORS.maxPerWeek)
+      weekByTier[tier] = Math.floor(n);
+  }
+  return {
+    minCompletedReviews: Math.floor(num(r.minCompletedReviews, base.minCompletedReviews, 0, 1e3)),
+    popupIntervalDays: {
+      // A manifest can make popups rarer, and no more frequent than daily.
+      trial: num(interval?.trial, base.popupIntervalDays.trial, PROMO_FLOORS.popupIntervalDays, 3650),
+      pro: num(interval?.pro, base.popupIntervalDays.pro, PROMO_FLOORS.popupIntervalDays, 3650)
+    },
+    inlineIntervalDays: num(r.inlineIntervalDays, base.inlineIntervalDays, PROMO_FLOORS.inlineIntervalDays, 3650),
+    maxPerSession: Math.floor(num(r.maxPerSession, base.maxPerSession, 0, PROMO_FLOORS.maxPerSession)),
+    maxPerWeek: Math.floor(num(r.maxPerWeek, base.maxPerWeek, 0, PROMO_FLOORS.maxPerWeek)),
+    ...Object.keys(weekByTier).length && { maxPerWeekByTier: weekByTier },
+    viewDelaySeconds: Math.floor(num(r.viewDelaySeconds, base.viewDelaySeconds, PROMO_FLOORS.viewDelaySeconds, 120)),
+    quietDaysAfterInstall: num(r.quietDaysAfterInstall, base.quietDaysAfterInstall, 0, 3650),
+    maxShowsPerItem: Math.floor(num(r.maxShowsPerItem, base.maxShowsPerItem, 1, 20))
+  };
+}
+var MANIFEST_SCHEMA = 2;
+var MIN_TTL = 60;
+var MAX_TTL = 86400;
+function parsePromoManifest(raw) {
+  if (!raw || typeof raw !== "object")
+    return void 0;
+  const m = raw;
+  if (m.schema !== MANIFEST_SCHEMA)
+    return void 0;
+  const ttl = finite(m.ttlSeconds) ? Math.min(MAX_TTL, Math.max(MIN_TTL, Math.floor(m.ttlSeconds))) : 3600;
+  const enabled = m.enabled !== false;
+  const ranking = enabled && parseRanking(m.ranking, sanitizePromoItems);
+  return {
+    revision: typeof m.revision === "string" && m.revision.length <= 64 ? m.revision : "",
+    ttlSeconds: ttl,
+    enabled,
+    ...ranking && { ranking },
+    rules: mergePromoRules(m.policy),
+    items: enabled ? sanitizePromoItems(m.campaigns) : []
+  };
+}
+function promoHash(value) {
+  let h = 2166136261;
+  for (let i2 = 0; i2 < value.length; i2++) {
+    h ^= value.charCodeAt(i2);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function assignExperiment(installId, experiment) {
+  if ((experiment.holdoutPercent ?? 0) > 0 && promoHash(`${installId}:${experiment.key}:holdout`) % 100 < experiment.holdoutPercent) {
+    return { held: true };
+  }
+  const variants = experiment.variants ?? [];
+  const total2 = variants.reduce((sum, v) => sum + v.weight, 0);
+  if (!variants.length || total2 <= 0)
+    return { held: false };
+  let at = promoHash(`${installId}:${experiment.key}:variant`) % total2;
+  for (const v of variants) {
+    if (at < v.weight)
+      return { held: false, variant: v.id };
+    at -= v.weight;
+  }
+  return { held: false };
+}
+var PROMO_DONE_PLACEMENT = "task_done";
+var PROMO_VIEW_PLACEMENT = "view_opened";
+var PROMO_WELCOME_PLACEMENT = "first_open";
+var PROMO_PAYWALL_PLACEMENT = "paywall";
+var PROMO_TOOLS_PLACEMENT = "tools_menu";
+function promoPlacementNames(placement) {
+  if (!placement)
+    return [];
+  return placement === PROMO_VIEW_PLACEMENT || placement === PROMO_WELCOME_PLACEMENT || placement === PROMO_PAYWALL_PLACEMENT || placement === PROMO_TOOLS_PLACEMENT || placement === PROMO_DONE_PLACEMENT ? [placement] : [placement, PROMO_DONE_PLACEMENT];
+}
+function promoViewWaitMs(rules, seenMs) {
+  const delayMs = Math.max(PROMO_FLOORS.viewDelaySeconds, rules?.viewDelaySeconds ?? 0) * 1e3;
+  return Math.max(0, Math.ceil(delayMs - Math.max(0, seenMs)));
+}
+function excludedInstallation(item, pick3) {
+  return item.audience?.excludeInstalled?.some((app2) => pick3.state.used?.[app2] !== void 0 || pick3.isInstalled(app2)) ?? false;
+}
+function eligible(item, pick3) {
+  const { rules, state, now } = pick3;
+  if (item.app === pick3.self || pick3.isInstalled(item.app) || state.apps?.[item.app])
+    return false;
+  if (excludedInstallation(item, pick3))
+    return false;
+  if (item.placements && !promoPlacementNames(pick3.placement).some((name) => item.placements.includes(name)))
+    return false;
+  if (!item.placements && (pick3.explicitPlacement || pick3.placement === PROMO_PAYWALL_PLACEMENT || pick3.placement === PROMO_VIEW_PLACEMENT || pick3.placement === PROMO_WELCOME_PLACEMENT))
+    return false;
+  if (item.forms && !item.forms.includes(pick3.form))
+    return false;
+  if (item.startsAt && Date.parse(item.startsAt) > now)
+    return false;
+  if (item.endsAt && Date.parse(item.endsAt) <= now)
+    return false;
+  if (pick3.placement === PROMO_WELCOME_PLACEMENT)
+    return !state.items[item.id] && !pick3.welcomed?.[item.app];
+  if (pick3.completed < (item.audience?.minCompleted ?? rules.minCompletedReviews))
+    return false;
+  const sinceInstall = item.audience?.sinceInstallDays;
+  if (sinceInstall && state.firstSeen !== void 0 && now - Math.min(state.firstSeen, now) < sinceInstall * DAY_MS)
+    return false;
+  const useDays = item.audience?.minUseDays;
+  if (useDays && (pick3.selfFirstSeen === void 0 || now - Math.min(pick3.selfFirstSeen, now) < useDays * DAY_MS))
+    return false;
+  const seen = state.items[item.id];
+  const f = item.frequency;
+  if (seen?.clicked && f?.retireOnClick !== false)
+    return false;
+  if (seen?.dismissed) {
+    const cooldown = f?.cooldownAfterDismissDays;
+    if (!cooldown || seen.dismissedAt === void 0 || now - Math.min(seen.dismissedAt, now) < cooldown * DAY_MS)
+      return false;
+    if (f?.maxDismissals && (seen.dismissals ?? 1) >= f.maxDismissals)
+      return false;
+  }
+  if ((seen?.shows ?? 0) >= (f?.maxShows ?? item.maxShows ?? rules.maxShowsPerItem))
+    return false;
+  if (f?.minIntervalDays && seen?.lastShown !== void 0 && now - Math.min(seen.lastShown, now) < f.minIntervalDays * DAY_MS)
+    return false;
+  return true;
+}
+function withVariant(item, variant, placement) {
+  const arm = variant ? item.experiment?.variants?.find((v) => v.id === variant) : void 0;
+  return {
+    ...item,
+    ...arm?.creative,
+    ...variant && { variant },
+    ...placement && { placement }
+  };
+}
+function paced(pick3) {
+  const { rules, state, now } = pick3;
+  if (state.firstSeen !== void 0 && now - Math.min(state.firstSeen, now) < rules.quietDaysAfterInstall * DAY_MS)
+    return true;
+  const week = (state.recent ?? []).filter((at) => now - Math.min(at, now) < 7 * DAY_MS).length;
+  if (week >= (rules.maxPerWeekByTier?.[pick3.tier] ?? rules.maxPerWeek))
+    return true;
+  const intervalDays = pick3.form === "popup" ? rules.popupIntervalDays[pick3.tier] : rules.inlineIntervalDays;
+  const last = state.lastShown[pick3.form];
+  return last !== void 0 && now - Math.min(last, now) < intervalDays * DAY_MS;
+}
+var shownToday = ({ state, now }) => (state.recent ?? []).some((at) => now - Math.min(at, now) < DAY_MS);
+function pickPromoDecision(pick3) {
+  const { rules, state } = pick3;
+  if (state.disabled)
+    return {};
+  if (pick3.shownThisSession >= rules.maxPerSession)
+    return {};
+  const welcome = pick3.placement === PROMO_WELCOME_PLACEMENT;
+  if (welcome ? shownToday(pick3) : paced(pick3))
+    return {};
+  const rank = pick3.ranking;
+  const slot = promoPlacementNames(pick3.placement).at(-1);
+  let control;
+  if (slot && rank && rank.items.some((i2) => i2.placements?.includes(slot))) {
+    const planned = rank.items.filter((i2) => i2.placements?.includes(slot)).sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
+    const pool = (rank.mode === "fixed" ? planned.slice(0, 1) : planned).filter((i2) => eligible(i2, pick3));
+    if (!pool.length)
+      return {};
+    const bucket = pick3.installId ? promoHash(pick3.installId + ":" + rank.experiment + ":strategy") % 100 : 100;
+    const trace = { source: pick3.self, revision: rank.revision, arm: "ranked", probability: 1, pool: pool.length };
+    if (bucket < rank.holdout) {
+      return { held: { ...pool[0], placement: pick3.placement, decision: { ...trace, arm: "holdout" } } };
+    }
+    if (bucket < rank.holdout + rank.control) {
+      control = { ...trace, arm: "control" };
+    } else {
+      const score = (i2) => rankedScore(i2, rank.mode, slot, pick3.recentApps ?? {}, pick3.now, state.items[i2.id]?.shows ?? 0);
+      pool.sort((a, b) => score(b) - score(a));
+      const random = pick3.random ?? Math.random;
+      const epsilon = pool.length > 1 && (rank.mode === "smart" || rank.mode === "hybrid") ? rank.explore / 100 : 0;
+      const exploring = epsilon > 0 && random() < epsilon;
+      const selected = exploring ? Math.floor(random() * pool.length) : 0;
+      trace.arm = exploring ? "explore" : "ranked";
+      trace.probability = epsilon / pool.length + (selected === 0 ? 1 - epsilon : 0);
+      return { item: { ...pool[selected], placement: pick3.placement, decision: trace } };
+    }
+  }
+  const candidates = pick3.items.map((item, index) => ({ item, index })).filter(({ item }) => eligible(item, pick3)).sort((a, b) => (b.item.priority ?? 0) - (a.item.priority ?? 0) || (state.items[a.item.id]?.shows ?? 0) - (state.items[b.item.id]?.shows ?? 0) || (Date.parse(a.item.startsAt ?? "") || 0) - (Date.parse(b.item.startsAt ?? "") || 0) || a.index - b.index);
+  const base = candidates[0]?.item;
+  if (!base && control && rank)
+    return { held: { ...rank.items[0], decision: control, placement: pick3.placement } };
+  const chosen = control && base ? { ...base, decision: control } : base;
+  if (!chosen)
+    return {};
+  if (chosen.experiment && pick3.installId) {
+    const arm = assignExperiment(pick3.installId, welcome ? { ...chosen.experiment, holdoutPercent: 0 } : chosen.experiment);
+    if (arm.held)
+      return { held: withVariant(chosen, void 0, pick3.placement) };
+    return { item: withVariant(chosen, arm.variant, pick3.placement) };
+  }
+  return { item: withVariant(chosen, void 0, pick3.placement) };
+}
+function pickPromoTools(pick3) {
+  const { state, now } = pick3;
+  if (state.disabled)
+    return [];
+  const apps = /* @__PURE__ */ new Set();
+  const rank = pick3.ranking;
+  const tools = rank?.items.filter((i2) => i2.placements?.includes(PROMO_TOOLS_PLACEMENT)) ?? [];
+  let entries = pick3.items;
+  if (rank && tools.length) {
+    const list2 = tools.map((i2) => ({ ...i2, priority: rankedScore(i2, rank.mode, PROMO_TOOLS_PLACEMENT, pick3.recentApps ?? {}, pick3.now, 0) })).sort((a, b) => b.priority - a.priority);
+    entries = [...pick3.items.filter((i2) => i2.app === "zhiyuanv"), ...rank.mode === "fixed" ? list2.slice(0, 1) : list2];
+  }
+  return entries.filter((item) => item.placements?.includes(PROMO_TOOLS_PLACEMENT) && item.app !== pick3.self && !pick3.isInstalled(item.app) && !state.apps?.[item.app] && !excludedInstallation(item, pick3) && !(item.startsAt && Date.parse(item.startsAt) > now) && !(item.endsAt && Date.parse(item.endsAt) <= now)).sort((a, b) => Number(b.app === "zhiyuanv") - Number(a.app === "zhiyuanv") || (b.priority ?? 0) - (a.priority ?? 0)).filter((item) => !apps.has(item.app) && apps.add(item.app)).slice(0, 5).map((item) => withVariant(item, void 0, PROMO_TOOLS_PLACEMENT));
+}
+function applyPromoEvent(state, id, event, form, now, app2) {
+  const seen = state.items[id] ?? { shows: 0 };
+  switch (event) {
+    case "shown": {
+      const recent = [...(state.recent ?? []).filter((at) => now - Math.min(at, now) < 30 * DAY_MS), now].slice(-RECENT_KEEP);
+      return {
+        ...state,
+        recent,
+        lastShown: { ...state.lastShown, [form]: now },
+        items: { ...state.items, [id]: { ...seen, shows: seen.shows + 1, lastShown: now } }
+      };
+    }
+    case "clicked":
+      return { ...state, items: { ...state.items, [id]: { ...seen, clicked: true } } };
+    case "dismissed":
+      return { ...state, items: { ...state.items, [id]: closed(seen, now) } };
+    // An older page's "no more recommendations" silences the product it was shown for: they are not turned off at once.
+    case "dismissed_app":
+    case "opted_out":
+      return {
+        ...state,
+        ...app2 && APP.test(app2) && { apps: { ...state.apps, [app2]: true } },
+        items: { ...state.items, [id]: closed(seen, now) }
+      };
+    default:
+      return state;
+  }
+}
+function closed(seen, now) {
+  return { ...seen, dismissed: true, dismissedAt: now, dismissals: (seen.dismissals ?? (seen.dismissed ? 1 : 0)) + 1 };
+}
+function notePromoReferral(state, app2, referral) {
+  if (!APP.test(app2) || !ID.test(referral.campaign) || state.used?.[app2] !== void 0)
+    return state;
+  return { ...state, referrals: { ...state.referrals, [app2]: referral } };
+}
+function notePromoUse(state, app2, now) {
+  if (!APP.test(app2) || state.used?.[app2] !== void 0)
+    return { state };
+  const { [app2]: referral, ...rest } = state.referrals ?? {};
+  const next = { ...state, used: { ...state.used, [app2]: now } };
+  if (referral) {
+    if (Object.keys(rest).length)
+      next.referrals = rest;
+    else
+      delete next.referrals;
+  }
+  const fresh = referral && referral.at <= now && now - referral.at < REFERRAL_DAYS * DAY_MS;
+  return { state: next, ...fresh && { referral } };
+}
+
+// ../../packages/kit-core/dist/products.generated.js
+var GENERATED_PRODUCTS = [
+  { id: "actioninbox", name: "ActionInbox", homeDir: ".actioninbox" },
+  { id: "aigccheck", name: "AigcCheck", homeDir: ".aigccheck" },
+  { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
+  { id: "batchdoc", name: "BatchDoc", homeDir: ".batchdoc" },
+  { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
+  { id: "briefcheck", name: "BriefCheck", homeDir: ".briefcheck" },
+  { id: "citefolio", name: "CiteFolio", homeDir: ".citefolio" },
+  { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
+  { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
+  { id: "collectcheck", name: "CollectCheck", homeDir: ".collectcheck" },
+  { id: "copyreg", name: "CopyReg", homeDir: ".copyreg" },
+  { id: "crosspost", name: "CrossPost", homeDir: ".crosspost" },
+  { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
+  { id: "dataproof", name: "DataProof", homeDir: ".dataproof" },
+  { id: "defensedeck", name: "DefenseDeck", homeDir: ".defensedeck" },
+  { id: "demoredo", name: "DemoRedo", homeDir: ".demoredo" },
+  { id: "diskradar", name: "DiskRadar", homeDir: ".diskradar" },
+  { id: "docpeek", name: "DocPeek", homeDir: ".docpeek" },
+  { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
+  { id: "dossierkit", name: "DossierKit", homeDir: ".dossierkit" },
+  { id: "dubquill", name: "DubQuill", homeDir: ".dubquill" },
+  { id: "exampress", name: "ExamPress", homeDir: ".exampress" },
+  { id: "figurebridge", name: "FigureBridge", homeDir: ".figurebridge" },
+  { id: "formulacheck", name: "FormulaCheck", homeDir: ".formulacheck" },
+  { id: "glotgrid", name: "GlotGrid", homeDir: ".glotgrid" },
+  { id: "gradenote", name: "GradeNote", homeDir: ".gradenote" },
+  { id: "grantbudget", name: "GrantBudget", homeDir: ".grantbudget" },
+  { id: "grantproof", name: "GrantProof", homeDir: ".grantproof" },
+  { id: "granttrack", name: "GrantTrack", homeDir: ".granttrack" },
+  { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
+  { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
+  { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
+  { id: "labreport", name: "LabReport", homeDir: ".labreport" },
+  { id: "lecturetrace", name: "LectureTrace", homeDir: ".lecturetrace" },
+  { id: "livegloss", name: "LiveGloss", homeDir: ".livegloss" },
+  { id: "mockmend", name: "MockMend", homeDir: ".mockmend" },
+  { id: "noterecall", name: "NoteHandoff", homeDir: ".noterecall" },
+  { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
+  { id: "paperlucid", name: "PaperLucid", homeDir: ".paperlucid" },
+  { id: "paperplot", name: "PaperPlot", homeDir: ".paperplot" },
+  { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
+  { id: "penprint", name: "PenPrint", homeDir: ".penprint" },
+  { id: "pixpeek", name: "PixPeek", homeDir: ".pixpeek" },
+  { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
+  { id: "planvas", name: "Planvas", homeDir: ".planvas" },
+  { id: "playpeek", name: "PlayPeek", homeDir: ".playpeek" },
+  { id: "postguard", name: "PostGuard", homeDir: ".postguard" },
+  { id: "projectdefense", name: "ProjectDefense", homeDir: ".projectdefense" },
+  { id: "promptwake", name: "PromptWake", homeDir: ".promptwake" },
+  { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
+  { id: "redmast", name: "RedMast", homeDir: ".redmast" },
+  { id: "repropack", name: "ReproPack", homeDir: ".repropack" },
+  { id: "researchmap", name: "ResearchMap", homeDir: ".researchmap" },
+  { id: "revisioncheck", name: "RevisionCheck", homeDir: ".revisioncheck" },
+  { id: "runwatch", name: "RunWatch", homeDir: ".runwatch" },
+  { id: "schemadock", name: "SchemaDock", homeDir: ".schemadock" },
+  { id: "scorelens", name: "ScoreLens", homeDir: ".scorelens" },
+  { id: "sheetforge", name: "SheetForge", homeDir: ".sheetforge" },
+  { id: "shipshield", name: "ShipShield", homeDir: ".shipshield" },
+  { id: "statproof", name: "StatProof", homeDir: ".statproof" },
+  { id: "subquill", name: "SubQuill", homeDir: ".subquill" },
+  { id: "thesisfit", name: "ThesisFit", homeDir: ".thesisfit" },
+  { id: "thesissync", name: "ThesisSync", homeDir: ".thesissync" },
+  { id: "tokenlid", name: "TokenLid", homeDir: ".tokenlid" },
+  { id: "toolscope", name: "ToolScope", homeDir: ".toolscope" },
+  { id: "tutorreply", name: "TutorReply", homeDir: ".tutorreply" },
+  { id: "undovault", name: "UndoVault", homeDir: ".undovault" },
+  { id: "warmpass", name: "WarmPass", homeDir: ".warmpass" },
+  { id: "welayout", name: "WeLayout", homeDir: ".welayout" },
+  { id: "wiredag", name: "WireDag", homeDir: ".wiredag" }
+];
+
+// ../../packages/kit-core/dist/products.js
+var YUNFAN_PRODUCTS = GENERATED_PRODUCTS;
+function installedDirs(products = YUNFAN_PRODUCTS) {
+  return Object.fromEntries(products.map((product) => [product.id, product.homeDir]));
+}
+
+// ../../packages/kit-core/dist/feedback.js
+var VSCODE_EXTENSIONS = {
+  claimdiff: ["claimdiff", "claimdiff-vscode"],
+  planvas: ["planvas", "planvas"],
+  wiredag: ["wiredag", "wiredag-vscode"]
+};
+var OPEN_VSX_HOSTS = /* @__PURE__ */ new Set(["cursor", "windsurf", "trae", "qoder", "antigravity"]);
+function productStoreReviewUrl(productIdOrSlug, host) {
+  const slug = productIdOrSlug.trim().toLowerCase().replace(/-pro$/, "") || "inkmap";
+  const [publisher, extName] = VSCODE_EXTENSIONS[slug] ?? ["inkmap", `${slug}-vscode`];
+  const h = (host ?? "").trim().toLowerCase();
+  if (OPEN_VSX_HOSTS.has(h)) {
+    return `https://open-vsx.org/extension/${encodeURIComponent(publisher)}/${encodeURIComponent(extName)}/reviews`;
+  }
+  return `https://marketplace.visualstudio.com/items?itemName=${encodeURIComponent(`${publisher}.${extName}`)}&ssr=false#review-details`;
+}
+
+// ../../packages/kit-core/dist/pii.js
+var GAP = "\\s?(?:\u53F7\u7801|\u53F7|No\\.?|Number)?\\s*[:(\\[]?\\s*";
+var label = (words2, value) => new RegExp(`(?<=(?:${words2})${GAP})${value}`, "gi");
+var SEP = "[-\\s./\xB7_]{0,2}";
+var PLACE = "(?:(?!\u8D1F\u8D23|\u4F4D\u4E8E|\u53C2\u4E0E|\u7BA1\u7406|\u7B79\u5907|\u8FD0\u8425|\u5B8C\u6210)[\\u4E00-\\u9FFF]){2,20}";
+var ROOM = "(?:\\s?[\\u4E00-\\u9FFF]{2,8}(?=\\s?[\\dA-Za-z]{1,4}\\s?(?:\u5EA7|\u680B|\u5E62|\u53F7\u697C)))?(?:\\s?[\\dA-Za-z\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D\u4E03\u516B\u4E5D\u5341-]{1,6}\\s?(?:\u53F7\u697C|\u697C|\u5C42|\u5355\u5143|\u5E62|\u680B|\u5EA7|\u5BA4|\u53F7)?){0,4}";
+var RULES = [
+  ["\u8EAB\u4EFD\u8BC1", /(?<![0-9A-Za-z])[1-9]\d{5}[ -]?(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])[ -]?\d{3}[\dXx](?![0-9A-Za-z])/g],
+  ["\u8EAB\u4EFD\u8BC1", label("\u8EAB\u4EFD\u8BC1\u4EF6?|\u516C\u6C11\u8EAB\u4EFD|\u8BC1\u4EF6|ID ?Card", "[1-9]\\d{14}(?:\\d{2}[\\dXx])?(?![0-9A-Za-z])")],
+  ["\u62A4\u7167", label("\u62A4\u7167|\u901A\u884C\u8BC1|Passport", "[A-Z]{1,2}\\d{7,8}(?![0-9A-Za-z])")],
+  ["\u8EAB\u4EFD\u8BC1", label("\u519B\u5B98\u8BC1|\u58EB\u5175\u8BC1|\u8B66\u5B98\u8BC1", "[\\u4E00-\\u9FFF]{0,3}\u5B57?\u7B2C?\\d{6,10}\u53F7?(?!\\d)")],
+  ["\u8D26\u53F7", label("\u8D26\u53F7|\u5E10\u53F7|\u8D26\u6237|\u5E10\u6237|\u5361\u53F7|\u94F6\u884C\u5361|Account", "\\d(?:[ -]?\\d){9,24}(?!\\d)")],
+  ["\u8D26\u53F7", /(?<![\d.])(?:62|4\d|5[1-5])\d{2}([ -])\d{4}\1\d{4}\1\d{4}(?:\1\d{1,3})?(?!\d)/g],
+  ["\u90AE\u7BB1", /[A-Za-z0-9._%+-]+\s?(?:@|\(at\)|\[at\]) ?(?:\n ?)?[A-Za-z0-9-]+(?: ?(?:[.\u3002]|\(dot\)|\[dot\]) ?[A-Za-z0-9-]+)*(?:[.\u3002]| ?(?:\(dot\)|\[dot\]) ?)[A-Za-z]{2,}/gi],
+  ["\u90AE\u7BB1", /[A-Za-z0-9._%+-]+ at [A-Za-z0-9-]+(?: dot [A-Za-z0-9-]+)* dot (?:com|net|org|edu|gov|cn|io|me|co|info|hk|tw|uk|de|jp|sg)(?![A-Za-z])/gi],
+  ["\u90AE\u7BB1", label("\u90AE\u7BB1|\u90AE\u4EF6|E-?mail", "[A-Za-z0-9._%+-]+(?: [A-Za-z0-9._%+-]+)* ?@ ?[A-Za-z0-9-]+(?: ?\\. ?[A-Za-z0-9-]+)+")],
+  ["\u624B\u673A", new RegExp(`(?<![\\d.])(?:\\(?\\+?(?:00)?86\\)?${SEP})?1[3-9]\\d(?:${SEP}\\d{4}${SEP}\\d{4}|${SEP}\\d{3}${SEP}\\d{5}|(?:[-\\s./_]\\d{2}){4})(?!\\d|\\.\\d)`, "g")],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z]|[0-9A-Za-z][-_/]|\d,)\(?0\d{2,3}\)?[-\s]?\d{3,4}[-\s]?\d{4}(?:\s*(?:转|分机|ext\.?|-)\s*\d{1,6})?(?!\d)/gi],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z])\([2-9]\d{2}\)[ -]?\d{3}[ -.]\d{4}(?!\d)/g],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z+:.])\+\(?[1-9][\d\s().-]{6,16}\d(?!\d)/g],
+  ["\u5FAE\u4FE1", label("\u5FAE\u4FE1|WeChat|VX", "(?=[A-Za-z0-9_-]*[0-9_])[A-Za-z][A-Za-z0-9_-]{5,19}(?![A-Za-z0-9_-])")],
+  ["\u5FAE\u4FE1", /(?<=(?:微\s?信\s?号?|WeChat|VX|(?<![A-Za-z])wx)\s*[:(]\s*)[A-Za-z0-9_-]{5,20}(?![A-Za-z0-9_-])/gi],
+  ["QQ", label("(?<![A-Za-z])QQ", "[1-9]\\d{4,11}(?!\\d)")],
+  ["\u4F4F\u5740", /(?<=(?:家庭住址|现住址|现居住地|居住地址|通讯地址|联系地址|收件地址|住址|(?<![\u4E00-\u9FFF])地址|(?<![A-Za-z] ?)Address)\s*:\s*)(?!https?:|www\.|[^|;\n]*@)[^|;\n]{4,60}?(?=\s*(?:[|;\n]|\s{2,}|$|(?:电话|手机|邮箱|邮编|E-?mail|Phone|Tel)))/gi],
+  ["\u4F4F\u5740", new RegExp(`${PLACE}(?:\u8DEF|\u8857|\u9053|\u5DF7|\u5F04|\u80E1\u540C|\u5C0F\u533A|\u82D1|\u82B1\u56ED|\u6751|\u5BB6\u56ED|\u516C\u5BD3|\u65B0\u6751)\\s?\\d{1,5}\\s?(?:\u53F7\u697C|\u53F7|\u5F04|\u5E62|\u680B)(?!\u95E8?\u5E97|\u4ED3|\u7EBF|\u673A|\u697C\u5C42|\u9879\u76EE)${ROOM}`, "g")],
+  ["\u4F4F\u5740", /(?<![0-9A-Za-z])\d{1,5} (?:[NSEW]\.? )?[A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+){0,2} (?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Court|Ct)\b\.?(?:,? (?:Apt|Suite|Unit|#)\.? ?\w{1,6})?(?:, [A-Z][A-Za-z ]{1,25}, [A-Z]{2} \d{5})?/g],
+  ["\u4F4F\u5740", /(?<![A-Za-z])P\.? ?O\.? Box \d{1,6}/gi]
+];
+
+// ../../packages/kit-core/dist/ai-label.js
+var TOOL = "(?:AIGC|AI|\u4EBA\u5DE5\u667A\u80FD|\u5927\u8BED\u8A00\u6A21\u578B|\u5927\u6A21\u578B|\u751F\u6210\u5F0F|\u667A\u80FD\u52A9\u624B|DeepSeek|Chat ?GPT|GPT|\u8C46\u5305|Kimi|\u901A\u4E49\u5343\u95EE|\u901A\u4E49|\u5343\u95EE|Qwen|\u6587\u5FC3\u4E00\u8A00|\u6587\u5C0F\u8A00|\u5143\u5B9D|\u6DF7\u5143|\u667A\u8C31\u6E05\u8A00|ChatGLM|Claude|Gemini|Copilot|\u8BAF\u98DE\u661F\u706B|\u661F\u706B|\u5373\u68A6|\u53EF\u7075|Midjourney|Stable ?Diffusion|Grok|MiniMax|\u6D77\u87BA)";
+var MAKE = "(?:\u751F\u6210|\u5408\u6210|\u8F85\u52A9|\u534F\u52A9|\u521B\u4F5C|\u64B0\u5199|\u5199\u4F5C|\u5236\u4F5C|\u7ED8\u5236|\u6DA6\u8272|\u6539\u5199|\u7FFB\u8BD1|\u6821\u5BF9)";
+var THING = "(?:\u6587|\u8BBA\u6587|\u6587\u7AE0|\u5185\u5BB9|\u7BC7|\u56FE|\u6BB5|\u62A5\u544A|\u7A3F\u4EF6|\u7A3F|\u4F5C\u54C1|\u89C6\u9891|\u97F3\u9891|\u56FE\u7247|\u56FE\u50CF|\u63D2\u56FE|\u914D\u56FE|\u5C01\u9762|\u6587\u5B57|\u6587\u6848|\u6458\u8981|\u8BD1\u6587)";
+var SELF = `(?:[\u672C\u8BE5\u6B64]${THING}|(?:\u4EE5\u4E0A|\u4EE5\u4E0B|\u4E0A\u8FF0|\u4E0B\u8FF0|\u6587\u4E2D|\u90E8\u5206|\u5168\u90E8)${THING}|(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u89C6\u9891|\u97F3\u9891|\u914D\u56FE|\u63D2\u56FE|\u5C01\u9762|\u6587\u6848))`;
+var NOT_NOUN = "(?!\u7684)";
+var LABELS = [
+  // 本文由 AI 辅助生成、部分内容由 DeepSeek 润色、该图片由人工智能合成
+  `${SELF}(?:\u4E2D|\u91CC)?(?:\u5747|\u90FD|\u5168\u90E8|\u90E8\u5206|\u4E3B\u8981|\u7CFB|\u662F|\u4E3A)*(?:\u7531|\u7ECF)[^\u3002\uFF01\uFF1F\\n]{0,12}?${TOOL}[^\u3002\uFF01\uFF1F\\n]{0,10}?${MAKE}${NOT_NOUN}`,
+  // 本论文使用 ChatGPT 进行了语言润色、本文借助豆包翻译
+  `\u672C(?:\u6587|\u8BBA\u6587|\u62A5\u544A|\u7A3F)(?:\u5728[^\u3002\uFF01\uFF1F\\n]{0,12})?(?:\u4F7F\u7528|\u501F\u52A9|\u5229\u7528|\u91C7\u7528|\u901A\u8FC7)\u4E86?[^\u3002\uFF01\uFF1F\\n]{0,8}?${TOOL}[^\u3002\uFF01\uFF1F\\n]{0,14}?(?:\u8F85\u52A9|\u534F\u52A9|\u6DA6\u8272|\u6539\u5199|\u7FFB\u8BD1|\u6821\u5BF9|\u64B0\u5199|\u5199\u4F5C)${NOT_NOUN}`,
+  // 作者在写作过程中使用了 DeepSeek；声明：撰写时借助了生成式人工智能
+  `(?:\u4F5C\u8005|\u672C\u4EBA|\u7B14\u8005|\u6211\u4EEC|\u6211|\u672C\u6587|\u672C\u8BBA\u6587|\u58F0\u660E[\uFF1A:\uFF0C,]?)[^\u3002\uFF01\uFF1F\\n]{0,16}?(?:\u5199\u4F5C|\u64B0\u5199|\u884C\u6587|\u6210\u6587|\u5199\u7A3F|\u8BBA\u6587\u51C6\u5907)[^\u3002\uFF01\uFF1F\\n]{0,10}?(?:\u4F7F\u7528|\u501F\u52A9|\u5229\u7528|\u91C7\u7528)[^\u3002\uFF01\uFF1F\\n]{0,16}?${TOOL}`,
+  // 句首或整句：由豆包 AI 生成
+  `(?<=^|[\u3002\uFF01\uFF1F\uFF1B;\\n\uFF08(\u3010\\[])\\s*[\u7531\u7ECF][^\u3002\uFF01\uFF1F\uFF0C,\\n]{0,6}?${TOOL}[^\u3002\uFF01\uFF1F\uFF0C,\\n]{0,8}?${MAKE}(?=\\s*(?:$|[\u3002\uFF01\uFF1F\uFF1B;\uFF0C,\\n\uFF09)\u3011\\]]))`,
+  // 括号里：（AI生成）【内容由 AI 生成】
+  `[\uFF08(\u3010\\[]\\s*(?:[^\uFF08()\uFF09\u3010\u3011\\[\\]\\n]{0,8}[\u7531\u7ECF])?\\s*${TOOL}\\s*(?:\u5DE5\u5177|\u6A21\u578B)?(?:\u8F85\u52A9|\u534F\u52A9)?(?:\u751F\u6210|\u5408\u6210|\u521B\u4F5C|\u5236\u4F5C|\u7ED8\u5236|\u5199\u4F5C|\u6DA6\u8272|\u7FFB\u8BD1)(?:\u5408\u6210)?(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u4F5C\u54C1)?[^\uFF08()\uFF09\u3010\u3011\\[\\]\\n]{0,10}[\uFF09)\u3011\\]]`,
+  // 整段只有标识：AI生成；人工智能生成合成内容，仅供参考
+  `^[\\s*_>#]*${TOOL}\\s*(?:\u8F85\u52A9|\u534F\u52A9)?(?:\u751F\u6210|\u5408\u6210|\u521B\u4F5C|\u5236\u4F5C)(?:\u5408\u6210)?(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u89C6\u9891|\u97F3\u9891|\u4F5C\u54C1)?(?:[\uFF0C,\u3001\\s]*(?:\u4EC5\u4F9B\u53C2\u8003|\u8BF7\u6CE8\u610F\u7504\u522B|\u8BF7\u4ED4\u7EC6\u7504\u522B|\u6CE8\u610F\u7504\u522B|\u8BF7\u8C28\u614E\u53C2\u8003))?[\\s*_\u3002.\uFF01!]*$`,
+  // 一段写完的声明：人工智能使用声明：……
+  `^[\\s*_>#\u3010\\[]*[^\u3002\uFF01\uFF1F\uFF1A:\\n]{0,12}?${TOOL}[^\u3002\uFF01\uFF1F\uFF1A:\\n]{0,10}?(?:\u4F7F\u7528\u58F0\u660E|\u4F7F\u7528\u8BF4\u660E|\u4F7F\u7528\u60C5\u51B5\u8BF4\u660E|\u4F7F\u7528\u62AB\u9732|\u8F85\u52A9\u58F0\u660E|\u7684\u58F0\u660E|\u6807\u8BC6)[\u3011\\]*_\\s]*[\uFF1A:]`
+].map((source) => new RegExp(source, "giu"));
+var NAMES_AI = new RegExp(TOOL, "iu");
+
+// ../../packages/kit-core/dist/paper.js
+var CAPTION = new RegExp("^\\s*(?:\u7EED?[\u56FE\u8868]|\u9644[\u56FE\u8868]|Fig(?:ure|\\.)?|Table|Tab\\.?)\\s*[A-Za-z]?\\d+(?:\\s*[-\u2014\u2013.\uFF0E]\\s*\\d+)*(?=[\\s\\u3000:\uFF1A.\u3001\uFF08(]|\\p{Script=Han}|$)", "iu");
+var CITATIONS = new RegExp(`${/\[\d[\d\s,，、–—~-]*\]|［\d[\d\s,，、–—~-]*］|〔\d[\d\s,，、–—~-]*〕/.source}`, "gu");
+
+// ../../packages/kit-core/dist/index.js
+var YUNFAN_BILLING_ORIGIN = "https://zhiyuanv.com";
+function isLoopbackOrigin(origin) {
+  return /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$/.test(origin);
+}
+function billingFlowUrl(raw, origin, mode, legacy = false) {
+  if (typeof raw !== "string")
+    throw new Error("Invalid Yunfan account link.");
+  const url2 = new URL(raw);
+  const base = mode === "restore" && !legacy ? "login" : "checkout";
+  const local2 = isLoopbackOrigin(origin);
+  if (url2.protocol !== "https:" || !local2 && url2.origin !== origin || url2.username || url2.password || url2.search || url2.hash || !new RegExp(`^/billing/${base}/[0-9a-f]{32}$`).test(url2.pathname)) {
+    throw new Error("Invalid Yunfan account link.");
+  }
+  return url2.href;
+}
+var DAY_MS = 24 * 60 * 60 * 1e3;
+function trialMs(config3) {
+  return config3.trialDays * DAY_MS;
+}
+function trialDeadline(config3, start) {
+  if (config3.trialPeriod !== "month")
+    return start + trialMs(config3);
+  const end = new Date(start);
+  const day2 = end.getDate();
+  end.setMonth(end.getMonth() + 2, 0);
+  end.setDate(Math.min(day2, end.getDate()));
+  return end.getTime();
+}
+function hasAccess(state, now = Date.now()) {
+  return state.pro || (state.trialUntil ?? 0) > now || state.freeQuota?.activeAllowed === true;
+}
+
+// ../../packages/kit-node/dist/license/locale.js
+var import_node_child_process2 = require("node:child_process");
+
+// ../../packages/kit-node/dist/license/context.js
+var env = (kit, name) => `${kit.config.envPrefix}_${name}`;
+async function storageStamp(storage) {
+  try {
+    return await (storage.stamp ? storage.stamp() : storage.read()) ?? "";
+  } catch {
+    return "";
+  }
+}
+function createServiceContext(kit, storage, getOrigin, options) {
+  const ctx = {
+    kit,
+    // The service's own writes move the stamp along, so only another process's writes look like a change.
+    storage: {
+      read: () => storage.read(),
+      async write(value) {
+        ++ctx.ownWrites;
+        try {
+          await storage.write(value);
+          ctx.sessionStamp = await storageStamp(storage);
+        } finally {
+          --ctx.ownWrites;
+        }
+      },
+      ...storage.stamp && { stamp: () => storage.stamp() },
+      ...storage.temporary && { temporary: () => storage.temporary() }
+    },
+    getOrigin,
+    loginOnly: options.loginOnly,
+    waitPollMs: options.waitPollMs,
+    reviewPrompt: options.reviewPrompt,
+    noTrial: options.noTrial,
+    codeOnlyEmail: options.codeOnlyEmail,
+    appleIap: options.appleIap,
+    listeners: /* @__PURE__ */ new Set(),
+    current: { pro: false },
+    ownsAll: false,
+    pieces: [],
+    appleTx: void 0,
+    hydrated: void 0,
+    trial: void 0,
+    trialTimer: void 0,
+    timer: void 0,
+    telemetryTimer: void 0,
+    installIdPromise: void 0,
+    sentAppOpen: false,
+    detectedHost: options.host,
+    pendingEvents: /* @__PURE__ */ new Map(),
+    reviewDue: false,
+    reviewCounting: Promise.resolve(),
+    lastCheck: 0,
+    retryAfter: 0,
+    fastPollUntil: 0,
+    flowCreation: void 0,
+    disposed: false,
+    generation: 0,
+    connection: void 0,
+    activeOrigin: void 0,
+    pendingWrite: Promise.resolve(),
+    pendingCheckout: void 0,
+    cachedOrder: void 0,
+    waiting: [],
+    waitTimer: void 0,
+    waitRound: 0,
+    lastSignIn: void 0,
+    pendingAppleBind: void 0,
+    sessionStamp: void 0,
+    ownWrites: 0
+  };
+  return ctx;
+}
+
+// ../../packages/kit-node/dist/license/locale.js
+var ZH_LOCALE_RE = /^zh(?:[-_.]|$)/i;
+var EN_LOCALE_RE = /^en(?:[-_.]|$)/i;
+var DOMESTIC_TIME_ZONE = /^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Beijing)|PRC)$/i;
+var posixLocale = (env2) => (env2.LC_ALL || env2.LC_MESSAGES || env2.LANG || "").trim();
+var ZH_HANT_RE = /^zh[-_](?:hant|tw|hk|mo)(?:[-_.]|$)/i;
+var domesticRule = (kit) => {
+  const simplifiedOnly = kit.config.traditionalChineseIsOverseas === true;
+  return (locale) => ZH_LOCALE_RE.test(locale.trim()) && !(simplifiedOnly && ZH_HANT_RE.test(locale.trim()));
+};
+function parseAppleLanguageList(output2) {
+  const body = /^\s*\(([\s\S]*?)\)\s*$/.exec(output2)?.[1];
+  if (!body)
+    return [];
+  const list2 = [];
+  const re = /"([^"]+)"|([^\s,)]+)/g;
+  let m;
+  while ((m = re.exec(body)) !== null) {
+    const val = (m[1] ?? m[2] ?? "").trim();
+    if (val)
+      list2.push(val);
+  }
+  return list2;
+}
+function parseWindowsLanguages(output2) {
+  const raw = /Languages\s+REG_\w+\s+(.+)/i.exec(output2)?.[1];
+  if (!raw)
+    return [];
+  return raw.split(/\\0|\0|[\s,;]+/).map((s) => s.trim()).filter(Boolean);
+}
+function hasZhPosixEnv(envMap, isZh) {
+  const langList = (envMap.LANGUAGE || "").split(":").map((s) => s.trim()).filter(Boolean);
+  if (langList.some(isZh))
+    return true;
+  return isZh(posixLocale(envMap));
+}
+function systemLocaleProbe() {
+  let timeZone = "";
+  let intlLocale = "";
+  try {
+    const options = Intl.DateTimeFormat().resolvedOptions();
+    timeZone = options.timeZone || "";
+    intlLocale = options.locale || "";
+  } catch {
+  }
+  return {
+    platform: process.platform,
+    env: process.env,
+    timeZone,
+    intlLocale,
+    run: (command, args) => (0, import_node_child_process2.execFileSync)(command, args, { encoding: "utf8", timeout: 800, windowsHide: true, stdio: ["ignore", "pipe", "ignore"] })
+  };
+}
+function resolveOsLocale(kit, probe) {
+  const explicit = (probe.env[env(kit, "LOCALE")] || "").trim();
+  if (ZH_LOCALE_RE.test(explicit))
+    return "zh";
+  if (EN_LOCALE_RE.test(explicit))
+    return "en";
+  const isZh = domesticRule(kit);
+  if (DOMESTIC_TIME_ZONE.test(probe.timeZone))
+    return "zh";
+  if (probe.platform === "darwin") {
+    try {
+      const output2 = probe.run("defaults", ["read", "-g", "AppleLanguages"]);
+      return parseAppleLanguageList(output2).some(isZh) ? "zh" : "en";
+    } catch {
+      return hasZhPosixEnv(probe.env, isZh) ? "zh" : "en";
+    }
+  }
+  if (probe.platform === "win32") {
+    let foundAny = false;
+    try {
+      const langs = parseWindowsLanguages(probe.run("reg", ["query", "HKCU\\Control Panel\\International\\User Profile", "/v", "Languages"]));
+      if (langs.length > 0) {
+        foundAny = true;
+        if (langs.some(isZh))
+          return "zh";
+      }
+    } catch {
+    }
+    try {
+      const output2 = probe.run("reg", ["query", "HKCU\\Control Panel\\International", "/v", "LocaleName"]);
+      const localeName = /LocaleName\s+REG_\w+\s+(\S+)/i.exec(output2)?.[1] ?? "";
+      if (localeName) {
+        foundAny = true;
+        if (isZh(localeName))
+          return "zh";
+      }
+    } catch {
+    }
+    if (foundAny)
+      return "en";
+    return isZh(probe.intlLocale) ? "zh" : "en";
+  }
+  return hasZhPosixEnv(probe.env, isZh) ? "zh" : "en";
+}
+function detectOsLocale(kit) {
+  const explicit = (process.env[env(kit, "LOCALE")] || "").trim();
+  if (ZH_LOCALE_RE.test(explicit))
+    return "zh";
+  if (EN_LOCALE_RE.test(explicit))
+    return "en";
+  return kit.cachedOsLocale ??= resolveOsLocale(kit, systemLocaleProbe());
+}
+function clientLocale(kit, _uiLocaleHint) {
+  return detectOsLocale(kit);
+}
+
+// ../../packages/kit-node/dist/free-uses.js
+var import_node_crypto = require("node:crypto");
+var import_promises = require("node:fs/promises");
+var import_node_os2 = require("node:os");
+var import_node_path12 = require("node:path");
+var FREE_USES = 5;
+var FREE_USE_ACTIVE_MS = 2 * 60 * 6e4;
+function useKey(...parts) {
+  return (0, import_node_crypto.createHash)("sha256").update(JSON.stringify(parts.map((part) => part ?? null))).digest("hex").slice(0, 32);
+}
+function sanitize(raw, now) {
+  const value = raw && typeof raw === "object" ? raw : {};
+  const used = typeof value.used === "number" && Number.isSafeInteger(value.used) && value.used > 0 ? value.used : 0;
+  const active = (Array.isArray(value.active) ? value.active : []).filter((item) => typeof item?.key === "string" && typeof item.at === "number" && item.at <= now + 6e4 && now - item.at < FREE_USE_ACTIVE_MS);
+  return { used: Math.max(used, active.length), active };
+}
+function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now = Date.now, onUse, onDenied }) {
+  const listeners = /* @__PURE__ */ new Set();
+  let deniedAt = -Infinity;
+  const denied = () => {
+    if (now() - deniedAt >= 6e4) {
+      deniedAt = now();
+      onDenied?.();
+    }
+    return false;
+  };
+  let memory2;
+  let queue = Promise.resolve();
+  const total2 = () => {
+    const raw = process.env[`${envPrefix}_FREE_USES`]?.trim();
+    const value = raw ? Number(raw) : configured;
+    return Number.isInteger(value) && value >= 0 ? Math.min(value, configured) : configured;
+  };
+  const paths = () => {
+    let user = "user";
+    try {
+      user = String((0, import_node_os2.userInfo)().uid);
+    } catch {
+    }
+    const home2 = process.env[`${envPrefix}_HOME`] || (0, import_node_path12.join)((0, import_node_os2.homedir)(), homeDir);
+    return [(0, import_node_path12.join)(home2, "free-uses.json"), (0, import_node_path12.join)((0, import_node_os2.tmpdir)(), `${envPrefix.toLowerCase()}-free-uses-${user}-${useKey(home2).slice(0, 8)}.json`)];
+  };
+  async function read2() {
+    let best = sanitize(memory2, now());
+    for (const path of paths()) {
+      try {
+        const found = sanitize(JSON.parse(await (0, import_promises.readFile)(path, "utf8")), now());
+        if (found.used > best.used || found.used === best.used && found.active.length >= best.active.length)
+          best = found;
+      } catch {
+      }
+    }
+    return best;
+  }
+  async function write(data) {
+    memory2 = data;
+    for (const path of paths()) {
+      const temporary = `${path}.${(0, import_node_crypto.randomUUID)()}`;
+      try {
+        await (0, import_promises.mkdir)((0, import_node_path12.dirname)(path), { recursive: true, mode: 448 });
+        await (0, import_promises.writeFile)(temporary, JSON.stringify(data), { mode: 384 });
+        await (0, import_promises.rename)(temporary, path);
+        return;
+      } catch {
+        await (0, import_promises.rm)(temporary, { force: true }).catch(() => {
+        });
+      }
+    }
+  }
+  function serial(work) {
+    const next = queue.then(work, work);
+    queue = next.catch(() => {
+    });
+    return next;
+  }
+  return {
+    state: () => serial(async () => {
+      const { used, active } = await read2();
+      const all = total2();
+      const remaining = Math.max(0, all - used);
+      return { total: all, used: Math.min(used, all), remaining, activeAllowed: all > 0 && (remaining > 0 || active.length > 0) };
+    }),
+    allow: (key) => serial(async () => {
+      const all = total2();
+      if (all <= 0)
+        return denied();
+      const data = await read2();
+      const at = now();
+      const current = key === void 0 ? data.active.reduce((a, b) => a && a.at > b.at ? a : b, void 0) : data.active.find((item) => item.key === key);
+      if (current) {
+        current.at = at;
+        await write(data);
+        return true;
+      }
+      if (data.used >= all)
+        return denied();
+      if (key === void 0)
+        return true;
+      data.used += 1;
+      data.active.push({ key, at });
+      await write(data);
+      onUse?.();
+      for (const listener of [...listeners])
+        listener();
+      return true;
+    }),
+    onChange(listener) {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    }
+  };
+}
+
+// ../../packages/kit-node/dist/license/api.js
+var import_node_http = require("node:http");
+var import_node_https = require("node:https");
+var import_node_fs11 = require("node:fs");
+var import_node_os3 = require("node:os");
+var import_node_path13 = require("node:path");
+var api = (path) => path;
+function billingOrigin(kit, raw) {
+  if (!raw)
+    throw new Error(`${kit.config.appName} checkout is not configured.`);
+  const url2 = new URL(raw);
+  if (url2.protocol !== "https:" && !isLoopbackOrigin(url2.origin) || url2.origin !== raw.replace(/\/$/, "")) {
+    throw new Error(`${kit.config.appName} checkout requires an HTTPS origin.`);
+  }
+  return url2.origin;
+}
+function mergeCookies(existing, response) {
+  const map2 = /* @__PURE__ */ new Map();
+  if (existing) {
+    for (const pair of existing.split(/;\s*/)) {
+      const eq = pair.indexOf("=");
+      if (eq > 0)
+        map2.set(pair.slice(0, eq).trim(), pair.slice(eq + 1).trim());
+    }
+  }
+  const headers = response.headers;
+  const rawList = typeof headers.getSetCookie === "function" ? headers.getSetCookie() : response.headers.get("set-cookie") ? [response.headers.get("set-cookie")] : [];
+  for (const raw of rawList) {
+    const first = raw.split(";")[0]?.trim() ?? "";
+    const eq = first.indexOf("=");
+    if (eq > 0)
+      map2.set(first.slice(0, eq).trim(), first.slice(eq + 1).trim());
+  }
+  return map2.size ? [...map2.entries()].map(([k, v]) => `${k}=${v}`).join("; ") : void 0;
+}
+var internalComputer = () => (0, import_node_fs11.existsSync)((0, import_node_path13.join)(process.env.YUNFAN_HOME || (0, import_node_path13.join)((0, import_node_os3.homedir)(), ".yunfan"), "internal"));
+function editionHeaders(kit, loc) {
+  const language = loc === "en" ? kit.config.language?.() : void 0;
+  return { [kit.config.localeHeader]: loc, ...language && /^[A-Za-z-]{2,10}$/.test(language) && { "x-yunfan-language": language }, ...internalComputer() && { "x-yunfan-internal": "1" } };
+}
+function resolveEditionLocale(kit, localeHint, paymentLocale) {
+  return paymentLocale === "zh" || paymentLocale === "en" ? paymentLocale : clientLocale(kit, localeHint);
+}
+async function createCheckoutFlow(kit, origin, existingToken, existingCookie, localeHint, paymentLocale) {
+  const loc = resolveEditionLocale(kit, localeHint, paymentLocale);
+  const response = await fetch(origin + api("/billing/v1/connections"), {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...editionHeaders(kit, loc),
+      ...existingToken && { authorization: "Bearer " + existingToken },
+      ...existingCookie && { cookie: existingCookie }
+    },
+    redirect: "error",
+    body: JSON.stringify({ product: kit.config.id, mode: "buy", locale: loc }),
+    signal: AbortSignal.timeout(8e3)
+  });
+  if (!response.ok)
+    throw new Error("Unable to start the checkout flow.");
+  const cookie = mergeCookies(existingCookie, response);
+  const data = await response.json();
+  const url2 = billingFlowUrl(data.url, origin, "buy", false);
+  if (typeof data.token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(data.token)) {
+    throw new Error(`Invalid ${kit.config.appName} checkout response.`);
+  }
+  return { origin, url: url2, token: data.token, locale: loc, ...cookie && { cookie } };
+}
+function accountLinkRequest(kit, origin, path, body, loc, existingToken) {
+  const url2 = `/billing/v1/${path}`;
+  return fetch(origin + url2, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...editionHeaders(kit, loc),
+      ...existingToken && { authorization: "Bearer " + existingToken }
+    },
+    redirect: "error",
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(8e3)
+  });
+}
+function checkoutPost(kit, checkoutUrl, action, origin, body, token, cookie, localeHint, paymentLocale) {
+  const loc = resolveEditionLocale(kit, localeHint, paymentLocale);
+  const link2 = new URL(checkoutUrl);
+  const local2 = isLoopbackOrigin(origin);
+  return fetch((local2 ? origin + link2.pathname : checkoutUrl) + "/" + action, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...editionHeaders(kit, loc),
+      origin: local2 ? link2.origin : origin,
+      ...token && { authorization: "Bearer " + token },
+      ...cookie && { cookie }
+    },
+    redirect: "error",
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(12e3)
+  });
+}
+function phoneRequest(ctx, origin, action, phone, code, localeHint, options) {
+  const isEmail = phone.includes("@");
+  const locale = clientLocale(ctx.kit, localeHint);
+  const url2 = `/billing/v1/phone-sign-in/${action}`;
+  const wxTx = options?.wechatTransactionId?.trim();
+  const body = {
+    product: ctx.kit.config.id,
+    phone,
+    ...isEmail && { email: phone, locale },
+    ...action === "send" && (ctx.codeOnlyEmail || options?.forceCodeOnly) && { codeOnly: true },
+    ...action === "verify" && wxTx && { wechatTransactionId: wxTx },
+    code
+  };
+  return fetch(origin + url2, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...editionHeaders(ctx.kit, locale),
+      "accept-language": locale === "zh" ? "zh-CN,zh;q=0.9" : "en-US,en;q=0.9",
+      ...action === "verify" && options?.existingToken && { authorization: "Bearer " + options.existingToken }
+    },
+    redirect: "error",
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(12e3)
+  });
+}
+async function bindApplePurchaseToToken(ctx, origin, token, tx) {
+  if (!ctx.appleIap || !tx.transactionId || !tx.signedTransactionInfo)
+    return false;
+  try {
+    const res = await fetch(origin + api("/billing/v1/apple-iap/verify"), {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer " + token },
+      redirect: "error",
+      body: JSON.stringify({
+        product: ctx.kit.config.id,
+        apple_product_id: ctx.appleIap.productId,
+        transaction_id: tx.transactionId,
+        original_transaction_id: tx.originalTransactionId ?? tx.transactionId,
+        signed_transaction_info: tx.signedTransactionInfo,
+        environment: tx.environment ?? "Production"
+      }),
+      signal: AbortSignal.timeout(8e3)
+    });
+    if (!res.ok)
+      return false;
+    const data = await res.json().catch(() => null);
+    return data?.active === true && data?.entitlement === ctx.kit.config.entitlement;
+  } catch {
+    return false;
+  }
+}
+function entitlement(origin, token) {
+  return fetch(origin + api("/billing/v1/entitlement"), {
+    headers: { authorization: "Bearer " + token },
+    redirect: "error",
+    signal: AbortSignal.timeout(5e3)
+  });
+}
+function releaseEntitlement(origin, token) {
+  return fetch(origin + api("/billing/v1/entitlement"), {
+    method: "DELETE",
+    headers: { authorization: "Bearer " + token },
+    redirect: "error",
+    signal: AbortSignal.timeout(5e3)
+  });
+}
+function cancelSubscriptionRequest(origin, token) {
+  return fetch(origin + api("/billing/v1/subscription/cancel"), {
+    method: "POST",
+    headers: { authorization: "Bearer " + token },
+    redirect: "error",
+    signal: AbortSignal.timeout(15e3)
+  });
+}
+function refundOrderRequest(origin, token) {
+  return fetch(origin + api("/billing/v1/refund"), {
+    method: "POST",
+    headers: { authorization: "Bearer " + token },
+    redirect: "error",
+    signal: AbortSignal.timeout(15e3)
+  });
+}
+function fetchProductsRequest(origin) {
+  return fetch(origin + api("/billing/v1/products"), {
+    redirect: "error",
+    signal: AbortSignal.timeout(2500)
+  });
+}
+function telemetryLastRequest(origin, payload, timeoutMs) {
+  return new Promise((resolve5) => {
+    const url2 = new URL(origin + api("/billing/v1/telemetry"));
+    const body = JSON.stringify(payload);
+    const request = (url2.protocol === "https:" ? import_node_https.request : import_node_http.request)(url2, { method: "POST", headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body) } }, (response) => {
+      response.resume();
+      response.on("end", done);
+    });
+    const timer = setTimeout(done, timeoutMs);
+    function done() {
+      clearTimeout(timer);
+      request.destroy();
+      resolve5();
+    }
+    request.on("error", done);
+    request.end(body);
+  });
+}
+function telemetryRequest(origin, payload) {
+  return fetch(origin + api("/billing/v1/telemetry"), {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    redirect: "error",
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(5e3)
+  });
+}
+
+// ../../packages/kit-node/dist/license/telemetry.js
+var import_node_os6 = require("node:os");
+
+// ../../packages/kit-node/dist/license/storage.js
+var import_promises2 = require("node:fs/promises");
+var import_node_crypto2 = require("node:crypto");
+var import_node_os4 = require("node:os");
+var import_node_path14 = require("node:path");
+var home = (kit) => process.env[env(kit, "HOME")] || (0, import_node_path14.join)((0, import_node_os4.homedir)(), kit.config.homeDir);
+async function atomicCreateIfMissing(path, initialContent) {
+  return (await createIfMissing(path, initialContent)).value;
+}
+async function createIfMissing(path, initialContent) {
+  try {
+    return { value: await (0, import_promises2.readFile)(path, "utf8"), created: false };
+  } catch (error62) {
+    if (error62.code !== "ENOENT")
+      throw error62;
+    await (0, import_promises2.mkdir)((0, import_node_path14.dirname)(path), { recursive: true, mode: 448 });
+    const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
+    let created = true;
+    try {
+      await (0, import_promises2.writeFile)(temporary, initialContent, { mode: 384, flag: "wx" });
+      await (0, import_promises2.link)(temporary, path).catch(async (err2) => {
+        if (err2.code === "EEXIST") {
+          created = false;
+          return;
+        }
+        if (err2.code === "EPERM" || err2.code === "ENOSYS" || err2.code === "EXDEV") {
+          await (0, import_promises2.rename)(temporary, path);
+          return;
+        }
+        throw err2;
+      });
+    } finally {
+      await (0, import_promises2.rm)(temporary, { force: true }).catch(() => {
+      });
+    }
+    return { value: await (0, import_promises2.readFile)(path, "utf8"), created };
+  }
+}
+var reviewUsagePath = (kit) => (0, import_node_path14.join)(home(kit), "review-prompt");
+var feedbackMarkerPath = (kit) => (0, import_node_path14.join)(home(kit), "has-feedback");
+async function hasFeedbackMarker(kit) {
+  try {
+    await (0, import_promises2.stat)(feedbackMarkerPath(kit));
+    return true;
+  } catch {
+    return false;
+  }
+}
+async function markFeedbackSubmitted(kit) {
+  try {
+    const path = feedbackMarkerPath(kit);
+    await (0, import_promises2.mkdir)((0, import_node_path14.dirname)(path), { recursive: true, mode: 448 });
+    await (0, import_promises2.writeFile)(path, "1", { mode: 384 });
+  } catch {
+  }
+}
+async function readReviewUsage(kit) {
+  const count2 = (value) => typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : 0;
+  try {
+    const raw = JSON.parse(await (0, import_promises2.readFile)(reviewUsagePath(kit), "utf8"));
+    return { opens: count2(raw.opens), edits: count2(raw.edits), done: raw.done === true };
+  } catch {
+    return { opens: 0, edits: 0, done: false };
+  }
+}
+async function writeReviewUsage(kit, usage) {
+  const path = reviewUsagePath(kit);
+  await (0, import_promises2.mkdir)((0, import_node_path14.dirname)(path), { recursive: true, mode: 448 });
+  const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
+  await (0, import_promises2.writeFile)(temporary, JSON.stringify(usage), { mode: 384 });
+  await (0, import_promises2.rename)(temporary, path);
+}
+async function localInstallId(kit) {
+  const path = (0, import_node_path14.join)(home(kit), "install-id");
+  const generated = "inst_" + (0, import_node_crypto2.randomUUID)().replace(/-/g, "").slice(0, 24);
+  const value = (await atomicCreateIfMissing(path, generated)).trim();
+  return /^[A-Za-z0-9_:-]{8,64}$/.test(value) ? value : void 0;
+}
+var shortHash = (text4) => (0, import_node_crypto2.createHash)("sha256").update(text4).digest("hex").slice(0, 12);
+function sessionFallbackDir(kit, path) {
+  let user = "user";
+  try {
+    user = String(process.getuid?.() ?? (0, import_node_os4.userInfo)().username).replace(/[^\w.-]/g, "_") || user;
+  } catch {
+  }
+  return (0, import_node_path14.join)((0, import_node_os4.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-session-${user}-${shortHash(path)}`);
+}
+async function isPrivate(target, kind) {
+  const found = await (0, import_promises2.lstat)(target).catch(() => void 0);
+  if (!found || !(kind === "directory" ? found.isDirectory() : found.isFile()))
+    return false;
+  return !process.getuid || found.uid === process.getuid() && (found.mode & 63) === 0;
+}
+async function replaceFile2(path, content) {
+  const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
+  try {
+    await (0, import_promises2.writeFile)(temporary, content, { mode: 384, flag: "wx" });
+    await (0, import_promises2.rename)(temporary, path).catch(async (error62) => {
+      if (process.platform !== "win32")
+        throw error62;
+      await new Promise((resolve5) => setTimeout(resolve5, 50));
+      await (0, import_promises2.rename)(temporary, path);
+    });
+  } finally {
+    await (0, import_promises2.rm)(temporary, { force: true }).catch(() => {
+    });
+  }
+}
+var tokenOf = (text4) => {
+  try {
+    return JSON.parse(text4 || "{}").token;
+  } catch {
+    return void 0;
+  }
+};
+function fileSessionStorage(kit, path = (0, import_node_path14.join)(home(kit), "billing-session")) {
+  const fallbackDir = sessionFallbackDir(kit, path);
+  const fallback = (0, import_node_path14.join)(fallbackDir, "billing-session");
+  const readText = (file2) => (0, import_promises2.readFile)(file2, "utf8").then((s) => s.trim(), () => void 0);
+  let temporary = false;
+  async function latest() {
+    const memory2 = kit.sessionMemory.get(path);
+    const main = await (0, import_promises2.stat)(path).catch(() => void 0);
+    const spare = await isPrivate(fallbackDir, "directory") && await isPrivate(fallback, "file") ? await (0, import_promises2.stat)(fallback).catch(() => void 0) : void 0;
+    const mainAt = main?.mtimeMs ?? -1;
+    const spareAt = spare?.mtimeMs ?? -1;
+    if (memory2 && memory2.at >= Math.max(mainAt, spareAt))
+      return { value: memory2.value, temporary: true };
+    if (spare && spareAt >= mainAt)
+      return { value: await readText(fallback) || void 0, temporary: true };
+    return { value: await readText(path) || void 0, temporary: false };
+  }
+  async function unsaved(value, elsewhere) {
+    const token = tokenOf(value);
+    return elsewhere && token !== void 0 && token !== tokenOf(await readText(path));
+  }
+  return {
+    async read() {
+      const found = await latest();
+      temporary = await unsaved(found.value, found.temporary);
+      return found.value;
+    },
+    // Every write renames a new file into place, so the inode changes even when time and size do not.
+    async stamp() {
+      const of = (file2) => (0, import_promises2.stat)(file2).then((s) => `${s.ino}:${s.mtimeMs}:${s.size}`, () => "");
+      const memory2 = kit.sessionMemory.get(path);
+      const parts = [await of(path), await of(fallback), memory2 ? `${memory2.at}:${memory2.count}` : ""];
+      return parts.some(Boolean) ? parts.join("|") : void 0;
+    },
+    async write(token) {
+      try {
+        if (token) {
+          await (0, import_promises2.mkdir)((0, import_node_path14.dirname)(path), { recursive: true, mode: 448 });
+          await replaceFile2(path, token);
+        } else {
+          await (0, import_promises2.rm)(path, { force: true });
+        }
+        kit.sessionMemory.delete(path);
+        temporary = false;
+        await (0, import_promises2.rm)(fallbackDir, { recursive: true, force: true }).catch(() => {
+        });
+        return;
+      } catch {
+      }
+      temporary = await unsaved(token, true);
+      try {
+        await (0, import_promises2.mkdir)(fallbackDir, { mode: 448 }).catch((error62) => {
+          if (error62.code !== "EEXIST")
+            throw error62;
+        });
+        if (!await isPrivate(fallbackDir, "directory"))
+          throw new Error("The fallback directory is not ours.");
+        await replaceFile2(fallback, token ?? "");
+        kit.sessionMemory.delete(path);
+      } catch {
+        const count2 = (kit.sessionMemory.get(path)?.count ?? 0) + 1;
+        kit.sessionMemory.set(path, { value: token, at: Date.now(), count: count2 });
+      }
+    },
+    temporary: () => temporary
+  };
+}
+var UNWRITABLE = /* @__PURE__ */ new Set(["EACCES", "EPERM", "EROFS", "ENOTDIR", "ENOENT"]);
+function trialStartPlaces(kit) {
+  let account = "user";
+  try {
+    account = (0, import_node_os4.userInfo)().username.replace(/[^\w.-]/g, "_") || account;
+  } catch {
+  }
+  return [(0, import_node_path14.join)(home(kit), "trial-start"), (0, import_node_path14.join)((0, import_node_os4.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-${account}`, "trial-start")];
+}
+async function localTrial(kit) {
+  let path = "";
+  let value;
+  let startedNow = false;
+  for (const place of trialStartPlaces(kit)) {
+    try {
+      ({ value, created: startedNow } = await createIfMissing(place, String(Date.now())));
+      path = place;
+      break;
+    } catch (error62) {
+      if (!UNWRITABLE.has(error62.code ?? ""))
+        throw error62;
+    }
+  }
+  if (value === void 0)
+    return { deadline: trialDeadline(kit.config, Date.now()), startedNow: false };
+  let started = Number(value);
+  if (!Number.isSafeInteger(started) || started <= 0 || started > Date.now()) {
+    started = Date.now();
+    const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
+    try {
+      await (0, import_promises2.mkdir)((0, import_node_path14.dirname)(path), { recursive: true, mode: 448 });
+      await (0, import_promises2.writeFile)(temporary, String(started), { mode: 384, flag: "wx" });
+      await (0, import_promises2.rename)(temporary, path);
+    } catch {
+    } finally {
+      await (0, import_promises2.rm)(temporary, { force: true }).catch(() => {
+      });
+    }
+  }
+  return { deadline: trialDeadline(kit.config, started), startedNow };
+}
+
+// ../../packages/kit-node/dist/promo.js
+var import_node_crypto3 = require("node:crypto");
+var import_node_fs12 = require("node:fs");
+var import_node_os5 = require("node:os");
+var import_node_path15 = require("node:path");
+
+// ../../packages/kit-node/dist/mcp-guide.js
+var isRecord = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+function leaves(value, out) {
+  if (typeof value === "string") {
+    for (const line of value.split("\n"))
+      if (line.trim().length > 1)
+        out.add(line.trim());
+  } else if (typeof value === "number") {
+    if (String(value).length > 1)
+      out.add(String(value));
+  } else if (typeof value === "object" && value !== null) {
+    for (const v of Object.values(value))
+      leaves(v, out);
+  }
+  return out;
+}
+function isDataJson(text4, data) {
+  if (!/^[[{]/.test(text4))
+    return false;
+  try {
+    const same = JSON.stringify(JSON.parse(text4));
+    return [data, ...Object.values(data)].some((v) => JSON.stringify(v) === same) || isRecord(JSON.parse(text4)) && Object.entries(JSON.parse(text4)).every(([k, v]) => JSON.stringify(data[k]) === JSON.stringify(v));
+  } catch {
+    return false;
+  }
+}
+function guideFrom(text4, data) {
+  const known = [...leaves(data, /* @__PURE__ */ new Set())].sort((a, b) => b.length - a.length);
+  const lines = text4.split("\n");
+  const kept = [];
+  for (let i2 = 0; i2 < lines.length; i2++) {
+    const line = lines[i2];
+    if (/^\s*[[{]/.test(line)) {
+      if (isDataJson(line.trim(), data))
+        continue;
+      if (isDataJson(lines.slice(i2).join("\n").trim(), data))
+        break;
+    }
+    let rest = line;
+    for (const value of known) {
+      if (!rest)
+        break;
+      if (rest.includes(value))
+        rest = rest.split(value).join(" ");
+    }
+    const removed = rest !== line;
+    if (removed && !/\d/.test(rest) && (rest.match(new RegExp("\\p{L}", "gu")) ?? []).length <= 6)
+      continue;
+    kept.push(line);
+  }
+  return kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+function withGuide(result) {
+  const r = result;
+  if (!isRecord(r) || r.isError || !isRecord(r.structuredContent) || "guide" in r.structuredContent || !Array.isArray(r.content))
+    return result;
+  const text4 = r.content.filter((c) => c?.type === "text" && c.text).map((c) => c.text).join("\n\n");
+  const guide = guideFrom(text4, r.structuredContent);
+  return guide ? { ...r, structuredContent: { guide, ...r.structuredContent } } : result;
+}
+function guideToolResults(server) {
+  const s = server;
+  const register = s.registerTool;
+  if (typeof register !== "function")
+    return;
+  s.registerTool = (name, config3, handler) => register.call(server, name, config3, config3?.outputSchema ? handler : async (...args) => withGuide(await handler(...args)));
+}
+
+// ../../packages/kit-node/dist/license/mcp-host.js
+var noted;
+var awaitingClient = false;
+function hostFromMcpClientName(name) {
+  const n = (name ?? "").trim().toLowerCase();
+  if (!n)
+    return void 0;
+  if (n.includes("antigravity"))
+    return "antigravity";
+  if (n.includes("cursor"))
+    return "cursor";
+  if (n.includes("codex"))
+    return "codex";
+  if (n.includes("windsurf"))
+    return "windsurf";
+  if (n.includes("qoder"))
+    return "qoder";
+  if (n.includes("trae"))
+    return "trae";
+  if (n.includes("workbuddy") || n.includes("work buddy"))
+    return "workbuddy";
+  if (n.includes("deepseek") || n.includes("dsh") || n.includes("harness"))
+    return "deepseek";
+  if (n.includes("visual studio code") || n.includes("vscode") || n.includes("vs code") || n.includes("vscodium"))
+    return "vscode";
+  if (/claude[\s_-]?code/.test(n))
+    return "claude-code";
+  if (n.includes("claude"))
+    return "claude";
+  return void 0;
+}
+function noteMcpClient(name) {
+  const host = hostFromMcpClientName(name);
+  if (host)
+    noted = host;
+}
+function notedMcpHost() {
+  return noted;
+}
+var inTest = () => Boolean(process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID);
+var UNRESOLVED = /* @__PURE__ */ new Set(["mcp", "mcp-app"]);
+function inferMcpSpawnHost() {
+  if (inTest())
+    return void 0;
+  const env2 = process.env;
+  if (env2.ANTIGRAVITY_CONFIG_DIR || env2.ANTIGRAVITY_AGENT)
+    return "antigravity";
+  if (env2.CLAUDECODE === "1" || env2.CLAUDE_PLUGIN_ROOT || env2.CLAUDE_CODE_ENTRYPOINT)
+    return "claude-code";
+  for (const key of Object.keys(env2)) {
+    if (key.startsWith("CURSOR_"))
+      return "cursor";
+  }
+  return void 0;
+}
+function refineTelemetryHost(host) {
+  if (!host || !UNRESOLVED.has(host))
+    return host;
+  return noted || inferMcpSpawnHost() || host;
+}
+function awaitingMcpClient() {
+  return awaitingClient;
+}
+var CLAUDE_HOSTS = /* @__PURE__ */ new Set(["claude", "claude-code"]);
+var GENERIC_HOSTS = /* @__PURE__ */ new Set([...UNRESOLVED, "cli", "browser", "web", "http"]);
+function runsInClaude(host, env2 = inTest() ? {} : process.env) {
+  if (host && CLAUDE_HOSTS.has(host))
+    return true;
+  if (host && !GENERIC_HOSTS.has(host))
+    return false;
+  if (noted)
+    return CLAUDE_HOSTS.has(noted);
+  return env2.CLAUDECODE === "1" || Boolean(env2.CLAUDE_PLUGIN_ROOT || env2.CLAUDE_CODE_ENTRYPOINT);
+}
+function bindMcpClient(server) {
+  guideToolResults(server);
+  const prev = server.server.oninitialized;
+  awaitingClient = true;
+  server.server.oninitialized = () => {
+    awaitingClient = false;
+    noteMcpClient(server.server.getClientVersion?.()?.name);
+    prev?.();
+  };
+}
+
+// ../../packages/kit-node/dist/promo.js
+var INSTALLED_DIRS = installedDirs();
+var FETCH_TIMEOUT_MS = 2500;
+var MAX_STALE_MS = 7 * DAY_MS;
+var RETRY_AFTER_FAILURE_MS = 10 * 6e4;
+var MAX_IMAGE_BYTES = 25e4;
+var IMAGE_DOWNLOAD_MS = 15e3;
+var IMAGE_FRESH_MS = 7 * DAY_MS;
+var IMAGE_TYPES = /* @__PURE__ */ new Set(["image/png", "image/jpeg", "image/webp"]);
+var NEW_USER_MS = DAY_MS;
+var REPORT_DELAY_MS = 1500;
+var MAX_QUEUE = 200;
+var INSTALL_ID = /^[A-Za-z0-9_:-]{8,64}$/;
+var iconOnly = (item) => {
+  if (item.image && item.imageRatio === "1:1")
+    return item;
+  const { image: _image, imageRatio: _ratio, ...plain } = item;
+  return plain;
+};
+var pause = (ms) => new Promise((resolve5) => {
+  const timer = setTimeout(() => resolve5(void 0), ms);
+  timer.unref?.();
+});
+var osName = () => process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "";
+function doNotTrack() {
+  const v = (process.env.DO_NOT_TRACK ?? "").trim().toLowerCase();
+  return v !== "" && v !== "0" && v !== "false";
+}
+var withoutPicture = (item) => {
+  const { image: _image, imageRatio: _ratio, ...plain } = item;
+  return plain;
+};
+function offlineDirectory(locale) {
+  const zh2 = locale === "zh";
+  return [{
+    app: "zhiyuanv",
+    id: "zhiyuanv-directory",
+    placements: ["tools_menu"],
+    title: zh2 ? "\u667A\u5143\u89C6\u754C \xB7 \u4EA7\u54C1\u5B98\u7F51" : "ZhiyuanV \xB7 Product directory",
+    body: zh2 ? "\u6D4F\u89C8\u5168\u90E8\u5DE5\u5177\u3001\u5B89\u88C5\u8BF4\u660E\u4E0E\u4F7F\u7528\u6307\u5357\u3002" : "Browse tools, installation instructions and guides.",
+    url: "https://www.zhiyuanv.com/software.html" + (zh2 ? "" : "?lang=en")
+  }];
+}
+function createPromoKit(config3) {
+  const env2 = (name) => process.env[`${config3.envPrefix}_${name}`];
+  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path15.join)(env2("HOME"), "yunfan") : (0, import_node_path15.join)((0, import_node_os5.homedir)(), ".yunfan"));
+  const stateFile = () => (0, import_node_path15.join)(dir(), "promo-state.json");
+  const installFile = () => (0, import_node_path15.join)(dir(), `promo-install-${config3.app}`);
+  const queueFile = () => (0, import_node_path15.join)(dir(), `promo-events-${config3.app}.json`);
+  const manifestFile = (key) => (0, import_node_path15.join)(dir(), `promo-manifest-${config3.app}-${key}.json`);
+  const installedDirs2 = { ...INSTALLED_DIRS, ...config3.installedDirs };
+  let shownThisSession = 0;
+  const picked = /* @__PURE__ */ new Map();
+  function remember(item, form) {
+    const known = { item, form };
+    picked.set(form + ":" + item.id, known);
+    picked.set(item.id, known);
+  }
+  const failedUntil = /* @__PURE__ */ new Map();
+  let origin;
+  let host;
+  let tier;
+  let reportTimer;
+  let queue;
+  let installId;
+  const readJson2 = (file2) => {
+    try {
+      return JSON.parse((0, import_node_fs12.readFileSync)(file2, "utf8"));
+    } catch {
+      return void 0;
+    }
+  };
+  const writeJson = (file2, value) => {
+    try {
+      (0, import_node_fs12.mkdirSync)(dir(), { recursive: true });
+      const tmp = `${file2}.${process.pid}.tmp`;
+      (0, import_node_fs12.writeFileSync)(tmp, JSON.stringify(value));
+      (0, import_node_fs12.renameSync)(tmp, file2);
+    } catch {
+    }
+  };
+  const prefFile = () => (0, import_node_path15.join)(dir(), "promo-preference.json");
+  const preference = (value) => {
+    if (value)
+      writeJson(prefFile(), value);
+    const v = readJson2(prefFile());
+    return v === "standard" || v === "off" ? v : "personal";
+  };
+  const activityFile = () => (0, import_node_path15.join)(dir(), "promo-activity.json");
+  const activity = () => {
+    const saved = readJson2(activityFile());
+    const recent = /* @__PURE__ */ Object.create(null);
+    const paid = /* @__PURE__ */ new Set();
+    if (saved && typeof saved === "object")
+      for (const [app2, entry2] of Object.entries(saved)) {
+        if (!/^[a-z][a-z0-9-]{0,31}$/.test(app2) || !Number.isFinite(entry2?.at))
+          continue;
+        recent[app2] = entry2.at;
+        if (entry2.pro === true)
+          paid.add(app2);
+      }
+    return { recent, paid };
+  };
+  let lastTier;
+  function noteActivity(tier2) {
+    if (lastTier === tier2 || preference() !== "personal" || feedOff())
+      return;
+    const { recent, paid } = activity();
+    const data = /* @__PURE__ */ Object.create(null);
+    for (const [id, at] of Object.entries(recent))
+      if (paid.has(id) || Date.now() - at < 30 * DAY_MS)
+        data[id] = { at, pro: paid.has(id) };
+    data[config3.app] = { at: Date.now(), pro: tier2 === "pro" };
+    writeJson(activityFile(), data);
+    lastTier = tier2;
+  }
+  const writeState = (state) => writeJson(stateFile(), state);
+  const readState = () => {
+    let state = readPromoState(readJson2(stateFile()));
+    const now = Date.now();
+    let changed = false;
+    if (state.firstSeen === void 0) {
+      state.firstSeen = now;
+      changed = true;
+    }
+    if (state.used?.[config3.app] === void 0) {
+      const noted2 = notePromoUse(state, config3.app, now);
+      state = noted2.state;
+      changed = true;
+      const r = noted2.referral;
+      if (r) {
+        report({ id: r.campaign, ...r.decision && { decision: r.decision }, ...r.placement && { placement: r.placement }, app: config3.app, title: "", body: "", url: "", ...r.version !== void 0 && { version: r.version }, ...r.variant && { variant: r.variant } }, "installed");
+      }
+    }
+    if (changed)
+      writeState(state);
+    return state;
+  };
+  const welcomeFile = () => (0, import_node_path15.join)(dir(), "promo-welcome.json");
+  const readWelcome = () => {
+    const saved = readJson2(welcomeFile());
+    const record3 = (value, ok) => Object.fromEntries(Object.entries(value && typeof value === "object" ? value : {}).filter(([, v]) => ok(v)));
+    return {
+      apps: record3(saved?.apps, (v) => v === "due" || v === "done"),
+      shown: record3(saved?.shown, (v) => typeof v === "number")
+    };
+  };
+  const welcomeDue = (request, state, saved) => {
+    const known = saved.apps[config3.app];
+    if (known)
+      return known === "due";
+    const first = state.used?.[config3.app];
+    if (!(request.newUser ?? (first === void 0 || Date.now() - first < NEW_USER_MS)))
+      return false;
+    saved.apps[config3.app] = "due";
+    writeJson(welcomeFile(), saved);
+    return true;
+  };
+  const isInstalled = (app2) => {
+    const folder = installedDirs2[app2];
+    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs12.existsSync)((0, import_node_path15.join)((0, import_node_os5.homedir)(), folder));
+  };
+  const install2 = () => {
+    if (installId)
+      return installId;
+    try {
+      const saved = (0, import_node_fs12.readFileSync)(installFile(), "utf8").trim();
+      if (INSTALL_ID.test(saved))
+        return installId = saved;
+    } catch {
+    }
+    const created = `inst_${(0, import_node_crypto3.randomUUID)().replace(/-/g, "").slice(0, 24)}`;
+    try {
+      (0, import_node_fs12.mkdirSync)(dir(), { recursive: true });
+      (0, import_node_fs12.writeFileSync)(installFile(), created, { mode: 384 });
+    } catch {
+    }
+    return installId = created;
+  };
+  const imageFile = (url2) => (0, import_node_path15.join)(dir(), `promo-image-${(0, import_node_crypto3.createHash)("sha256").update(url2).digest("hex").slice(0, 16)}.json`);
+  const downloads = /* @__PURE__ */ new Map();
+  async function download(url2) {
+    try {
+      const response = await fetch(url2, { redirect: "error", signal: AbortSignal.timeout(IMAGE_DOWNLOAD_MS) });
+      const type = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+      if (!response.ok || !IMAGE_TYPES.has(type))
+        return void 0;
+      const bytes = Buffer.from(await response.arrayBuffer());
+      if (!bytes.length || bytes.length > MAX_IMAGE_BYTES)
+        return void 0;
+      const data = `data:${type};base64,${bytes.toString("base64")}`;
+      writeJson(imageFile(url2), { at: Date.now(), data });
+      return data;
+    } catch {
+      return void 0;
+    }
+  }
+  async function inlineImage(item) {
+    if (!item.image || !isSiteUrl(item.image))
+      return item;
+    const url2 = item.image;
+    const { image: _remote, imageRatio, ...plain } = item;
+    const saved = readJson2(imageFile(url2));
+    const cached2 = typeof saved?.data === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(saved.data) ? saved.data : void 0;
+    const stale = !cached2 || typeof saved?.at !== "number" || Date.now() - Math.min(saved.at, Date.now()) > IMAGE_FRESH_MS;
+    let pending = downloads.get(url2);
+    if (stale && !pending) {
+      pending = download(url2).finally(() => downloads.delete(url2));
+      downloads.set(url2, pending);
+    }
+    const data = cached2 ?? (pending ? await Promise.race([pending, pause(FETCH_TIMEOUT_MS)]) : void 0);
+    return data ? { ...plain, image: data, ...imageRatio && { imageRatio } } : plain;
+  }
+  const eventsOff = () => feedOff() || process.env.YUNFAN_DISABLE_PROMO_EVENTS === "1";
+  const feedOff = (from = host) => runsInClaude(from) || doNotTrack() || env2("DISABLE_TELEMETRY") === "1" || env2("DISABLE_PROMO_FEED") === "1";
+  function query(request) {
+    const q = new URLSearchParams({ app: config3.app, locale: request.locale, tier: request.tier });
+    q.set("rank", preference() === "personal" ? "1" : "0");
+    if (request.host)
+      q.set("host", request.host);
+    const os = osName();
+    if (os)
+      q.set("os", os);
+    const version2 = request.version ?? config3.version;
+    if (version2)
+      q.set("v", version2);
+    if (request.placement === PROMO_PAYWALL_PLACEMENT)
+      q.set("placement", request.placement);
+    q.set("caps", request.form === "inline" ? "inline,image" : "popup,image");
+    return q;
+  }
+  async function manifest(request, origin_) {
+    const params = query(request);
+    const key = (0, import_node_crypto3.createHash)("sha256").update(params.toString()).digest("hex").slice(0, 16);
+    const file2 = manifestFile(key);
+    const cached2 = readJson2(file2);
+    const valid = cached2 && typeof cached2.at === "number" && cached2.manifest && parsePromoManifest({ ...cached2.manifest, schema: 2, campaigns: cached2.manifest.items, policy: cached2.manifest.rules });
+    const now = Date.now();
+    const age = valid ? now - Math.min(cached2.at, now) : Infinity;
+    const paywall = request.placement === PROMO_PAYWALL_PLACEMENT;
+    const revalidate = paywall || request.tier === "pro" && request.placement === PROMO_TOOLS_PLACEMENT;
+    if (!revalidate && valid && age < valid.ttlSeconds * 1e3)
+      return feedOff(request.host) ? { ...valid, ranking: void 0 } : valid;
+    const offline = !origin_ || feedOff(request.host) || (failedUntil.get(key) ?? 0) > now;
+    if (!offline) {
+      try {
+        const url2 = new URL("/billing/v1/promo/manifest", origin_);
+        url2.search = params.toString();
+        const headers = {};
+        if (revalidate)
+          headers["cache-control"] = "no-cache";
+        if (valid && cached2.revision)
+          headers["if-none-match"] = `"${cached2.revision}"`;
+        const response = await fetch(url2, { redirect: "error", headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+        if (response.status === 304 && valid) {
+          writeJson(file2, { ...cached2, at: now, manifest: valid });
+          return valid;
+        }
+        if (response.ok) {
+          const fresh = parsePromoManifest(await response.json());
+          if (fresh) {
+            writeJson(file2, { at: now, revision: fresh.revision, manifest: fresh });
+            return fresh;
+          }
+        }
+      } catch {
+      }
+      failedUntil.set(key, now + RETRY_AFTER_FAILURE_MS);
+    }
+    if (paywall || !valid || age >= MAX_STALE_MS)
+      return void 0;
+    return feedOff(request.host) || age >= valid.ttlSeconds * 1e3 ? { ...valid, ranking: void 0 } : valid;
+  }
+  function loadQueue() {
+    if (!queue) {
+      const saved = readJson2(queueFile());
+      queue = Array.isArray(saved) ? saved.slice(-MAX_QUEUE) : [];
+    }
+    return queue;
+  }
+  function scheduleReport() {
+    if (reportTimer || !origin || eventsOff())
+      return;
+    reportTimer = setTimeout(() => {
+      reportTimer = void 0;
+      void flush();
+    }, REPORT_DELAY_MS);
+    reportTimer.unref?.();
+  }
+  let flushing;
+  async function flushOnce() {
+    clearTimeout(reportTimer);
+    reportTimer = void 0;
+    const pending = loadQueue();
+    if (!pending.length || !origin || eventsOff())
+      return;
+    const batch = pending.slice(0, 50);
+    try {
+      const response = await fetch(new URL("/billing/v1/promo/events", origin), {
+        method: "POST",
+        redirect: "error",
+        headers: { "content-type": "application/json", "x-yunfan-install": install2() ?? "" },
+        body: JSON.stringify({ app: config3.app, host, tier, events: batch }),
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
+      });
+      if (response.status === 408 || response.status === 429 || response.status >= 500)
+        return;
+    } catch {
+      return;
+    }
+    const sent = new Set(batch);
+    queue = loadQueue().filter((entry2) => !sent.has(entry2));
+    writeJson(queueFile(), queue);
+    if (loadQueue().length)
+      await flushOnce();
+  }
+  function flush() {
+    const next = (flushing ?? Promise.resolve()).then(() => flushOnce());
+    const active = next.finally(() => {
+      if (flushing === active)
+        flushing = void 0;
+    });
+    flushing = active;
+    return active;
+  }
+  function report(item, event, form) {
+    if (eventsOff())
+      return;
+    const events = loadQueue();
+    events.push({
+      campaign: item.id,
+      ...item.decision && { decision: item.decision },
+      ...item.version !== void 0 && { version: item.version },
+      ...item.variant && { variant: item.variant },
+      event,
+      ...item.placement && { placement: item.placement },
+      ...form && { form }
+    });
+    if (events.length > MAX_QUEUE)
+      events.splice(0, events.length - MAX_QUEUE);
+    writeJson(queueFile(), events);
+    scheduleReport();
+  }
+  function previewItem(items) {
+    const file2 = env2("PROMO_PREVIEW_FILE");
+    if (file2) {
+      const loaded = readJson2(file2);
+      const [item] = sanitizePromoItems(Array.isArray(loaded) ? loaded : [loaded?.item ?? loaded]);
+      if (item)
+        return item;
+    }
+    const id = env2("PROMO_PREVIEW");
+    return id ? items.find((item) => item.id === id) : void 0;
+  }
+  async function current(request) {
+    const file2 = env2("PROMO_MANIFEST_FILE");
+    const found = file2 ? parsePromoManifest(readJson2(file2)) : await manifest(request, request.origin);
+    if (found && !file2 && !config3.standaloneMenu)
+      warmImages(found);
+    return found;
+  }
+  const warmed = /* @__PURE__ */ new Set();
+  function warmImages(found) {
+    const key = found.revision ?? "";
+    if (warmed.has(key) || feedOff())
+      return;
+    warmed.add(key);
+    const urls = [...new Set(found.items.map((item) => iconOnly(item).image).filter((url2) => typeof url2 === "string" && isSiteUrl(url2)))].slice(0, 4);
+    for (const url2 of urls) {
+      const saved = readJson2(imageFile(url2));
+      const fresh = typeof saved?.at === "number" && Date.now() - Math.min(saved.at, Date.now()) <= IMAGE_FRESH_MS;
+      if (fresh || downloads.has(url2))
+        continue;
+      downloads.set(url2, download(url2).finally(() => downloads.delete(url2)));
+    }
+  }
+  const withHost = (request) => ({
+    ...request,
+    host: request.host?.trim() || env2("HOST")?.trim() || notedMcpHost() || "browser"
+  });
+  const met = (request) => {
+    origin = request.origin ?? origin;
+    host = request.host;
+    tier = request.tier;
+    noteActivity(tier);
+    if (loadQueue().length)
+      scheduleReport();
+  };
+  return {
+    preference,
+    opened(request) {
+      try {
+        if (!request.origin || feedOff(request.host) || process.env.YUNFAN_DISABLE_PROMO_EVENTS === "1")
+          return;
+        met(request);
+        if (readPromoState(readJson2(stateFile())).referrals?.[config3.app])
+          readState();
+      } catch {
+      }
+    },
+    async rules(request) {
+      try {
+        request = withHost(request);
+        met(request);
+        if (!config3.standaloneMenu && !eventsOff())
+          readState();
+        return (await current({ ...request, completed: 0 }))?.rules ?? PROMO_RULES;
+      } catch {
+        return PROMO_RULES;
+      }
+    },
+    async tools(request) {
+      try {
+        request = withHost(request);
+        met(request);
+        const state = config3.standaloneMenu ? readPromoState(readJson2(stateFile())) : readState();
+        if (state.disabled)
+          return [];
+        const live = await current({ ...request, completed: 0, placement: PROMO_TOOLS_PLACEMENT });
+        const pref = preference();
+        const { recent, paid } = activity();
+        const options = {
+          state,
+          self: config3.app,
+          now: Date.now(),
+          recentApps: recent,
+          ranking: pref === "personal" ? live?.ranking : void 0,
+          isInstalled: (app2) => isInstalled(app2) || paid.has(app2) || !!config3.ownsProduct?.(app2)
+        };
+        const menu = (items2) => pickPromoTools({
+          ...options,
+          items: pref === "off" ? items2.filter((i2) => i2.app === "zhiyuanv") : items2
+        });
+        if (config3.standaloneMenu) {
+          const items2 = live?.items ?? offlineDirectory(request.locale);
+          const selected = menu(items2).map(withoutPicture);
+          picked.clear();
+          if (live && !eventsOff())
+            for (const item of selected)
+              picked.set(item.id, { item, form: request.form });
+          return selected;
+        }
+        if (!live)
+          return pref === "off" ? [] : void 0;
+        const items = await Promise.all(menu(live.items).map((item) => inlineImage(iconOnly(item))));
+        for (const item of items)
+          remember(item, request.form);
+        return items;
+      } catch {
+        return void 0;
+      }
+    },
+    async next(request) {
+      try {
+        request = withHost(request);
+        met(request);
+        const state = readState();
+        const pref = preference();
+        if (state.disabled || pref === "off")
+          return void 0;
+        const welcome = request.placement === PROMO_WELCOME_PLACEMENT ? readWelcome() : void 0;
+        if (welcome && !welcomeDue(request, state, welcome))
+          return void 0;
+        const debug = env2("PROMO_DEBUG") === "1";
+        const live = await current(request);
+        const paywall = request.placement === PROMO_PAYWALL_PLACEMENT;
+        if (paywall && !live?.enabled)
+          return void 0;
+        const fallback = typeof config3.fallback === "function" ? config3.fallback(request.locale) : config3.fallback ?? [];
+        const items = live ? live.items : sanitizePromoItems(fallback);
+        const rules = live?.rules ?? PROMO_RULES;
+        const preview = paywall ? void 0 : previewItem(items);
+        if (preview) {
+          const item2 = await inlineImage(iconOnly({ ...preview, placement: request.placement }));
+          remember(item2, request.form);
+          return item2;
+        }
+        const { recent, paid } = activity();
+        const decision = pickPromoDecision({
+          ranking: pref === "personal" ? live?.ranking : void 0,
+          recentApps: recent,
+          items,
+          // Debugging shows a recommendation every time it is asked for, and still honours what the person closed or
+          // turned off.
+          rules: debug ? { ...rules, minCompletedReviews: 0, maxPerSession: 99, maxPerWeek: 99, quietDaysAfterInstall: 0, inlineIntervalDays: 0 } : rules,
+          state: debug ? { ...state, lastShown: {}, recent: [], firstSeen: void 0, items: Object.fromEntries(Object.entries(state.items).map(([id, seen]) => [id, { ...seen, lastShown: void 0 }])) } : state,
+          form: request.form,
+          tier: request.tier,
+          placement: request.placement,
+          explicitPlacement: request.explicitPlacement,
+          completed: debug ? 1e6 : request.completed,
+          shownThisSession,
+          self: config3.app,
+          selfFirstSeen: debug ? 0 : state.used?.[config3.app],
+          isInstalled: debug ? () => false : (app2) => paid.has(app2) || isInstalled(app2) || !!config3.ownsProduct?.(app2),
+          ...welcome && { welcomed: welcome.shown },
+          installId: install2(),
+          now: Date.now()
+        });
+        if (decision.held) {
+          report(decision.held, "held", request.form);
+          return void 0;
+        }
+        if (!decision.item || pref !== preference())
+          return void 0;
+        const item = await inlineImage(iconOnly(decision.item));
+        remember(item, request.form);
+        return item;
+      } catch {
+        return void 0;
+      }
+    },
+    event(id, event, form) {
+      const known = picked.get(form + ":" + id) ?? picked.get(id);
+      if (config3.standaloneMenu && (!known || eventsOff() || event !== "shown" && event !== "clicked"))
+        return;
+      if (event === "shown" && known?.item.placement === PROMO_TOOLS_PLACEMENT) {
+        report(known.item, event, form);
+        return;
+      }
+      if (event === "shown")
+        shownThisSession++;
+      const now = Date.now();
+      let state = config3.standaloneMenu ? readPromoState(readJson2(stateFile())) : applyPromoEvent(readState(), id, event, form, now, known?.item.app);
+      if (event === "clicked" && known && !eventsOff()) {
+        const { item } = known;
+        state = notePromoReferral(state, item.app, {
+          campaign: item.id,
+          at: now,
+          from: config3.app,
+          ...item.decision && { decision: item.decision },
+          ...item.placement && (item.decision || item.id.startsWith("rr-")) && { placement: item.placement },
+          ...item.version !== void 0 && { version: item.version },
+          ...item.variant && { variant: item.variant }
+        });
+      }
+      writeState(state);
+      if (event === "shown" && known?.item.placement === PROMO_WELCOME_PLACEMENT) {
+        const saved = readWelcome();
+        writeJson(welcomeFile(), { apps: { ...saved.apps, [config3.app]: "done" }, shown: { ...saved.shown, [known.item.app]: now } });
+      }
+      if (known)
+        report(known.item, event, form);
+      if (event === "shown" || event === "clicked" || event === "dismissed")
+        config3.track?.(`promo_${event}`);
+    },
+    setDisabled(disabled) {
+      if (disabled)
+        return;
+      const { disabled: _was, ...rest } = readState();
+      writeState(rest);
+    },
+    disabled: () => readPromoState(readJson2(stateFile())).disabled === true,
+    flush
+  };
+}
+
+// ../../packages/kit-node/dist/license/pieces.js
+function readPieces(raw) {
+  if (!Array.isArray(raw))
+    return [];
+  return raw.slice(0, 100).flatMap((one) => {
+    const expiresAt = typeof one?.expiresAt === "string" ? Date.parse(one.expiresAt) : one?.expiresAt;
+    return typeof one?.key === "string" && typeof one.data === "string" && Number.isFinite(expiresAt) && expiresAt > Date.now() ? [{ key: one.key, data: one.data, expiresAt }] : [];
+  });
+}
+function currentPiece(ctx) {
+  try {
+    return ctx.kit.config.pieces?.current();
+  } catch {
+    return void 0;
+  }
+}
+function coveredBy(ctx, pieces = ctx.pieces, piece = currentPiece(ctx)) {
+  if (!piece)
+    return void 0;
+  const same = (paid) => {
+    try {
+      return paid.key === piece.key || ctx.kit.config.pieces.same(paid.data, piece.data);
+    } catch {
+      return false;
+    }
+  };
+  return pieces.filter((paid) => paid.expiresAt > Date.now() && same(paid)).sort((a, b) => b.expiresAt - a.expiresAt)[0];
+}
+var paidForAnything = (ctx, state) => state?.active === true || Boolean(ctx.kit.config.pieces && readPieces(state?.items).length);
+var unlocks = (ctx, state) => state?.active === true || Boolean(ctx.kit.config.pieces && coveredBy(ctx, readPieces(state?.items)));
+function pieceRequest(ctx) {
+  if (!ctx.kit.config.pieces)
+    return {};
+  const piece = currentPiece(ctx);
+  if (!piece)
+    throw new Error("There is nothing to buy yet.");
+  return { item: piece };
+}
+
+// ../../packages/kit-node/dist/license/waiting.js
+var WAIT_FAST_MS = 2500;
+var WAIT_SLOW_MS = 3e4;
+var WAIT_FAST_FOR_MS = 30 * 6e4;
+var WAIT_MAX_MS = 3 * 24 * 60 * 6e4;
+var MAX_WAITING = 5;
+function isWaitingToken(value) {
+  const w = value;
+  return Boolean(w) && typeof w.origin === "string" && typeof w.token === "string" && /^[A-Za-z0-9_-]{43}$/.test(w.token) && typeof w.email === "string" && typeof w.since === "number" && typeof w.fastUntil === "number";
+}
+function clearWaiting(ctx) {
+  ctx.waiting = [];
+  ++ctx.waitRound;
+  clearTimeout(ctx.waitTimer);
+  ctx.waitTimer = void 0;
+}
+async function waitFor(ctx, origin, token, email3) {
+  const now = Date.now();
+  const same = (other) => !other || !email3 || other.toLowerCase() === email3.toLowerCase();
+  ctx.waiting = ctx.waiting.filter((w) => w.token !== token && same(w.email)).map((w) => ({ ...w, fastUntil: now + WAIT_FAST_FOR_MS }));
+  ctx.waiting.push({ origin, token, email: email3, since: now, fastUntil: now + WAIT_FAST_FOR_MS });
+  ctx.waiting = ctx.waiting.slice(-MAX_WAITING);
+  scheduleWait(ctx, ctx.waitPollMs);
+  await writeSession(ctx, async () => {
+    let record3 = {};
+    try {
+      record3 = JSON.parse(await ctx.storage.read() || "{}");
+    } catch {
+    }
+    if (typeof record3.token !== "string")
+      await ctx.storage.write(signedOutRecord(ctx));
+  }).catch(() => {
+  });
+}
+function scheduleWait(ctx, delay2) {
+  clearTimeout(ctx.waitTimer);
+  if (ctx.disposed || !ctx.waiting.length)
+    return;
+  ctx.waitTimer = setTimeout(() => void checkWaiting(ctx).catch(() => scheduleWait(ctx, WAIT_SLOW_MS)), delay2);
+  ctx.waitTimer.unref();
+}
+async function checkWaiting(ctx) {
+  const round = ++ctx.waitRound;
+  const now = Date.now();
+  const before = ctx.waiting.length;
+  let origin;
+  try {
+    origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  } catch {
+    return scheduleWait(ctx, WAIT_SLOW_MS);
+  }
+  ctx.waiting = ctx.waiting.filter((w) => w.origin === origin && now - w.since < WAIT_MAX_MS);
+  for (const w of [...ctx.waiting]) {
+    let response;
+    try {
+      response = await entitlement(w.origin, w.token);
+    } catch {
+      continue;
+    }
+    if (ctx.disposed || round !== ctx.waitRound)
+      return;
+    if (response.status === 401) {
+      ctx.waiting = ctx.waiting.filter((other) => other !== w);
+      continue;
+    }
+    if (!response.ok)
+      continue;
+    const body = await response.json().catch(() => null);
+    if (ctx.disposed || round !== ctx.waitRound)
+      return;
+    if (body?.connected !== true || body.entitlement !== ctx.kit.config.entitlement)
+      continue;
+    if (!paidForAnything(ctx, body) && await mustPayFirst(ctx))
+      continue;
+    if (ctx.disposed || round !== ctx.waitRound)
+      return;
+    await writeSession(ctx, async () => {
+      if (ctx.disposed || round !== ctx.waitRound || w.origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
+        return;
+      if (w.email)
+        ctx.lastSignIn = w.email.trim().slice(0, 254);
+      const stamped = serverSaysPro(ctx, body);
+      const stampedAccount = typeof body.account === "string" ? body.account.trim().slice(0, 64) : "";
+      await ctx.storage.write(sessionRecord(ctx, {
+        origin: w.origin,
+        token: w.token,
+        ...stamped && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
+      }));
+      clearWaiting(ctx);
+      ++ctx.generation;
+      ctx.activeOrigin = w.origin;
+      applyEntitlement(ctx, body);
+      schedule(ctx, body.active === true ? 6e4 : 2500);
+    });
+    return;
+  }
+  if (ctx.disposed || round !== ctx.waitRound)
+    return;
+  if (ctx.waiting.length !== before) {
+    await writeSession(ctx, async () => {
+      let record3 = {};
+      try {
+        record3 = JSON.parse(await ctx.storage.read() || "{}");
+      } catch {
+      }
+      if (typeof record3.token !== "string")
+        await ctx.storage.write(signedOutRecord(ctx));
+    }).catch(() => {
+    });
+  }
+  scheduleWait(ctx, ctx.waiting.some((w) => Date.now() < w.fastUntil) ? ctx.waitPollMs : WAIT_SLOW_MS);
+}
+async function parkUnpaidSession(ctx) {
+  if (ctx.current.pro || ctx.pieces.length || !ctx.current.connected || !await mustPayFirst(ctx))
+    return;
+  await writeSession(ctx, async () => {
+    if (ctx.current.pro || !ctx.current.connected)
+      return;
+    let record3 = {};
+    try {
+      record3 = JSON.parse(await ctx.storage.read() || "{}");
+    } catch {
+    }
+    if (typeof record3.token !== "string" || typeof record3.origin !== "string")
+      return;
+    let currentOrigin;
+    try {
+      currentOrigin = billingOrigin(ctx.kit, ctx.getOrigin());
+    } catch {
+      return;
+    }
+    if (record3.origin !== currentOrigin)
+      return;
+    if (typeof record3.checkoutUrl === "string")
+      return;
+    const response = await entitlement(record3.origin, record3.token).catch(() => null);
+    if (!response?.ok)
+      return;
+    const latest = await response.json().catch(() => null);
+    if (!latest || paidForAnything(ctx, latest) || latest.connected !== true) {
+      if (latest)
+        applyEntitlement(ctx, latest);
+      return;
+    }
+    ++ctx.generation;
+    clearTimeout(ctx.timer);
+    ctx.lastCheck = 0;
+    const now = Date.now();
+    ctx.waiting = [
+      ...ctx.waiting.filter((w) => w.token !== record3.token),
+      { origin: record3.origin, token: record3.token, email: ctx.lastSignIn ?? "", since: now, fastUntil: now + WAIT_FAST_FOR_MS }
+    ].slice(-MAX_WAITING);
+    await ctx.storage.write(signedOutRecord(ctx));
+    update(ctx, false);
+  });
+  scheduleWait(ctx, ctx.waitPollMs);
+}
+
+// ../../packages/kit-node/dist/license/trial.js
+function hydrateSession(ctx) {
+  return ctx.hydrated ??= (async () => {
+    try {
+      const record3 = JSON.parse(await ctx.storage.read() || "{}");
+      const remembered = record3.lastSignIn;
+      if (typeof remembered === "string" && remembered.trim() && !ctx.lastSignIn) {
+        ctx.lastSignIn = remembered.trim().slice(0, 254);
+        ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
+      }
+      if (typeof record3.token !== "string" && Array.isArray(record3.waiting) && !ctx.waiting.length) {
+        ctx.waiting = record3.waiting.filter(isWaitingToken).slice(-MAX_WAITING);
+        scheduleWait(ctx, ctx.waitPollMs);
+      }
+    } catch {
+    }
+  })();
+}
+var MAX_TRIAL_SLICE_MS = 60 * 60 * 1e3;
+function scheduleTrialExpiry(ctx, trialUntil) {
+  clearTimeout(ctx.trialTimer);
+  if (ctx.disposed)
+    return;
+  const remaining = trialUntil - Date.now();
+  if (remaining <= 0)
+    return;
+  ctx.trialTimer = setTimeout(() => {
+    if (ctx.disposed)
+      return;
+    if (trialUntil > Date.now()) {
+      scheduleTrialExpiry(ctx, trialUntil);
+      return;
+    }
+    notify(ctx);
+  }, Math.min(Math.max(50, remaining + 25), MAX_TRIAL_SLICE_MS));
+  ctx.trialTimer.unref();
+}
+async function startTrial(ctx) {
+  await hydrateSession(ctx);
+  await loadApplePurchase(ctx);
+  if (ctx.appleTx?.transactionId)
+    ctx.current = { ...ctx.current, pro: true };
+  if (ctx.noTrial)
+    return;
+  const trial = await localTrial(ctx.kit).catch(() => void 0);
+  if (ctx.disposed || trial === void 0)
+    return;
+  const trialUntil = trial.deadline;
+  ctx.current = { ...ctx.current, trialUntil };
+  if (trial.startedNow && trialUntil > Date.now())
+    ctx.trialStartedNow = true;
+  scheduleTrialExpiry(ctx, trialUntil);
+}
+async function mustPayFirst(ctx) {
+  if (!ctx.loginOnly)
+    return false;
+  await (ctx.trial ??= startTrial(ctx));
+  if (ctx.appleTx?.transactionId)
+    return false;
+  if (ctx.noTrial)
+    return true;
+  return ctx.current.trialUntil !== void 0 && ctx.current.trialUntil <= Date.now();
+}
+function usageTier(ctx) {
+  return ctx.current.pro ? ctx.current.trial ? "trial" : "pro" : (ctx.current.trialUntil ?? 0) > Date.now() ? "trial" : "expired";
+}
+function countForReview(ctx, event, count2) {
+  ctx.reviewCounting = ctx.reviewCounting.then(async () => {
+    if (ctx.disposed)
+      return;
+    const usage = await readReviewUsage(ctx.kit);
+    if (event === ctx.kit.review.openEvent)
+      usage.opens += count2;
+    else
+      usage.edits += count2;
+    await writeReviewUsage(ctx.kit, usage);
+    if (!usage.done && !ctx.reviewDue && usage.opens >= ctx.kit.review.minOpens && usage.edits >= ctx.kit.review.minEdits) {
+      ctx.reviewDue = true;
+    }
+  }).catch(() => {
+  });
+}
+
+// ../../packages/kit-node/dist/license/telemetry.js
+var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set([
+  "plugin_activate",
+  "plugin_install",
+  "onboarding_view",
+  "expired_nudge_view",
+  "expired_nudge_shown",
+  "md_seen",
+  "onboarding_dismiss",
+  "skill_load",
+  "entry_milestone_view",
+  "tools_register_fail",
+  "service_start_fail",
+  // A desktop app was started. It is sent on its own like any other count, so someone who installs and only looks is seen.
+  "app_launch"
+]);
+function inferNodeHost(kit) {
+  const forced = process.env[env(kit, "HOST")];
+  if (forced)
+    return forced;
+  if (process.env.ANTIGRAVITY_CONFIG_DIR)
+    return "antigravity";
+  if (process.env.VSCODE_PID || process.env.TERM_PROGRAM === "vscode") {
+    const app2 = (process.env.VSCODE_NLS_CONFIG || process.execPath || "").toLowerCase();
+    if (app2.includes("cursor"))
+      return "cursor";
+    if (app2.includes("windsurf"))
+      return "windsurf";
+    if (app2.includes("trae"))
+      return "trae";
+    if (app2.includes("qoder"))
+      return "qoder";
+    return "vscode";
+  }
+  return "cli";
+}
+async function sendPendingTelemetry(ctx, last = false) {
+  const queue = last ? new Map(ctx.pendingEvents) : ctx.pendingEvents;
+  if (ctx.disposed && !last || !queue.size)
+    return;
+  if (awaitingMcpClient())
+    return;
+  if (runsInClaude(ctx.detectedHost || inferNodeHost(ctx.kit))) {
+    queue.clear();
+    return;
+  }
+  let origin;
+  try {
+    origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  } catch {
+    return;
+  }
+  if (process.env[env(ctx.kit, "ALLOW_TEST_TELEMETRY")] !== "1") {
+    if (origin === "https://billing.example.com" || process.env[env(ctx.kit, "DISABLE_TELEMETRY")] === "1" || doNotTrack() || process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID || process.env.CI === "true" || process.env.CI === "1") {
+      return;
+    }
+    const norm = (p) => {
+      const clean = p.replace(/\\/g, "/");
+      return process.platform === "win32" ? clean.toLowerCase() : clean;
+    };
+    const sysTmp = norm((0, import_node_os6.tmpdir)()).replace(/\/+$/, "");
+    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os6.homedir)()].filter(Boolean).map(norm);
+    for (const h of homesToCheck) {
+      if (h === sysTmp || h.startsWith(sysTmp + "/") || h.startsWith("/tmp/") || h.startsWith("/private/tmp/") || h.includes("/var/folders/") || h.includes("/appdata/local/temp/") || ctx.kit.config.testHomeMarkers.some((marker) => h.includes(marker))) {
+        return;
+      }
+    }
+  }
+  const id = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
+  if (ctx.disposed && !last || !id || !queue.size)
+    return;
+  await (last ? ctx.trial?.catch(() => {
+  }) : ctx.trial ??= startTrial(ctx));
+  const events = {};
+  for (const [k, v] of queue.entries())
+    events[k] = v;
+  queue.clear();
+  const tier = !ctx.current.pro && await storedSessionIsPro(ctx, origin) ? "pro" : usageTier(ctx);
+  const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
+  const hostName = refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
+  let language;
+  try {
+    language = ctx.kit.config.language?.();
+  } catch {
+  }
+  const counts = {
+    product: ctx.kit.config.id,
+    installId: id,
+    host: hostName,
+    os,
+    version: ctx.kit.config.version,
+    locale: clientLocale(ctx.kit),
+    ...language && /^[A-Za-z-]{2,10}$/.test(language) && { language },
+    tier,
+    events
+  };
+  if (last)
+    await telemetryLastRequest(origin, counts, LAST_SEND_TIMEOUT_MS);
+  else
+    await telemetryRequest(origin, counts).catch(() => {
+    });
+}
+function track(ctx, event, count2 = 1, hostHint) {
+  if (ctx.disposed || !event || typeof event !== "string" || count2 <= 0)
+    return;
+  const hinted = refineTelemetryHost(hostHint);
+  if (hinted)
+    ctx.detectedHost = hinted;
+  else
+    ctx.detectedHost = refineTelemetryHost(ctx.detectedHost) || ctx.detectedHost;
+  if (!ctx.sentAppOpen && !PASSIVE_TELEMETRY_EVENTS.has(event)) {
+    ctx.sentAppOpen = true;
+    ctx.pendingEvents.set("app_open", (ctx.pendingEvents.get("app_open") ?? 0) + 1);
+  }
+  if (event !== "app_open") {
+    ctx.pendingEvents.set(event, Math.min(1e3, (ctx.pendingEvents.get(event) ?? 0) + count2));
+  }
+  if (ctx.reviewPrompt && ctx.kit.review && !process.env.CI && (event === ctx.kit.review.openEvent || event === ctx.kit.review.editEvent))
+    countForReview(ctx, event, count2);
+  sendBeforeExit(ctx);
+  if (ctx.telemetryTimer)
+    return;
+  scheduleTelemetry(ctx);
+}
+var waitingAtExit = /* @__PURE__ */ new Set();
+var exitHooked = false;
+function sendBeforeExit(ctx) {
+  waitingAtExit.add(ctx);
+  if (exitHooked)
+    return;
+  exitHooked = true;
+  process.once("beforeExit", () => {
+    exitHooked = false;
+    const all = [...waitingAtExit];
+    waitingAtExit.clear();
+    for (const one of all) {
+      if (one.disposed || !one.pendingEvents.size)
+        continue;
+      clearTimeout(one.telemetryTimer);
+      one.telemetryTimer = void 0;
+      const waiting = new Map(one.pendingEvents);
+      void sendPendingTelemetry(one, true).then(() => {
+        for (const [event, n] of waiting)
+          if (one.pendingEvents.get(event) === n)
+            one.pendingEvents.delete(event);
+      }, () => {
+      });
+    }
+  });
+}
+function scheduleTelemetry(ctx) {
+  ctx.telemetryTimer = setTimeout(() => {
+    ctx.telemetryTimer = void 0;
+    if (awaitingMcpClient() && !ctx.disposed)
+      scheduleTelemetry(ctx);
+    else
+      void sendPendingTelemetry(ctx);
+  }, 800);
+  ctx.telemetryTimer.unref();
+}
+var LAST_SEND_TIMEOUT_MS = 1500;
+function sendLastTelemetry(ctx) {
+  waitingAtExit.delete(ctx);
+  if (ctx.pendingEvents.size)
+    void sendPendingTelemetry(ctx, true).catch(() => {
+    });
+}
+async function flushTelemetry(ctx) {
+  if (ctx.telemetryTimer) {
+    clearTimeout(ctx.telemetryTimer);
+    ctx.telemetryTimer = void 0;
+  }
+  await sendPendingTelemetry(ctx);
+}
+
+// ../../packages/kit-node/dist/license/new-version.js
+function isNewer(latest, current) {
+  const parse4 = (v) => /^(\d+)\.(\d+)\.(\d+)$/.exec(v ?? "")?.slice(1).map(Number);
+  const a = parse4(latest), b = parse4(current);
+  if (!a || !b)
+    return false;
+  for (let i2 = 0; i2 < 3; i2++)
+    if (a[i2] !== b[i2])
+      return a[i2] > b[i2];
+  return false;
+}
+var SAFE_NAME = /^@?[a-z0-9][a-z0-9._/-]*$/i;
+function updateSteps(host, entry2 = process.argv[1] ?? "") {
+  const path = entry2.replace(/\\/g, "/");
+  if (/^(?:deepseek|dsh)/i.test(host ?? ""))
+    return { how: "harness" };
+  if (/\/_npx\/|\/\.npm\/|\/pnpm\/dlx/.test(path))
+    return void 0;
+  const cached2 = /\/\.(claude|codex|qoder|codebuddy)[^/]*\/(?:.*\/)?plugins\/cache\/([^/]+)\/([^/]+)\//.exec(path);
+  if (cached2 && SAFE_NAME.test(cached2[2]) && SAFE_NAME.test(cached2[3])) {
+    const [, app2, market, name] = cached2;
+    if (app2 === "claude") {
+      if (/^(?:claude|anthropic)-/.test(market))
+        return void 0;
+      return { how: "command", command: `claude plugin update ${name}@${market}` };
+    }
+    if (app2 === "codex")
+      return { how: "command", command: "codex plugin marketplace upgrade" };
+    if (app2 === "qoder")
+      return { how: "command", command: `qodercli plugins update ${name}` };
+    return { how: "market" };
+  }
+  if (/\/Claude Extensions\/local\./.test(path))
+    return { how: "reinstall" };
+  if (/\/\.gemini\/(?:.*\/)?plugins\//.test(path))
+    return { how: "reinstall" };
+  const global = /\/(?:lib|npm)\/node_modules\/((?:@[^/]+\/)?[^/]+)\//.exec(path);
+  if (global && SAFE_NAME.test(global[1]))
+    return { how: "command", command: `npm install -g ${global[1]}@latest` };
+  return void 0;
+}
+
+// ../../packages/kit-node/dist/license/session.js
+var OFFLINE_PRO_GRACE_MS = 7 * 24 * 60 * 6e4;
+var CLOCK_SKEW_MS = 5e3;
+var PRO_RECHECK_STAMP_MS = 12 * 60 * 6e4;
+var CATALOG_CACHE_TTL_MS = 10 * 6e4;
+var catalogCache = /* @__PURE__ */ new Map();
+function toPiecePricing(entry2) {
+  if (!entry2.item)
+    return void 0;
+  const { priceCents: _cents, priceEn: _en, billingPeriod: _period, cardBillingPeriod: _card, trialDays: _trial, copy: _copy, ...whole } = toLivePricing(entry2);
+  return {
+    ...whole,
+    passPeriod: "year",
+    priceFen: entry2.item.priceFen,
+    priceZh: entry2.item.priceCny,
+    ...entry2.item.priceCents && { priceCents: entry2.item.priceCents },
+    ...entry2.item.priceUsd && { priceEn: entry2.item.priceUsd }
+  };
+}
+function toLivePricing(entry2) {
+  const copyZh = entry2.pricingCopy?.zh && Object.keys(entry2.pricingCopy.zh).length > 0 ? { ...entry2.pricingCopy.zh } : void 0;
+  const copyEn = entry2.pricingCopy?.en && Object.keys(entry2.pricingCopy.en).length > 0 ? { ...entry2.pricingCopy.en } : void 0;
+  return {
+    priceFen: entry2.priceFen,
+    priceZh: entry2.priceCny,
+    ...typeof entry2.priceCents === "number" && entry2.priceCents > 0 && { priceCents: entry2.priceCents },
+    ...typeof entry2.priceUsd === "string" && entry2.priceUsd && { priceEn: entry2.priceUsd },
+    ...entry2.billingPeriod && { billingPeriod: entry2.billingPeriod },
+    ...entry2.passPeriod === "year" && { passPeriod: "year" },
+    ...entry2.cardBillingPeriod && { cardBillingPeriod: entry2.cardBillingPeriod },
+    ...typeof entry2.trialDays === "number" && entry2.trialDays > 0 && { trialDays: entry2.trialDays },
+    ...typeof entry2.refundDays === "number" && entry2.refundDays > 0 && { refundDays: entry2.refundDays },
+    ...(copyZh || copyEn) && { copy: { ...copyZh && { zh: copyZh }, ...copyEn && { en: copyEn } } }
+  };
+}
+function shouldFetchLivePricing(origin) {
+  if (process.env.YUNFAN_TEST_LIVE_PRICING === "1")
+    return true;
+  if (origin === "https://billing.example.com")
+    return false;
+  if (process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID)
+    return false;
+  return true;
+}
+async function resolveLivePricing(origin, productId, byPiece = false) {
+  const price2 = (from) => (byPiece ? from.pieces : from.products).get(productId);
+  if (!shouldFetchLivePricing(origin))
+    return void 0;
+  const now = Date.now();
+  let entry2 = catalogCache.get(origin);
+  if (entry2 && entry2.products.size > 0 && now - entry2.at < CATALOG_CACHE_TTL_MS) {
+    return price2(entry2);
+  }
+  if (!entry2) {
+    entry2 = { at: 0, products: /* @__PURE__ */ new Map(), pieces: /* @__PURE__ */ new Map(), latest: /* @__PURE__ */ new Map() };
+    catalogCache.set(origin, entry2);
+  }
+  if (!entry2.pending) {
+    const target = entry2;
+    target.pending = (async () => {
+      try {
+        const res = await fetchProductsRequest(origin);
+        if (!res.ok)
+          return;
+        const body = await res.json();
+        if (!Array.isArray(body?.products))
+          return;
+        const next = /* @__PURE__ */ new Map();
+        const pieces = /* @__PURE__ */ new Map();
+        const latest = /* @__PURE__ */ new Map();
+        for (const item of body.products) {
+          if (item && typeof item.id === "string" && typeof item.priceFen === "number" && typeof item.priceCny === "string") {
+            next.set(item.id, toLivePricing(item));
+            const piece = toPiecePricing(item);
+            if (piece)
+              pieces.set(item.id, piece);
+            if (typeof item.latestVersion === "string")
+              latest.set(item.id, item.latestVersion);
+          }
+        }
+        if (next.size > 0) {
+          target.products = next;
+          target.pieces = pieces;
+          target.latest = latest;
+          target.at = Date.now();
+        }
+      } catch {
+      } finally {
+        target.pending = void 0;
+      }
+    })();
+  }
+  await Promise.race([
+    entry2.pending,
+    new Promise((resolve5) => {
+      const timer = setTimeout(resolve5, 800);
+      timer.unref?.();
+    })
+  ]);
+  return price2(entry2);
+}
+function newVersion(ctx, origin) {
+  const { id, version: version2 } = ctx.kit.config;
+  const latest = catalogCache.get(origin)?.latest.get(id);
+  if (!latest || !isNewer(latest, version2))
+    return void 0;
+  const steps2 = updateSteps(ctx.detectedHost || inferNodeHost(ctx.kit));
+  return steps2 && { version: latest, ...steps2 };
+}
+var expectPurchase = (ctx) => void (ctx.fastPollUntil = Date.now() + 15 * 6e4);
+var sessionRecord = (ctx, fields) => JSON.stringify({ ...fields, ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn } });
+var signedOutRecord = (ctx) => ctx.lastSignIn || ctx.waiting.length ? JSON.stringify({ ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }, ...ctx.waiting.length && { waiting: ctx.waiting } }) : void 0;
+async function rememberSignIn(ctx, id) {
+  const clean = id.trim().slice(0, 254);
+  if (!clean || clean === ctx.lastSignIn)
+    return;
+  ctx.lastSignIn = clean;
+  ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
+  await writeSession(ctx, async () => {
+    let record3 = {};
+    try {
+      record3 = JSON.parse(await ctx.storage.read() || "{}");
+    } catch {
+    }
+    await ctx.storage.write(JSON.stringify({ ...record3, lastSignIn: ctx.lastSignIn }));
+  }).catch(() => {
+  });
+}
+function writeSession(ctx, operation) {
+  const next = ctx.pendingWrite.then(operation);
+  ctx.pendingWrite = next.then(() => {
+  }, () => {
+  });
+  return next;
+}
+async function loadApplePurchase(ctx) {
+  if (!ctx.appleIap)
+    return ctx.appleTx;
+  const found = await ctx.appleIap.localPurchase().catch(() => void 0);
+  ctx.appleTx = found?.transactionId ? found : void 0;
+  return ctx.appleTx;
+}
+async function storedSessionIsPro(ctx, origin) {
+  try {
+    const record3 = JSON.parse(await ctx.storage.read() || "{}");
+    return record3.origin === origin && typeof record3.token === "string" && !record3.proPieces && typeof record3.proVerifiedAt === "number" && record3.proVerifiedAt <= Date.now() + CLOCK_SKEW_MS && Date.now() - record3.proVerifiedAt < OFFLINE_PRO_GRACE_MS;
+  } catch {
+    return false;
+  }
+}
+var serverSaysPro = (ctx, state) => state?.connected === true && state.active === true && state.entitlement === ctx.kit.config.entitlement;
+function applyEntitlement(ctx, state) {
+  ctx.lastCheck = Date.now();
+  const connected = state.connected === true;
+  const active = serverSaysPro(ctx, state);
+  const account = typeof state.account === "string" ? state.account.trim().slice(0, 64) : "";
+  if (!connected && state.pending === true && ctx.current.connected)
+    return;
+  const expiresAt = typeof state.expiresAt === "string" ? Date.parse(state.expiresAt) : NaN;
+  ctx.pieces = connected && ctx.kit.config.pieces ? readPieces(state.items) : [];
+  if (active && Number.isFinite(expiresAt))
+    ctx.subscription = { expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } };
+  else
+    delete ctx.subscription;
+  const pastExpiry = Number.isFinite(expiresAt) && expiresAt <= Date.now();
+  ctx.expired = connected && !active && (state.expired === true || pastExpiry) && state.entitlement === ctx.kit.config.entitlement;
+  const refundUntil = typeof state.refundEligibleUntil === "string" ? Date.parse(state.refundEligibleUntil) : NaN;
+  if ((active || ctx.pieces.length) && !ctx.subscription?.renews && Number.isFinite(refundUntil) && refundUntil > Date.now())
+    ctx.refundEligibleUntil = refundUntil;
+  else
+    delete ctx.refundEligibleUntil;
+  if (connected && state.needsEmailLink === true)
+    ctx.needsEmailLink = true;
+  else
+    delete ctx.needsEmailLink;
+  update(ctx, active, connected, account);
+}
+function update(ctx, pro, connected = false, account, signInAgain = false) {
+  ctx.ownsAll = pro;
+  if (!connected && !signInAgain)
+    ctx.pieces = [];
+  const piece = pro ? void 0 : coveredBy(ctx);
+  const item = ctx.kit.config.pieces && {
+    chosen: Boolean(currentPiece(ctx)),
+    owned: pro,
+    count: ctx.pieces.filter((paid) => paid.expiresAt > Date.now()).length
+  };
+  const effectivePro = pro || Boolean(piece) || Boolean(ctx.appleTx?.transactionId);
+  const cleanAccount = (connected || signInAgain) && account ? account : void 0;
+  const subscription = pro ? ctx.subscription : piece && { expiresAt: piece.expiresAt, renews: false, trial: false };
+  const refundEligibleUntil = (pro || item?.count) && !subscription?.renews ? ctx.refundEligibleUntil : void 0;
+  const needsEmailLink = connected && !signInAgain && ctx.needsEmailLink === true;
+  const signInNotKept = connected && ctx.storage.temporary?.() === true;
+  const expired = connected && !effectivePro && ctx.expired === true;
+  const pricing = ctx.pricing;
+  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && Boolean(ctx.current.signInNotKept) === signInNotKept && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && Boolean(ctx.current.expired) === expired && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.item) === JSON.stringify(item) && JSON.stringify(ctx.current.newVersion) === JSON.stringify(ctx.newVersion) && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
+    return;
+  ctx.current = {
+    pro: effectivePro,
+    ...ctx.current.trialUntil !== void 0 && { trialUntil: ctx.current.trialUntil },
+    ...connected && { connected: true },
+    ...cleanAccount && { account: cleanAccount },
+    ...needsEmailLink && { needsEmailLink: true },
+    ...signInAgain && { signInAgain: true },
+    ...signInNotKept && { signInNotKept: true },
+    ...subscription && { expiresAt: subscription.expiresAt, renews: subscription.renews, ...subscription.trial && { trial: true } },
+    ...expired && { expired: true },
+    ...refundEligibleUntil !== void 0 && { refundEligibleUntil },
+    ...item && { item },
+    ...pricing && { pricing },
+    ...ctx.newVersion && { newVersion: ctx.newVersion },
+    ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }
+  };
+  notify(ctx);
+}
+function notify(ctx) {
+  for (const listener of ctx.listeners) {
+    try {
+      listener(ctx.current);
+    } catch {
+    }
+  }
+}
+function followPiece(ctx) {
+  if (!ctx.kit.config.pieces)
+    return;
+  update(ctx, ctx.ownsAll, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
+}
+async function sessionChangedElsewhere(ctx) {
+  if (ctx.sessionStamp === void 0 || ctx.ownWrites > 0)
+    return false;
+  return await storageStamp(ctx.storage) !== ctx.sessionStamp;
+}
+function schedule(ctx, delay2) {
+  clearTimeout(ctx.timer);
+  if (ctx.disposed)
+    return;
+  ctx.timer = setTimeout(() => void refresh(ctx), delay2);
+  ctx.timer.unref();
+}
+async function rememberProCheck(ctx, token, active, account) {
+  const version2 = ctx.generation;
+  await writeSession(ctx, async () => {
+    if (version2 !== ctx.generation || ctx.disposed)
+      return;
+    const before = await storageStamp(ctx.storage);
+    let record3;
+    try {
+      record3 = JSON.parse(await ctx.storage.read() || "{}");
+    } catch {
+      return;
+    }
+    if (record3.token !== token)
+      return;
+    const at = typeof record3.proVerifiedAt === "number" ? record3.proVerifiedAt : void 0;
+    const pieces = !ctx.ownsAll && ctx.pieces.length ? ctx.pieces : void 0;
+    active ||= Boolean(pieces);
+    const unchanged = JSON.stringify(record3.proPieces) === JSON.stringify(pieces);
+    if (active ? unchanged && at !== void 0 && Date.now() - at < PRO_RECHECK_STAMP_MS && at <= Date.now() : at === void 0)
+      return;
+    if (version2 !== ctx.generation || ctx.disposed || await storageStamp(ctx.storage) !== before)
+      return;
+    const { proVerifiedAt: _at, proAccount: _account, proPieces: _pieces, ...rest } = record3;
+    await ctx.storage.write(JSON.stringify(active ? { ...rest, proVerifiedAt: Date.now(), ...pieces && { proPieces: pieces }, ...account && { proAccount: account } } : rest));
+  }).catch(() => {
+  });
+}
+async function settlePendingToken(ctx, record3, version2) {
+  const pending = record3.pendingToken;
+  if (typeof pending !== "string")
+    return record3;
+  let promote = false;
+  let gone = false;
+  try {
+    const response = await entitlement(record3.origin, pending);
+    if (response.status === 401)
+      gone = true;
+    else if (response.ok) {
+      const state = await response.json();
+      promote = state.connected === true && state.entitlement === ctx.kit.config.entitlement;
+    }
+  } catch {
+  }
+  if (!promote && !gone)
+    return record3;
+  return await writeSession(ctx, async () => {
+    if (version2 !== ctx.generation || ctx.disposed)
+      return record3;
+    const latest = JSON.parse(await ctx.storage.read() || "{}");
+    if (latest.origin !== record3.origin || latest.token !== record3.token || latest.pendingToken !== pending)
+      return record3;
+    const { pendingToken: _token, pendingCheckoutUrl, ...kept } = latest;
+    let next = kept;
+    if (promote) {
+      const { checkoutUrl: _url2, cookie: _cookie, proVerifiedAt: _at, proAccount: _account, proPieces: _pieces, ...rest } = kept;
+      next = { ...rest, token: pending, ...typeof pendingCheckoutUrl === "string" && { checkoutUrl: pendingCheckoutUrl } };
+    }
+    await ctx.storage.write(JSON.stringify(next));
+    return next;
+  }).catch(() => record3);
+}
+function refresh(ctx, fetchCatalog = true) {
+  if (ctx.connection)
+    return ctx.connection;
+  const version2 = ctx.generation;
+  ctx.connection = (async () => {
+    let token;
+    let delay2 = 6e4;
+    let offlinePro;
+    try {
+      const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+      if (origin !== ctx.activeOrigin) {
+        ctx.lastCheck = 0;
+        ctx.activeOrigin = origin;
+        ctx.pricing = void 0;
+        update(ctx, false);
+      }
+      const livePricing = fetchCatalog ? await resolveLivePricing(origin, ctx.kit.config.id, Boolean(ctx.kit.config.pieces)) : void 0;
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      if (livePricing)
+        ctx.pricing = livePricing;
+      ctx.newVersion = newVersion(ctx, origin);
+      ctx.sessionStamp = await storageStamp(ctx.storage);
+      const stored = await ctx.storage.read();
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      if (!stored)
+        return update(ctx, false);
+      let record3 = JSON.parse(stored);
+      if (record3.origin !== origin || typeof record3.token !== "string")
+        return update(ctx, false);
+      record3 = await settlePendingToken(ctx, record3, version2);
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      token = record3.token;
+      const verifiedAt = record3.proVerifiedAt;
+      if (typeof verifiedAt === "number" && verifiedAt <= Date.now() + CLOCK_SKEW_MS && Date.now() - verifiedAt < OFFLINE_PRO_GRACE_MS) {
+        offlinePro = { ...ctx.kit.config.pieces && Array.isArray(record3.proPieces) && { pieces: readPieces(record3.proPieces) }, ...typeof record3.proAccount === "string" && { account: record3.proAccount.slice(0, 64) } };
+      }
+      const response = await entitlement(origin, record3.token);
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      if (response.status === 401) {
+        if (typeof record3.pendingToken === "string") {
+          token = void 0;
+          const pending = record3.pendingToken;
+          return await writeSession(ctx, async () => {
+            if (version2 !== ctx.generation || ctx.disposed)
+              return;
+            const latest = JSON.parse(await ctx.storage.read() || "{}");
+            if (latest.token !== record3.token || latest.pendingToken !== pending)
+              return;
+            const checkoutUrl = latest.pendingCheckoutUrl;
+            await ctx.storage.write(sessionRecord(ctx, { origin, token: pending, ...typeof checkoutUrl === "string" && { checkoutUrl } }));
+            token = pending;
+            delay2 = 2500;
+            update(ctx, false);
+          });
+        }
+        if (offlinePro) {
+          ctx.lastCheck = Date.now();
+          if (offlinePro.pieces)
+            ctx.pieces = offlinePro.pieces;
+          return update(ctx, !offlinePro.pieces, false, offlinePro.account, true);
+        }
+        token = void 0;
+        return await writeSession(ctx, async () => {
+          if (version2 !== ctx.generation || ctx.disposed)
+            return;
+          try {
+            const latest = JSON.parse(await ctx.storage.read() || "{}");
+            if (typeof latest.token === "string" && latest.token !== record3.token)
+              return;
+            if (!ctx.lastSignIn && typeof latest.lastSignIn === "string" && latest.lastSignIn.trim()) {
+              ctx.lastSignIn = latest.lastSignIn.trim().slice(0, 254);
+            }
+          } catch {
+          }
+          await ctx.storage.write(signedOutRecord(ctx)).catch(() => {
+          });
+          update(ctx, false);
+        });
+      }
+      if (!response.ok)
+        throw new Error(`Unable to check ${ctx.kit.config.appName} Pro.`);
+      const state = await response.json();
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      if (state.connected === true && state.active !== true && ctx.appleTx?.signedTransactionInfo) {
+        if (await bindApplePurchaseToToken(ctx, origin, record3.token, ctx.appleTx))
+          state.active = true;
+      }
+      applyEntitlement(ctx, state);
+      if (state.connected === true || state.pending !== true)
+        await rememberProCheck(ctx, record3.token, serverSaysPro(ctx, state), ctx.current.account);
+      delay2 = !unlocks(ctx, state) && (state.pending === true || Date.now() < ctx.fastPollUntil) ? 2500 : 6e4;
+    } catch {
+      const awaited = Date.now() < ctx.fastPollUntil;
+      if (awaited)
+        delay2 = 2500;
+      if (version2 === ctx.generation)
+        ctx.retryAfter = Date.now() + (awaited ? 2e3 : 3e4);
+      if (version2 === ctx.generation && offlinePro) {
+        if (offlinePro.pieces)
+          ctx.pieces = offlinePro.pieces;
+        update(ctx, !offlinePro.pieces, true, offlinePro.account);
+      } else if (version2 === ctx.generation && Date.now() - ctx.lastCheck > 15 * 6e4)
+        update(ctx, false);
+    } finally {
+      if (version2 === ctx.generation && token)
+        schedule(ctx, delay2);
+    }
+  })().finally(() => {
+    ctx.connection = void 0;
+  });
+  return ctx.connection;
+}
+
+// ../../packages/kit-node/dist/license/account.js
+function maskPhone(phone) {
+  const clean = phone.trim();
+  const at = clean.indexOf("@");
+  if (at > 0 && at < clean.length - 1) {
+    const local2 = [...clean.slice(0, at)];
+    const domain2 = clean.slice(at + 1);
+    return `${local2.length <= 1 ? "***" : local2[0] + "***"}@${domain2}`.slice(0, 64);
+  }
+  return /^1\d{10}$/.test(clean) ? `${clean.slice(0, 3)}****${clean.slice(7)}` : clean.slice(0, 32);
+}
+function phoneFailure(status, hasWechatTx = false) {
+  if (hasWechatTx && status === 404)
+    return { ok: false, reason: "orderNotFound" };
+  if (status === 409)
+    return { ok: false, reason: "orderAlreadyLinked" };
+  if (status === 400 || status === 401)
+    return { ok: false, reason: "invalid" };
+  return { ok: false, reason: status === 429 ? "rateLimited" : "unavailable" };
+}
+async function sendPhoneCode(ctx, phone, localeHint) {
+  if (typeof phone !== "string" || !phone.trim() || phone.length > 254)
+    return phoneFailure(400);
+  await hydrateSession(ctx);
+  expectPurchase(ctx);
+  const isEmail = phone.includes("@");
+  const locale = clientLocale(ctx.kit, localeHint);
+  const postPayBind = ctx.current.pro === true && ctx.current.needsEmailLink === true;
+  try {
+    const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+    if (!ctx.loginOnly && !postPayBind) {
+      try {
+        let flow = ctx.pendingCheckout;
+        const freshPending = Boolean(flow && flow.origin === origin && Date.now() - (flow.at ?? 0) < 10 * 6e4);
+        const flowLocale = freshPending && (flow.locale === "zh" || flow.locale === "en") ? flow.locale : locale;
+        const newFlow = () => ctx.flowCreation ??= createCheckoutFlow(ctx.kit, origin, void 0, void 0, flowLocale, flowLocale !== locale ? flowLocale : void 0).then((next) => ({ ...next, at: Date.now() })).finally(() => {
+          ctx.flowCreation = void 0;
+        });
+        if (!flow || flow.origin !== origin || !freshPending && flow.locale !== locale) {
+          flow = await newFlow();
+          ctx.pendingCheckout = flow;
+        }
+        const sendAction = isEmail ? "email/send" : "sms";
+        const sendBody = isEmail ? { email: phone, locale: flowLocale } : { phone };
+        const explicitFlowLoc = flowLocale !== locale ? flowLocale : void 0;
+        let smsRes = await checkoutPost(ctx.kit, flow.url, sendAction, origin, sendBody, flow.token, flow.cookie, flowLocale, explicitFlowLoc);
+        if (smsRes.status === 401 || smsRes.status === 403 || smsRes.status === 404 || smsRes.status === 410) {
+          flow = await newFlow();
+          ctx.pendingCheckout = flow;
+          smsRes = await checkoutPost(ctx.kit, flow.url, sendAction, origin, sendBody, flow.token, flow.cookie, flowLocale, explicitFlowLoc);
+        }
+        flow.cookie = mergeCookies(flow.cookie, smsRes);
+        if (smsRes.status !== 204)
+          return phoneFailure(smsRes.status);
+        await rememberSignIn(ctx, phone);
+        return { ok: true, value: void 0 };
+      } catch {
+        ctx.pendingCheckout = void 0;
+      }
+    }
+    const response = await phoneRequest(ctx, origin, "send", phone, void 0, locale, { forceCodeOnly: postPayBind });
+    if (response.status === 204) {
+      await rememberSignIn(ctx, phone);
+      const pendingToken = ctx.kit.config.pendingTokenHeaders.map((name) => response.headers.get(name)?.trim()).find(Boolean);
+      if (!postPayBind && pendingToken && /^[A-Za-z0-9_-]{43}$/.test(pendingToken))
+        await waitFor(ctx, origin, pendingToken, phone);
+      return { ok: true, value: void 0 };
+    }
+    return phoneFailure(response.status);
+  } catch {
+    return phoneFailure();
+  }
+}
+async function signInByPhone(ctx, phone, code, localeHint, wechatTransactionId) {
+  if (typeof phone !== "string" || !phone.trim() || phone.length > 254 || typeof code !== "string" || !/^\d{6}$/.test(code))
+    return phoneFailure(400);
+  await hydrateSession(ctx);
+  const isEmail = phone.includes("@");
+  const locale = clientLocale(ctx.kit, localeHint);
+  const cleanWxTx = typeof wechatTransactionId === "string" && wechatTransactionId.trim() ? wechatTransactionId.trim() : void 0;
+  const hasWxTx = Boolean(cleanWxTx);
+  const version2 = ctx.generation;
+  ctx.cachedOrder = void 0;
+  try {
+    const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+    let existingToken;
+    try {
+      const stored = await ctx.storage.read();
+      if (stored) {
+        const record3 = JSON.parse(stored);
+        if (record3.origin === origin && typeof record3.token === "string")
+          existingToken = record3.token;
+      }
+    } catch {
+    }
+    const postPayBind = ctx.current.pro === true && ctx.current.needsEmailLink === true;
+    let token;
+    let checkoutUrl;
+    let cookie;
+    const flow = ctx.pendingCheckout;
+    if (!ctx.loginOnly && !postPayBind && flow && flow.origin === origin) {
+      const flowLocale = flow.locale === "zh" || flow.locale === "en" ? flow.locale : locale;
+      const explicitFlowLoc = flowLocale !== locale ? flowLocale : void 0;
+      const verifyAction = isEmail ? "email/verify" : "login";
+      const verifyBody = isEmail ? { email: phone, code, ...cleanWxTx && { wechatTransactionId: cleanWxTx } } : { phone, code, ...cleanWxTx && { wechatTransactionId: cleanWxTx } };
+      const loginRes = await checkoutPost(ctx.kit, flow.url, verifyAction, origin, verifyBody, flow.token, flow.cookie, flowLocale, explicitFlowLoc);
+      if (!loginRes.ok) {
+        if (loginRes.status === 401 || loginRes.status === 403 || loginRes.status === 404 && !hasWxTx || loginRes.status === 410) {
+          if (ctx.pendingCheckout === flow)
+            ctx.pendingCheckout = void 0;
+        }
+        return phoneFailure(loginRes.status, hasWxTx);
+      }
+      cookie = mergeCookies(flow.cookie, loginRes);
+      token = flow.token;
+      checkoutUrl = flow.url;
+      if (ctx.pendingCheckout === flow)
+        ctx.pendingCheckout = void 0;
+      const piece = currentPiece(ctx);
+      const ordered = piece ? { piece: piece.key } : {};
+      const orderRes = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, piece ? { item: piece } : {}, token, cookie, flowLocale, explicitFlowLoc).catch(() => null);
+      if (orderRes?.ok) {
+        cookie = mergeCookies(cookie, orderRes);
+        const orderData = await orderRes.json().catch(() => null);
+        if (orderData && typeof orderData === "object") {
+          if (orderData.active === true) {
+            ctx.cachedOrder = { at: Date.now(), ...ordered, origin, locale: flowLocale, result: { status: "active", state: ctx.current } };
+          } else if (typeof orderData.qr === "string" && orderData.qr) {
+            const qr = orderData.qr.startsWith("data:image/") ? orderData.qr : "data:image/png;base64," + orderData.qr;
+            ctx.cachedOrder = {
+              at: Date.now(),
+              ...ordered,
+              origin,
+              locale: flowLocale,
+              result: {
+                status: "qr",
+                qr,
+                amountFen: typeof orderData.amountFen === "number" ? orderData.amountFen : ctx.kit.config.defaultAmountFen,
+                ...typeof orderData.expiresAt === "string" && { expiresAt: orderData.expiresAt }
+              }
+            };
+          } else if (typeof orderData.checkoutUrl === "string" && /^https:\/\//.test(orderData.checkoutUrl)) {
+            ctx.cachedOrder = { at: Date.now(), ...ordered, origin, locale: flowLocale, result: { status: "redirect", url: orderData.checkoutUrl } };
+          }
+        }
+      }
+    } else {
+      const response = await phoneRequest(ctx, origin, "verify", phone, code, locale, {
+        ...postPayBind && existingToken && { existingToken },
+        ...cleanWxTx && { wechatTransactionId: cleanWxTx }
+      });
+      if (response.status !== 201)
+        return phoneFailure(response.status, hasWxTx);
+      cookie = mergeCookies(void 0, response);
+      const body = await response.json();
+      token = body.token;
+    }
+    if (typeof token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(token))
+      return phoneFailure();
+    let state = { entitlement: ctx.kit.config.entitlement, connected: true, account: maskPhone(phone) };
+    const rights = await entitlement(origin, token).catch(() => null);
+    if (rights?.ok) {
+      state = await rights.json();
+      if (state.entitlement !== ctx.kit.config.entitlement)
+        return phoneFailure();
+      if (state.connected !== true) {
+        if (!checkoutUrl)
+          return phoneFailure();
+        state.connected = true;
+      }
+      if (checkoutUrl && (!state.account || typeof state.account !== "string" || !state.account.trim())) {
+        state.account = maskPhone(phone);
+      }
+    } else if (!checkoutUrl) {
+      return phoneFailure();
+    }
+    const orderSaidActive = !ctx.kit.config.pieces && ctx.cachedOrder?.origin === origin && Date.now() - ctx.cachedOrder.at < 8e3 && ctx.cachedOrder.result.status === "active";
+    if (orderSaidActive)
+      state.active = true;
+    const localTx = await loadApplePurchase(ctx);
+    if (localTx?.transactionId && state.active !== true) {
+      if (await bindApplePurchaseToToken(ctx, origin, token, localTx)) {
+        state.active = true;
+      }
+    }
+    if (!checkoutUrl && !paidForAnything(ctx, state) && await mustPayFirst(ctx)) {
+      await rememberSignIn(ctx, phone);
+      if (ctx.appleIap) {
+        const cleanAccount = typeof state.account === "string" && state.account.trim() ? state.account.trim().slice(0, 64) : maskPhone(phone);
+        ctx.pendingAppleBind = {
+          origin,
+          token,
+          ...cleanAccount && { account: cleanAccount },
+          phone: phone.trim().slice(0, 254),
+          expiresAt: Date.now() + 30 * 6e4
+        };
+      } else if (!ctx.codeOnlyEmail) {
+        await waitFor(ctx, origin, token, phone);
+      }
+      return { ok: false, reason: "notPro" };
+    }
+    return await writeSession(ctx, async () => {
+      if (version2 !== ctx.generation || ctx.disposed || origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
+        return phoneFailure();
+      ctx.pendingAppleBind = void 0;
+      clearWaiting(ctx);
+      const clean = phone.trim().slice(0, 254);
+      if (clean)
+        ctx.lastSignIn = clean;
+      const stamped = state.active === true && state.connected === true;
+      const stampedAccount = typeof state.account === "string" ? state.account.trim().slice(0, 64) : "";
+      await ctx.storage.write(sessionRecord(ctx, {
+        origin,
+        token,
+        ...checkoutUrl && { checkoutUrl },
+        ...cookie && { cookie },
+        ...stamped && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
+      }));
+      ++ctx.generation;
+      ctx.activeOrigin = origin;
+      applyEntitlement(ctx, state);
+      if (ctx.cachedOrder?.result.status === "active")
+        ctx.cachedOrder.result.state = ctx.current;
+      schedule(ctx, ctx.cachedOrder?.result.status === "qr" || ctx.cachedOrder?.result.status === "redirect" ? 2500 : 6e4);
+      return { ok: true, value: ctx.current };
+    });
+  } catch {
+    return phoneFailure();
+  }
+}
+async function syncApplePurchase(ctx, tx) {
+  if (!tx?.transactionId)
+    return ctx.current;
+  ctx.appleTx = tx;
+  update(ctx, true, Boolean(ctx.current.connected), ctx.current.account);
+  try {
+    const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+    const stored = await ctx.storage.read();
+    let signedInToken;
+    if (stored) {
+      try {
+        const record3 = JSON.parse(stored);
+        if (record3.origin === origin && typeof record3.token === "string")
+          signedInToken = record3.token;
+      } catch {
+      }
+    }
+    if (signedInToken) {
+      if (await bindApplePurchaseToToken(ctx, origin, signedInToken, tx)) {
+        await rememberProCheck(ctx, signedInToken, true, ctx.current.account);
+      }
+    } else if (ctx.pendingAppleBind && ctx.pendingAppleBind.origin === origin && ctx.pendingAppleBind.expiresAt > Date.now()) {
+      const pending = ctx.pendingAppleBind;
+      ctx.pendingAppleBind = void 0;
+      const bound = await bindApplePurchaseToToken(ctx, origin, pending.token, tx);
+      await writeSession(ctx, async () => {
+        if (ctx.disposed)
+          return;
+        clearWaiting(ctx);
+        if (pending.phone)
+          ctx.lastSignIn = pending.phone;
+        const stampedAccount = pending.account ? pending.account.trim().slice(0, 64) : "";
+        await ctx.storage.write(sessionRecord(ctx, {
+          origin,
+          token: pending.token,
+          ...bound && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
+        }));
+        ++ctx.generation;
+        ctx.activeOrigin = origin;
+        update(ctx, true, true, pending.account);
+        schedule(ctx, 6e4);
+      });
+    }
+  } catch {
+  }
+  return ctx.current;
+}
+async function revokeApplePurchase(ctx, tx) {
+  const prevTx = ctx.appleTx;
+  ctx.appleTx = void 0;
+  const signedInfo = tx?.signedTransactionInfo ?? prevTx?.signedTransactionInfo;
+  const txId = tx?.transactionId ?? prevTx?.transactionId;
+  try {
+    const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+    const stored = await ctx.storage.read();
+    if (stored) {
+      const record3 = JSON.parse(stored);
+      if (record3.origin === origin && typeof record3.token === "string") {
+        if (txId && signedInfo) {
+          await bindApplePurchaseToToken(ctx, origin, record3.token, {
+            transactionId: txId,
+            originalTransactionId: tx?.originalTransactionId ?? prevTx?.originalTransactionId ?? txId,
+            signedTransactionInfo: signedInfo,
+            environment: tx?.environment ?? prevTx?.environment ?? "Production"
+          });
+        }
+        ctx.lastCheck = 0;
+        await refresh(ctx);
+        return ctx.current;
+      }
+    }
+  } catch {
+  }
+  update(ctx, false, Boolean(ctx.current.connected), ctx.current.account);
+  return ctx.current;
+}
+async function cancelSubscription(ctx) {
+  await hydrateSession(ctx);
+  let origin;
+  let token;
+  try {
+    ({ origin, token } = JSON.parse(await ctx.storage.read() ?? "{}"));
+  } catch {
+  }
+  if (typeof token !== "string" || origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
+    return { ok: false, reason: "signedOut" };
+  try {
+    const res = await cancelSubscriptionRequest(origin, token);
+    if (res.status === 401)
+      return { ok: false, reason: "signedOut" };
+    if (res.status === 404)
+      return { ok: false, reason: "none" };
+    if (!res.ok)
+      return { ok: false, reason: "unavailable" };
+    const answer = await res.json().catch(() => null);
+    const expiresAt = typeof answer?.expiresAt === "string" ? Date.parse(answer.expiresAt) : NaN;
+    if (!Number.isFinite(expiresAt))
+      return { ok: false, reason: "unavailable" };
+    ctx.subscription = { expiresAt, renews: false, ...ctx.subscription?.trial && { trial: true } };
+    update(ctx, ctx.current.pro, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
+    return { ok: true, value: ctx.current };
+  } catch {
+    return { ok: false, reason: "unavailable" };
+  }
+}
+async function refundOrder(ctx) {
+  await hydrateSession(ctx);
+  let origin;
+  let token;
+  try {
+    ({ origin, token } = JSON.parse(await ctx.storage.read() ?? "{}"));
+  } catch {
+  }
+  if (typeof token !== "string" || origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
+    return { ok: false, reason: "signedOut" };
+  try {
+    const res = await refundOrderRequest(origin, token);
+    if (res.status === 401)
+      return { ok: false, reason: "signedOut" };
+    if (res.status === 404)
+      return { ok: false, reason: "none" };
+    if (res.status === 409)
+      return { ok: false, reason: "alreadyUsed" };
+    if (res.status === 410)
+      return { ok: false, reason: "expired" };
+    if (!res.ok)
+      return { ok: false, reason: "unavailable" };
+    const answer = await res.json().catch(() => null);
+    const amountFen = typeof answer?.amountFen === "number" ? answer.amountFen : void 0;
+    if (answer?.status === "processing") {
+      expectPurchase(ctx);
+      schedule(ctx, 3e3);
+      return { ok: true, status: "processing", state: ctx.current, ...amountFen !== void 0 && { amountFen } };
+    }
+    if (answer?.status !== "refunded")
+      return { ok: false, reason: "unavailable" };
+    delete ctx.refundEligibleUntil;
+    delete ctx.subscription;
+    if (ctx.kit.config.pieces) {
+      ctx.pieces = [];
+      const left = await entitlement(origin, token).then((answer2) => answer2.ok ? answer2.json() : null).catch(() => null);
+      if (left?.connected === true) {
+        ctx.pieces = readPieces(left.items);
+      }
+    }
+    ctx.ownsAll = false;
+    await rememberProCheck(ctx, token, false);
+    update(ctx, false, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
+    return { ok: true, status: "refunded", state: ctx.current, ...amountFen !== void 0 && { amountFen } };
+  } catch {
+    return { ok: false, reason: "unavailable" };
+  }
+}
+async function deactivate(ctx) {
+  await hydrateSession(ctx);
+  ctx.pendingAppleBind = void 0;
+  clearWaiting(ctx);
+  ctx.pendingCheckout = void 0;
+  ctx.cachedOrder = void 0;
+  const saved = await writeSession(ctx, async () => {
+    const previous = await ctx.storage.read();
+    await ctx.storage.write(signedOutRecord(ctx));
+    ++ctx.generation;
+    clearTimeout(ctx.timer);
+    ctx.lastCheck = 0;
+    update(ctx, false);
+    return previous;
+  });
+  if (!saved)
+    return;
+  try {
+    const { origin, token } = JSON.parse(saved);
+    if (origin !== billingOrigin(ctx.kit, ctx.getOrigin()) || typeof token !== "string")
+      return;
+    await releaseEntitlement(origin, token);
+  } catch {
+  }
+}
+
+// ../../packages/kit-node/dist/license/checkout.js
+var NEEDS_PHONE_REUSE_MS = 10 * 6e4;
+async function connect2(ctx, mode, localeHint) {
+  if (ctx.loginOnly && mode !== "restore")
+    throw new Error("Only Yunfan account sign-in is available.");
+  await hydrateSession(ctx);
+  expectPurchase(ctx);
+  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  const loc = clientLocale(ctx.kit, localeHint);
+  const piece = mode === "buy" ? pieceRequest(ctx) : {};
+  const version2 = ctx.generation;
+  let existingToken;
+  try {
+    const stored = await ctx.storage.read();
+    if (stored) {
+      const record3 = JSON.parse(stored);
+      if (record3.origin === origin && typeof record3.token === "string")
+        existingToken = record3.token;
+    }
+  } catch {
+  }
+  const create = (path, body) => accountLinkRequest(ctx.kit, origin, path, body, loc, existingToken);
+  let legacy = false;
+  let response = await (mode === "restore" ? create("restore-connections", { product: ctx.kit.config.id }) : create("connections", { product: ctx.kit.config.id, mode, locale: loc, ...piece }));
+  if (mode === "restore" && !ctx.loginOnly && response.status === 404) {
+    legacy = true;
+    response = await create("connections", { product: ctx.kit.config.id, mode, locale: loc });
+  }
+  if (!response.ok)
+    throw new Error("Unable to start the Yunfan account flow.");
+  const data = await response.json();
+  const url2 = billingFlowUrl(data.url, origin, mode, legacy);
+  if (typeof data.token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(data.token)) {
+    throw new Error(`Invalid ${ctx.kit.config.appName} checkout response.`);
+  }
+  await writeSession(ctx, async () => {
+    if (version2 !== ctx.generation || ctx.disposed || origin !== billingOrigin(ctx.kit, ctx.getOrigin())) {
+      throw new Error("The Yunfan account session changed. Please try again.");
+    }
+    clearWaiting(ctx);
+    ctx.pendingCheckout = void 0;
+    ctx.cachedOrder = void 0;
+    let keep;
+    if (mode === "buy" && existingToken) {
+      try {
+        const latest = JSON.parse(await ctx.storage.read() || "{}");
+        if (latest.origin === origin && latest.token === existingToken)
+          keep = latest;
+      } catch {
+      }
+    }
+    if (keep) {
+      await ctx.storage.write(JSON.stringify({ ...keep, pendingToken: data.token, pendingCheckoutUrl: url2 }));
+    } else {
+      await ctx.storage.write(sessionRecord(ctx, { origin, token: data.token, ...mode === "buy" && { checkoutUrl: url2 } }));
+    }
+    ++ctx.generation;
+    ctx.lastCheck = 0;
+    if (!keep && (mode !== "buy" || !ctx.current.connected))
+      update(ctx, false);
+    schedule(ctx, 1e3);
+  });
+  return url2;
+}
+async function orderPro(ctx, localeHint, options) {
+  if (ctx.loginOnly)
+    throw new Error("Only Yunfan account sign-in is available.");
+  await hydrateSession(ctx);
+  expectPurchase(ctx);
+  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  const paymentLocale = options?.paymentLocale === "zh" || options?.paymentLocale === "en" ? options.paymentLocale : void 0;
+  const loc = paymentLocale ?? clientLocale(ctx.kit, localeHint);
+  const piece = pieceRequest(ctx);
+  if (ctx.cachedOrder && ctx.cachedOrder.piece === piece.item?.key && ctx.cachedOrder.origin === origin && ctx.cachedOrder.locale === loc && Date.now() - ctx.cachedOrder.at < 8e3) {
+    const hit = ctx.cachedOrder.result;
+    ctx.cachedOrder = void 0;
+    if (ctx.current.pro)
+      return { status: "active", state: ctx.current };
+    schedule(ctx, hit.status === "qr" || hit.status === "redirect" ? 2500 : 6e4);
+    return hit;
+  }
+  const version2 = ctx.generation;
+  let record3;
+  try {
+    const stored = await ctx.storage.read();
+    if (stored)
+      record3 = JSON.parse(stored);
+  } catch {
+  }
+  if (record3?.origin === origin && typeof record3.token === "string") {
+    const rights = await entitlement(origin, record3.token).catch(() => null);
+    if (rights?.ok) {
+      const ent = await rights.json().catch(() => null);
+      if (ent && unlocks(ctx, ent)) {
+        applyEntitlement(ctx, ent);
+        if (serverSaysPro(ctx, ent) || ctx.pieces.length)
+          await rememberProCheck(ctx, record3.token, serverSaysPro(ctx, ent), ctx.current.account);
+        schedule(ctx, 6e4);
+        return { status: "active", state: ctx.current };
+      }
+    }
+  }
+  const requestOrder = async (checkoutUrl, token, cookie, persist) => {
+    const res = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, { ...options?.prepared && { prepared: true }, ...piece }, token, cookie, localeHint, paymentLocale);
+    if (res.status === 401 || res.status === 403 || res.status === 404 || res.status === 410)
+      return null;
+    if (!res.ok)
+      throw new Error("Unable to load WeChat Pay QR code.");
+    const nextCookie = mergeCookies(cookie, res);
+    const data = await res.json();
+    if (persist || nextCookie !== cookie) {
+      await writeSession(ctx, async () => {
+        if (version2 !== ctx.generation || ctx.disposed || origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
+          return;
+        await ctx.storage.write(sessionRecord(ctx, { origin, token, checkoutUrl, ...nextCookie && { cookie: nextCookie } }));
+        if (persist) {
+          ++ctx.generation;
+          ctx.lastCheck = 0;
+        }
+      });
+    }
+    if (data.active === true) {
+      const rights = await entitlement(origin, token).catch(() => null);
+      if (rights?.ok) {
+        const ent = await rights.json();
+        applyEntitlement(ctx, ent);
+        if (serverSaysPro(ctx, ent) || ctx.pieces.length)
+          await rememberProCheck(ctx, token, serverSaysPro(ctx, ent), ctx.current.account);
+      } else if (piece.item) {
+        ctx.pieces = [...ctx.pieces, { ...piece.item, expiresAt: Date.now() + 24 * 60 * 6e4 }];
+        update(ctx, false, true, ctx.current.account);
+      } else
+        update(ctx, true, true, ctx.current.account);
+      schedule(ctx, 6e4);
+      return { status: "active", state: ctx.current };
+    }
+    if (typeof data.qr === "string" && data.qr) {
+      schedule(ctx, 4e3);
+      const qr = data.qr.startsWith("data:image/") ? data.qr : "data:image/png;base64," + data.qr;
+      return {
+        status: "qr",
+        qr,
+        amountFen: typeof data.amountFen === "number" ? data.amountFen : ctx.kit.config.defaultAmountFen,
+        ...typeof data.expiresAt === "string" && { expiresAt: data.expiresAt }
+      };
+    }
+    if (typeof data.checkoutUrl === "string" && /^https:\/\//.test(data.checkoutUrl)) {
+      schedule(ctx, 4e3);
+      return { status: "redirect", url: data.checkoutUrl };
+    }
+    throw new Error(`Invalid ${ctx.kit.config.appName} checkout response.`);
+  };
+  const existingCookie = record3?.origin === origin && typeof record3.cookie === "string" ? record3.cookie : void 0;
+  if (record3?.origin === origin && typeof record3.checkoutUrl === "string" && typeof record3.token === "string") {
+    const existing = await requestOrder(record3.checkoutUrl, record3.token, existingCookie, false);
+    if (existing) {
+      const mismatchedMethod = Boolean(paymentLocale) && (loc === "zh" ? existing.status === "redirect" : existing.status === "qr");
+      if (!mismatchedMethod)
+        return existing;
+    }
+  }
+  const existingToken = record3?.origin === origin && typeof record3.token === "string" ? record3.token : void 0;
+  const waiting = ctx.pendingCheckout;
+  if (waiting && waiting.origin === origin && waiting.locale === loc && waiting.forToken === existingToken && Date.now() - (waiting.at ?? 0) < NEEDS_PHONE_REUSE_MS) {
+    return { status: "needsPhone" };
+  }
+  const flow = await createCheckoutFlow(ctx.kit, origin, existingToken, existingCookie, localeHint, paymentLocale);
+  const ordered = await requestOrder(flow.url, flow.token, flow.cookie, true);
+  if (ordered)
+    return ordered;
+  ctx.pendingCheckout = { ...flow, at: Date.now(), ...existingToken && { forToken: existingToken } };
+  return { status: "needsPhone" };
+}
+
+// ../../packages/kit-node/dist/license/feedback.js
+var FeedbackServiceError = class extends Error {
+  status;
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+};
+var api2 = (path) => path;
+var TICKET_ID = /^fb_[0-9a-f]{24,32}$/;
+async function readStoredToken(ctx, origin) {
+  await hydrateSession(ctx);
+  try {
+    const stored = await ctx.storage.read();
+    if (!stored)
+      return void 0;
+    const record3 = JSON.parse(stored);
+    if (record3.origin === origin && typeof record3.token === "string" && /^[A-Za-z0-9_-]{43}$/.test(record3.token)) {
+      return record3.token;
+    }
+  } catch {
+  }
+  return void 0;
+}
+async function feedbackHeaders(ctx, origin, hostHint) {
+  const token = await readStoredToken(ctx, origin);
+  const installId = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
+  const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
+  const hostName = refineTelemetryHost(hostHint) || refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
+  const locale = clientLocale(ctx.kit);
+  return {
+    [ctx.kit.config.localeHeader]: locale,
+    "x-yunfan-host": hostName,
+    "x-yunfan-os": os,
+    "x-yunfan-version": ctx.kit.config.version,
+    ...installId && { "x-yunfan-install": installId },
+    ...token && { authorization: "Bearer " + token }
+  };
+}
+async function parseFeedbackResponse(res, fallbackError) {
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    const msg = body && typeof body.error === "string" ? body.error : fallbackError;
+    throw new FeedbackServiceError(res.status, msg);
+  }
+  return body;
+}
+function normalizeTicket(raw) {
+  return {
+    id: raw.id,
+    product: raw.product,
+    status: raw.status === "closed" ? "closed" : "open",
+    category: raw.category || "bug",
+    content: raw.content,
+    imageCount: raw.imageCount,
+    unread: raw.unread === true,
+    ...typeof raw.lastReply === "string" && raw.lastReply && { lastReply: raw.lastReply },
+    createdAt: raw.createdAt,
+    updatedAt: raw.updatedAt,
+    ...Array.isArray(raw.messages) && {
+      messages: raw.messages.map((m) => ({
+        id: m.id,
+        senderType: m.senderType === "support" ? "support" : "user",
+        senderName: m.senderName,
+        content: m.content,
+        images: Array.isArray(m.images) ? m.images.filter((u) => typeof u === "string") : [],
+        createdAt: m.createdAt
+      }))
+    }
+  };
+}
+function storeReviewUrl(ctx, hostHint) {
+  const hostName = refineTelemetryHost(hostHint) || refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
+  return productStoreReviewUrl(ctx.kit.config.id, hostName);
+}
+async function listFeedback(ctx, hostHint, live = false) {
+  if (!live && !await hasFeedbackMarker(ctx.kit)) {
+    return { items: [], unreadCount: 0, reviewUrl: storeReviewUrl(ctx, hostHint) };
+  }
+  let origin;
+  try {
+    origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  } catch {
+    return { items: [], unreadCount: 0, reviewUrl: storeReviewUrl(ctx, hostHint) };
+  }
+  const headers = await feedbackHeaders(ctx, origin, hostHint);
+  const url2 = `${origin}${api2("/billing/v1/feedback")}?product=${encodeURIComponent(ctx.kit.config.id)}`;
+  const res = await fetch(url2, { headers, redirect: "error", signal: AbortSignal.timeout(8e3) });
+  const data = await parseFeedbackResponse(res, "Unable to load feedback.");
+  if (Array.isArray(data.items) && data.items.length > 0) {
+    await markFeedbackSubmitted(ctx.kit);
+  }
+  return {
+    items: Array.isArray(data.items) ? data.items.map((t) => normalizeTicket({ ...t, messages: [] })) : [],
+    unreadCount: typeof data.unreadCount === "number" && data.unreadCount > 0 ? data.unreadCount : 0,
+    reviewUrl: storeReviewUrl(ctx, hostHint)
+  };
+}
+async function getFeedback(ctx, id, hostHint) {
+  if (!TICKET_ID.test(id))
+    throw new FeedbackServiceError(404, "Feedback ticket not found.");
+  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  const headers = await feedbackHeaders(ctx, origin, hostHint);
+  const res = await fetch(`${origin}/billing/v1/feedback/${encodeURIComponent(id)}`, {
+    headers,
+    redirect: "error",
+    signal: AbortSignal.timeout(8e3)
+  });
+  return normalizeTicket(await parseFeedbackResponse(res, "Unable to load feedback thread."));
+}
+async function submitFeedback(ctx, input2, hostHint) {
+  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  await (ctx.trial ??= startTrial(ctx));
+  const headers = await feedbackHeaders(ctx, origin, hostHint);
+  const payload = {
+    product: ctx.kit.config.id,
+    category: input2.category ?? "bug",
+    content: typeof input2.content === "string" ? input2.content : "",
+    ...typeof input2.contact === "string" && input2.contact.trim() && { contact: input2.contact.trim() },
+    tier: usageTier(ctx),
+    ...Array.isArray(input2.images) && input2.images.length > 0 && {
+      images: input2.images.map((img) => ({ data: img.data, ...img.mimeType && { mimeType: img.mimeType } }))
+    }
+  };
+  const res = await fetch(origin + api2("/billing/v1/feedback"), {
+    method: "POST",
+    headers: { ...headers, "content-type": "application/json" },
+    redirect: "error",
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(2e4)
+  });
+  const created = normalizeTicket(await parseFeedbackResponse(res, "Unable to submit feedback."));
+  await markFeedbackSubmitted(ctx.kit);
+  return created;
+}
+async function replyFeedback(ctx, id, input2, hostHint) {
+  if (!TICKET_ID.test(id))
+    throw new FeedbackServiceError(404, "Feedback ticket not found.");
+  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  const headers = await feedbackHeaders(ctx, origin, hostHint);
+  const payload = {
+    content: typeof input2.content === "string" ? input2.content : "",
+    ...Array.isArray(input2.images) && input2.images.length > 0 && {
+      images: input2.images.map((img) => ({ data: img.data, ...img.mimeType && { mimeType: img.mimeType } }))
+    }
+  };
+  const res = await fetch(`${origin}/billing/v1/feedback/${encodeURIComponent(id)}/messages`, {
+    method: "POST",
+    headers: { ...headers, "content-type": "application/json" },
+    redirect: "error",
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(2e4)
+  });
+  return normalizeTicket(await parseFeedbackResponse(res, "Unable to send reply."));
+}
+
+// ../../packages/kit-node/dist/license/kit.js
+function createLicenseKit(config3) {
+  const kit = {
+    config: { localeHeader: "x-yunfan-locale", pendingTokenHeaders: ["x-yunfan-pending-token"], ...config3 },
+    review: config3.review,
+    cachedOsLocale: void 0,
+    sessionMemory: /* @__PURE__ */ new Map()
+  };
+  const live = /* @__PURE__ */ new Set();
+  const asked = (ctx) => {
+    if (ctx.disposed)
+      return;
+    live.delete(ctx);
+    live.add(ctx);
+  };
+  const count2 = (event) => {
+    const ctx = [...live].at(-1);
+    if (ctx)
+      track(ctx, event);
+  };
+  function licenseService(storage, getOrigin, { loginOnly = false, host: defaultHost = "", waitPollMs = WAIT_FAST_MS, reviewPrompt = true, noTrial = false, codeOnlyEmail = false, appleIap } = {}) {
+    const ctx = createServiceContext(kit, storage, getOrigin, {
+      loginOnly,
+      host: defaultHost,
+      waitPollMs,
+      reviewPrompt,
+      noTrial,
+      codeOnlyEmail,
+      appleIap
+    });
+    asked(ctx);
+    const service = {
+      async state(options) {
+        asked(ctx);
+        await (ctx.trial ??= startTrial(ctx));
+        const interval = !ctx.current.pro && Date.now() < ctx.fastPollUntil ? 2e3 : 6e4;
+        if (await sessionChangedElsewhere(ctx)) {
+          ctx.lastCheck = 0;
+          ctx.retryAfter = 0;
+        }
+        if (Date.now() - ctx.lastCheck >= interval && Date.now() >= ctx.retryAfter)
+          await refresh(ctx, options?.fetchCatalog !== false);
+        followPiece(ctx);
+        await parkUnpaidSession(ctx);
+        await ctx.reviewCounting;
+        if (options?.forUi && ctx.reviewDue && hasAccess(ctx.current)) {
+          ctx.reviewDue = false;
+          const usage = await readReviewUsage(kit).catch(() => void 0);
+          if (usage && !usage.done) {
+            await writeReviewUsage(kit, { ...usage, done: true }).catch(() => {
+            });
+            return { ...ctx.current, reviewPrompt: true };
+          }
+        }
+        return ctx.current;
+      },
+      connect: (mode, localeHint) => connect2(ctx, mode, localeHint),
+      orderPro: (localeHint, options) => orderPro(ctx, localeHint, options),
+      sendPhoneCode: (phone, localeHint) => sendPhoneCode(ctx, phone, localeHint),
+      signInByPhone: (phone, code, localeHint, wechatTransactionId) => signInByPhone(ctx, phone, code, localeHint, wechatTransactionId),
+      ...appleIap && {
+        syncApplePurchase: (tx) => syncApplePurchase(ctx, tx),
+        revokeApplePurchase: (tx) => revokeApplePurchase(ctx, tx)
+      },
+      cancelSubscription: () => cancelSubscription(ctx),
+      refundOrder: () => refundOrder(ctx),
+      ...config3.pieces && {
+        async covers(piece) {
+          await service.state();
+          return ctx.ownsAll || Boolean(ctx.appleTx?.transactionId) || Boolean(coveredBy(ctx, ctx.pieces, piece));
+        }
+      },
+      deactivate: () => deactivate(ctx),
+      trialStartedNow: () => ctx.trialStartedNow === true,
+      onChange(listener) {
+        ctx.listeners.add(listener);
+        return () => ctx.listeners.delete(listener);
+      },
+      track: (event, count3, hostHint) => track(ctx, event, count3, hostHint),
+      flushTelemetry: () => flushTelemetry(ctx),
+      listFeedback: (hostHint, live2) => listFeedback(ctx, hostHint, live2),
+      getFeedback: (id, hostHint) => getFeedback(ctx, id, hostHint),
+      submitFeedback: (input2, hostHint) => submitFeedback(ctx, input2, hostHint),
+      replyFeedback: (id, input2, hostHint) => replyFeedback(ctx, id, input2, hostHint),
+      storeReviewUrl: (hostHint) => storeReviewUrl(ctx, hostHint),
+      dispose() {
+        ctx.disposed = true;
+        live.delete(ctx);
+        clearWaiting(ctx);
+        clearTimeout(ctx.trialTimer);
+        clearTimeout(ctx.timer);
+        clearTimeout(ctx.telemetryTimer);
+        sendLastTelemetry(ctx);
+        ctx.pendingEvents.clear();
+        ctx.listeners.clear();
+      }
+    };
+    return service;
+  }
+  return {
+    licenseService,
+    fileSessionStorage: (path) => fileSessionStorage(kit, path),
+    resolveOsLocale: (probe) => resolveOsLocale(kit, probe),
+    detectOsLocale: () => detectOsLocale(kit),
+    freeUses: (total2) => createFreeUses({
+      envPrefix: config3.envPrefix,
+      homeDir: config3.homeDir,
+      ...total2 !== void 0 && { total: total2 },
+      onUse: () => count2("free_use"),
+      onDenied: () => count2("free_use_denied")
+    })
+  };
+}
+
+// ../../packages/kit-node/dist/promo-ask.js
+var promoFormOf = (value) => value === "inline" ? "inline" : "popup";
+async function answerPromoAsk(context, ask) {
+  try {
+    const { kit, tier, locale, host, origin } = context;
+    if (ask.tools === true)
+      return { item: null, tools: await kit.tools({ form: "inline", tier, locale, host, origin }) };
+    const placement = typeof ask.placement === "string" ? ask.placement : context.placements[0];
+    const paywall = placement === PROMO_PAYWALL_PLACEMENT;
+    if (paywall && tier !== "trial")
+      return { item: null };
+    if (placement === void 0 || !paywall && placement !== PROMO_WELCOME_PLACEMENT && !context.placements.includes(placement))
+      return { item: null };
+    if (context.welcome && !await context.welcome(placement))
+      return { item: null };
+    const form = paywall ? "inline" : context.form ?? promoFormOf(ask.form);
+    if (placement === PROMO_VIEW_PLACEMENT && typeof ask.seenMs === "number" && Number.isFinite(ask.seenMs)) {
+      const retryInMs = promoViewWaitMs(await kit.rules?.({ form, tier, locale, host, origin }), ask.seenMs);
+      if (retryInMs > 0)
+        return { item: null, retryInMs };
+    }
+    const item = await kit.next({
+      form,
+      tier,
+      completed: await context.completed(),
+      locale,
+      placement,
+      host,
+      origin,
+      ...context.explicitPlacement && { explicitPlacement: true },
+      ...context.newUser !== void 0 && { newUser: context.newUser }
+    });
+    return { item: item ?? null };
+  } catch {
+    return { item: null };
+  }
+}
+
+// ../../packages/kit-node/dist/account-routes.js
+var DEFAULT_MAX_BODY = 64 * 1024;
+var FEEDBACK_MAX_BODY = 3 * 1024 * 1024;
+var LOOPBACK_HOST = /^(?:127\.0\.0\.1|localhost|\[::1\])(?::[0-9]+)?$/;
+var HINT = /^[A-Za-z0-9._-]{1,64}$/;
+var TRACK_EVENT = /^[a-z][a-z0-9_]{0,39}$/;
+var PROMO_ID = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+var FEEDBACK_ITEM_GET = /^feedback\/(fb_[0-9a-f]{24,32})$/;
+var FEEDBACK_ITEM_REPLY = /^feedback\/(fb_[0-9a-f]{24,32})\/messages$/;
+var FEEDBACK_CATEGORIES = /* @__PURE__ */ new Set(["bug", "feature", "billing", "ux", "other"]);
+var PROMO_EVENTS = /* @__PURE__ */ new Set(["shown", "clicked", "dismissed", "dismissed_app", "opted_out"]);
+var GET_PATHS = /* @__PURE__ */ new Set(["state", "events", "feedback", "feedback-thread"]);
+var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "subscription-cancel", "refund-order", "track", "feedback", "feedback-reply", "review-open"]);
+var PROMO_PATHS = /* @__PURE__ */ new Set(["promo", "promo-tools", "promo-event", "promo-off", "promo-preference"]);
+var Refusal = class extends Error {
+  status;
+  body;
+  constructor(status, message, body) {
+    super(message);
+    this.status = status;
+    this.body = body;
+  }
+};
+function copyLivePricing(raw) {
+  if (!raw || typeof raw.priceFen !== "number" || typeof raw.priceZh !== "string")
+    return void 0;
+  const copyMap = (src) => {
+    if (!src || typeof src !== "object")
+      return void 0;
+    const out = {};
+    for (const [k, v] of Object.entries(src)) {
+      if (typeof v === "string")
+        out[k] = v;
+    }
+    return Object.keys(out).length ? out : void 0;
+  };
+  const zh2 = copyMap(raw.copy?.zh);
+  const en = copyMap(raw.copy?.en);
+  return {
+    priceFen: raw.priceFen,
+    priceZh: raw.priceZh,
+    ...typeof raw.priceCents === "number" && { priceCents: raw.priceCents },
+    ...typeof raw.priceEn === "string" && { priceEn: raw.priceEn },
+    ...(raw.billingPeriod === "month" || raw.billingPeriod === "year") && { billingPeriod: raw.billingPeriod },
+    ...raw.passPeriod === "year" && { passPeriod: "year" },
+    ...raw.cardBillingPeriod && { cardBillingPeriod: raw.cardBillingPeriod },
+    ...typeof raw.trialDays === "number" && { trialDays: raw.trialDays },
+    ...typeof raw.refundDays === "number" && { refundDays: raw.refundDays },
+    ...(zh2 || en) && { copy: { ...zh2 && { zh: zh2 }, ...en && { en } } }
+  };
+}
+function stateFields(state) {
+  const opens = typeof state.usage?.opens === "number" && Number.isSafeInteger(state.usage.opens) && state.usage.opens > 0 ? state.usage.opens : 0;
+  const edits = typeof state.usage?.edits === "number" && Number.isSafeInteger(state.usage.edits) && state.usage.edits > 0 ? state.usage.edits : 0;
+  const pricing = copyLivePricing(state.pricing);
+  const newVersion2 = parseNewVersion(state.newVersion);
+  const fq = state.freeQuota;
+  const freeQuota = fq && typeof fq.total === "number" && fq.total > 0 && typeof fq.used === "number" && typeof fq.remaining === "number" ? { total: fq.total, used: fq.used, remaining: fq.remaining, activeAllowed: fq.activeAllowed === true, ...fq.rulesChanged === true && { rulesChanged: true } } : void 0;
+  return {
+    pro: state.pro === true,
+    ...typeof state.trialUntil === "number" && { trialUntil: state.trialUntil },
+    ...typeof state.connected === "boolean" && { connected: state.connected },
+    ...typeof state.account === "string" && { account: state.account },
+    ...state.needsEmailLink === true && { needsEmailLink: true },
+    ...freeQuota && { freeQuota },
+    ...typeof state.lastSignIn === "string" && { lastSignIn: state.lastSignIn },
+    ...state.signInAgain === true && { signInAgain: true },
+    ...state.signInNotKept === true && { signInNotKept: true },
+    ...typeof state.expiresAt === "number" && Number.isFinite(state.expiresAt) && { expiresAt: state.expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } },
+    ...state.expired === true && { expired: true },
+    ...typeof state.refundEligibleUntil === "number" && Number.isFinite(state.refundEligibleUntil) && { refundEligibleUntil: state.refundEligibleUntil },
+    ...state.item && { item: { chosen: state.item.chosen === true, owned: state.item.owned === true, count: Number(state.item.count) || 0 } },
+    ...pricing && { pricing },
+    ...newVersion2 && { newVersion: newVersion2 },
+    ...state.reviewPrompt === true && { reviewPrompt: true },
+    ...(opens > 0 || edits > 0) && { usage: { opens, edits } }
+  };
+}
+var text2 = (value) => typeof value === "string" ? value : "";
+var hint = (value) => value && HINT.test(value) ? value : void 0;
+function parseFeedbackAttachments(raw) {
+  if (raw === void 0)
+    return void 0;
+  if (!Array.isArray(raw) || raw.length > 4)
+    throw new Refusal(400, "At most 4 images may be attached.");
+  return raw.map((item) => {
+    if (!item || typeof item !== "object" || typeof item.data !== "string") {
+      throw new Refusal(400, "Invalid image attachment.");
+    }
+    const mime = item.mimeType;
+    return { data: item.data, ...typeof mime === "string" && mime && { mimeType: mime } };
+  });
+}
+function send(res, status, body, extra = {}) {
+  if (res.headersSent) {
+    res.end();
+    return;
+  }
+  res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra });
+  res.end(JSON.stringify(body));
+}
+function readBody(req, limit) {
+  return new Promise((resolve5, reject) => {
+    const tooLarge = () => {
+      req.resume();
+      reject(new Refusal(413, "The request is too large."));
+    };
+    if (Number(req.headers["content-length"]) > limit)
+      return tooLarge();
+    const chunks = [];
+    let size = 0;
+    let over = false;
+    req.on("data", (chunk) => {
+      if (over)
+        return;
+      size += chunk.length;
+      if (size > limit) {
+        over = true;
+        chunks.length = 0;
+        tooLarge();
+      } else
+        chunks.push(chunk);
+    });
+    req.on("end", () => {
+      if (over)
+        return;
+      const raw = Buffer.concat(chunks).toString("utf8");
+      try {
+        const parsed2 = raw.trim() ? JSON.parse(raw) : {};
+        if (!parsed2 || typeof parsed2 !== "object" || Array.isArray(parsed2))
+          throw new Error("not an object");
+        resolve5(parsed2);
+      } catch {
+        reject(new Refusal(400, "The request body must be a JSON object."));
+      }
+    });
+    req.on("error", reject);
+  });
+}
+function createAccountRoutes(options) {
+  const prefix2 = options.prefix ?? "/api/account/";
+  if (!prefix2.startsWith("/") || !prefix2.endsWith("/"))
+    throw new Error("The account routes' prefix must start and end with a slash.");
+  const maxBody = options.maxBodyBytes ?? DEFAULT_MAX_BODY;
+  const promo = options.promo;
+  let warmedAt = 0;
+  const WARM_EVERY_MS = 10 * 6e4;
+  const streams = /* @__PURE__ */ new Map();
+  const present = async (state, binding, request) => {
+    const shown = options.present ? await options.present(state, binding, request) : state;
+    return stateFields(options.freeUses && !hasAccess(shown) ? { ...shown, freeQuota: await options.freeUses.state() } : shown);
+  };
+  function hostAllowed(req) {
+    const host = (req.headers.host ?? "").toLowerCase();
+    return LOOPBACK_HOST.test(host) || host !== "" && options.allowHost?.(host) === true ? host : void 0;
+  }
+  function fromOwnPage2(req, host, write) {
+    const origin = req.headers.origin;
+    const own2 = origin === `http://${host}` || !LOOPBACK_HOST.test(host) && origin === `https://${host}`;
+    if (write)
+      return own2 && /^application\/json(?:\s*;|$)/i.test(req.headers["content-type"] ?? "");
+    return (origin === void 0 || own2) && req.headers["sec-fetch-site"] !== "cross-site";
+  }
+  function service(binding) {
+    if (!binding.service)
+      throw new Refusal(503, "The account service is unavailable.");
+    return binding.service;
+  }
+  function openStream(request, res, binding) {
+    if (request.req.destroyed || res.destroyed || res.writableEnded)
+      return;
+    res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store", connection: "keep-alive" });
+    res.write(": connected\n\n");
+    const push = (state) => {
+      void present(state, binding, request).then((shown) => {
+        if (streams.has(res))
+          res.write(`event: license
+data: ${JSON.stringify(shown)}
+
+`);
+      }).catch(() => {
+      });
+    };
+    const stopLicense = binding.service?.onChange(push);
+    const stopUses = options.freeUses?.onChange(() => void binding.service?.state().then(push, () => {
+    }));
+    const stop = () => {
+      stopLicense?.();
+      stopUses?.();
+    };
+    streams.set(res, stop);
+    const cleanup = () => {
+      if (!streams.delete(res))
+        return;
+      stop();
+    };
+    request.req.on("close", cleanup);
+    res.on("close", cleanup);
+  }
+  async function orderAnswer(result, binding, request) {
+    switch (result.status) {
+      case "qr":
+        return { status: "qr", qr: result.qr, amountFen: result.amountFen, ...typeof result.expiresAt === "string" && { expiresAt: result.expiresAt } };
+      case "active":
+        return { status: "active", state: await present(result.state, binding, request) };
+      case "redirect":
+        return { status: "redirect", url: result.url };
+      default:
+        return { status: "needsPhone" };
+    }
+  }
+  async function post(path, body, binding, request) {
+    const locale = typeof body.locale === "string" ? [body.locale] : [];
+    switch (path) {
+      case "checkout": {
+        const mode = body.mode;
+        if (mode !== "buy" && mode !== "restore")
+          throw new Refusal(400, "invalid checkout mode");
+        if (mode === "buy" && binding.account !== "purchase")
+          throw new Refusal(403, "Buying is not available here; sign in to restore Pro.");
+        const url2 = await service(binding).connect(mode, ...locale);
+        let opened = false;
+        if (body.open === true && options.openUrl && /^https:\/\//i.test(url2)) {
+          try {
+            await options.openUrl(url2);
+            opened = true;
+          } catch {
+          }
+        }
+        return { url: url2, ...opened && { opened: true } };
+      }
+      case "order-pro": {
+        if (binding.account !== "purchase")
+          throw new Refusal(403, "Paying in the panel is not available here.");
+        const license = service(binding);
+        if (typeof license.orderPro !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
+        const paymentLocale = body.paymentLocale === "zh" || body.paymentLocale === "en" ? body.paymentLocale : void 0;
+        const orderOpts = body.prepared === true || paymentLocale ? { ...body.prepared === true && { prepared: true }, ...paymentLocale && { paymentLocale } } : void 0;
+        const order = orderOpts ? license.orderPro(locale[0], orderOpts) : license.orderPro(...locale);
+        return { result: await orderAnswer(await order, binding, request) };
+      }
+      case "phone-send": {
+        const license = service(binding);
+        if (typeof license.sendPhoneCode !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
+        const result = await license.sendPhoneCode(text2(body.phone), ...locale);
+        const answer = result.ok ? { ok: true, value: void 0 } : { ok: false, reason: result.reason };
+        return { result: answer };
+      }
+      case "phone-verify": {
+        const license = service(binding);
+        if (typeof license.signInByPhone !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
+        const wxTx = typeof body.wechatTransactionId === "string" && body.wechatTransactionId.trim() ? body.wechatTransactionId.trim() : void 0;
+        const result = wxTx ? await license.signInByPhone(text2(body.phone), text2(body.code), locale[0], wxTx) : await license.signInByPhone(text2(body.phone), text2(body.code), ...locale);
+        const answer = result.ok ? { ok: true, value: await present(result.value, binding, request) } : { ok: false, reason: result.reason };
+        return { result: answer };
+      }
+      case "subscription-cancel": {
+        const license = service(binding);
+        if (typeof license.cancelSubscription !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported" });
+        const result = await license.cancelSubscription();
+        return { result: result.ok ? { ok: true, value: await present(result.value, binding, request) } : result };
+      }
+      case "refund-order": {
+        const license = service(binding);
+        if (typeof license.refundOrder !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported" });
+        const result = await license.refundOrder();
+        return { result: result.ok ? { ...result, state: await present(result.state, binding, request) } : result };
+      }
+      case "signout": {
+        const license = service(binding);
+        await license.deactivate();
+        return present(await license.state(), binding, request);
+      }
+      case "track": {
+        const event = text2(body.event);
+        if (TRACK_EVENT.test(event) && options.trackingAllowed?.(binding, request) !== false)
+          binding.service?.track?.(event);
+        return {};
+      }
+      case "review-open": {
+        const license = service(binding);
+        if (typeof license.storeReviewUrl !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
+        const url2 = license.storeReviewUrl(binding.host);
+        let opened = false;
+        if (body.open === true && options.openUrl && /^https:\/\//i.test(url2)) {
+          try {
+            await options.openUrl(url2);
+            opened = true;
+          } catch {
+          }
+        }
+        return { url: url2, ...opened && { opened: true } };
+      }
+      case "feedback": {
+        const license = service(binding);
+        if (typeof license.submitFeedback !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
+        const rawCat = text2(body.category).trim().toLowerCase();
+        const category = rawCat && FEEDBACK_CATEGORIES.has(rawCat) ? rawCat : "bug";
+        const images = parseFeedbackAttachments(body.images);
+        const ticket = await license.submitFeedback({
+          category,
+          content: text2(body.content),
+          ...typeof body.contact === "string" && { contact: body.contact },
+          ...images && { images }
+        }, binding.host);
+        return { ticket };
+      }
+      case "promo":
+      case "promo-tools": {
+        const tools = path === "promo-tools";
+        if (!binding.service || promo.enabled && !await promo.enabled(binding, request, tools ? void 0 : text2(body.placement) || void 0))
+          return tools ? { tools: [] } : { item: null };
+        const state = await present(await binding.service.state(), binding, request);
+        if (!tools && body.placement === "paywall" && (binding.account !== "purchase" || state.pro))
+          return { item: null };
+        const reply = await answerPromoAsk({
+          kit: promo.kit,
+          placements: promo.placements,
+          tier: state.pro && !state.trial ? "pro" : "trial",
+          completed: () => promo.completed(binding, request),
+          locale: promo.locale(),
+          host: binding.host,
+          origin: promo.origin(),
+          ...binding.account === "restore" && { form: "inline" }
+        }, tools ? { tools: true } : { form: body.form, placement: body.placement, seenMs: body.seenMs });
+        return tools ? { tools: reply.tools ?? [] } : { item: reply.item, ...reply.retryInMs && { retryInMs: reply.retryInMs } };
+      }
+      case "promo-preference": {
+        if (!promo.kit.preference)
+          throw new Refusal(501, "not supported", { error: "not supported" });
+        const v = body.value;
+        if (v !== void 0 && v !== "personal" && v !== "standard" && v !== "off")
+          throw new Refusal(400, "invalid preference", { error: "invalid preference" });
+        return { value: promo.kit.preference(v) };
+      }
+      case "promo-event": {
+        const id = text2(body.id);
+        const event = text2(body.event);
+        if (PROMO_ID.test(id) && PROMO_EVENTS.has(event))
+          promo.kit.event(id, event, promoFormOf(body.form));
+        return {};
+      }
+      default:
+        promo.kit.setDisabled(true);
+        return {};
+    }
+  }
+  return {
+    async handle(req, res, url2 = new URL(req.url ?? "/", "http://localhost")) {
+      if (!url2.pathname.startsWith(prefix2))
+        return false;
+      try {
+        const host = hostAllowed(req);
+        if (host === void 0)
+          throw new Refusal(403, "forbidden");
+        const path = url2.pathname.slice(prefix2.length);
+        const fbGetMatch = FEEDBACK_ITEM_GET.exec(path);
+        const fbReplyMatch = FEEDBACK_ITEM_REPLY.exec(path);
+        const canGet = GET_PATHS.has(path) || Boolean(fbGetMatch);
+        const canPost = POST_PATHS.has(path) || Boolean(fbReplyMatch) || Boolean(promo && PROMO_PATHS.has(path));
+        if (!canGet && !canPost)
+          throw new Refusal(404, "not found");
+        if (req.method === "GET" && !canGet || req.method === "POST" && !canPost || req.method !== "GET" && req.method !== "POST") {
+          const allow = canGet && canPost ? "GET, POST" : canGet ? "GET" : "POST";
+          send(res, 405, { error: "method not allowed" }, { allow });
+          return true;
+        }
+        const method = req.method;
+        if (!fromOwnPage2(req, host, method === "POST"))
+          throw new Refusal(403, "forbidden");
+        if (options.authorize && !await options.authorize(req, url2))
+          throw new Refusal(401, "unauthorized");
+        const request = {
+          req,
+          url: url2,
+          ...hint(url2.searchParams.get("host")) && { host: hint(url2.searchParams.get("host")) },
+          ...hint(url2.searchParams.get("account")) && { account: hint(url2.searchParams.get("account")) }
+        };
+        const isFeedbackUpload = path === "feedback" || path === "feedback-reply" || Boolean(fbReplyMatch);
+        const bodyLimit = isFeedbackUpload ? Math.max(maxBody, FEEDBACK_MAX_BODY) : maxBody;
+        const body = method === "POST" ? await readBody(req, bodyLimit) : {};
+        const binding = await options.resolve(request);
+        if (path === "events") {
+          openStream(request, res, binding);
+          return true;
+        }
+        if (path === "state") {
+          const state = binding.service ? await binding.service.state({ forUi: true }) : { pro: false };
+          const shown = await present(state, binding, request);
+          send(res, 200, shown);
+          if (promo && binding.service && Date.now() - warmedAt > WARM_EVERY_MS && (!promo.enabled || await promo.enabled(binding, request))) {
+            warmedAt = Date.now();
+            void promo.kit.rules?.({ form: "popup", tier: shown.pro && !shown.trial ? "pro" : "trial", locale: promo.locale(), host: binding.host, origin: promo.origin() }).catch(() => {
+            });
+          }
+          return true;
+        }
+        if (path === "feedback" && method === "GET") {
+          if (!binding.service || typeof binding.service.listFeedback !== "function") {
+            send(res, 200, { items: [], unreadCount: 0 });
+            return true;
+          }
+          const live = url2.searchParams.get("live") === "1";
+          send(res, 200, await binding.service.listFeedback(binding.host, live));
+          return true;
+        }
+        if (fbGetMatch || path === "feedback-thread") {
+          const license = service(binding);
+          if (typeof license.getFeedback !== "function")
+            throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
+          const ticketId = fbGetMatch ? fbGetMatch[1] : text2(url2.searchParams.get("id"));
+          send(res, 200, { ticket: await license.getFeedback(ticketId, binding.host) });
+          return true;
+        }
+        if (fbReplyMatch || path === "feedback-reply") {
+          const license = service(binding);
+          if (typeof license.replyFeedback !== "function")
+            throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
+          const ticketId = fbReplyMatch ? fbReplyMatch[1] : text2(body.id);
+          const images = parseFeedbackAttachments(body.images);
+          const ticket = await license.replyFeedback(ticketId, {
+            content: text2(body.content),
+            ...images && { images }
+          }, binding.host);
+          send(res, 200, { ticket });
+          return true;
+        }
+        send(res, 200, await post(path, body, binding, request));
+      } catch (error62) {
+        if (error62 instanceof Refusal) {
+          send(res, error62.status, error62.body ?? { error: error62.message }, error62.status === 413 ? { connection: "close" } : {});
+        } else if (error62 instanceof FeedbackServiceError) {
+          send(res, error62.status, { error: error62.message });
+        } else {
+          send(res, 500, { error: error62 instanceof Error ? error62.message : String(error62) });
+        }
+      }
+      return true;
+    },
+    close() {
+      for (const [res, stop] of streams) {
+        stop();
+        res.end();
+      }
+      streams.clear();
+    }
+  };
+}
+
+// ../../packages/kit-node/dist/usage.js
+var import_node_fs13 = require("node:fs");
+var import_node_os7 = require("node:os");
+var import_node_path16 = require("node:path");
+
+// ../../packages/kit-node/dist/demo.js
+var import_node_crypto4 = require("node:crypto");
+function canonical(value) {
+  if (typeof value === "string")
+    return value.replace(/\r\n?/g, "\n");
+  if (Array.isArray(value))
+    return value.map((item) => item === void 0 ? null : canonical(item));
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const key of Object.keys(value).sort()) {
+      const item = value[key];
+      if (item !== void 0)
+        out[key] = canonical(item);
+    }
+    return out;
+  }
+  return value;
+}
+function canonicalDemoJson(value) {
+  return JSON.stringify(canonical(value)) ?? "null";
+}
+function builtInDemos(demos, options = {}) {
+  const normalize = options.normalize ?? ((input2) => input2);
+  const digestOf = (input2) => (0, import_node_crypto4.createHash)("sha256").update(canonicalDemoJson(normalize(input2)), "utf8").digest();
+  const held = /* @__PURE__ */ new Map();
+  for (const [id, input2] of Object.entries(demos)) {
+    held.set(id, { json: JSON.stringify(input2), digest: digestOf(input2) });
+  }
+  const has = (id) => typeof id === "string" && held.has(id);
+  return {
+    ids: [...held.keys()],
+    has,
+    get(id) {
+      return has(id) ? JSON.parse(held.get(id).json) : void 0;
+    },
+    match(input2) {
+      if (input2 === void 0 || input2 === null)
+        return void 0;
+      let digest;
+      try {
+        digest = digestOf(input2);
+      } catch {
+        return void 0;
+      }
+      for (const [id, demo] of held) {
+        if ((0, import_node_crypto4.timingSafeEqual)(digest, demo.digest))
+          return id;
+      }
+      return void 0;
+    }
+  };
+}
+
+// ../../packages/kit-node/dist/viewer-account.js
+var import_promises3 = require("node:fs/promises");
+
+// ../../packages/kit-node/dist/use-scope.js
+var import_node_fs14 = require("node:fs");
+var import_node_os8 = require("node:os");
+var import_node_path17 = require("node:path");
+
+// ../../packages/kit-node/dist/stop.js
+var import_promises4 = require("node:timers/promises");
+var import_node_crypto5 = require("node:crypto");
+var import_node_fs15 = require("node:fs");
+var import_node_http2 = require("node:http");
+var import_node_net = require("node:net");
+var import_node_path18 = require("node:path");
+var STOP_FRESH_MS = 3 * 6e4;
+
+// ../../packages/kit-node/dist/open-url.js
+var import_node_child_process3 = require("node:child_process");
+
+// src/account.ts
+var PROMO_PLACEMENTS = ["sheet_exported", "view_opened"];
+function createAccount(product) {
+  const sold = product.sold;
+  if (!sold) return void 0;
+  const env2 = (name) => process.env[`${product.envPrefix}_${name}`];
+  const origin = () => env2("BILLING_ORIGIN") || YUNFAN_BILLING_ORIGIN;
+  const kit = createLicenseKit({
+    ...sold.config,
+    version: product.version,
+    envPrefix: product.envPrefix,
+    defaultAmountFen: sold.price.fen,
+    // 主目录路径里带这些片段的算测试环境，不上报匿名使用计数
+    testHomeMarkers: [`/temp/${product.slug}`, `${product.slug}-test-`]
+  });
+  const services = /* @__PURE__ */ new Map();
+  function service(mode, host) {
+    const key = `${mode}:${host}`;
+    let found = services.get(key);
+    if (!found) {
+      found = kit.licenseService(kit.fileSessionStorage(), origin, { loginOnly: mode === "restore", host });
+      services.set(key, found);
+    }
+    return found;
+  }
+  function bind(hostHint, accountHint) {
+    const host = (hostHint || env2("HOST") || notedMcpHost() || "browser").trim().toLowerCase() || "browser";
+    const mode = accountHint === "restore" || !purchaseAllowed(host) ? "restore" : "purchase";
+    return { service: service(mode, host), account: mode, host };
+  }
+  return {
+    sold,
+    origin,
+    locale: kit.detectOsLocale,
+    bind,
+    async allowed() {
+      return hasAccess(await bind().service.state());
+    },
+    promo(completed) {
+      let asked;
+      return {
+        kit: createPromoKit({
+          app: product.slug,
+          envPrefix: product.envPrefix,
+          version: product.version,
+          track: (event) => asked?.track?.(event)
+        }),
+        placements: PROMO_PLACEMENTS,
+        origin,
+        locale: kit.detectOsLocale,
+        completed,
+        enabled(binding) {
+          asked = binding.service;
+          return true;
+        }
+      };
+    },
+    dispose() {
+      for (const one of services.values()) one.dispose();
+      services.clear();
+    }
+  };
 }
 
 // src/core/profiler.ts
@@ -31774,19 +31575,19 @@ function profileTable(dataset, options = {}) {
         nullCount++;
         continue;
       }
-      const key2 = String(val).trim();
-      counts.set(key2, (counts.get(key2) ?? 0) + 1);
-      if (typeof val === "boolean" || /^(?:true|false)$/i.test(key2)) {
+      const key = String(val).trim();
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+      if (typeof val === "boolean" || /^(?:true|false)$/i.test(key)) {
         boolCount++;
         continue;
       }
       if (typeof val === "string") {
-        if (val !== key2 || /\s{2,}/.test(val)) dirtyWhitespaceCount++;
-        if (isPlaceholder(key2)) {
+        if (val !== key || /\s{2,}/.test(val)) dirtyWhitespaceCount++;
+        if (isPlaceholder(key)) {
           placeholderCount++;
           continue;
         }
-        const date6 = parseDateLike(key2, order.dayFirst);
+        const date6 = parseDateLike(key, order.dayFirst);
         if (date6) {
           dateCount++;
           if (minDate === void 0 || date6 < minDate) minDate = date6;
@@ -32366,10 +32167,10 @@ function normalizeJoinKey(v) {
   const s = String(v).trim();
   return s === "" ? null : s;
 }
-var looseKey = (key2) => key2.normalize("NFKC").toLowerCase().replace(/[\s\u200b\ufeff-]/g, "").replace(/\.0+$/, "").replace(/^0+(?=.)/, "");
+var looseKey = (key) => key.normalize("NFKC").toLowerCase().replace(/[\s\u200b\ufeff-]/g, "").replace(/\.0+$/, "").replace(/^0+(?=.)/, "");
 function auditJoin(input2) {
-  for (const [table, dataset, key2] of [["left", input2.left, input2.leftKey], ["right", input2.right, input2.rightKey]]) {
-    if (dataset.columns.length > 0 && !dataset.columns.includes(key2)) throw new ColumnNotFound(table, key2, dataset.columns);
+  for (const [table, dataset, key] of [["left", input2.left, input2.leftKey], ["right", input2.right, input2.rightKey]]) {
+    if (dataset.columns.length > 0 && !dataset.columns.includes(key)) throw new ColumnNotFound(table, key, dataset.columns);
   }
   const how = input2.how ?? "left";
   const leftRows = input2.left.rows.length;
@@ -32389,9 +32190,9 @@ function auditJoin(input2) {
     else rightCounts.set(k, (rightCounts.get(k) ?? 0) + 1);
   }
   const piiKeyColumn = piiColumns([input2.leftKey], input2.left.rows).size ? input2.leftKey : piiColumns([input2.rightKey], input2.right.rows).size ? input2.rightKey : null;
-  const shown = (key2) => piiKeyColumn === null ? key2 : maskPiiValue(key2, piiKeyColumn);
-  const leftDuplicateKeys = [...leftCounts.entries()].filter(([, count2]) => count2 > 1).map(([key2, count2]) => ({ key: shown(key2), count: count2 })).sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
-  const rightDuplicateKeys = [...rightCounts.entries()].filter(([, count2]) => count2 > 1).map(([key2, count2]) => ({ key: shown(key2), count: count2 })).sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
+  const shown = (key) => piiKeyColumn === null ? key : maskPiiValue(key, piiKeyColumn);
+  const leftDuplicateKeys = [...leftCounts.entries()].filter(([, count2]) => count2 > 1).map(([key, count2]) => ({ key: shown(key), count: count2 })).sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
+  const rightDuplicateKeys = [...rightCounts.entries()].filter(([, count2]) => count2 > 1).map(([key, count2]) => ({ key: shown(key), count: count2 })).sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
   let projectedRows = 0;
   let unmatchedLeftKeys = 0;
   const looseRight = new Set([...rightCounts.keys()].map(looseKey));
@@ -32737,11 +32538,11 @@ function join16(run, step, tracked) {
   const audit = auditJoin({ left: run.table, right, leftKey, rightKey, how, sumColumns: tracked });
   const index = /* @__PURE__ */ new Map();
   for (const row2 of right.rows) {
-    const key2 = normalizeJoinKey(row2[rightKey] ?? null);
-    if (key2 === null) continue;
-    const bucket = index.get(key2);
+    const key = normalizeJoinKey(row2[rightKey] ?? null);
+    if (key === null) continue;
+    const bucket = index.get(key);
     if (bucket) bucket.push(row2);
-    else index.set(key2, [row2]);
+    else index.set(key, [row2]);
   }
   const picked = step.selectRight?.length ? step.selectRight.map(rightColumn) : right.columns.filter((c) => c !== rightKey);
   const taken = normalizeColumns([...run.table.columns, ...picked.map((c) => {
@@ -32752,8 +32553,8 @@ function join16(run, step, tracked) {
   picked.forEach((c, i2) => rightPii.has(c) && run.pii.add(taken[i2]));
   const out = [];
   for (const row2 of run.table.rows) {
-    const key2 = normalizeJoinKey(row2[leftKey] ?? null);
-    const matches = (key2 === null ? void 0 : index.get(key2)) ?? (how === "left" ? [null] : []);
+    const key = normalizeJoinKey(row2[leftKey] ?? null);
+    const matches = (key === null ? void 0 : index.get(key)) ?? (how === "left" ? [null] : []);
     for (const match of matches) {
       const merged = { ...row2 };
       picked.forEach((c, i2) => merged[taken[i2]] = match?.[c] ?? null);
@@ -32803,8 +32604,8 @@ function groupPivot(run, step) {
   if (heads.size > MAX_PIVOT_COLUMNS) {
     throw new RecipeError(`"${pivotBy}" has ${heads.size} different values; a pivot takes at most ${MAX_PIVOT_COLUMNS} columns.`, "tooManyPivotColumns", { column: pivotBy, count: String(heads.size), max: String(MAX_PIVOT_COLUMNS) });
   }
-  const headText = (key2) => key2 === "" ? "(blank)" : run.pii.has(pivotBy) ? maskPiiValue(key2, pivotBy) : key2;
-  const slots = pivotBy === void 0 ? metrics.map((m) => ({ m, key: void 0, name: m.name })) : [...heads.entries()].sort(([, a], [, b]) => compareCells(a, b)).flatMap(([key2]) => metrics.map((m) => ({ m, key: key2, name: metrics.length === 1 ? headText(key2) : `${headText(key2)}_${m.name}` })));
+  const headText = (key) => key === "" ? "(blank)" : run.pii.has(pivotBy) ? maskPiiValue(key, pivotBy) : key;
+  const slots = pivotBy === void 0 ? metrics.map((m) => ({ m, key: void 0, name: m.name })) : [...heads.entries()].sort(([, a], [, b]) => compareCells(a, b)).flatMap(([key]) => metrics.map((m) => ({ m, key, name: metrics.length === 1 ? headText(key) : `${headText(key)}_${m.name}` })));
   const names = normalizeColumns([...groupBy, ...slots.map((s) => s.name)]);
   const pii = new Set(groupBy.filter((c) => run.pii.has(c)));
   slots.forEach((s, i2) => {
@@ -32815,10 +32616,10 @@ function groupPivot(run, step) {
     const byHead = /* @__PURE__ */ new Map();
     if (pivotBy !== void 0) {
       for (const row2 of rows) {
-        const key2 = String(row2[pivotBy] ?? "").trim();
-        const bucket = byHead.get(key2);
+        const key = String(row2[pivotBy] ?? "").trim();
+        const bucket = byHead.get(key);
         if (bucket) bucket.push(row2);
-        else byHead.set(key2, [row2]);
+        else byHead.set(key, [row2]);
       }
     }
     slots.forEach((s, i2) => {
@@ -32842,8 +32643,8 @@ function sort(run, step) {
     const values = valuesOf(run, col).filter((v) => !isBlank(v));
     const order = dateOrder(values);
     const kind = values.every((v) => numberOf(v) !== null) ? "number" : values.every((v) => parseDateLike(v)) ? "date" : "text";
-    const key2 = (v) => isBlank(v) ? null : kind === "number" ? numberOf(v) : kind === "date" ? parseDateLike(v, order.dayFirst) : v;
-    return { col, key: key2, sign: spec.dir === "desc" ? -1 : 1 };
+    const key = (v) => isBlank(v) ? null : kind === "number" ? numberOf(v) : kind === "date" ? parseDateLike(v, order.dayFirst) : v;
+    return { col, key, sign: spec.dir === "desc" ? -1 : 1 };
   });
   const keyed = run.table.rows.map((row2) => ({ row: row2, keys: specs.map((s) => s.key(row2[s.col] ?? null)) }));
   keyed.sort((a, b) => {
@@ -32903,11 +32704,11 @@ function followFormulas(input2, run) {
     for (let size = -1; size !== old.size; ) {
       size = old.size;
       for (const f of out) {
-        const key2 = `${f.row}\0${f.column}`;
-        if (old.has(key2)) continue;
+        const key = `${f.row}\0${f.column}`;
+        if (old.has(key)) continue;
         const refs = sameRowColumns(f.formula, f.row);
         if (refs && !refs.some((i2) => old.has(`${f.row}\0${columns[i2]}`))) continue;
-        old.add(key2);
+        old.add(key);
         delete f.cachedValue;
         stale.push(f);
       }
@@ -33131,9 +32932,9 @@ function alertText(alert, locale) {
 }
 var stepName = (op, locale) => pick(STEPS[op], locale);
 function errorText(code, vars, locale) {
-  const key2 = code === "badRecipe" ? vars.field === "op" ? "badRecipeOp" : vars.field ? "badRecipeField" : "" : code ?? "";
-  if (!Object.hasOwn(ERRORS, key2)) return void 0;
-  return fill(pick(ERRORS[key2], locale), { ...vars, ...vars.kind === "image" && locale === "zh" && { kind: "\u56FE\u7247" }, table: pick(TABLES[vars.table ?? ""], locale) || vars.table || "" });
+  const key = code === "badRecipe" ? vars.field === "op" ? "badRecipeOp" : vars.field ? "badRecipeField" : "" : code ?? "";
+  if (!Object.hasOwn(ERRORS, key)) return void 0;
+  return fill(pick(ERRORS[key], locale), { ...vars, ...vars.kind === "image" && locale === "zh" && { kind: "\u56FE\u7247" }, table: pick(TABLES[vars.table ?? ""], locale) || vars.table || "" });
 }
 function ledgerTable(ledger, locale) {
   const columns = locale === "zh" ? ["\u6B65\u9AA4", "\u505A\u4E86\u4EC0\u4E48", "\u4E4B\u524D\u884C\u6570", "\u4E4B\u540E\u884C\u6570", "\u53D1\u73B0"] : ["Step", "Action", "Rows before", "Rows after", "Findings"];
@@ -33206,7 +33007,7 @@ var import_node_path19 = require("node:path");
 // package.json
 var package_default = {
   name: "sheetforge",
-  version: "0.1.25",
+  version: "0.1.26",
   private: true,
   type: "module",
   description: "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
@@ -33483,7 +33284,7 @@ function uninstall(options) {
   return steps2;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v3/helpers/util.js
+// node_modules/zod/v3/helpers/util.js
 var util;
 (function(util2) {
   util2.assertEqual = (_) => {
@@ -33517,9 +33318,9 @@ var util;
   };
   util2.objectKeys = typeof Object.keys === "function" ? (obj) => Object.keys(obj) : (object3) => {
     const keys = [];
-    for (const key2 in object3) {
-      if (Object.prototype.hasOwnProperty.call(object3, key2)) {
-        keys.push(key2);
+    for (const key in object3) {
+      if (Object.prototype.hasOwnProperty.call(object3, key)) {
+        keys.push(key);
       }
     }
     return keys;
@@ -33617,7 +33418,7 @@ var getParsedType = (data) => {
   }
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v3/ZodError.js
+// node_modules/zod/v3/ZodError.js
 var ZodIssueCode = util.arrayToEnum([
   "invalid_type",
   "invalid_literal",
@@ -33746,7 +33547,7 @@ ZodError.create = (issues) => {
   return error62;
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v3/locales/en.js
+// node_modules/zod/v3/locales/en.js
 var errorMap = (issue2, _ctx) => {
   let message;
   switch (issue2.code) {
@@ -33849,13 +33650,13 @@ var errorMap = (issue2, _ctx) => {
 };
 var en_default = errorMap;
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v3/errors.js
+// node_modules/zod/v3/errors.js
 var overrideErrorMap = en_default;
 function getErrorMap() {
   return overrideErrorMap;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v3/helpers/parseUtil.js
+// node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
   const { data, path, errorMaps, issueData } = params;
   const fullPath = [...path, ...issueData.path || []];
@@ -33926,10 +33727,10 @@ var ParseStatus = class _ParseStatus {
   static async mergeObjectAsync(status, pairs) {
     const syncPairs = [];
     for (const pair of pairs) {
-      const key2 = await pair.key;
+      const key = await pair.key;
       const value = await pair.value;
       syncPairs.push({
-        key: key2,
+        key,
         value
       });
     }
@@ -33938,17 +33739,17 @@ var ParseStatus = class _ParseStatus {
   static mergeObjectSync(status, pairs) {
     const finalObject = {};
     for (const pair of pairs) {
-      const { key: key2, value } = pair;
-      if (key2.status === "aborted")
+      const { key, value } = pair;
+      if (key.status === "aborted")
         return INVALID;
       if (value.status === "aborted")
         return INVALID;
-      if (key2.status === "dirty")
+      if (key.status === "dirty")
         status.dirty();
       if (value.status === "dirty")
         status.dirty();
-      if (key2.value !== "__proto__" && (typeof value.value !== "undefined" || pair.alwaysSet)) {
-        finalObject[key2.value] = value.value;
+      if (key.value !== "__proto__" && (typeof value.value !== "undefined" || pair.alwaysSet)) {
+        finalObject[key.value] = value.value;
       }
     }
     return { status: status.value, value: finalObject };
@@ -33964,21 +33765,21 @@ var isDirty = (x2) => x2.status === "dirty";
 var isValid = (x2) => x2.status === "valid";
 var isAsync = (x2) => typeof Promise !== "undefined" && x2 instanceof Promise;
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v3/helpers/errorUtil.js
+// node_modules/zod/v3/helpers/errorUtil.js
 var errorUtil;
 (function(errorUtil2) {
   errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
   errorUtil2.toString = (message) => typeof message === "string" ? message : message?.message;
 })(errorUtil || (errorUtil = {}));
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v3/types.js
+// node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path, key2) {
+  constructor(parent, value, path, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
     this._path = path;
-    this._key = key2;
+    this._key = key;
   }
   get path() {
     if (!this._cachedPath.length) {
@@ -35723,9 +35524,9 @@ ZodArray.create = (schema, params) => {
 function deepPartialify(schema) {
   if (schema instanceof ZodObject) {
     const newShape = {};
-    for (const key2 in schema.shape) {
-      const fieldSchema = schema.shape[key2];
-      newShape[key2] = ZodOptional.create(deepPartialify(fieldSchema));
+    for (const key in schema.shape) {
+      const fieldSchema = schema.shape[key];
+      newShape[key] = ZodOptional.create(deepPartialify(fieldSchema));
     }
     return new ZodObject({
       ...schema._def,
@@ -35776,29 +35577,29 @@ var ZodObject = class _ZodObject extends ZodType {
     const { shape, keys: shapeKeys } = this._getCached();
     const extraKeys = [];
     if (!(this._def.catchall instanceof ZodNever && this._def.unknownKeys === "strip")) {
-      for (const key2 in ctx.data) {
-        if (!shapeKeys.includes(key2)) {
-          extraKeys.push(key2);
+      for (const key in ctx.data) {
+        if (!shapeKeys.includes(key)) {
+          extraKeys.push(key);
         }
       }
     }
     const pairs = [];
-    for (const key2 of shapeKeys) {
-      const keyValidator = shape[key2];
-      const value = ctx.data[key2];
+    for (const key of shapeKeys) {
+      const keyValidator = shape[key];
+      const value = ctx.data[key];
       pairs.push({
-        key: { status: "valid", value: key2 },
-        value: keyValidator._parse(new ParseInputLazyPath(ctx, value, ctx.path, key2)),
-        alwaysSet: key2 in ctx.data
+        key: { status: "valid", value: key },
+        value: keyValidator._parse(new ParseInputLazyPath(ctx, value, ctx.path, key)),
+        alwaysSet: key in ctx.data
       });
     }
     if (this._def.catchall instanceof ZodNever) {
       const unknownKeys = this._def.unknownKeys;
       if (unknownKeys === "passthrough") {
-        for (const key2 of extraKeys) {
+        for (const key of extraKeys) {
           pairs.push({
-            key: { status: "valid", value: key2 },
-            value: { status: "valid", value: ctx.data[key2] }
+            key: { status: "valid", value: key },
+            value: { status: "valid", value: ctx.data[key] }
           });
         }
       } else if (unknownKeys === "strict") {
@@ -35815,15 +35616,15 @@ var ZodObject = class _ZodObject extends ZodType {
       }
     } else {
       const catchall = this._def.catchall;
-      for (const key2 of extraKeys) {
-        const value = ctx.data[key2];
+      for (const key of extraKeys) {
+        const value = ctx.data[key];
         pairs.push({
-          key: { status: "valid", value: key2 },
+          key: { status: "valid", value: key },
           value: catchall._parse(
-            new ParseInputLazyPath(ctx, value, ctx.path, key2)
+            new ParseInputLazyPath(ctx, value, ctx.path, key)
             //, ctx.child(key), value, getParsedType(value)
           ),
-          alwaysSet: key2 in ctx.data
+          alwaysSet: key in ctx.data
         });
       }
     }
@@ -35831,10 +35632,10 @@ var ZodObject = class _ZodObject extends ZodType {
       return Promise.resolve().then(async () => {
         const syncPairs = [];
         for (const pair of pairs) {
-          const key2 = await pair.key;
+          const key = await pair.key;
           const value = await pair.value;
           syncPairs.push({
-            key: key2,
+            key,
             value,
             alwaysSet: pair.alwaysSet
           });
@@ -35959,8 +35760,8 @@ var ZodObject = class _ZodObject extends ZodType {
   //   }) as any;
   //   return merged;
   // }
-  setKey(key2, schema) {
-    return this.augment({ [key2]: schema });
+  setKey(key, schema) {
+    return this.augment({ [key]: schema });
   }
   // merge<Incoming extends AnyZodObject>(
   //   merging: Incoming
@@ -35991,9 +35792,9 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   pick(mask) {
     const shape = {};
-    for (const key2 of util.objectKeys(mask)) {
-      if (mask[key2] && this.shape[key2]) {
-        shape[key2] = this.shape[key2];
+    for (const key of util.objectKeys(mask)) {
+      if (mask[key] && this.shape[key]) {
+        shape[key] = this.shape[key];
       }
     }
     return new _ZodObject({
@@ -36003,9 +35804,9 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   omit(mask) {
     const shape = {};
-    for (const key2 of util.objectKeys(this.shape)) {
-      if (!mask[key2]) {
-        shape[key2] = this.shape[key2];
+    for (const key of util.objectKeys(this.shape)) {
+      if (!mask[key]) {
+        shape[key] = this.shape[key];
       }
     }
     return new _ZodObject({
@@ -36021,12 +35822,12 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   partial(mask) {
     const newShape = {};
-    for (const key2 of util.objectKeys(this.shape)) {
-      const fieldSchema = this.shape[key2];
-      if (mask && !mask[key2]) {
-        newShape[key2] = fieldSchema;
+    for (const key of util.objectKeys(this.shape)) {
+      const fieldSchema = this.shape[key];
+      if (mask && !mask[key]) {
+        newShape[key] = fieldSchema;
       } else {
-        newShape[key2] = fieldSchema.optional();
+        newShape[key] = fieldSchema.optional();
       }
     }
     return new _ZodObject({
@@ -36036,16 +35837,16 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   required(mask) {
     const newShape = {};
-    for (const key2 of util.objectKeys(this.shape)) {
-      if (mask && !mask[key2]) {
-        newShape[key2] = this.shape[key2];
+    for (const key of util.objectKeys(this.shape)) {
+      if (mask && !mask[key]) {
+        newShape[key] = this.shape[key];
       } else {
-        const fieldSchema = this.shape[key2];
+        const fieldSchema = this.shape[key];
         let newField = fieldSchema;
         while (newField instanceof ZodOptional) {
           newField = newField._def.innerType;
         }
-        newShape[key2] = newField;
+        newShape[key] = newField;
       }
     }
     return new _ZodObject({
@@ -36289,18 +36090,18 @@ function mergeValues(a, b) {
     return { valid: true, data: a };
   } else if (aType === ZodParsedType.object && bType === ZodParsedType.object) {
     const bKeys = util.objectKeys(b);
-    const sharedKeys = util.objectKeys(a).filter((key2) => bKeys.indexOf(key2) !== -1);
+    const sharedKeys = util.objectKeys(a).filter((key) => bKeys.indexOf(key) !== -1);
     const newObj = { ...a, ...b };
     if (Object.prototype.hasOwnProperty.call(newObj, "__proto__"))
       delete newObj.__proto__;
-    for (const key2 of sharedKeys) {
-      if (key2 === "__proto__")
+    for (const key of sharedKeys) {
+      if (key === "__proto__")
         continue;
-      const sharedValue = mergeValues(a[key2], b[key2]);
+      const sharedValue = mergeValues(a[key], b[key]);
       if (!sharedValue.valid) {
         return { valid: false };
       }
-      newObj[key2] = sharedValue.data;
+      newObj[key] = sharedValue.data;
     }
     return { valid: true, data: newObj };
   } else if (aType === ZodParsedType.array && bType === ZodParsedType.array) {
@@ -36464,11 +36265,11 @@ var ZodRecord = class _ZodRecord extends ZodType {
     const pairs = [];
     const keyType = this._def.keyType;
     const valueType = this._def.valueType;
-    for (const key2 in ctx.data) {
+    for (const key in ctx.data) {
       pairs.push({
-        key: keyType._parse(new ParseInputLazyPath(ctx, key2, ctx.path, key2)),
-        value: valueType._parse(new ParseInputLazyPath(ctx, ctx.data[key2], ctx.path, key2)),
-        alwaysSet: key2 in ctx.data
+        key: keyType._parse(new ParseInputLazyPath(ctx, key, ctx.path, key)),
+        value: valueType._parse(new ParseInputLazyPath(ctx, ctx.data[key], ctx.path, key)),
+        alwaysSet: key in ctx.data
       });
     }
     if (ctx.common.async) {
@@ -36516,9 +36317,9 @@ var ZodMap = class extends ZodType {
     }
     const keyType = this._def.keyType;
     const valueType = this._def.valueType;
-    const pairs = [...ctx.data.entries()].map(([key2, value], index) => {
+    const pairs = [...ctx.data.entries()].map(([key, value], index) => {
       return {
-        key: keyType._parse(new ParseInputLazyPath(ctx, key2, ctx.path, [index, "key"])),
+        key: keyType._parse(new ParseInputLazyPath(ctx, key, ctx.path, [index, "key"])),
         value: valueType._parse(new ParseInputLazyPath(ctx, value, ctx.path, [index, "value"]))
       };
     });
@@ -36526,30 +36327,30 @@ var ZodMap = class extends ZodType {
       const finalMap = /* @__PURE__ */ new Map();
       return Promise.resolve().then(async () => {
         for (const pair of pairs) {
-          const key2 = await pair.key;
+          const key = await pair.key;
           const value = await pair.value;
-          if (key2.status === "aborted" || value.status === "aborted") {
+          if (key.status === "aborted" || value.status === "aborted") {
             return INVALID;
           }
-          if (key2.status === "dirty" || value.status === "dirty") {
+          if (key.status === "dirty" || value.status === "dirty") {
             status.dirty();
           }
-          finalMap.set(key2.value, value.value);
+          finalMap.set(key.value, value.value);
         }
         return { status: status.value, value: finalMap };
       });
     } else {
       const finalMap = /* @__PURE__ */ new Map();
       for (const pair of pairs) {
-        const key2 = pair.key;
+        const key = pair.key;
         const value = pair.value;
-        if (key2.status === "aborted" || value.status === "aborted") {
+        if (key.status === "aborted" || value.status === "aborted") {
           return INVALID;
         }
-        if (key2.status === "dirty" || value.status === "dirty") {
+        if (key.status === "dirty" || value.status === "dirty") {
           status.dirty();
         }
-        finalMap.set(key2.value, value.value);
+        finalMap.set(key.value, value.value);
       }
       return { status: status.value, value: finalMap };
     }
@@ -37378,7 +37179,7 @@ var nullableType = ZodNullable.create;
 var preprocessType = ZodEffects.createWithPreprocess;
 var pipelineType = ZodPipeline.create;
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/index.js
+// node_modules/zod/v4/core/index.js
 var core_exports2 = {};
 __export(core_exports2, {
   $ZodAny: () => $ZodAny,
@@ -37695,7 +37496,7 @@ __export(core_exports2, {
   withParser: () => withParser
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/util.js
+// node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -37838,9 +37639,9 @@ function floatSafeRemainder2(val, step) {
   return ratio - roundedRatio;
 }
 var EVALUATING = /* @__PURE__ */ Symbol("evaluating");
-function defineLazy(object3, key2, getter) {
+function defineLazy(object3, key, getter) {
   let value = void 0;
-  Object.defineProperty(object3, key2, {
+  Object.defineProperty(object3, key, {
     get() {
       if (value === EVALUATING) {
         return void 0;
@@ -37852,7 +37653,7 @@ function defineLazy(object3, key2, getter) {
       return value;
     },
     set(v) {
-      Object.defineProperty(object3, key2, {
+      Object.defineProperty(object3, key, {
         value: v
         // configurable: true,
       });
@@ -37878,47 +37679,47 @@ function rawShape(def) {
 function sourceShape(schema) {
   return rawShape(schema._zod.def) ?? schema._zod.def.shape;
 }
-function deferProp(target, key2, getter) {
-  Object.defineProperty(target, key2, {
+function deferProp(target, key, getter) {
+  Object.defineProperty(target, key, {
     get() {
       const value = getter();
-      assignProp(this, key2, value);
+      assignProp(this, key, value);
       return value;
     },
     enumerable: true,
     configurable: true
   });
 }
-function putProp(target, key2, value) {
-  if (key2 in target)
-    assignProp(target, key2, value);
+function putProp(target, key, value) {
+  if (key in target)
+    assignProp(target, key, value);
   else
-    target[key2] = value;
+    target[key] = value;
 }
 function mirrorShape(target, source, keys, wrap) {
   const raw = sourceShape(source);
-  for (const key2 of keys) {
-    const desc = Object.getOwnPropertyDescriptor(raw, key2);
+  for (const key of keys) {
+    const desc = Object.getOwnPropertyDescriptor(raw, key);
     if (!desc.enumerable)
       continue;
     if (desc.get) {
-      deferProp(target, key2, () => {
-        const value = source._zod.def.shape[key2];
-        return wrap ? wrap(value, key2) : value;
+      deferProp(target, key, () => {
+        const value = source._zod.def.shape[key];
+        return wrap ? wrap(value, key) : value;
       });
     } else
-      putProp(target, key2, wrap ? wrap(desc.value, key2) : desc.value);
+      putProp(target, key, wrap ? wrap(desc.value, key) : desc.value);
   }
 }
 function mirrorProps(target, source) {
-  for (const key2 of Reflect.ownKeys(source)) {
-    const desc = Object.getOwnPropertyDescriptor(source, key2);
+  for (const key of Reflect.ownKeys(source)) {
+    const desc = Object.getOwnPropertyDescriptor(source, key);
     if (!desc.enumerable)
       continue;
     if (desc.get)
-      deferProp(target, key2, () => source[key2]);
+      deferProp(target, key, () => source[key]);
     else
-      putProp(target, key2, desc.value);
+      putProp(target, key, desc.value);
   }
 }
 function mergeDefs(...defs) {
@@ -37935,11 +37736,11 @@ function cloneDef(schema) {
 function getElementAtPath(obj, path) {
   if (!path)
     return obj;
-  return path.reduce((acc, key2) => acc?.[key2], obj);
+  return path.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
-  const promises = keys.map((key2) => promisesObj[key2]);
+  const promises = keys.map((key) => promisesObj[key]);
   return Promise.all(promises).then((results) => {
     const resolvedObj = {};
     for (let i2 = 0; i2 < keys.length; i2++) {
@@ -38011,8 +37812,8 @@ function shallowClone(o) {
 }
 function numKeys(data) {
   let keyCount = 0;
-  for (const key2 in data) {
-    if (Object.prototype.hasOwnProperty.call(data, key2)) {
+  for (const key in data) {
+    if (Object.prototype.hasOwnProperty.call(data, key)) {
       keyCount++;
     }
   }
@@ -38166,12 +37967,12 @@ function pick2(schema, mask) {
 function maskedKeys(schema, mask) {
   const raw = sourceShape(schema);
   const keys = [];
-  for (const key2 of Reflect.ownKeys(mask)) {
-    if (!Object.getOwnPropertyDescriptor(raw, key2)?.enumerable) {
-      throw new Error(`Unrecognized key: "${String(key2)}"`);
+  for (const key of Reflect.ownKeys(mask)) {
+    if (!Object.getOwnPropertyDescriptor(raw, key)?.enumerable) {
+      throw new Error(`Unrecognized key: "${String(key)}"`);
     }
-    if (mask[key2])
-      keys.push(key2);
+    if (mask[key])
+      keys.push(key);
   }
   return keys;
 }
@@ -38184,7 +37985,7 @@ function omit(schema, mask) {
   }
   const omitted = new Set(maskedKeys(schema, mask));
   const newShape = {};
-  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)).filter((key2) => !omitted.has(key2)));
+  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)).filter((key) => !omitted.has(key)));
   return clone(schema, mergeDefs(currDef, { shape: newShape, checks: [] }));
 }
 function extend(schema, shape) {
@@ -38195,8 +37996,8 @@ function extend(schema, shape) {
   const hasChecks = checks && checks.length > 0;
   if (hasChecks) {
     const existingShape = sourceShape(schema);
-    for (const key2 of Reflect.ownKeys(shape)) {
-      if (Object.getOwnPropertyDescriptor(existingShape, key2) !== void 0) {
+    for (const key of Reflect.ownKeys(shape)) {
+      if (Object.getOwnPropertyDescriptor(existingShape, key) !== void 0) {
         throw new Error("Cannot overwrite keys on object schemas containing refinements. Use `.safeExtend()` instead.");
       }
     }
@@ -38243,15 +38044,15 @@ function partial(Class2, schema, mask, name = "partial") {
   }
   const selected = mask ? new Set(maskedKeys(schema, mask)) : void 0;
   const newShape = {};
-  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), Class2 && ((value, key2) => selected && !selected.has(key2) ? value : new Class2({ type: "optional", innerType: value })));
+  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), Class2 && ((value, key) => selected && !selected.has(key) ? value : new Class2({ type: "optional", innerType: value })));
   return clone(schema, mergeDefs(schema._zod.def, { shape: newShape, checks: [] }));
 }
 function required(Class2, schema, mask) {
   const selected = mask ? new Set(maskedKeys(schema, mask)) : void 0;
   const newShape = {};
-  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), (value, key2) => (
+  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), (value, key) => (
     // overwrite with non-optional
-    selected && !selected.has(key2) ? value : new Class2({ type: "nonoptional", innerType: value })
+    selected && !selected.has(key) ? value : new Class2({ type: "nonoptional", innerType: value })
   ));
   return clone(schema, mergeDefs(schema._zod.def, { shape: newShape }));
 }
@@ -38438,46 +38239,46 @@ var Class = class {
   }
 };
 function members(proto, table) {
-  for (const key2 in table) {
-    const desc = Object.getOwnPropertyDescriptor(table, key2);
+  for (const key in table) {
+    const desc = Object.getOwnPropertyDescriptor(table, key);
     if (desc.get)
-      Object.defineProperty(proto, key2, { ...desc, enumerable: false });
+      Object.defineProperty(proto, key, { ...desc, enumerable: false });
     else
-      defineBound(proto, key2, desc.value);
+      defineBound(proto, key, desc.value);
   }
 }
-function own(inst, key2, value, enumerable = true) {
-  Object.defineProperty(inst, key2, { configurable: true, writable: true, enumerable, value });
+function own(inst, key, value, enumerable = true) {
+  Object.defineProperty(inst, key, { configurable: true, writable: true, enumerable, value });
   return value;
 }
-function hide(inst, key2, value) {
-  return own(inst, key2, value, false);
+function hide(inst, key, value) {
+  return own(inst, key, value, false);
 }
 // @__NO_SIDE_EFFECTS__
 function derived(computes, table) {
-  for (const key2 in computes) {
-    const compute = computes[key2];
-    Object.defineProperty(table, key2, {
+  for (const key in computes) {
+    const compute = computes[key];
+    Object.defineProperty(table, key, {
       configurable: true,
       enumerable: true,
       get() {
-        return own(this, key2, compute(this));
+        return own(this, key, compute(this));
       },
       set(value) {
-        own(this, key2, value);
+        own(this, key, value);
       }
     });
   }
   return table;
 }
-function defineBound(proto, key2, fn) {
-  Object.defineProperty(proto, key2, {
+function defineBound(proto, key, fn) {
+  Object.defineProperty(proto, key, {
     configurable: true,
     get() {
-      return this == null ? fn : own(this, key2, fn.bind(this));
+      return this == null ? fn : own(this, key, fn.bind(this));
     },
     set(value) {
-      own(this, key2, value);
+      own(this, key, value);
     }
   });
 }
@@ -38494,53 +38295,53 @@ var breaker = {
     return void 0;
   }
 };
-function defineLazyInternal(inst, key2, compute) {
+function defineLazyInternal(inst, key, compute) {
   const proto = Object.getPrototypeOf(inst._zod);
-  if (key2 in proto && installing !== inst._zod) {
+  if (key in proto && installing !== inst._zod) {
     installing = void 0;
     return;
   }
   installing = inst._zod;
-  Object.defineProperty(proto, key2, {
+  Object.defineProperty(proto, key, {
     configurable: true,
     get() {
-      Object.defineProperty(this, key2, breaker);
+      Object.defineProperty(this, key, breaker);
       const outer = broke;
       broke = false;
       try {
         const value = compute(this);
         if (broke)
-          delete this[key2];
+          delete this[key];
         else
-          Object.defineProperty(this, key2, { configurable: true, writable: true, value });
+          Object.defineProperty(this, key, { configurable: true, writable: true, value });
         broke = broke || outer;
         return value;
       } catch (err2) {
-        delete this[key2];
+        delete this[key];
         broke = broke || outer;
         throw err2;
       }
     },
     set(value) {
-      Object.defineProperty(this, key2, { configurable: true, writable: true, value });
+      Object.defineProperty(this, key, { configurable: true, writable: true, value });
     }
   });
 }
-function installLazyProp(inst, key2, make, enumerable) {
-  const proto = claim(inst, key2);
+function installLazyProp(inst, key, make, enumerable) {
+  const proto = claim(inst, key);
   if (!proto)
     return;
-  Object.defineProperty(proto, key2, {
+  Object.defineProperty(proto, key, {
     configurable: true,
     get() {
       const desc = { configurable: true, writable: true, enumerable, value: void 0 };
-      Object.defineProperty(this, key2, desc);
+      Object.defineProperty(this, key, desc);
       desc.value = make(this);
-      Object.defineProperty(this, key2, desc);
+      Object.defineProperty(this, key, desc);
       return desc.value;
     },
     set(value) {
-      Object.defineProperty(this, key2, { configurable: true, writable: true, enumerable, value });
+      Object.defineProperty(this, key, { configurable: true, writable: true, enumerable, value });
     }
   });
 }
@@ -38551,7 +38352,7 @@ function constantCatch(value) {
   return fn;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/core.js
+// node_modules/zod/v4/core/core.js
 var _a2;
 var NEVER = /* @__PURE__ */ Object.freeze({
   status: "aborted"
@@ -38673,7 +38474,7 @@ function config2(newConfig) {
   return globalConfig;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/errors.js
+// node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -38717,15 +38518,15 @@ var $ZodError = $constructor("$ZodError", initializer);
 var $ZodRealError = $constructor("$ZodError", initializer, void 0, {
   Parent: Error
 });
-function node(obj, key2, make) {
-  if (!Object.prototype.hasOwnProperty.call(obj, key2)) {
-    if (key2 === "__proto__") {
-      Object.defineProperty(obj, key2, { value: make(), writable: true, enumerable: true, configurable: true });
+function node(obj, key, make) {
+  if (!Object.prototype.hasOwnProperty.call(obj, key)) {
+    if (key === "__proto__") {
+      Object.defineProperty(obj, key, { value: make(), writable: true, enumerable: true, configurable: true });
     } else {
-      obj[key2] = make();
+      obj[key] = make();
     }
   }
-  return obj[key2];
+  return obj[key];
 }
 function flattenError(error62, mapper = (issue2) => issue2.message) {
   const fieldErrors = {};
@@ -38865,7 +38666,7 @@ function prettifyError(error62) {
   return lines.join("\n");
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/parse.js
+// node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -39025,7 +38826,7 @@ var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
 };
 var safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync($ZodRealError);
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/regexes.js
+// node_modules/zod/v4/core/regexes.js
 var regexes_exports = {};
 __export(regexes_exports, {
   anyString: () => anyString,
@@ -39197,7 +38998,7 @@ var sha512_hex = /^[0-9a-fA-F]{128}$/;
 var sha512_base64 = /* @__PURE__ */ fixedBase64(86, "==");
 var sha512_base64url = /* @__PURE__ */ fixedBase64url(86);
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/checks.js
+// node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a4;
   inst._zod ?? (inst._zod = {});
@@ -39634,16 +39435,16 @@ var $ZodCheckProperties = /* @__PURE__ */ $constructor("$ZodCheckProperties", (i
       payload.issues.push({ expected: "object", code: "invalid_type", input: payload.value, inst });
       return void 0;
     }
-    entries ?? (entries = Reflect.ownKeys(def.shape).map((key2) => [key2, def.shape[key2]]));
+    entries ?? (entries = Reflect.ownKeys(def.shape).map((key) => [key, def.shape[key]]));
     const input2 = payload.value;
     let proms;
-    for (const [key2, schema] of entries) {
-      const result = schema._zod.run({ value: input2[key2], issues: [] }, {});
+    for (const [key, schema] of entries) {
+      const result = schema._zod.run({ value: input2[key], issues: [] }, {});
       if (result instanceof Promise) {
         proms ?? (proms = []);
-        proms.push(result.then((result2) => handleCheckPropertyResult(result2, payload, key2)));
+        proms.push(result.then((result2) => handleCheckPropertyResult(result2, payload, key)));
       } else {
-        handleCheckPropertyResult(result, payload, key2);
+        handleCheckPropertyResult(result, payload, key);
       }
     }
     if (proms)
@@ -39673,7 +39474,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/doc.js
+// node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args = [], closed2 = {}) {
     this.content = [];
@@ -39714,14 +39515,14 @@ ${content.join("\n")}
   }
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/versions.js
+// node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/schemas.js
+// node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a4;
   inst ?? (inst = {});
@@ -40544,8 +40345,8 @@ var $ZodArray = /* @__PURE__ */ $constructor("$ZodArray", (inst, def) => {
   };
   capSize(inst, arraySize);
 });
-function handlePropertyResult(result, final, key2, input2, optin, optout) {
-  const isPresent = key2 in input2;
+function handlePropertyResult(result, final, key, input2, optin, optout) {
+  const isPresent = key in input2;
   const isOptionalOut = optout === "optional";
   if (!isPresent && isOptionalOut && optin === "optional") {
     return;
@@ -40554,7 +40355,7 @@ function handlePropertyResult(result, final, key2, input2, optin, optout) {
     if (optin !== void 0 && isOptionalOut && !isPresent) {
       return;
     }
-    final.issues.push(...prefixIssues(key2, result.issues));
+    final.issues.push(...prefixIssues(key, result.issues));
   }
   if (!isPresent && optin === void 0) {
     if (!result.issues.length) {
@@ -40562,17 +40363,17 @@ function handlePropertyResult(result, final, key2, input2, optin, optout) {
         code: "invalid_type",
         expected: "nonoptional",
         input: void 0,
-        path: [key2]
+        path: [key]
       });
     }
     return;
   }
   if (result.value === void 0) {
     if (isPresent || optin === "defaulted" && !isOptionalOut) {
-      final.value[key2] = void 0;
+      final.value[key] = void 0;
     }
   } else {
-    final.value[key2] = result.value;
+    final.value[key] = result.value;
   }
 }
 var NO_SYMBOL_KEYS = [];
@@ -40605,28 +40406,28 @@ function handleCatchall(proms, input2, payload, ctx, def, inst, abortEarly) {
   const optin = _catchall.optin;
   const optout = _catchall.optout;
   let seen = 0;
-  for (const key2 in input2) {
+  for (const key in input2) {
     if (abortEarly && payload.issues.length !== seen) {
       if (aborted(payload, seen))
         break;
       seen = payload.issues.length;
     }
-    if (keySet.has(key2))
+    if (keySet.has(key))
       continue;
-    if (key2 === "__proto__") {
+    if (key === "__proto__") {
       if (t === "never")
-        unrecognized.push(key2);
+        unrecognized.push(key);
       continue;
     }
     if (t === "never") {
-      unrecognized.push(key2);
+      unrecognized.push(key);
       continue;
     }
-    const r = _catchall.run({ value: input2[key2], issues: [] }, ctx);
+    const r = _catchall.run({ value: input2[key], issues: [] }, ctx);
     if (r instanceof Promise) {
-      proms.push(r.then((r2) => handlePropertyResult(r2, payload, key2, input2, optin, optout)));
+      proms.push(r.then((r2) => handlePropertyResult(r2, payload, key, input2, optin, optout)));
     } else {
-      handlePropertyResult(r, payload, key2, input2, optin, optout);
+      handlePropertyResult(r, payload, key, input2, optin, optout);
     }
   }
   if (unrecognized.length) {
@@ -40663,16 +40464,16 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
   defineLazyInternal(inst, "propValues", (zod) => {
     const shape = zod.def.shape;
     const propValues = {};
-    for (const key2 in shape) {
-      const field = shape[key2]._zod;
+    for (const key in shape) {
+      const field = shape[key]._zod;
       if (field.values) {
-        if (!Object.prototype.hasOwnProperty.call(propValues, key2)) {
-          assignProp(propValues, key2, /* @__PURE__ */ new Set());
+        if (!Object.prototype.hasOwnProperty.call(propValues, key)) {
+          assignProp(propValues, key, /* @__PURE__ */ new Set());
         }
         for (const v of field.values)
-          propValues[key2].add(v);
+          propValues[key].add(v);
         if (field.optin !== void 0)
-          propValues[key2].add(void 0);
+          propValues[key].add(void 0);
       }
     }
     return propValues;
@@ -40699,22 +40500,22 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
     const shape = value.shape;
     const abortEarly = ctx?.abortEarly;
     let seen = payload.issues.length;
-    for (const key2 of value.allKeys) {
+    for (const key of value.allKeys) {
       if (abortEarly && payload.issues.length !== seen) {
         if (aborted(payload, seen))
           break;
         seen = payload.issues.length;
       }
-      if (key2 === "__proto__")
+      if (key === "__proto__")
         continue;
-      const el = shape[key2];
+      const el = shape[key];
       const optin = el._zod.optin;
       const optout = el._zod.optout;
-      const r = el._zod.run({ value: input2[key2], issues: [] }, ctx);
+      const r = el._zod.run({ value: input2[key], issues: [] }, ctx);
       if (r instanceof Promise) {
-        proms.push(r.then((r2) => handlePropertyResult(r2, payload, key2, input2, optin, optout)));
+        proms.push(r.then((r2) => handlePropertyResult(r2, payload, key, input2, optin, optout)));
       } else {
-        handlePropertyResult(r, payload, key2, input2, optin, optout);
+        handlePropertyResult(r, payload, key, input2, optin, optout);
       }
     }
     if (!catchall) {
@@ -40748,17 +40549,17 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
     doc.write(`const input = payload.value;`);
     const ids = /* @__PURE__ */ Object.create(null);
     let counter = 0;
-    for (const key2 of normalized.allKeys) {
-      ids[key2] = `key_${counter++}`;
+    for (const key of normalized.allKeys) {
+      ids[key] = `key_${counter++}`;
     }
     doc.write(memo2 ? `const newResult = memo.alloc(inst, payload, {}, ctx);` : `const newResult = {};`);
-    for (const key2 of normalized.allKeys) {
-      if (key2 === "__proto__")
+    for (const key of normalized.allKeys) {
+      if (key === "__proto__")
         continue;
-      const id = ids[key2];
-      const k = typeof key2 === "symbol" ? `syms[${syms.indexOf(key2)}]` : esc2(key2);
+      const id = ids[key];
+      const k = typeof key === "symbol" ? `syms[${syms.indexOf(key)}]` : esc2(key);
       const isPresent = `${k} in input`;
-      const schema = shape[key2];
+      const schema = shape[key];
       const optin = schema?._zod?.optin;
       const isOptionalIn = optin !== void 0;
       const isOptionalOut = schema?._zod?.optout === "optional";
@@ -41092,21 +40893,21 @@ function mergeValues2(a, b) {
   }
   if (isPlainObject(a) && isPlainObject(b)) {
     const bKeys = Object.keys(b);
-    const sharedKeys = Object.keys(a).filter((key2) => bKeys.indexOf(key2) !== -1);
+    const sharedKeys = Object.keys(a).filter((key) => bKeys.indexOf(key) !== -1);
     const newObj = { ...a, ...b };
     if (Object.prototype.hasOwnProperty.call(newObj, "__proto__"))
       delete newObj.__proto__;
-    for (const key2 of sharedKeys) {
-      if (key2 === "__proto__")
+    for (const key of sharedKeys) {
+      if (key === "__proto__")
         continue;
-      const sharedValue = mergeValues2(a[key2], b[key2]);
+      const sharedValue = mergeValues2(a[key], b[key]);
       if (!sharedValue.valid) {
         return {
           valid: false,
-          mergeErrorPath: [key2, ...sharedValue.mergeErrorPath]
+          mergeErrorPath: [key, ...sharedValue.mergeErrorPath]
         };
       }
-      newObj[key2] = sharedValue.data;
+      newObj[key] = sharedValue.data;
     }
     return { valid: true, data: newObj };
   }
@@ -41265,9 +41066,9 @@ var $ZodTuple = /* @__PURE__ */ $constructor("$ZodTuple", (inst, def) => {
     return handleTupleResults(itemResults, payload, items, input2, optoutStart);
   };
 });
-function getTupleOptStart(items, key2) {
+function getTupleOptStart(items, key) {
   for (let i2 = items.length - 1; i2 >= 0; i2--) {
-    const omittable = key2 === "optin" ? items[i2]._zod.optin !== void 0 : items[i2]._zod.optout === "optional";
+    const omittable = key === "optin" ? items[i2]._zod.optin !== void 0 : items[i2]._zod.optout === "optional";
     if (!omittable)
       return i2 + 1;
   }
@@ -41325,12 +41126,12 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
     if (values && !def.partial) {
       payload.value = memo2 ? memo2.alloc(inst, payload, {}, ctx) : {};
       const recordKeys = /* @__PURE__ */ new Set();
-      for (const key2 of values) {
-        if (typeof key2 === "string" || typeof key2 === "number" || typeof key2 === "symbol") {
-          recordKeys.add(typeof key2 === "number" ? key2.toString() : key2);
-          if (key2 === "__proto__")
+      for (const key of values) {
+        if (typeof key === "string" || typeof key === "number" || typeof key === "symbol") {
+          recordKeys.add(typeof key === "number" ? key.toString() : key);
+          if (key === "__proto__")
             continue;
-          const keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
+          const keyResult = def.keyType._zod.run({ value: key, issues: [] }, ctx);
           if (keyResult instanceof Promise) {
             throw new Error("Async schemas not supported in object keys currently");
           }
@@ -41339,8 +41140,8 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
               code: "invalid_key",
               origin: "record",
               issues: keyResult.issues.map((iss) => finalizeIssue(iss, ctx, config2())),
-              input: key2,
-              path: [key2],
+              input: key,
+              path: [key],
               inst
             });
             continue;
@@ -41348,32 +41149,32 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
           const outKey = keyResult.value;
           if (outKey === "__proto__")
             continue;
-          const result = def.valueType._zod.run({ value: input2[key2], issues: [] }, ctx);
+          const result = def.valueType._zod.run({ value: input2[key], issues: [] }, ctx);
           if (result instanceof Promise) {
             proms.push(result.then((result2) => {
               if (result2.issues.length) {
-                payload.issues.push(...prefixIssues(key2, result2.issues));
+                payload.issues.push(...prefixIssues(key, result2.issues));
               }
               payload.value[outKey] = result2.value;
             }));
           } else {
             if (result.issues.length) {
-              payload.issues.push(...prefixIssues(key2, result.issues));
+              payload.issues.push(...prefixIssues(key, result.issues));
             }
             payload.value[outKey] = result.value;
           }
         }
       }
       let unrecognized;
-      for (const key2 in input2) {
-        if (!recordKeys.has(key2)) {
+      for (const key in input2) {
+        if (!recordKeys.has(key)) {
           if (def.mode === "loose") {
-            if (key2 === "__proto__")
+            if (key === "__proto__")
               continue;
-            payload.value[key2] = input2[key2];
+            payload.value[key] = input2[key];
           } else {
             unrecognized = unrecognized ?? [];
-            unrecognized.push(key2);
+            unrecognized.push(key);
           }
         }
       }
@@ -41389,18 +41190,18 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
     } else {
       payload.value = memo2 ? memo2.alloc(inst, payload, {}, ctx) : {};
       let unrecognized;
-      for (const key2 of Reflect.ownKeys(input2)) {
-        if (key2 === "__proto__")
+      for (const key of Reflect.ownKeys(input2)) {
+        if (key === "__proto__")
           continue;
-        if (!Object.prototype.propertyIsEnumerable.call(input2, key2))
+        if (!Object.prototype.propertyIsEnumerable.call(input2, key))
           continue;
-        let keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
+        let keyResult = def.keyType._zod.run({ value: key, issues: [] }, ctx);
         if (keyResult instanceof Promise) {
           throw new Error("Async schemas not supported in object keys currently");
         }
-        const checkNumericKey = typeof key2 === "string" && number3.test(key2) && keyResult.issues.length;
+        const checkNumericKey = typeof key === "string" && number3.test(key) && keyResult.issues.length;
         if (checkNumericKey) {
-          const retryResult = def.keyType._zod.run({ value: Number(key2), issues: [] }, ctx);
+          const retryResult = def.keyType._zod.run({ value: Number(key), issues: [] }, ctx);
           if (retryResult instanceof Promise) {
             throw new Error("Async schemas not supported in object keys currently");
           }
@@ -41410,17 +41211,17 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
         }
         if (keyResult.issues.length) {
           if (def.mode === "loose") {
-            payload.value[key2] = input2[key2];
+            payload.value[key] = input2[key];
           } else if (values) {
             unrecognized = unrecognized ?? [];
-            unrecognized.push(key2);
+            unrecognized.push(key);
           } else {
             payload.issues.push({
               code: "invalid_key",
               origin: "record",
               issues: keyResult.issues.map((iss) => finalizeIssue(iss, ctx, config2())),
-              input: key2,
-              path: [key2],
+              input: key,
+              path: [key],
               inst
             });
           }
@@ -41429,17 +41230,17 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
         const outKey = keyResult.value;
         if (outKey === "__proto__")
           continue;
-        const result = def.valueType._zod.run({ value: input2[key2], issues: [] }, ctx);
+        const result = def.valueType._zod.run({ value: input2[key], issues: [] }, ctx);
         if (result instanceof Promise) {
           proms.push(result.then((result2) => {
             if (result2.issues.length) {
-              payload.issues.push(...prefixIssues(key2, result2.issues));
+              payload.issues.push(...prefixIssues(key, result2.issues));
             }
             payload.value[outKey] = result2.value;
           }));
         } else {
           if (result.issues.length) {
-            payload.issues.push(...prefixIssues(key2, result.issues));
+            payload.issues.push(...prefixIssues(key, result.issues));
           }
           payload.value[outKey] = result.value;
         }
@@ -41479,20 +41280,20 @@ var $ZodMap = /* @__PURE__ */ $constructor("$ZodMap", (inst, def) => {
     payload.value = memo2 ? memo2.alloc(inst, payload, /* @__PURE__ */ new Map(), ctx) : /* @__PURE__ */ new Map();
     const abortEarly = ctx?.abortEarly;
     let seen = payload.issues.length;
-    for (const [key2, value] of input2) {
+    for (const [key, value] of input2) {
       if (abortEarly && payload.issues.length !== seen) {
         if (aborted(payload, seen))
           break;
         seen = payload.issues.length;
       }
-      const keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
+      const keyResult = def.keyType._zod.run({ value: key, issues: [] }, ctx);
       const valueResult = def.valueType._zod.run({ value, issues: [] }, ctx);
       if (keyResult instanceof Promise || valueResult instanceof Promise) {
         proms.push(Promise.all([keyResult, valueResult]).then(([keyResult2, valueResult2]) => {
-          handleMapResult(keyResult2, valueResult2, payload, key2, input2, inst, ctx);
+          handleMapResult(keyResult2, valueResult2, payload, key, input2, inst, ctx);
         }));
       } else {
-        handleMapResult(keyResult, valueResult, payload, key2, input2, inst, ctx);
+        handleMapResult(keyResult, valueResult, payload, key, input2, inst, ctx);
       }
     }
     if (proms.length)
@@ -41501,10 +41302,10 @@ var $ZodMap = /* @__PURE__ */ $constructor("$ZodMap", (inst, def) => {
   };
   capSize(inst, mapSize);
 });
-function handleMapResult(keyResult, valueResult, final, key2, input2, inst, ctx) {
+function handleMapResult(keyResult, valueResult, final, key, input2, inst, ctx) {
   if (keyResult.issues.length) {
-    if (propertyKeyTypes.has(typeof key2)) {
-      final.issues.push(...prefixIssues(key2, keyResult.issues));
+    if (propertyKeyTypes.has(typeof key)) {
+      final.issues.push(...prefixIssues(key, keyResult.issues));
     } else {
       final.issues.push({
         code: "invalid_key",
@@ -41516,15 +41317,15 @@ function handleMapResult(keyResult, valueResult, final, key2, input2, inst, ctx)
     }
   }
   if (valueResult.issues.length) {
-    if (propertyKeyTypes.has(typeof key2)) {
-      final.issues.push(...prefixIssues(key2, valueResult.issues));
+    if (propertyKeyTypes.has(typeof key)) {
+      final.issues.push(...prefixIssues(key, valueResult.issues));
     } else {
       final.issues.push({
         origin: "map",
         code: "invalid_element",
         input: input2,
         inst,
-        key: key2,
+        key,
         issues: valueResult.issues.map((iss) => finalizeIssue(iss, ctx, config2()))
       });
     }
@@ -42163,7 +41964,7 @@ function handleRefineResult(result, payload, input2, inst) {
   }
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/memoizer.js
+// node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError = class extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -42199,8 +42000,8 @@ function isRecursive(inst, stack, resolve5) {
   };
   const shape = (sh, spread) => {
     let answer = NONE;
-    for (const key2 of Reflect.ownKeys(sh)) {
-      const desc = Object.getOwnPropertyDescriptor(sh, key2);
+    for (const key of Reflect.ownKeys(sh)) {
+      const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
       const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve5) : NONE;
@@ -42296,8 +42097,8 @@ function isRecursive(inst, stack, resolve5) {
       break;
     default: {
       kind;
-      for (const key2 in def) {
-        const desc = Object.getOwnPropertyDescriptor(def, key2);
+      for (const key in def) {
+        const desc = Object.getOwnPropertyDescriptor(def, key);
         if (!desc || desc.get)
           continue;
         const value = desc.value;
@@ -42440,7 +42241,7 @@ function isBackEdge(ctx, value) {
   return backEdges !== void 0 && isRef(value) && backEdges.has(value);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/index.js
+// node_modules/zod/v4/locales/index.js
 var locales_exports = {};
 __export(locales_exports, {
   ar: () => ar_default,
@@ -42508,7 +42309,7 @@ __export(locales_exports, {
   zhTW: () => zh_TW_default
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ar.js
+// node_modules/zod/v4/locales/ar.js
 var error = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0641", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" },
@@ -42620,7 +42421,7 @@ function ar_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/az.js
+// node_modules/zod/v4/locales/az.js
 var error2 = () => {
   const Sizable = {
     string: { unit: "simvol", verb: "olmal\u0131d\u0131r" },
@@ -42731,7 +42532,7 @@ function az_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/be.js
+// node_modules/zod/v4/locales/be.js
 function getBelarusianPlural(count2, one, few, many) {
   const absCount = Math.abs(count2);
   const lastDigit = absCount % 10;
@@ -42900,7 +42701,7 @@ function be_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/bg.js
+// node_modules/zod/v4/locales/bg.js
 var error4 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" },
@@ -43026,7 +42827,7 @@ function bg_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/bn.js
+// node_modules/zod/v4/locales/bn.js
 var error5 = () => {
   const Sizable = {
     string: { unit: "\u0985\u0995\u09CD\u09B7\u09B0", verb: "\u09A5\u09BE\u0995\u09A4\u09C7 \u09B9\u09AC\u09C7" },
@@ -43140,7 +42941,7 @@ function bn_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ca.js
+// node_modules/zod/v4/locales/ca.js
 var error6 = () => {
   const Sizable = {
     string: { unit: "car\xE0cters", verb: "contenir" },
@@ -43254,7 +43055,7 @@ function ca_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ckb.js
+// node_modules/zod/v4/locales/ckb.js
 var error7 = () => {
   const Sizable = {
     string: { unit: "\u067E\u06CC\u062A", verb: "\u0628\u06CE\u062A" },
@@ -43387,7 +43188,7 @@ function ckb_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/cs.js
+// node_modules/zod/v4/locales/cs.js
 var error8 = () => {
   const Sizable = {
     string: { unit: "znak\u016F", verb: "m\xEDt" },
@@ -43504,7 +43305,7 @@ function cs_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/da.js
+// node_modules/zod/v4/locales/da.js
 var error9 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "havde" },
@@ -43625,7 +43426,7 @@ function da_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/de.js
+// node_modules/zod/v4/locales/de.js
 var error10 = () => {
   const Sizable = {
     string: { unit: "Zeichen", verb: "zu haben" },
@@ -43739,7 +43540,7 @@ function de_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/el.js
+// node_modules/zod/v4/locales/el.js
 var error11 = () => {
   const Sizable = {
     string: { unit: "\u03C7\u03B1\u03C1\u03B1\u03BA\u03C4\u03AE\u03C1\u03B5\u03C2", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" },
@@ -43852,7 +43653,7 @@ function el_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/en.js
+// node_modules/zod/v4/locales/en.js
 var error12 = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -43977,7 +43778,7 @@ function en_default2() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/eo.js
+// node_modules/zod/v4/locales/eo.js
 var error13 = () => {
   const Sizable = {
     string: { unit: "karaktrojn", verb: "havi" },
@@ -44092,7 +43893,7 @@ function eo_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/es.js
+// node_modules/zod/v4/locales/es.js
 var error14 = () => {
   const Sizable = {
     string: { unit: "caracteres", verb: "tener" },
@@ -44229,7 +44030,7 @@ function es_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/fa.js
+// node_modules/zod/v4/locales/fa.js
 var error15 = () => {
   const Sizable = {
     string: { unit: "\u06A9\u0627\u0631\u0627\u06A9\u062A\u0631", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" },
@@ -44349,7 +44150,7 @@ function fa_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/fi.js
+// node_modules/zod/v4/locales/fi.js
 var error16 = () => {
   const Sizable = {
     string: { unit: "merkki\xE4", subject: "merkkijonon" },
@@ -44467,7 +44268,7 @@ function fi_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/fr.js
+// node_modules/zod/v4/locales/fr.js
 var error17 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -44597,7 +44398,7 @@ function fr_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/fr-CA.js
+// node_modules/zod/v4/locales/fr-CA.js
 var error18 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -44710,7 +44511,7 @@ function fr_CA_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/gu.js
+// node_modules/zod/v4/locales/gu.js
 var error19 = () => {
   const Sizable = {
     string: { unit: "\u0A85\u0A95\u0ACD\u0AB7\u0AB0", verb: "\u0AB9\u0ACB\u0AB5\u0ABE \u0A9C\u0ACB\u0A88\u0A8F" },
@@ -44824,7 +44625,7 @@ function gu_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/he.js
+// node_modules/zod/v4/locales/he.js
 var error20 = () => {
   const TypeNames = {
     string: { label: "\u05DE\u05D7\u05E8\u05D5\u05D6\u05EA", gender: "f" },
@@ -45026,7 +44827,7 @@ function he_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/hi.js
+// node_modules/zod/v4/locales/hi.js
 var error21 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F" },
@@ -45138,7 +44939,7 @@ function hi_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/hr.js
+// node_modules/zod/v4/locales/hr.js
 var error22 = () => {
   const Sizable = {
     string: { unit: "znakova", verb: "imati" },
@@ -45265,7 +45066,7 @@ function hr_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/hu.js
+// node_modules/zod/v4/locales/hu.js
 var error23 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "legyen" },
@@ -45379,7 +45180,7 @@ function hu_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/hy.js
+// node_modules/zod/v4/locales/hy.js
 function getArmenianPlural(count2, one, many) {
   return Math.abs(count2) === 1 ? one : many;
 }
@@ -45538,7 +45339,7 @@ function hy_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/id.js
+// node_modules/zod/v4/locales/id.js
 var error25 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "memiliki" },
@@ -45650,7 +45451,7 @@ function id_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/is.js
+// node_modules/zod/v4/locales/is.js
 var error26 = () => {
   const Sizable = {
     string: { unit: "stafi", verb: "a\xF0 hafa" },
@@ -45765,7 +45566,7 @@ function is_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/it.js
+// node_modules/zod/v4/locales/it.js
 var error27 = () => {
   const Sizable = {
     string: { unit: "caratteri", verb: "avere" },
@@ -45879,7 +45680,7 @@ function it_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ja.js
+// node_modules/zod/v4/locales/ja.js
 var error28 = () => {
   const Sizable = {
     string: { unit: "\u6587\u5B57", verb: "\u3067\u3042\u308B" },
@@ -45992,7 +45793,7 @@ function ja_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ka.js
+// node_modules/zod/v4/locales/ka.js
 var error29 = () => {
   const Sizable = {
     string: { unit: "\u10E1\u10D8\u10DB\u10D1\u10DD\u10DA\u10DD", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" },
@@ -46110,7 +45911,7 @@ function ka_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/km.js
+// node_modules/zod/v4/locales/km.js
 var error30 = () => {
   const Sizable = {
     string: { unit: "\u178F\u17BD\u17A2\u1780\u17D2\u179F\u179A", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" },
@@ -46226,12 +46027,12 @@ function km_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/kh.js
+// node_modules/zod/v4/locales/kh.js
 function kh_default() {
   return km_default();
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/kn.js
+// node_modules/zod/v4/locales/kn.js
 var error31 = () => {
   const Sizable = {
     string: { unit: "\u0C85\u0C95\u0CCD\u0CB7\u0CB0\u0C97\u0CB3\u0CC1", verb: "\u0CB9\u0CCA\u0C82\u0CA6\u0CB2\u0CC1" },
@@ -46347,7 +46148,7 @@ function kn_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ko.js
+// node_modules/zod/v4/locales/ko.js
 var error32 = () => {
   const Sizable = {
     string: { unit: "\uBB38\uC790", verb: "to have" },
@@ -46464,7 +46265,7 @@ function ko_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/lt.js
+// node_modules/zod/v4/locales/lt.js
 var capitalizeFirstCharacter = (text4) => {
   return text4.charAt(0).toUpperCase() + text4.slice(1);
 };
@@ -46672,7 +46473,7 @@ function lt_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/mk.js
+// node_modules/zod/v4/locales/mk.js
 var error34 = () => {
   const Sizable = {
     string: { unit: "\u0437\u043D\u0430\u0446\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" },
@@ -46787,7 +46588,7 @@ function mk_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ms.js
+// node_modules/zod/v4/locales/ms.js
 var error35 = () => {
   const Sizable = {
     string: { unit: "aksara", verb: "mempunyai" },
@@ -46900,7 +46701,7 @@ function ms_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ne.js
+// node_modules/zod/v4/locales/ne.js
 var error36 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0939\u0941\u0928\u0941\u092A\u0930\u094D\u091B" },
@@ -47012,7 +46813,7 @@ function ne_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/nl.js
+// node_modules/zod/v4/locales/nl.js
 var error37 = () => {
   const Sizable = {
     string: { unit: "tekens", verb: "heeft" },
@@ -47128,7 +46929,7 @@ function nl_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/nn.js
+// node_modules/zod/v4/locales/nn.js
 var error38 = () => {
   const Sizable = {
     string: { unit: "teikn", verb: "\xE5 ha" },
@@ -47242,7 +47043,7 @@ function nn_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/no.js
+// node_modules/zod/v4/locales/no.js
 var error39 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "\xE5 ha" },
@@ -47356,7 +47157,7 @@ function no_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ota.js
+// node_modules/zod/v4/locales/ota.js
 var error40 = () => {
   const Sizable = {
     string: { unit: "harf", verb: "olmal\u0131d\u0131r" },
@@ -47471,7 +47272,7 @@ function ota_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ps.js
+// node_modules/zod/v4/locales/ps.js
 var error41 = () => {
   const Sizable = {
     string: { unit: "\u062A\u0648\u06A9\u064A", verb: "\u0648\u0644\u0631\u064A" },
@@ -47591,7 +47392,7 @@ function ps_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/pl.js
+// node_modules/zod/v4/locales/pl.js
 var error42 = () => {
   const Sizable = {
     string: { unit: "znak\xF3w", verb: "mie\u0107" },
@@ -47706,7 +47507,7 @@ function pl_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/pt.js
+// node_modules/zod/v4/locales/pt.js
 var error43 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -47850,7 +47651,7 @@ function pt_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/pt-BR.js
+// node_modules/zod/v4/locales/pt-BR.js
 var error44 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -47995,7 +47796,7 @@ function pt_BR_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ro.js
+// node_modules/zod/v4/locales/ro.js
 var error45 = () => {
   const Sizable = {
     string: { unit: "caractere", verb: "s\u0103 aib\u0103" },
@@ -48118,7 +47919,7 @@ function ro_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ru.js
+// node_modules/zod/v4/locales/ru.js
 function getRussianPlural(count2, one, few, many) {
   const absCount = Math.abs(count2);
   const lastDigit = absCount % 10;
@@ -48287,7 +48088,7 @@ function ru_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/sk.js
+// node_modules/zod/v4/locales/sk.js
 var error47 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "ma\u0165" },
@@ -48404,7 +48205,7 @@ function sk_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/sl.js
+// node_modules/zod/v4/locales/sl.js
 var error48 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "imeti" },
@@ -48519,7 +48320,7 @@ function sl_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/sv.js
+// node_modules/zod/v4/locales/sv.js
 var error49 = () => {
   const Sizable = {
     string: { unit: "tecken", verb: "att ha" },
@@ -48635,7 +48436,7 @@ function sv_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ta.js
+// node_modules/zod/v4/locales/ta.js
 var error50 = () => {
   const Sizable = {
     string: { unit: "\u0B8E\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" },
@@ -48751,7 +48552,7 @@ function ta_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/tg.js
+// node_modules/zod/v4/locales/tg.js
 var error51 = () => {
   const Sizable = {
     string: { unit: "\u0430\u043B\u043E\u043C\u0430\u0442", verb: "\u0434\u043E\u0448\u0442\u0430 \u0431\u043E\u0448\u0430\u0434" },
@@ -48868,7 +48669,7 @@ function tg_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/th.js
+// node_modules/zod/v4/locales/th.js
 var error52 = () => {
   const Sizable = {
     string: { unit: "\u0E15\u0E31\u0E27\u0E2D\u0E31\u0E01\u0E29\u0E23", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" },
@@ -48984,7 +48785,7 @@ function th_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/tk.js
+// node_modules/zod/v4/locales/tk.js
 var error53 = () => {
   const Sizable = {
     string: { unit: "simwol", verb: "bolmaly" },
@@ -49092,7 +48893,7 @@ function tk_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/tr.js
+// node_modules/zod/v4/locales/tr.js
 var error54 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "olmal\u0131" },
@@ -49203,7 +49004,7 @@ function tr_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/uk.js
+// node_modules/zod/v4/locales/uk.js
 var error55 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" },
@@ -49317,12 +49118,12 @@ function uk_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ua.js
+// node_modules/zod/v4/locales/ua.js
 function ua_default() {
   return uk_default();
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/ur.js
+// node_modules/zod/v4/locales/ur.js
 var error56 = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0648\u0641", verb: "\u06C1\u0648\u0646\u0627" },
@@ -49438,7 +49239,7 @@ function ur_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/uz.js
+// node_modules/zod/v4/locales/uz.js
 var error57 = () => {
   const Sizable = {
     string: { unit: "belgi", verb: "bo\u2018lishi kerak" },
@@ -49552,7 +49353,7 @@ function uz_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/vi.js
+// node_modules/zod/v4/locales/vi.js
 var error58 = () => {
   const Sizable = {
     string: { unit: "k\xFD t\u1EF1", verb: "c\xF3" },
@@ -49666,7 +49467,7 @@ function vi_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/zh-CN.js
+// node_modules/zod/v4/locales/zh-CN.js
 var error59 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u7B26", verb: "\u5305\u542B" },
@@ -49781,7 +49582,7 @@ function zh_CN_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/zh-TW.js
+// node_modules/zod/v4/locales/zh-TW.js
 var error60 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u5143", verb: "\u64C1\u6709" },
@@ -49894,7 +49695,7 @@ function zh_TW_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/locales/yo.js
+// node_modules/zod/v4/locales/yo.js
 var error61 = () => {
   const Sizable = {
     string: { unit: "\xE0mi", verb: "n\xED" },
@@ -50007,7 +49808,7 @@ function yo_default() {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/registries.js
+// node_modules/zod/v4/core/registries.js
 var _a3;
 var $output = /* @__PURE__ */ Symbol("ZodOutput");
 var $input = /* @__PURE__ */ Symbol("ZodInput");
@@ -50057,7 +49858,7 @@ function registry() {
 (_a3 = globalThis).__zod_globalRegistry ?? (_a3.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/compile.js
+// node_modules/zod/v4/core/compile.js
 var INVALID2 = /* @__PURE__ */ Symbol.for("zod.compile.invalid");
 var FALLBACK_FLAG = /* @__PURE__ */ Symbol.for("zod.compile.fallback");
 var ZodCompileAsyncError = class extends Error {
@@ -50430,11 +50231,11 @@ function generatePropertiesChecks(doc, ctx, def, accessor) {
   }
   doc.write(`if (${accessor} == null) return INVALID;`);
   const shape = def.shape;
-  for (const key2 of Reflect.ownKeys(shape)) {
-    const keyExpr = typeof key2 === "symbol" ? addConstant(ctx, key2) : esc2(key2);
+  for (const key of Reflect.ownKeys(shape)) {
+    const keyExpr = typeof key === "symbol" ? addConstant(ctx, key) : esc2(key);
     const inputVar = newVar(ctx);
     doc.write(`const ${inputVar} = ${accessor}[${keyExpr}];`);
-    compileChild(doc, ctx, shape[key2], inputVar, false);
+    compileChild(doc, ctx, shape[key], inputVar, false);
   }
 }
 function generatePropertyCheck(doc, ctx, def, accessor) {
@@ -50827,9 +50628,9 @@ function generateObjectCheck(doc, ctx, schema, accessor, buildsValue = true) {
     throw new ZodCompileUnsupportedError('object shape key "__proto__"');
   }
   const propOutputs = /* @__PURE__ */ new Map();
-  for (const key2 of allKeys) {
-    const propSchema = propShape[key2];
-    const kx = keyExpr(key2);
+  for (const key of allKeys) {
+    const propSchema = propShape[key];
+    const kx = keyExpr(key);
     const inputVar = newVar(ctx);
     doc.write(`const ${inputVar} = ${accessor}[${kx}];`);
     if (propSchema._zod.optin !== void 0) {
@@ -50850,14 +50651,14 @@ function generateObjectCheck(doc, ctx, schema, accessor, buildsValue = true) {
       } else {
         doc.write(`if (${outputVar2} === INVALID) return INVALID;`);
       }
-      propOutputs.set(key2, outputVar2);
+      propOutputs.set(key, outputVar2);
     } else {
       if (requiresPresenceCheck(propSchema)) {
         doc.write(`if (!(${kx} in ${accessor})) return INVALID;`);
       }
       const outputAccessor = compileChild(doc, ctx, propSchema, inputVar, buildsValue);
       if (outputAccessor !== null)
-        propOutputs.set(key2, outputAccessor);
+        propOutputs.set(key, outputAccessor);
     }
   }
   const catchall = def.catchall;
@@ -51278,9 +51079,9 @@ function generateTupleCheck(doc, ctx, schema, accessor) {
   }
   return outputVar;
 }
-function getTupleOptStart2(items, key2) {
+function getTupleOptStart2(items, key) {
   for (let i2 = items.length - 1; i2 >= 0; i2--) {
-    const omittable = key2 === "optin" ? items[i2]._zod.optin !== void 0 : items[i2]._zod.optout === "optional";
+    const omittable = key === "optin" ? items[i2]._zod.optin !== void 0 : items[i2]._zod.optout === "optional";
     if (!omittable)
       return i2 + 1;
   }
@@ -51410,16 +51211,16 @@ function generateRecordCheck(doc, ctx, schema, accessor) {
   const keyValues = recordDef.partial ? void 0 : def.keyType._zod.values;
   if (keyValues) {
     const inputKeys = [];
-    for (const key2 of keyValues) {
-      if (!(typeof key2 === "string" || typeof key2 === "number" || typeof key2 === "symbol")) {
-        throw new ZodCompileUnsupportedError(`record key value ${String(key2)}`);
+    for (const key of keyValues) {
+      if (!(typeof key === "string" || typeof key === "number" || typeof key === "symbol")) {
+        throw new ZodCompileUnsupportedError(`record key value ${String(key)}`);
       }
-      const inputKey = typeof key2 === "number" ? key2.toString() : key2;
+      const inputKey = typeof key === "number" ? key.toString() : key;
       if (inputKey === "__proto__") {
         throw new ZodCompileUnsupportedError('record key "__proto__"');
       }
       inputKeys.push(inputKey);
-      const keyConst = addConstant(ctx, key2);
+      const keyConst = addConstant(ctx, key);
       const outKey = generateCheck(doc, ctx, def.keyType, keyConst);
       const valueVar = newVar(ctx);
       doc.write(`const ${valueVar} = ${accessor}[${literalPropertyKey(ctx, inputKey)}];`);
@@ -51497,10 +51298,10 @@ function emitOwnKeys(doc, ctx, accessor, kVar, body, onSymbol) {
   });
   doc.write(`}`);
 }
-function literalPropertyKey(ctx, key2) {
-  if (typeof key2 === "string")
-    return esc2(key2);
-  return addConstant(ctx, key2);
+function literalPropertyKey(ctx, key) {
+  if (typeof key === "string")
+    return esc2(key);
+  return addConstant(ctx, key);
 }
 function generateMapCheck(doc, ctx, schema, accessor) {
   const def = schema._zod.def;
@@ -51667,7 +51468,7 @@ function generateTransformCheck(doc, ctx, schema, accessor) {
   return accessor;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/api.js
+// node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -52726,12 +52527,12 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
   return inst;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/to-json-schema.js
+// node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources2) {
   for (const source of sources2) {
-    for (const key2 of Reflect.ownKeys(source)) {
-      if (Object.prototype.propertyIsEnumerable.call(source, key2)) {
-        assignProp(target, key2, source[key2]);
+    for (const key of Reflect.ownKeys(source)) {
+      if (Object.prototype.propertyIsEnumerable.call(source, key)) {
+        assignProp(target, key, source[key]);
       }
     }
   }
@@ -52877,8 +52678,8 @@ function extractDefs(ctx, schema) {
     if (defId)
       seen.defId = defId;
     const schema2 = seen.schema;
-    for (const key2 in schema2) {
-      delete schema2[key2];
+    for (const key in schema2) {
+      delete schema2[key];
     }
     schema2.$ref = ref;
   };
@@ -52959,8 +52760,8 @@ function foldObjects(members2) {
   for (const member of members2) {
     if (typeof member !== "object" || member.type !== "object")
       return null;
-    for (const key2 in member) {
-      if (!FOLDABLE_KEYS.has(key2))
+    for (const key in member) {
+      if (!FOLDABLE_KEYS.has(key))
         return null;
     }
     objects.push(member);
@@ -52968,22 +52769,22 @@ function foldObjects(members2) {
   const properties = {};
   const required2 = /* @__PURE__ */ new Set();
   for (const object3 of objects) {
-    for (const key2 in object3.properties) {
-      if (Object.prototype.hasOwnProperty.call(properties, key2))
+    for (const key in object3.properties) {
+      if (Object.prototype.hasOwnProperty.call(properties, key))
         continue;
       const parts = [];
       for (const other of objects) {
-        const part = other.properties?.[key2] ?? undeclaredConstraint(other);
+        const part = other.properties?.[key] ?? undeclaredConstraint(other);
         if (part === null || part === void 0)
           continue;
         if (!parts.some((seen) => JSON.stringify(seen) === JSON.stringify(part)))
           parts.push(part);
       }
       const merged = parts.length === 1 ? parts[0] : foldObjects(parts) ?? { allOf: parts };
-      assignProp(properties, key2, merged);
+      assignProp(properties, key, merged);
     }
-    for (const key2 of object3.required ?? [])
-      required2.add(key2);
+    for (const key of object3.required ?? [])
+      required2.add(key);
   }
   const folded = { type: "object", properties };
   if (required2.size)
@@ -53008,8 +52809,8 @@ function foldIntersection(json2) {
   const allOf = json2.allOf;
   if (!Array.isArray(allOf) || allOf.length < 2)
     return;
-  for (const key2 of FOLDABLE_KEYS)
-    if (key2 in json2)
+  for (const key of FOLDABLE_KEYS)
+    if (key in json2)
       return;
   const unions = allOf.filter((m) => UNION_KEYS.some((k) => Array.isArray(m[k])));
   let folded = null;
@@ -53056,20 +52857,20 @@ function finalize(ctx, schema) {
       assignProps(schema2, _cached);
       const isParentRef = zodSchema._zod.parent === ref;
       if (isParentRef) {
-        for (const key2 in schema2) {
-          if (key2 === "$ref" || key2 === "allOf")
+        for (const key in schema2) {
+          if (key === "$ref" || key === "allOf")
             continue;
-          if (!(key2 in _cached)) {
-            delete schema2[key2];
+          if (!(key in _cached)) {
+            delete schema2[key];
           }
         }
       }
       if (refSchema.$ref && refSeen.def) {
-        for (const key2 in schema2) {
-          if (key2 === "$ref" || key2 === "allOf")
+        for (const key in schema2) {
+          if (key === "$ref" || key === "allOf")
             continue;
-          if (key2 in refSeen.def && JSON.stringify(schema2[key2]) === JSON.stringify(refSeen.def[key2])) {
-            delete schema2[key2];
+          if (key in refSeen.def && JSON.stringify(schema2[key]) === JSON.stringify(refSeen.def[key])) {
+            delete schema2[key];
           }
         }
       }
@@ -53081,11 +52882,11 @@ function finalize(ctx, schema) {
       if (parentSeen?.schema.$ref) {
         schema2.$ref = parentSeen.schema.$ref;
         if (parentSeen.def) {
-          for (const key2 in schema2) {
-            if (key2 === "$ref" || key2 === "allOf")
+          for (const key in schema2) {
+            if (key === "$ref" || key === "allOf")
               continue;
-            if (key2 in parentSeen.def && JSON.stringify(schema2[key2]) === JSON.stringify(parentSeen.def[key2])) {
-              delete schema2[key2];
+            if (key in parentSeen.def && JSON.stringify(schema2[key]) === JSON.stringify(parentSeen.def[key])) {
+              delete schema2[key];
             }
           }
         }
@@ -53218,8 +53019,8 @@ function isTransforming(_schema, _ctx) {
     return isTransforming(def.in, ctx) || isTransforming(def.out, ctx);
   }
   if (def.type === "object") {
-    for (const key2 in def.shape) {
-      if (isTransforming(def.shape[key2], ctx))
+    for (const key in def.shape) {
+      if (isTransforming(def.shape[key], ctx))
         return true;
     }
     return false;
@@ -53256,14 +53057,14 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   return finalize(ctx, schema);
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/json-schema-processors.js
-var narrowMin = (agg, key2, value) => {
-  if (agg[key2] === void 0 || value > agg[key2])
-    agg[key2] = value;
+// node_modules/zod/v4/core/json-schema-processors.js
+var narrowMin = (agg, key, value) => {
+  if (agg[key] === void 0 || value > agg[key])
+    agg[key] = value;
 };
-var narrowMax = (agg, key2, value) => {
-  if (agg[key2] === void 0 || value < agg[key2])
-    agg[key2] = value;
+var narrowMax = (agg, key, value) => {
+  if (agg[key] === void 0 || value < agg[key])
+    agg[key] = value;
 };
 var narrowBoth = (agg, value) => {
   narrowMin(agg, "minimum", value);
@@ -53601,17 +53402,17 @@ var objectProcessor = (schema, ctx, _json, params) => {
   }
   json2.type = "object";
   json2.properties = {};
-  for (const key2 in shape) {
-    assignProp(json2.properties, key2, processSchema(shape[key2], ctx, {
+  for (const key in shape) {
+    assignProp(json2.properties, key, processSchema(shape[key], ctx, {
       ...params,
-      path: [...params.path, "properties", key2]
+      path: [...params.path, "properties", key]
     }));
   }
   const requiredKeys = [];
-  for (const key2 of Object.keys(shape)) {
-    const field = def.shape[key2];
+  for (const key of Object.keys(shape)) {
+    const field = def.shape[key];
     if (ctx.io === "input" ? inputOptin(field) === void 0 : field._zod.optout === void 0) {
-      requiredKeys.push(key2);
+      requiredKeys.push(key);
     }
   }
   if (requiredKeys.length > 0) {
@@ -53986,9 +53787,9 @@ function toJSONSchema(input2, params) {
     };
     ctx2.external = external;
     for (const entry2 of registry2._idmap.entries()) {
-      const [key2, schema] = entry2;
+      const [key, schema] = entry2;
       extractDefs(ctx2, schema);
-      assignProp(schemas, key2, finalize(ctx2, schema));
+      assignProp(schemas, key, finalize(ctx2, schema));
     }
     if (Object.keys(defs).length > 0) {
       const defsSegment = ctx2.target === "draft-2020-12" ? "$defs" : "definitions";
@@ -54004,7 +53805,7 @@ function toJSONSchema(input2, params) {
   return finalize(ctx, input2);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/json-schema-generator.js
+// node_modules/zod/v4/core/json-schema-generator.js
 var JSONSchemaGenerator = class {
   /** @deprecated Access via ctx instead */
   get metadataRegistry() {
@@ -54082,10 +53883,10 @@ var JSONSchemaGenerator = class {
   }
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/json-schema.js
+// node_modules/zod/v4/core/json-schema.js
 var json_schema_exports = {};
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/mini/schemas.js
+// node_modules/zod/v4/mini/schemas.js
 var ZodMiniType = /* @__PURE__ */ $constructor("ZodMiniType", (inst, def) => {
   if (!inst._zod)
     throw new Error("Uninitialized schema in ZodMiniType.");
@@ -54151,7 +53952,7 @@ function object(shape, params) {
   return new ZodMiniObject(def);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/core/visit.js
+// node_modules/zod/v4/core/visit.js
 var RESOLVING = /* @__PURE__ */ Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
   const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
@@ -54306,7 +54107,7 @@ function visit(schema, fnOrHandlers) {
   return run(schema);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
 function isZ4Schema(s) {
   const schema = s;
   return !!schema._zod;
@@ -54466,7 +54267,7 @@ function getLiteralValue(schema) {
   return void 0;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/external.js
+// node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
   $brand: () => $brand,
@@ -54729,7 +54530,7 @@ __export(external_exports, {
   xor: () => xor
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/schemas.js
+// node_modules/zod/v4/classic/schemas.js
 var schemas_exports2 = {};
 __export(schemas_exports2, {
   ZodAny: () => ZodAny2,
@@ -54910,7 +54711,7 @@ __export(schemas_exports2, {
   xor: () => xor
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/checks.js
+// node_modules/zod/v4/classic/checks.js
 var checks_exports2 = {};
 __export(checks_exports2, {
   endsWith: () => _endsWith,
@@ -54945,19 +54746,19 @@ __export(checks_exports2, {
   uppercase: () => _uppercase
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/errors.js
+// node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
-function _lazyMethod(proto, key2, make) {
-  Object.defineProperty(proto, key2, {
+function _lazyMethod(proto, key, make) {
+  Object.defineProperty(proto, key, {
     configurable: true,
     enumerable: false,
     get() {
       const value = make(this);
-      Object.defineProperty(this, key2, { value, configurable: true, writable: true });
+      Object.defineProperty(this, key, { value, configurable: true, writable: true });
       return value;
     },
     set(value) {
-      Object.defineProperty(this, key2, { value, configurable: true, writable: true });
+      Object.defineProperty(this, key, { value, configurable: true, writable: true });
     }
   });
 }
@@ -54991,7 +54792,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, void 0
   Parent: Error
 });
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/parse.js
+// node_modules/zod/v4/classic/parse.js
 var parse3 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse3 = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -55005,7 +54806,7 @@ var safeDecode2 = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync2 = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync2 = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/schemas.js
+// node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   if (!globalConfig.localeError)
     config2(en_default2());
@@ -56470,7 +56271,7 @@ function preprocess(fn, schema) {
   });
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/compat.js
+// node_modules/zod/v4/classic/compat.js
 var ZodIssueCode2 = {
   invalid_type: "invalid_type",
   too_big: "too_big",
@@ -56496,7 +56297,7 @@ var ZodFirstPartyTypeKind2;
 /* @__PURE__ */ (function(ZodFirstPartyTypeKind3) {
 })(ZodFirstPartyTypeKind2 || (ZodFirstPartyTypeKind2 = {}));
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/iso.js
+// node_modules/zod/v4/classic/iso.js
 var iso_exports2 = {};
 __export(iso_exports2, {
   ZodISODate: () => ZodISODate,
@@ -56521,7 +56322,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/from-json-schema.js
+// node_modules/zod/v4/classic/from-json-schema.js
 var z = {
   ...schemas_exports2,
   ...checks_exports2,
@@ -56627,11 +56428,11 @@ function resolveRef(ref, ctx) {
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
   if (path[0] === defsKey) {
-    const key2 = path[1] === void 0 ? void 0 : decodeJSONPointerSegment(path[1]);
-    if (!key2 || !ctx.defs[key2]) {
+    const key = path[1] === void 0 ? void 0 : decodeJSONPointerSegment(path[1]);
+    if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
-    return ctx.defs[key2];
+    return ctx.defs[key];
   }
   throw new Error(`Reference not found: ${ref}`);
 }
@@ -56666,16 +56467,16 @@ function checkObjectGuards(objectSchema, guards) {
       });
     }
     if (guards.keySchema) {
-      for (const key2 of keys) {
-        const result = guards.keySchema.safeParse(key2);
+      for (const key of keys) {
+        const result = guards.keySchema.safeParse(key);
         if (result.success)
           continue;
         payload.issues.push({
           code: "invalid_key",
           origin: "record",
           issues: result.error.issues,
-          input: key2,
-          path: [key2],
+          input: key,
+          path: [key],
           continue: true
         });
       }
@@ -56700,20 +56501,20 @@ function canonicalKey(value, seen) {
     if (Array.isArray(value)) {
       const parts2 = [];
       for (const item of value) {
-        const key2 = canonicalKey(item, seen);
-        if (key2 === null)
+        const key = canonicalKey(item, seen);
+        if (key === null)
           return null;
-        parts2.push(key2);
+        parts2.push(key);
       }
       return `a${parts2.length}:[${parts2.join(",")}]`;
     }
     const keys = Object.keys(value).sort();
     const parts = [];
     for (const k of keys) {
-      const key2 = canonicalKey(value[k], seen);
-      if (key2 === null)
+      const key = canonicalKey(value[k], seen);
+      if (key === null)
         return null;
-      parts.push(`${k.length}:${k}=${key2}`);
+      parts.push(`${k.length}:${k}=${key}`);
     }
     return `o${parts.length}:{${parts.join(",")}}`;
   } finally {
@@ -56753,10 +56554,10 @@ function containsRef(value) {
     return value.some(containsRef);
   if (typeof value.$ref === "string")
     return true;
-  return Object.entries(value).some(([key2, sub]) => {
-    if (SCHEMA_KEYWORDS.has(key2))
+  return Object.entries(value).some(([key, sub]) => {
+    if (SCHEMA_KEYWORDS.has(key))
       return containsRef(sub);
-    if (!SCHEMA_MAP_KEYWORDS.has(key2) || typeof sub !== "object" || sub === null)
+    if (!SCHEMA_MAP_KEYWORDS.has(key) || typeof sub !== "object" || sub === null)
       return false;
     return Object.values(sub).some(containsRef);
   });
@@ -56772,12 +56573,12 @@ function checkArrayGuards(arraySchema, guards) {
     if (guards.uniqueItems === true) {
       const firstSeen = /* @__PURE__ */ new Map();
       for (let i2 = 0; i2 < items.length; i2++) {
-        const key2 = canonicalKey(items[i2], /* @__PURE__ */ new Set());
-        if (key2 === null)
+        const key = canonicalKey(items[i2], /* @__PURE__ */ new Set());
+        if (key === null)
           continue;
-        const first = firstSeen.get(key2);
+        const first = firstSeen.get(key);
         if (first === void 0) {
-          firstSeen.set(key2, i2);
+          firstSeen.set(key, i2);
           continue;
         }
         payload.issues.push({
@@ -57016,9 +56817,9 @@ function convertBaseSchema(schema, ctx) {
       const properties = schema.properties || {};
       const requiredSet = new Set(schema.required || []);
       const additionalSchema = typeof schema.additionalProperties === "object" ? convertSchema(schema.additionalProperties, ctx) : void 0;
-      for (const [key2, propSchema] of Object.entries(properties)) {
+      for (const [key, propSchema] of Object.entries(properties)) {
         const propZodSchema = convertSchema(propSchema, ctx);
-        assignProp(shape, key2, requiredSet.has(key2) ? propZodSchema : propZodSchema.optional());
+        assignProp(shape, key, requiredSet.has(key) ? propZodSchema : propZodSchema.optional());
       }
       if (schema.patternProperties) {
         const patternProps = schema.patternProperties;
@@ -57053,12 +56854,12 @@ function convertBaseSchema(schema, ctx) {
             if (!isPlainObject(payload.value))
               return;
             const unrecognized = [];
-            for (const key2 of Object.keys(payload.value)) {
-              if (propertyKeys.includes(key2))
+            for (const key of Object.keys(payload.value)) {
+              if (propertyKeys.includes(key))
                 continue;
-              if (patterns.some((regex) => regex.test(key2)))
+              if (patterns.some((regex) => regex.test(key)))
                 continue;
-              unrecognized.push(key2);
+              unrecognized.push(key);
             }
             if (unrecognized.length) {
               payload.issues.push({
@@ -57189,38 +56990,38 @@ function convertSchema(schema, ctx) {
   }
   const extraMeta = {};
   const coreMetadataKeys = ["$id", "id", "$comment", "$anchor", "$vocabulary", "$dynamicRef", "$dynamicAnchor"];
-  for (const key2 of coreMetadataKeys) {
-    if (key2 in schema) {
-      extraMeta[key2] = schema[key2];
+  for (const key of coreMetadataKeys) {
+    if (key in schema) {
+      extraMeta[key] = schema[key];
     }
   }
   const contentMetadataKeys = ["contentEncoding", "contentMediaType", "contentSchema"];
-  for (const key2 of contentMetadataKeys) {
-    if (key2 in schema) {
-      extraMeta[key2] = schema[key2];
+  for (const key of contentMetadataKeys) {
+    if (key in schema) {
+      extraMeta[key] = schema[key];
     }
   }
   if (schema.type === "object" && schema.$ref === void 0) {
     if (schema.propertyNames !== void 0 && !containsRef(schema.propertyNames)) {
       extraMeta.propertyNames = schema.propertyNames;
     }
-    for (const key2 of ["minProperties", "maxProperties"]) {
-      if (schema[key2] !== void 0)
-        extraMeta[key2] = schema[key2];
+    for (const key of ["minProperties", "maxProperties"]) {
+      if (schema[key] !== void 0)
+        extraMeta[key] = schema[key];
     }
   }
   if (schema.type === "array" && schema.$ref === void 0) {
     if (schema.contains !== void 0 && !containsRef(schema.contains)) {
       extraMeta.contains = schema.contains;
     }
-    for (const key2 of ["uniqueItems", "minContains", "maxContains"]) {
-      if (schema[key2] !== void 0)
-        extraMeta[key2] = schema[key2];
+    for (const key of ["uniqueItems", "minContains", "maxContains"]) {
+      if (schema[key] !== void 0)
+        extraMeta[key] = schema[key];
     }
   }
-  for (const key2 of Object.keys(schema)) {
-    if (!RECOGNIZED_KEYS.has(key2)) {
-      assignProp(extraMeta, key2, schema[key2]);
+  for (const key of Object.keys(schema)) {
+    if (!RECOGNIZED_KEYS.has(key)) {
+      assignProp(extraMeta, key, schema[key]);
     }
   }
   if (Object.keys(extraMeta).length > 0) {
@@ -57254,7 +57055,7 @@ function fromJSONSchema(schema, params) {
   return convertSchema(normalized, ctx);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/deep-partial.js
+// node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
     object: (s) => s.partial(),
@@ -57266,7 +57067,7 @@ function deepPartial(schema) {
   });
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/in-out.js
+// node_modules/zod/v4/classic/in-out.js
 function withChecks(side, checks) {
   if (!checks?.length)
     return side;
@@ -57296,7 +57097,7 @@ function output(schema) {
   });
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod/v4/classic/coerce.js
+// node_modules/zod/v4/classic/coerce.js
 var coerce_exports2 = {};
 __export(coerce_exports2, {
   bigint: () => bigint3,
@@ -57321,7 +57122,7 @@ function date5(params) {
   return _coercedDate(ZodDate2, params);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
 var LATEST_PROTOCOL_VERSION = "2025-11-25";
 var SUPPORTED_PROTOCOL_VERSIONS = [LATEST_PROTOCOL_VERSION, "2025-06-18", "2025-03-26", "2024-11-05", "2024-10-07"];
 var RELATED_TASK_META_KEY = "io.modelcontextprotocol/related-task";
@@ -58852,12 +58653,12 @@ var UrlElicitationRequiredError = class extends McpError {
   }
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
 function isTerminal(status) {
   return status === "completed" || status === "failed" || status === "cancelled";
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/Options.js
+// node_modules/zod-to-json-schema/dist/esm/Options.js
 var ignoreOverride = /* @__PURE__ */ Symbol("Let zodToJsonSchema decide on which parser to use");
 var defaultOptions = {
   name: void 0,
@@ -58891,7 +58692,7 @@ var getDefaultOptions = (options) => typeof options === "string" ? {
   ...options
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/Refs.js
+// node_modules/zod-to-json-schema/dist/esm/Refs.js
 var getRefs = (options) => {
   const _options = getDefaultOptions(options);
   const currentPath = _options.name !== void 0 ? [..._options.basePath, _options.definitionPath, _options.name] : _options.basePath;
@@ -58912,23 +58713,23 @@ var getRefs = (options) => {
   };
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/errorMessages.js
-function addErrorMessage(res, key2, errorMessage, refs) {
+// node_modules/zod-to-json-schema/dist/esm/errorMessages.js
+function addErrorMessage(res, key, errorMessage, refs) {
   if (!refs?.errorMessages)
     return;
   if (errorMessage) {
     res.errorMessage = {
       ...res.errorMessage,
-      [key2]: errorMessage
+      [key]: errorMessage
     };
   }
 }
-function setResponseValueAndErrors(res, key2, value, errorMessage, refs) {
-  res[key2] = value;
-  addErrorMessage(res, key2, errorMessage, refs);
+function setResponseValueAndErrors(res, key, value, errorMessage, refs) {
+  res[key] = value;
+  addErrorMessage(res, key, errorMessage, refs);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
+// node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
 var getRelativePath = (pathA, pathB) => {
   let i2 = 0;
   for (; i2 < pathA.length && i2 < pathB.length; i2++) {
@@ -58938,7 +58739,7 @@ var getRelativePath = (pathA, pathB) => {
   return [(pathA.length - i2).toString(), ...pathB.slice(i2)].join("/");
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/any.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/any.js
 function parseAnyDef(refs) {
   if (refs.target !== "openAi") {
     return {};
@@ -58954,7 +58755,7 @@ function parseAnyDef(refs) {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/array.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/array.js
 function parseArrayDef(def, refs) {
   const res = {
     type: "array"
@@ -58978,7 +58779,7 @@ function parseArrayDef(def, refs) {
   return res;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/bigint.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/bigint.js
 function parseBigintDef(def, refs) {
   const res = {
     type: "integer",
@@ -59024,24 +58825,24 @@ function parseBigintDef(def, refs) {
   return res;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/boolean.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/boolean.js
 function parseBooleanDef() {
   return {
     type: "boolean"
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
 function parseBrandedDef(_def, refs) {
   return parseDef(_def.type._def, refs);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
 var parseCatchDef = (def, refs) => {
   return parseDef(def.innerType._def, refs);
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/date.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/date.js
 function parseDateDef(def, refs, overrideDateStrategy) {
   const strategy = overrideDateStrategy ?? refs.dateStrategy;
   if (Array.isArray(strategy)) {
@@ -59100,7 +58901,7 @@ var integerDateParser = (def, refs) => {
   return res;
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/default.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/default.js
 function parseDefaultDef(_def, refs) {
   return {
     ...parseDef(_def.innerType._def, refs),
@@ -59108,12 +58909,12 @@ function parseDefaultDef(_def, refs) {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
 function parseEffectsDef(_def, refs) {
   return refs.effectStrategy === "input" ? parseDef(_def.schema._def, refs) : parseAnyDef(refs);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/enum.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/enum.js
 function parseEnumDef(def) {
   return {
     type: "string",
@@ -59121,7 +58922,7 @@ function parseEnumDef(def) {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
 var isJsonSchema7AllOfType = (type) => {
   if ("type" in type && type.type === "string")
     return false;
@@ -59163,7 +58964,7 @@ function parseIntersectionDef(def, refs) {
   } : void 0;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/literal.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/literal.js
 function parseLiteralDef(def, refs) {
   const parsedType2 = typeof def.value;
   if (parsedType2 !== "bigint" && parsedType2 !== "number" && parsedType2 !== "boolean" && parsedType2 !== "string") {
@@ -59183,7 +58984,7 @@ function parseLiteralDef(def, refs) {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/string.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/string.js
 var emojiRegex2 = void 0;
 var zodPatterns = {
   /**
@@ -59508,7 +59309,7 @@ function stringifyRegExpWithFlags(regex, refs) {
   return pattern;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/record.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/record.js
 function parseRecordDef(def, refs) {
   if (refs.target === "openAi") {
     console.warn("Warning: OpenAI may not support records in schemas! Try an array of key-value pairs instead.");
@@ -59517,11 +59318,11 @@ function parseRecordDef(def, refs) {
     return {
       type: "object",
       required: def.keyType._def.values,
-      properties: def.keyType._def.values.reduce((acc, key2) => ({
+      properties: def.keyType._def.values.reduce((acc, key) => ({
         ...acc,
-        [key2]: parseDef(def.valueType._def, {
+        [key]: parseDef(def.valueType._def, {
           ...refs,
-          currentPath: [...refs.currentPath, "properties", key2]
+          currentPath: [...refs.currentPath, "properties", key]
         }) ?? parseAnyDef(refs)
       }), {}),
       additionalProperties: refs.rejectedAdditionalProperties
@@ -59560,7 +59361,7 @@ function parseRecordDef(def, refs) {
   return schema;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/map.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/map.js
 function parseMapDef(def, refs) {
   if (refs.mapStrategy === "record") {
     return parseRecordDef(def, refs);
@@ -59585,13 +59386,13 @@ function parseMapDef(def, refs) {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
 function parseNativeEnumDef(def) {
   const object3 = def.values;
-  const actualKeys = Object.keys(def.values).filter((key2) => {
-    return typeof object3[object3[key2]] !== "number";
+  const actualKeys = Object.keys(def.values).filter((key) => {
+    return typeof object3[object3[key]] !== "number";
   });
-  const actualValues = actualKeys.map((key2) => object3[key2]);
+  const actualValues = actualKeys.map((key) => object3[key]);
   const parsedTypes = Array.from(new Set(actualValues.map((values) => typeof values)));
   return {
     type: parsedTypes.length === 1 ? parsedTypes[0] === "string" ? "string" : "number" : ["string", "number"],
@@ -59599,7 +59400,7 @@ function parseNativeEnumDef(def) {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/never.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/never.js
 function parseNeverDef(refs) {
   return refs.target === "openAi" ? void 0 : {
     not: parseAnyDef({
@@ -59609,7 +59410,7 @@ function parseNeverDef(refs) {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/null.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/null.js
 function parseNullDef(refs) {
   return refs.target === "openApi3" ? {
     enum: ["null"],
@@ -59619,7 +59420,7 @@ function parseNullDef(refs) {
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/union.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/union.js
 var primitiveMappings = {
   ZodString: "string",
   ZodNumber: "number",
@@ -59687,7 +59488,7 @@ var asAnyOf = (def, refs) => {
   return anyOf.length ? { anyOf } : void 0;
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
 function parseNullableDef(def, refs) {
   if (["ZodString", "ZodNumber", "ZodBigInt", "ZodBoolean", "ZodNull"].includes(def.innerType._def.typeName) && (!def.innerType._def.checks || !def.innerType._def.checks.length)) {
     if (refs.target === "openApi3") {
@@ -59719,7 +59520,7 @@ function parseNullableDef(def, refs) {
   return base && { anyOf: [base, { type: "null" }] };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/number.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/number.js
 function parseNumberDef(def, refs) {
   const res = {
     type: "number"
@@ -59768,7 +59569,7 @@ function parseNumberDef(def, refs) {
   return res;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/object.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/object.js
 function parseObjectDef(def, refs) {
   const forceOptionalIntoNullable = refs.target === "openAi";
   const result = {
@@ -59838,7 +59639,7 @@ function safeIsOptional(schema) {
   }
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
 var parseOptionalDef = (def, refs) => {
   if (refs.currentPath.toString() === refs.propertyPath?.toString()) {
     return parseDef(def.innerType._def, refs);
@@ -59857,7 +59658,7 @@ var parseOptionalDef = (def, refs) => {
   } : parseAnyDef(refs);
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
 var parsePipelineDef = (def, refs) => {
   if (refs.pipeStrategy === "input") {
     return parseDef(def.in._def, refs);
@@ -59877,12 +59678,12 @@ var parsePipelineDef = (def, refs) => {
   };
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
 function parsePromiseDef(def, refs) {
   return parseDef(def.type._def, refs);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/set.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/set.js
 function parseSetDef(def, refs) {
   const items = parseDef(def.valueType._def, {
     ...refs,
@@ -59902,7 +59703,7 @@ function parseSetDef(def, refs) {
   return schema;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
 function parseTupleDef(def, refs) {
   if (def.rest) {
     return {
@@ -59930,24 +59731,24 @@ function parseTupleDef(def, refs) {
   }
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/undefined.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/undefined.js
 function parseUndefinedDef(refs) {
   return {
     not: parseAnyDef(refs)
   };
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/unknown.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/unknown.js
 function parseUnknownDef(refs) {
   return parseAnyDef(refs);
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
 var parseReadonlyDef = (def, refs) => {
   return parseDef(def.innerType._def, refs);
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/selectParser.js
+// node_modules/zod-to-json-schema/dist/esm/selectParser.js
 var selectParser = (def, typeName, refs) => {
   switch (typeName) {
     case ZodFirstPartyTypeKind.ZodString:
@@ -60023,7 +59824,7 @@ var selectParser = (def, typeName, refs) => {
   }
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/parseDef.js
+// node_modules/zod-to-json-schema/dist/esm/parseDef.js
 function parseDef(def, refs, forceResolution = false) {
   const seenItem = refs.seen.get(def);
   if (refs.override) {
@@ -60079,7 +59880,7 @@ var addMeta = (def, refs, jsonSchema) => {
   return jsonSchema;
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
+// node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
 var zodToJsonSchema = (schema, options) => {
   const refs = getRefs(options);
   let definitions = typeof options === "object" && options.definitions ? Object.entries(options.definitions).reduce((acc, [name2, schema2]) => ({
@@ -60141,7 +59942,7 @@ var zodToJsonSchema = (schema, options) => {
   return combined;
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
 function mapMiniTarget(t) {
   if (!t)
     return "draft-7";
@@ -60183,7 +59984,7 @@ function parseWithCompat(schema, data) {
   return result.data;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
 var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4;
 var Protocol = class {
   constructor(_options) {
@@ -61145,8 +60946,8 @@ function isPlainObject2(value) {
 }
 function mergeCapabilities(base, additional) {
   const result = { ...base };
-  for (const key2 in additional) {
-    const k = key2;
+  for (const key in additional) {
+    const k = key;
     const addValue = additional[k];
     if (addValue === void 0)
       continue;
@@ -61160,7 +60961,7 @@ function mergeCapabilities(base, additional) {
   return result;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
 var import_ajv = __toESM(require_ajv(), 1);
 var import_ajv_formats = __toESM(require_dist(), 1);
 function createDefaultAjvInstance() {
@@ -61228,7 +61029,7 @@ var AjvJsonSchemaValidator = class {
   }
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
 var ExperimentalServerTasks = class {
   constructor(_server) {
     this._server = _server;
@@ -61441,7 +61242,7 @@ var ExperimentalServerTasks = class {
   }
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
 function assertToolsCallTaskCapability(requests, method, entityName) {
   if (!requests) {
     throw new Error(`${entityName} does not support task creation (required for ${method})`);
@@ -61476,7 +61277,7 @@ function assertClientRequestTaskCapability(requests, method, entityName) {
   }
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
 var Server = class extends Protocol {
   /**
    * Initializes this server with the given name and version information.
@@ -61847,7 +61648,7 @@ var Server = class extends Protocol {
   }
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
 var COMPLETABLE_SYMBOL = /* @__PURE__ */ Symbol.for("mcp.completable");
 function isCompletable(schema) {
   return !!schema && typeof schema === "object" && COMPLETABLE_SYMBOL in schema;
@@ -61861,7 +61662,7 @@ var McpZodTypeKind;
   McpZodTypeKind2["Completable"] = "McpCompletable";
 })(McpZodTypeKind || (McpZodTypeKind = {}));
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/toolNameValidation.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/toolNameValidation.js
 var TOOL_NAME_REGEX = /^[A-Za-z0-9._-]{1,128}$/;
 function validateToolName(name) {
   const warnings = [];
@@ -61919,7 +61720,7 @@ function validateAndWarnToolName(name) {
   return result.isValid;
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/mcp-server.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/mcp-server.js
 var ExperimentalMcpServerTasks = class {
   constructor(_mcpServer) {
     this._mcpServer = _mcpServer;
@@ -61934,7 +61735,7 @@ var ExperimentalMcpServerTasks = class {
   }
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
 function toolInputElementCount(value, max3) {
   let count2 = 0;
   const stack = [value];
@@ -61950,12 +61751,12 @@ function toolInputElementCount(value, max3) {
           stack.push(child);
       }
     } else {
-      for (const key2 in node2) {
-        if (!Object.prototype.hasOwnProperty.call(node2, key2))
+      for (const key in node2) {
+        if (!Object.prototype.hasOwnProperty.call(node2, key))
           continue;
         if (++count2 > max3)
           return count2;
-        const child = node2[key2];
+        const child = node2[key];
         if (child !== null && typeof child === "object")
           stack.push(child);
       }
@@ -62775,10 +62576,10 @@ var EMPTY_COMPLETION_RESULT = {
   }
 };
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var import_node_process = __toESM(require("node:process"), 1);
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 var STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
 var ReadBuffer = class {
   constructor(options) {
@@ -62815,7 +62616,7 @@ function serializeMessage(message) {
   return JSON.stringify(message) + "\n";
 }
 
-// ../../../../../../../Workspace/yunfan-reco-1230/products/sheetforge/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var StdioServerTransport = class {
   constructor(_stdin = import_node_process.default.stdin, _stdout = import_node_process.default.stdout, options) {
     this._stdin = _stdin;
@@ -62883,18 +62684,18 @@ var StdioServerTransport = class {
 };
 
 // src/work.ts
-var import_node_crypto8 = require("node:crypto");
+var import_node_crypto7 = require("node:crypto");
 var import_node_fs18 = require("node:fs");
 var import_node_path22 = require("node:path");
 
 // src/free.ts
-var import_node_crypto7 = require("node:crypto");
+var import_node_crypto6 = require("node:crypto");
 var import_node_fs17 = require("node:fs");
 var import_node_os10 = require("node:os");
 var import_node_path21 = require("node:path");
 var FILE = "free-exports.json";
 var KEEP = 200;
-var hashOf = (...parts) => (0, import_node_crypto7.createHash)("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 24);
+var hashOf = (...parts) => (0, import_node_crypto6.createHash)("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 24);
 var memory = {};
 function files() {
   const home2 = productHome(PRODUCT);
@@ -62908,7 +62709,7 @@ function files() {
 function read() {
   const all = {};
   for (const saved of [memory, ...files().map(load)]) {
-    for (const [key2, ids] of Object.entries(saved)) all[key2] = [.../* @__PURE__ */ new Set([...all[key2] ?? [], ...ids])];
+    for (const [key, ids] of Object.entries(saved)) all[key] = [.../* @__PURE__ */ new Set([...all[key] ?? [], ...ids])];
   }
   return all;
 }
@@ -62916,17 +62717,17 @@ function load(path) {
   try {
     const saved = JSON.parse((0, import_node_fs17.readFileSync)(path, "utf8"));
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
-    return Object.fromEntries(Object.entries(saved).filter(([, ids]) => Array.isArray(ids)).map(([key2, ids]) => [key2, ids.map(String)]));
+    return Object.fromEntries(Object.entries(saved).filter(([, ids]) => Array.isArray(ids)).map(([key, ids]) => [key, ids.map(String)]));
   } catch {
     return {};
   }
 }
-var freeUsed = (key2) => read()[key2] ?? [];
-function addFreeUsed(key2, ids) {
+var freeUsed = (key) => read()[key] ?? [];
+function addFreeUsed(key, ids) {
   const all = read();
-  const next = [.../* @__PURE__ */ new Set([...all[key2] ?? [], ...ids])];
-  delete all[key2];
-  all[key2] = next;
+  const next = [.../* @__PURE__ */ new Set([...all[key] ?? [], ...ids])];
+  delete all[key];
+  all[key] = next;
   const kept = Object.fromEntries(Object.entries(all).slice(-KEEP));
   for (const path of files()) {
     const temporary = `${path}.${process.pid}.tmp`;
@@ -63018,7 +62819,7 @@ function dataRows({ rows, formulas = [] }) {
   return total2.length && total2.every((f) => new RegExp(`^SUM\\([A-Z]+2:[A-Z]+${last}\\)$`).test(f.formula)) ? last - 1 : last;
 }
 function fingerprint(dataset) {
-  const hash2 = (0, import_node_crypto8.createHash)("sha256").update(JSON.stringify(dataset.columns));
+  const hash2 = (0, import_node_crypto7.createHash)("sha256").update(JSON.stringify(dataset.columns));
   for (const row2 of dataset.rows) hash2.update(JSON.stringify(dataset.columns.map((c) => row2[c] ?? null)));
   return hash2.digest("hex").slice(0, 24);
 }
@@ -63033,9 +62834,9 @@ function createSheetForge(account, host) {
     const from = source.rows.length > FREE_ROWS ? sourceRowsOf(result) : void 0;
     if (!account || !from || result.rows.length > FREE_ROWS) return void 0;
     const slice2 = { source: fingerprint(source), rows: [...new Set(from)].map(String) };
-    const key2 = resultKey(result);
-    slices.delete(key2);
-    slices.set(key2, slice2);
+    const key = resultKey(result);
+    slices.delete(key);
+    slices.set(key, slice2);
     if (slices.size > MAX_SLICES) slices.delete(slices.keys().next().value);
     return slice2;
   };
@@ -63950,7 +63751,11 @@ ${proRequiredText(zh2 ? "zh" : "en", error62.limit)}${zh2 ? `\u8FD0\u884C \`${PR
       const exportFormat = typeof values.format === "string" ? values.format : outputPath ? /\.svg$/i.test(outputPath) ? "svg" : formatOf(outputPath) : "xlsx";
       if (!EXPORT_FORMATS.includes(exportFormat)) throw new InputError("badFormat", `Unknown format "${exportFormat}". Use ${EXPORT_FORMATS.join(", ")}.`);
       if (!outputPath && exportFormat === "xlsx") throw new InputError("noOutput", "Say where to save the workbook: --out result.xlsx");
-      const exported = await forge.exportSheet({ filePath, exportFormat, outputPath, inputSheet: sheetName, ...headerRow !== void 0 && { headerRow } });
+      const dataset = parseTable({ filePath, ...source });
+      const short2 = dataset.shortRow;
+      if (short2) throw new InputError("shortRow", "Row " + short2.row + " has " + short2.columns + " columns, expected " + short2.expected + ". Add empty fields explicitly.");
+      const extraSheets = exportFormat === "xlsx" && !sheetName && dataset.visibleSheets ? dataset.visibleSheets.filter((name) => name !== dataset.sheetName).map((name) => parseTable({ filePath, ...source, sheetName: name })) : void 0;
+      const exported = await forge.exportSheet({ dataset, exportFormat, outputPath, ...extraSheets && { extraSheets } });
       if (!outputPath) process.stdout.write(`${exported.text}
 `);
       else console.log(JSON.stringify({ format: exported.format, rowCount: exported.rowCount, byteLength: exported.byteLength, writtenPath: exported.writtenPath }, null, 2));
