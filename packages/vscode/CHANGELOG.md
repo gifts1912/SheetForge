@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.23 - 2026-12-30
+
+- Record a referred installation on first panel use without requiring an additional task or menu click.
+
 ## 0.1.22 - 2026-12-30
 
 - Open the analysis view after import and ignore stale file reads and diagnostics.
